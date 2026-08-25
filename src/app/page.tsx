@@ -1,10 +1,10 @@
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
 
 type WonderCard = {
-  rank: number;
   icon: string;
   nameZh: string;
   nameEn: string;
+  civType: string;
   desc: string;
   aspect: "aspect-video" | "aspect-[4/3]" | "aspect-square" | "aspect-[3/4]";
   starred?: boolean;
@@ -12,83 +12,83 @@ type WonderCard = {
 
 const cards: WonderCard[] = [
   {
-    rank: 1,
     icon: "🏰",
     nameZh: "法蘭克人",
     nameEn: "Franks",
+    civType: "騎兵文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。",
     aspect: "aspect-[4/3]",
   },
   {
-    rank: 2,
     icon: "🏯",
     nameZh: "中國人",
     nameEn: "Chinese",
+    civType: "弓箭文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。這裡會放文明背景與奇觀建築的簡短說明。",
     aspect: "aspect-video",
   },
   {
-    rank: 3,
     icon: "⛩️",
     nameZh: "日本人",
     nameEn: "Japanese",
+    civType: "步兵文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。",
     aspect: "aspect-square",
   },
   {
-    rank: 4,
     icon: "🏛️",
     nameZh: "拜占庭人",
     nameEn: "Byzantines",
+    civType: "防禦文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。這段預留較長篇幅，之後可以放完整的歷史背景、建築風格特色，以及該文明在戰役中的登場說明，用來測試卡片在內容較多時的排版效果。",
     aspect: "aspect-[4/3]",
   },
   {
-    rank: 5,
     icon: "🛕",
     nameZh: "馬雅人",
     nameEn: "Mayans",
+    civType: "弓箭文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。這段同樣預留較長篇幅，方便之後補上完整的文明歷史與奇觀建築說明，並觀察多欄排版下卡片高度交錯的視覺效果。",
     aspect: "aspect-[3/4]",
     starred: true,
   },
   {
-    rank: 6,
     icon: "🕌",
     nameZh: "波斯人",
     nameEn: "Persians",
+    civType: "騎兵文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。",
     aspect: "aspect-video",
   },
   {
-    rank: 7,
     icon: "🗿",
     nameZh: "阿茲特克人",
     nameEn: "Aztecs",
+    civType: "步兵文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。之後補上文明加成、獨有單位與奇觀外觀介紹。",
     aspect: "aspect-[4/3]",
   },
   {
-    rank: 8,
     icon: "🛖",
     nameZh: "馬來人",
     nameEn: "Malay",
+    civType: "海軍文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。之後這裡會放滿者伯夷、室利佛逝的歷史背景，以及加查馬達戰役的年代軸說明。",
     aspect: "aspect-square",
   },
   {
-    rank: 9,
     icon: "🏺",
     nameZh: "薩拉森人",
     nameEn: "Saracens",
+    civType: "駱駝文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。",
     aspect: "aspect-video",
   },
   {
-    rank: 10,
     icon: "🏰",
     nameZh: "斯拉夫人",
     nameEn: "Slavs",
+    civType: "步兵文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。",
     aspect: "aspect-[3/4]",
     starred: true,
@@ -201,7 +201,7 @@ export default function Home() {
           <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5">
             {cards.map((card) => (
               <article
-                key={card.rank}
+                key={card.nameEn}
                 className="mb-6 break-inside-avoid border border-border-gold bg-white shadow-sm"
               >
                 <div
@@ -211,7 +211,6 @@ export default function Home() {
                 </div>
                 <div className="p-4">
                   <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-brown-soft">{card.rank}</span>
                     <span className="text-gold-dark">◈</span>
                     <span className="text-lg font-bold text-brown">
                       {card.nameZh}
@@ -221,6 +220,9 @@ export default function Home() {
                     </span>
                     <span className="text-base text-brown-soft">
                       {card.nameEn}
+                      <span className="ml-1 text-gold-dark">
+                        ‧ {card.civType}
+                      </span>
                     </span>
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-brown-soft">
