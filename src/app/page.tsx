@@ -1,3 +1,98 @@
+type WonderCard = {
+  rank: number;
+  icon: string;
+  nameZh: string;
+  nameEn: string;
+  desc: string;
+  aspect: "aspect-video" | "aspect-[4/3]" | "aspect-square" | "aspect-[3/4]";
+  starred?: boolean;
+};
+
+const cards: WonderCard[] = [
+  {
+    rank: 1,
+    icon: "🏰",
+    nameZh: "法蘭克人",
+    nameEn: "Franks",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。",
+    aspect: "aspect-[4/3]",
+  },
+  {
+    rank: 2,
+    icon: "🏯",
+    nameZh: "中國人",
+    nameEn: "Chinese",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。這裡會放文明背景與奇觀建築的簡短說明。",
+    aspect: "aspect-video",
+  },
+  {
+    rank: 3,
+    icon: "⛩️",
+    nameZh: "日本人",
+    nameEn: "Japanese",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。",
+    aspect: "aspect-square",
+  },
+  {
+    rank: 4,
+    icon: "🏛️",
+    nameZh: "拜占庭人",
+    nameEn: "Byzantines",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。這段預留較長篇幅，之後可以放完整的歷史背景、建築風格特色，以及該文明在戰役中的登場說明，用來測試卡片在內容較多時的排版效果。",
+    aspect: "aspect-[4/3]",
+  },
+  {
+    rank: 5,
+    icon: "🛕",
+    nameZh: "馬雅人",
+    nameEn: "Mayans",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。這段同樣預留較長篇幅，方便之後補上完整的文明歷史與奇觀建築說明，並觀察多欄排版下卡片高度交錯的視覺效果。",
+    aspect: "aspect-[3/4]",
+    starred: true,
+  },
+  {
+    rank: 6,
+    icon: "🕌",
+    nameZh: "波斯人",
+    nameEn: "Persians",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。",
+    aspect: "aspect-video",
+  },
+  {
+    rank: 7,
+    icon: "🗿",
+    nameZh: "阿茲特克人",
+    nameEn: "Aztecs",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。之後補上文明加成、獨有單位與奇觀外觀介紹。",
+    aspect: "aspect-[4/3]",
+  },
+  {
+    rank: 8,
+    icon: "🛖",
+    nameZh: "馬來人",
+    nameEn: "Malay",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。之後這裡會放滿者伯夷、室利佛逝的歷史背景，以及加查馬達戰役的年代軸說明。",
+    aspect: "aspect-square",
+  },
+  {
+    rank: 9,
+    icon: "🏺",
+    nameZh: "薩拉森人",
+    nameEn: "Saracens",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。",
+    aspect: "aspect-video",
+  },
+  {
+    rank: 10,
+    icon: "🏰",
+    nameZh: "斯拉夫人",
+    nameEn: "Slavs",
+    desc: "文明介紹文字（範例，之後替換為正式內容）。",
+    aspect: "aspect-[3/4]",
+    starred: true,
+  },
+];
+
 export default function Home() {
   return (
     <div className="flex min-h-screen bg-parchment">
@@ -95,7 +190,40 @@ export default function Home() {
           </div>
         </header>
 
-        <section className="flex-1 px-10 py-8" />
+        <section className="flex-1 px-10 py-8">
+          <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5">
+            {cards.map((card) => (
+              <article
+                key={card.rank}
+                className="mb-6 break-inside-avoid border border-border-gold bg-white shadow-sm"
+              >
+                <div
+                  className={`flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${card.aspect}`}
+                >
+                  <span className="text-5xl">{card.icon}</span>
+                </div>
+                <div className="p-4">
+                  <p className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="text-brown-soft">{card.rank}</span>
+                    <span className="text-gold-dark">◈</span>
+                    <span className="text-lg font-bold text-brown">
+                      {card.nameZh}
+                      {card.starred && (
+                        <span className="text-gold-dark">★</span>
+                      )}
+                    </span>
+                    <span className="text-base text-brown-soft">
+                      {card.nameEn}
+                    </span>
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-brown-soft">
+                    {card.desc}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
