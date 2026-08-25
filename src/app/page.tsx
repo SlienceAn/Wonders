@@ -102,7 +102,7 @@ export default function Home() {
       <aside className="flex w-96 shrink-0 flex-col gap-8 border-r border-border-gold bg-parchment-panel pb-10">
         {/* 景點地圖 標籤：外層金色作為邊框，內層白底黑字 */}
         <div
-          className="mx-8 mt-8 bg-gold-dark p-[6px] shadow-md"
+          className="mx-12 bg-gold-dark p-[6px] shadow-md"
           style={{ clipPath: badgeClip }}
         >
           <div
