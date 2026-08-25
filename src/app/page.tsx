@@ -1,3 +1,5 @@
+const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
+
 type WonderCard = {
   rank: number;
   icon: string;
@@ -98,27 +100,32 @@ export default function Home() {
     <div className="flex min-h-screen bg-parchment">
       {/* 左側側邊欄 */}
       <aside className="flex w-96 shrink-0 flex-col gap-8 border-r border-border-gold bg-parchment-panel pb-10">
-        {/* 景點地圖 標籤 */}
+        {/* 景點地圖 標籤：外層金色作為邊框，內層白底黑字 */}
         <div
-          className="mx-8 mt-8 flex flex-col items-center gap-1 bg-gradient-to-b from-gold-light to-gold-dark px-6 pb-10 pt-8 text-center text-brown shadow-md"
-          style={{
-            clipPath: "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)",
-          }}
+          className="mx-8 mt-8 bg-gold-dark p-[6px] shadow-md"
+          style={{ clipPath: badgeClip }}
         >
-          <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
-            景點
-          </p>
-          <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
-            地圖
-          </p>
-          <p className="mt-2 text-xs italic tracking-widest text-brown-soft">
-            Sunday Travel
-          </p>
-          <p className="text-xs tracking-widest text-brown-soft">晴天旅遊</p>
-          <p className="mt-2 text-4xl font-bold">
-            195
-            <span className="ml-1 align-top text-base font-normal">國</span>
-          </p>
+          <div
+            className="flex flex-col items-center gap-1 bg-white px-6 pb-10 pt-8 text-center text-brown"
+            style={{ clipPath: badgeClip }}
+          >
+            <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
+              景點
+            </p>
+            <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
+              地圖
+            </p>
+            <p className="mt-2 text-xs italic tracking-widest text-brown-soft">
+              Sunday Travel
+            </p>
+            <p className="text-xs tracking-widest text-brown-soft">晴天旅遊</p>
+            <p className="mt-2 text-4xl font-bold">
+              195
+              <span className="ml-1 align-top text-base font-normal">
+                國
+              </span>
+            </p>
+          </div>
         </div>
 
         {/* 快速搜尋 */}
