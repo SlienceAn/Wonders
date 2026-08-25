@@ -1,4 +1,21 @@
+import fs from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
+
+const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
+const CIV_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png"];
+
+function resolveCivImage(nameEn: string): string | null {
+  const slug = nameEn.toLowerCase();
+  for (const ext of CIV_IMAGE_EXTENSIONS) {
+    if (fs.existsSync(path.join(CIV_IMAGE_DIR, `${slug}${ext}`))) {
+      return `/images/civs/${slug}${ext}`;
+    }
+  }
+  return null;
+}
 
 type WonderCard = {
   icon: string;
@@ -198,16 +215,30 @@ export default function Home() {
 
         <section className="flex-1">
           <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5">
-            {cards.map((card) => (
+            {cards.map((card) => {
+              const imageSrc = resolveCivImage(card.nameEn);
+              return (
               <article
                 key={card.nameEn}
                 className="mb-6 break-inside-avoid border border-border-gold bg-white shadow-sm"
               >
-                <div
-                  className={`flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${card.aspect}`}
-                >
-                  <span className="text-5xl">{card.icon}</span>
-                </div>
+                {imageSrc ? (
+                  <div className={`relative ${card.aspect}`}>
+                    <Image
+                      src={imageSrc}
+                      alt={`${card.nameZh} ${card.nameEn}`}
+                      fill
+                      className="object-cover"
+                      sizes="(min-width: 1536px) 20vw, (min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${card.aspect}`}
+                  >
+                    <span className="text-5xl">{card.icon}</span>
+                  </div>
+                )}
                 <div className="p-4">
                   <p className="flex flex-wrap items-baseline gap-x-2">
                     <span className="text-gold-dark">◈</span>
@@ -226,7 +257,8 @@ export default function Home() {
                   </p>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>
