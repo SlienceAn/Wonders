@@ -1,68 +1,101 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex min-h-screen bg-parchment">
+      {/* 左側側邊欄 */}
+      <aside className="flex w-72 shrink-0 flex-col gap-8 border-r border-border-gold bg-parchment-panel pb-10">
+        {/* 景點地圖 標籤 */}
+        <div
+          className="flex flex-col items-center gap-1 bg-gradient-to-b from-gold-light to-gold-dark px-6 pb-10 pt-8 text-center text-brown shadow-md"
+          style={{
+            clipPath: "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)",
+          }}
+        >
+          <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
+            景點
+          </p>
+          <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
+            地圖
+          </p>
+          <p className="mt-2 text-xs italic tracking-widest text-brown-soft">
+            Sunday Travel
+          </p>
+          <p className="text-xs tracking-widest text-brown-soft">晴天旅遊</p>
+          <p className="mt-2 text-4xl font-bold">
+            195
+            <span className="ml-1 align-top text-base font-normal">國</span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* 快速搜尋 */}
+        <div className="flex flex-col gap-4 px-6">
+          <p className="text-center text-sm font-semibold tracking-widest text-brown">
+            快速搜尋
+          </p>
+
+          <select
+            defaultValue="美洲"
+            className="w-full rounded border border-border-gold bg-white px-3 py-2 text-sm text-brown-soft"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <option>美洲</option>
+          </select>
+
+          <select
+            defaultValue=""
+            className="w-full rounded border border-border-gold bg-white px-3 py-2 text-sm text-brown-soft"
+          >
+            <option value="" disabled>
+              國家
+            </option>
+          </select>
+
+          <select
+            defaultValue="世界100大文化奇景"
+            className="w-full rounded border border-border-gold bg-white px-3 py-2 text-sm text-brown-soft"
+          >
+            <option>世界100大文化奇景</option>
+          </select>
+
+          <div className="flex flex-col gap-2">
+            <p className="text-center text-sm font-semibold tracking-widest text-brown">
+              關鍵字搜尋
+            </p>
+            <input
+              type="text"
+              className="w-full rounded border border-border-gold bg-white px-3 py-2 text-sm text-brown-soft"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          <button className="mt-2 w-full rounded bg-gold-dark py-2 text-sm font-semibold text-white transition-colors hover:bg-brown">
+            🔍 搜尋
+          </button>
         </div>
+      </aside>
+
+      {/* 右側內容 */}
+      <main className="flex flex-1 flex-col">
+        <header className="border-y-8 border-double border-gold-dark bg-parchment-header px-10 py-6">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+            <div />
+            <div className="flex flex-col items-center text-center">
+              <h1 className="font-serif-tc text-3xl font-bold tracking-widest text-brown">
+                世界100大文化奇景
+              </h1>
+              <p className="text-sm italic tracking-wide text-brown-soft">
+                World Top 100 culture wonders
+              </p>
+            </div>
+            <div className="flex justify-end gap-3">
+              <button className="flex items-center gap-1 rounded bg-gold-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brown">
+                🏠 回首頁
+              </button>
+              <button className="flex items-center gap-1 rounded bg-gold-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brown">
+                🚩 回地圖
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <section className="flex-1 px-10 py-8" />
       </main>
     </div>
   );

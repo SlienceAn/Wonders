@@ -3,6 +3,16 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --parchment: #f4ecdc;
+  --parchment-panel: #fbf7ec;
+  --parchment-header: #e4d3aa;
+  --gold-light: #d9bd86;
+  --gold: #b08d57;
+  --gold-dark: #8b6635;
+  --brown: #4a3520;
+  --brown-soft: #6b4e2e;
+  --border-gold: #d8c39c;
 }
 
 @theme inline {
@@ -10,13 +20,17 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+  --font-serif-tc: var(--font-noto-serif-tc);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-parchment: var(--parchment);
+  --color-parchment-panel: var(--parchment-panel);
+  --color-parchment-header: var(--parchment-header);
+  --color-gold-light: var(--gold-light);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-brown: var(--brown);
+  --color-brown-soft: var(--brown-soft);
+  --color-border-gold: var(--border-gold);
 }
 
 body {
