@@ -110,19 +110,21 @@ export default function Home() {
             style={{ clipPath: badgeClip }}
           >
             <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
-              景點
+              世界
             </p>
             <p className="font-serif-tc text-2xl font-bold leading-tight tracking-wide">
-              地圖
+              奇觀
             </p>
             <p className="mt-2 text-xs italic tracking-widest text-brown-soft">
-              Sunday Travel
+              Aesthetic Expedition
             </p>
-            <p className="text-xs tracking-widest text-brown-soft">晴天旅遊</p>
+            <p className="text-xs tracking-widest text-brown-soft">
+              美學遠征隊
+            </p>
             <p className="mt-2 text-4xl font-bold">
-              195
+              57
               <span className="ml-1 align-top text-base font-normal">
-                國
+                文明
               </span>
             </p>
           </div>
