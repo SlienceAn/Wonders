@@ -7,7 +7,6 @@ type WonderCard = {
   civType: string;
   desc: string;
   aspect: "aspect-video" | "aspect-[4/3]" | "aspect-square" | "aspect-[3/4]";
-  starred?: boolean;
 };
 
 const cards: WonderCard[] = [
@@ -50,7 +49,6 @@ const cards: WonderCard[] = [
     civType: "弓箭文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。這段同樣預留較長篇幅，方便之後補上完整的文明歷史與奇觀建築說明，並觀察多欄排版下卡片高度交錯的視覺效果。",
     aspect: "aspect-[3/4]",
-    starred: true,
   },
   {
     icon: "🕌",
@@ -91,7 +89,6 @@ const cards: WonderCard[] = [
     civType: "步兵文明",
     desc: "文明介紹文字（範例，之後替換為正式內容）。",
     aspect: "aspect-[3/4]",
-    starred: true,
   },
 ];
 
@@ -216,9 +213,6 @@ export default function Home() {
                     <span className="text-gold-dark">◈</span>
                     <span className="text-lg font-bold text-brown">
                       {card.nameZh}
-                      {card.starred && (
-                        <span className="text-gold-dark">★</span>
-                      )}
                     </span>
                     <span className="text-base text-brown-soft">
                       {card.nameEn}
