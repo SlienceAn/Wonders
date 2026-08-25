@@ -97,9 +97,9 @@ const cards: WonderCard[] = [
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen bg-parchment">
-      {/* 左側側邊欄 */}
-      <aside className="flex w-96 shrink-0 flex-col gap-8 border-r border-border-gold bg-parchment-panel pb-10">
+    <div className="flex h-screen overflow-hidden bg-parchment">
+      {/* 左側側邊欄：固定不隨頁面捲動 */}
+      <aside className="flex h-full w-96 shrink-0 flex-col gap-8 overflow-y-auto border-r border-border-gold bg-parchment-panel pb-10">
         {/* 景點地圖 標籤：外層金色作為邊框，內層白底黑字 */}
         <div
           className="mx-12 bg-gold-dark px-[6px] pb-[6px] pt-0 shadow-md"
@@ -173,8 +173,8 @@ export default function Home() {
         </div>
       </aside>
 
-      {/* 右側內容 */}
-      <main className="flex flex-1 flex-col gap-8 p-10">
+      {/* 右側內容：可獨立捲動 */}
+      <main className="flex h-full flex-1 flex-col gap-8 overflow-y-auto p-10">
         <header className="border-y-8 border-double border-gold-dark bg-parchment-header px-10 py-6">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div />
