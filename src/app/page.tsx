@@ -182,10 +182,10 @@ export default function Home() {
             <div />
             <div className="flex flex-col items-center text-center">
               <h1 className="font-serif-tc text-3xl font-bold tracking-widest text-brown">
-                世界100大文化奇景
+                世界奇觀
               </h1>
               <p className="text-sm italic tracking-wide text-brown-soft">
-                World Top 100 culture wonders
+                AoE II World Wonders
               </p>
             </div>
             <div className="flex justify-end gap-3">

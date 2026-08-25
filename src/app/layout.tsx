@@ -19,8 +19,8 @@ const notoSerifTC = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
-  title: "世界100大文化奇景",
-  description: "World Top 100 culture wonders",
+  title: "世界奇觀",
+  description: "AoE II World Wonders",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
