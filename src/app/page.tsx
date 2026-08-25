@@ -174,7 +174,7 @@ export default function Home() {
       </aside>
 
       {/* 右側內容：可獨立捲動 */}
-      <main className="flex h-full flex-1 flex-col gap-8 overflow-y-auto p-10">
+      <main className="flex h-full flex-1 flex-col gap-6 overflow-y-auto p-6">
         <header className="border-y-8 border-double border-gold-dark bg-parchment-header px-10 py-6">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div />
