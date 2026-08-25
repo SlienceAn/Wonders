@@ -97,10 +97,10 @@ export default function Home() {
   return (
     <div className="flex min-h-screen bg-parchment">
       {/* 左側側邊欄 */}
-      <aside className="flex w-72 shrink-0 flex-col gap-8 border-r border-border-gold bg-parchment-panel pb-10">
+      <aside className="flex w-96 shrink-0 flex-col gap-8 border-r border-border-gold bg-parchment-panel pb-10">
         {/* 景點地圖 標籤 */}
         <div
-          className="flex flex-col items-center gap-1 bg-gradient-to-b from-gold-light to-gold-dark px-6 pb-10 pt-8 text-center text-brown shadow-md"
+          className="mx-8 mt-8 flex flex-col items-center gap-1 bg-gradient-to-b from-gold-light to-gold-dark px-6 pb-10 pt-8 text-center text-brown shadow-md"
           style={{
             clipPath: "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)",
           }}
@@ -122,7 +122,7 @@ export default function Home() {
         </div>
 
         {/* 快速搜尋 */}
-        <div className="flex flex-col gap-4 px-6">
+        <div className="flex flex-col gap-4 px-8">
           <p className="text-center text-sm font-semibold tracking-widest text-brown">
             快速搜尋
           </p>
@@ -167,7 +167,7 @@ export default function Home() {
       </aside>
 
       {/* 右側內容 */}
-      <main className="flex flex-1 flex-col">
+      <main className="flex flex-1 flex-col gap-8 p-10">
         <header className="border-y-8 border-double border-gold-dark bg-parchment-header px-10 py-6">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div />
@@ -190,7 +190,7 @@ export default function Home() {
           </div>
         </header>
 
-        <section className="flex-1 px-10 py-8">
+        <section className="flex-1">
           <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5">
             {cards.map((card) => (
               <article
