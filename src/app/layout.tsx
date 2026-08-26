@@ -19,7 +19,7 @@ const notoSerifTC = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
-  title: "世界奇觀",
+  title: "Aesthetic Expedition",
   description: "AoE II World Wonders",
 };
 

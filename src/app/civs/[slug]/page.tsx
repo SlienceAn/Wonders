@@ -115,7 +115,7 @@ export default async function CivDetailPage({
           />
 
           <aside>
-            <div className="flex flex-wrap gap-1 mb-2 justify-end">
+            <div className="flex flex-wrap gap-1 mb-4 justify-between">
               <Link
                 href={`/civs/${slugify(prevCiv.nameEn)}`}
                 className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
@@ -138,10 +138,7 @@ export default async function CivDetailPage({
             <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
               奇觀所在地
             </h2>
-            <WonderMap
-              coordinates={wonderLocation}
-              label={wonder?.worldWonder ?? civ.nameZh}
-            />
+            <WonderMap coordinates={wonderLocation}/>
           </aside>
         </div>
 

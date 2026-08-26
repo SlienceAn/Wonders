@@ -17,10 +17,9 @@ const MAX_ZOOM = 12;
 
 type Props = {
   coordinates: [number, number] | null;
-  label: string;
 };
 
-export default function WonderMap({ coordinates, label }: Props) {
+export default function WonderMap({ coordinates }: Props) {
   const [zoom, setZoom] = useState(coordinates ? INITIAL_ZOOM : MIN_ZOOM);
 
   return (
@@ -89,9 +88,6 @@ export default function WonderMap({ coordinates, label }: Props) {
           </button>
         </div>
       </div>
-      <p className="border-t border-border-gold px-3 py-2 text-center text-xs text-brown-soft">
-        {coordinates ? `📍 ${label}` : "地點資料尚未補齊"}
-      </p>
     </div>
   );
 }
