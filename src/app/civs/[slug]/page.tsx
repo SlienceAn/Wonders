@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   civs,
   getCivBySlug,
@@ -12,6 +14,7 @@ import {
 } from "@/lib/civs";
 import { getWonderByCivNameZh } from "@/lib/wonders";
 import { getWonderLocation } from "@/lib/wonderLocations";
+import { getWonderArticle } from "@/lib/wonderArticle";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
 import WonderMap from "@/components/WonderMap";
 
@@ -58,6 +61,7 @@ export default async function CivDetailPage({
   const watermarkImage = resolveCivWatermark(civ.nameEn);
   const wonder = getWonderByCivNameZh(civ.nameZh);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
+  const wonderArticle = getWonderArticle(civ.nameEn);
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
@@ -160,12 +164,20 @@ export default async function CivDetailPage({
           </dl>
         </div>
 
-        {/* 文明特色說明 */}
+        {/* 奇觀歷史與建築特色 / 文明特色 */}
         <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
           <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
-            文明特色
+            {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
           </h2>
-          <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
+          {wonderArticle ? (
+            <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {wonderArticle}
+              </ReactMarkdown>
+            </div>
+          ) : (
+            <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
+          )}
         </div>
       </div>
     </div>
