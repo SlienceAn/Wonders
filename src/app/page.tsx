@@ -110,7 +110,7 @@ export default function Home() {
         </header>
 
         <section className="flex-1">
-          <div className="columns-2 gap-4 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6">
+          <div className="columns-2 gap-4 sm:columns-3 md:columns-4 lg:columns-5">
             {civs.map((civ) => {
               const iconSrc = resolveCivIcon(civ.nameEn);
               return (
