@@ -110,14 +110,14 @@ export default function Home() {
         </header>
 
         <section className="flex-1">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+          <div className="columns-2 gap-4 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6">
             {civs.map((civ) => {
               const iconSrc = resolveCivIcon(civ.nameEn);
               return (
                 <Link
                   key={civ.nameEn}
                   href={`/civs/${slugify(civ.nameEn)}`}
-                  className="flex h-fit flex-col self-start border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
+                  className="mb-4 flex break-inside-avoid flex-col border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
                 >
                   <div
                     className={`relative flex items-center justify-center border-b border-border-gold bg-white ${CARD_ICON_HEIGHT}`}
