@@ -29,16 +29,21 @@ export default function WonderCastleViewer({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-2">
+        <div className="flex">
           {showTabs && (
-            <>
+            <div className="relative inline-flex rounded-full border border-border-gold bg-white p-1">
+              <span
+                className={`absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full bg-gold-dark transition-transform duration-200 ease-out ${
+                  tab === "wonder" ? "translate-x-0" : "translate-x-full"
+                }`}
+                style={{ left: "0.25rem" }}
+                aria-hidden
+              />
               <button
                 type="button"
                 onClick={() => setTab("wonder")}
-                className={`rounded px-4 py-1.5 text-sm font-medium transition-colors ${
-                  tab === "wonder"
-                    ? "bg-gold-dark text-white"
-                    : "border border-border-gold bg-white text-brown-soft hover:bg-parchment-panel"
+                className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                  tab === "wonder" ? "text-white" : "text-brown-soft"
                 }`}
               >
                 奇觀
@@ -46,15 +51,13 @@ export default function WonderCastleViewer({
               <button
                 type="button"
                 onClick={() => setTab("castle")}
-                className={`rounded px-4 py-1.5 text-sm font-medium transition-colors ${
-                  tab === "castle"
-                    ? "bg-gold-dark text-white"
-                    : "border border-border-gold bg-white text-brown-soft hover:bg-parchment-panel"
+                className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                  tab === "castle" ? "text-white" : "text-brown-soft"
                 }`}
               >
                 城堡
               </button>
-            </>
+            </div>
           )}
         </div>
         {navSlot}
