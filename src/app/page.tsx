@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { civs, resolveCivImage, slugify } from "@/lib/civs";
+import { civs, resolveCivIcon, slugify } from "@/lib/civs";
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
-const CARD_IMAGE_ASPECT = "aspect-[4/3]";
+const CARD_IMAGE_ASPECT = "aspect-square";
 
 export default function Home() {
   return (
@@ -112,7 +112,7 @@ export default function Home() {
         <section className="flex-1">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             {civs.map((civ) => {
-              const imageSrc = resolveCivImage(civ.nameEn);
+              const iconSrc = resolveCivIcon(civ.nameEn);
               return (
                 <Link
                   key={civ.nameEn}
@@ -122,12 +122,12 @@ export default function Home() {
                   <div
                     className={`relative flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${CARD_IMAGE_ASPECT}`}
                   >
-                    {imageSrc ? (
+                    {iconSrc ? (
                       <Image
-                        src={imageSrc}
+                        src={iconSrc}
                         alt={`${civ.nameZh} ${civ.nameEn}`}
                         fill
-                        className="object-contain"
+                        className="object-contain p-8"
                         sizes="(min-width: 1536px) 20vw, (min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       />
                     ) : (
