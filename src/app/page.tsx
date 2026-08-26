@@ -3,7 +3,7 @@ import Link from "next/link";
 import { civs, resolveCivIcon, slugify } from "@/lib/civs";
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
-const CARD_IMAGE_ASPECT = "aspect-square";
+const CARD_ICON_HEIGHT = "h-28";
 
 export default function Home() {
   return (
@@ -117,18 +117,18 @@ export default function Home() {
                 <Link
                   key={civ.nameEn}
                   href={`/civs/${slugify(civ.nameEn)}`}
-                  className="flex flex-col border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
+                  className="flex h-fit flex-col self-start border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
                 >
                   <div
-                    className={`relative flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${CARD_IMAGE_ASPECT}`}
+                    className={`relative flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${CARD_ICON_HEIGHT}`}
                   >
                     {iconSrc ? (
                       <Image
                         src={iconSrc}
                         alt={`${civ.nameZh} ${civ.nameEn}`}
                         fill
-                        className="object-contain p-8"
-                        sizes="(min-width: 1536px) 20vw, (min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-contain p-3"
+                        sizes="112px"
                       />
                     ) : (
                       <span className="text-5xl">{civ.icon}</span>
