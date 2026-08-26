@@ -60,7 +60,21 @@ export default async function CivDetailPage({
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
-      <div className="mx-auto max-w-6xl border border-border-gold bg-white shadow-sm ">
+      <div className="relative overflow-hidden mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
+        
+        {/* 浮水印 */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-25 mix-blend-multiply">
+          {/* 你可以根據想要的帆船大小，微調這裡的寬度比例，例如 w-2/3 或 max-w-3xl */}
+          <div className="relative w-2/3 max-w-3xl aspect-square">
+            <Image
+              src="/images/civs/ui_icon/Mongols.webp" /* 這裡如果是帆船圖檔，記得確認路徑 */
+              alt="Background Watermark"
+              fill
+              className="object-contain"
+              sizes="(max-width: 1024px) 80vw, 1024px"
+            />
+          </div>
+        </div>
         {/* 標題列 */}
         <div className="flex flex-col gap-3 border-b border-border-gold px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
           <div className="flex items-center gap-2 sm:gap-3">
@@ -106,9 +120,7 @@ export default async function CivDetailPage({
 
         {/* 主圖 + 推薦文明 */}
         <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
-          <div
-            className={`relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-white sm:max-h-[420px] md:max-h-[520px]`}
-          >
+          <div className={`relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-transparent sm:max-h-[420px] md:max-h-[520px]`}>
             {heroImage ? (
               <Image
                 src={heroImage}
@@ -136,7 +148,7 @@ export default async function CivDetailPage({
                   <Link
                     key={other.nameEn}
                     href={`/civs/${slugify(other.nameEn)}`}
-                    className="relative flex aspect-square items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark transition-opacity hover:opacity-80"
+                    className="relative flex aspect-square items-center justify-center transition-opacity hover:opacity-80 border border-border-gold"
                     title={`${other.nameZh} ${other.nameEn}`}
                   >
                     {thumbSrc ? (
