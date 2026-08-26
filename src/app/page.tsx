@@ -120,7 +120,7 @@ export default function Home() {
                   className="mb-4 flex break-inside-avoid flex-col border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
                 >
                   <div
-                    className={`relative flex items-center justify-center border-b border-border-gold bg-white ${CARD_ICON_HEIGHT}`}
+                    className={`relative flex items-center justify-center bg-white ${CARD_ICON_HEIGHT}`}
                   >
                     {iconSrc ? (
                       <Image
@@ -135,18 +135,18 @@ export default function Home() {
                     )}
                   </div>
                   <div className="p-4">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 overflow-hidden whitespace-nowrap">
                       <span className="shrink-0 text-gold-dark">◈</span>
-                      <span className="truncate text-lg font-bold text-brown">
+                      <span className="shrink-0 text-lg font-bold text-brown">
                         {civ.nameZh}
                       </span>
-                    </div>
-                    <p className="truncate text-sm text-brown-soft">
-                      {civ.nameEn}
-                      <span className="ml-1 text-gold-dark">
-                        ‧ {civ.civType}
+                      <span className="truncate text-sm text-brown-soft">
+                        {civ.nameEn}
+                        <span className="ml-1 text-gold-dark">
+                          ‧ {civ.civType}
+                        </span>
                       </span>
-                    </p>
+                    </div>
                     <p className="mt-2 text-sm leading-relaxed text-brown-soft">
                       {civ.desc}
                     </p>
