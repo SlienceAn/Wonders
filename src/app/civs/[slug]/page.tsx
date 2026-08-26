@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import {
   civs,
   getCivBySlug,
+  resolveCivCastle,
   resolveCivIcon,
   resolveCivImage,
   slugify,
 } from "@/lib/civs";
+import WonderCastleViewer from "@/components/WonderCastleViewer";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -56,6 +58,7 @@ export default async function CivDetailPage({
   const otherCivs = sameRegionFirst.slice(0, RECOMMENDED_COUNT);
 
   const heroImage = resolveCivImage(civ.nameEn);
+  const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
 
   return (
@@ -120,22 +123,13 @@ export default async function CivDetailPage({
 
         {/* 主圖 + 推薦文明 */}
         <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
-          <div className={`relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-transparent sm:max-h-[420px] md:max-h-[520px]`}>
-            {heroImage ? (
-              <Image
-                src={heroImage}
-                alt={`${civ.nameZh} ${civ.nameEn}`}
-                fill
-                className="object-contain"
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                priority
-              />
-            ) : (
-              <span className="text-8xl sm:text-9xl md:text-[10rem]">
-                {civ.icon}
-              </span>
-            )}
-          </div>
+          <WonderCastleViewer
+            wonderSrc={heroImage}
+            castleSrc={castleImage}
+            nameZh={civ.nameZh}
+            nameEn={civ.nameEn}
+            icon={civ.icon}
+          />
 
           <aside>
             <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
