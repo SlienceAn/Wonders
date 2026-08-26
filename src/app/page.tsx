@@ -95,19 +95,11 @@ export default function Home() {
             <div className="hidden md:block" />
             <div className="flex flex-col items-center text-center">
               <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-3xl">
-                世界奇觀
+                文明總覽
               </h1>
               <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
                 AoE II World Wonders
               </p>
-            </div>
-            <div className="flex justify-center gap-2 md:justify-end md:gap-3">
-              <button className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown md:px-4 md:py-2 md:text-sm">
-                🏠 回首頁
-              </button>
-              <button className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown md:px-4 md:py-2 md:text-sm">
-                🚩 回地圖
-              </button>
             </div>
           </div>
         </header>
