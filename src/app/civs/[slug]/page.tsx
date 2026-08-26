@@ -52,35 +52,35 @@ export default async function CivDetailPage({
   const heroImage = resolveCivImage(civ.nameEn);
 
   return (
-    <div className="min-h-screen bg-parchment p-6 md:p-10">
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10">
       <div className="mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
         {/* 標題列 */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-gold px-8 py-5">
-          <div className="flex items-baseline gap-3">
-            <span className="text-3xl">{civ.icon}</span>
-            <h1 className="font-serif-tc text-2xl font-bold text-brown">
+        <div className="flex flex-col gap-3 border-b border-border-gold px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
+          <div className="flex items-baseline gap-2 sm:gap-3">
+            <span className="text-2xl sm:text-3xl">{civ.icon}</span>
+            <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
               {civ.nameZh}
             </h1>
-            <span className="text-lg italic text-brown-soft">
+            <span className="text-base italic text-brown-soft sm:text-lg">
               {civ.nameEn}
             </span>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Link
               href={`/civs/${slugify(prevCiv.nameEn)}`}
-              className="rounded bg-gold-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brown"
+              className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
             >
               ‹ 上一個文明
             </Link>
             <Link
               href={`/civs/${slugify(nextCiv.nameEn)}`}
-              className="rounded bg-gold-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brown"
+              className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
             >
               下一個文明 ›
             </Link>
             <Link
               href="/"
-              className="flex items-center gap-1 rounded bg-gold-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brown"
+              className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
             >
               🚩 回首頁
             </Link>
@@ -88,9 +88,9 @@ export default async function CivDetailPage({
         </div>
 
         {/* 主圖 + 推薦文明 */}
-        <div className="grid grid-cols-1 gap-6 p-8 lg:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
           <div
-            className={`relative flex aspect-[4/3] max-h-[520px] items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark`}
+            className={`relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark sm:max-h-[420px] md:max-h-[520px]`}
           >
             {heroImage ? (
               <Image
@@ -102,7 +102,9 @@ export default async function CivDetailPage({
                 priority
               />
             ) : (
-              <span className="text-[10rem]">{civ.icon}</span>
+              <span className="text-8xl sm:text-9xl md:text-[10rem]">
+                {civ.icon}
+              </span>
             )}
           </div>
 
@@ -139,7 +141,7 @@ export default async function CivDetailPage({
         </div>
 
         {/* 文明資訊欄位 */}
-        <div className="border-t border-border-gold px-8 py-6">
+        <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
           <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
             {infoFields.map((field) => (
               <div key={field.key} className="flex gap-2">
@@ -151,7 +153,7 @@ export default async function CivDetailPage({
         </div>
 
         {/* 文明特色說明 */}
-        <div className="border-t border-border-gold px-8 py-6">
+        <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
           <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
             文明特色
           </h2>
