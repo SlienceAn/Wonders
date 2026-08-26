@@ -7,6 +7,7 @@ import {
   resolveCivCastle,
   resolveCivIcon,
   resolveCivImage,
+  resolveCivWatermark,
   slugify,
 } from "@/lib/civs";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
@@ -60,24 +61,26 @@ export default async function CivDetailPage({
   const heroImage = resolveCivImage(civ.nameEn);
   const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
+  const watermarkImage = resolveCivWatermark(civ.nameEn);
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
       <div className="relative overflow-hidden mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
         
-        {/* 浮水印 */}
-        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-25 mix-blend-multiply">
-          {/* 你可以根據想要的帆船大小，微調這裡的寬度比例，例如 w-2/3 或 max-w-3xl */}
-          <div className="relative w-2/3 max-w-3xl aspect-square">
-            <Image
-              src="/images/civs/ui_icon/Mongols.webp" /* 這裡如果是帆船圖檔，記得確認路徑 */
-              alt="Background Watermark"
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 80vw, 1024px"
-            />
+        {/* 浮水印：依文明動態切換 */}
+        {watermarkImage && (
+          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
+            <div className="relative aspect-square w-2/3 max-w-3xl">
+              <Image
+                src={watermarkImage}
+                alt=""
+                fill
+                className="object-contain"
+                sizes="(max-width: 1024px) 80vw, 1024px"
+              />
+            </div>
           </div>
-        </div>
+        )}
         {/* 標題列 */}
         <div className="flex flex-col gap-3 border-b border-border-gold px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
           <div className="flex items-center gap-2 sm:gap-3">
