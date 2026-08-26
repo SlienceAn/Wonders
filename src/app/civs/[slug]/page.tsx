@@ -10,6 +10,7 @@ import {
   resolveCivWatermark,
   slugify,
 } from "@/lib/civs";
+import { getWonderByCivNameZh } from "@/lib/wonders";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
 
 export function generateStaticParams() {
@@ -62,6 +63,7 @@ export default async function CivDetailPage({
   const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkImage = resolveCivWatermark(civ.nameEn);
+  const wonder = getWonderByCivNameZh(civ.nameZh);
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
@@ -175,6 +177,18 @@ export default async function CivDetailPage({
                 <dd className="text-brown-soft">{civ[field.key]}</dd>
               </div>
             ))}
+            {wonder?.worldWonder && (
+              <div className="flex gap-2 sm:col-span-2">
+                <dt className="shrink-0 font-semibold text-brown">
+                  世界奇觀原型：
+                </dt>
+                <dd className="text-brown-soft">
+                  {wonder.worldWonder}
+                  {wonder.modernCountry && `（${wonder.modernCountry}）`}
+                  {wonder.constructionPeriod && `　${wonder.constructionPeriod}`}
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
 

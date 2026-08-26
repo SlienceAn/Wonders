@@ -1,4 +1,11 @@
-export const wonders =
+export type WorldWonder = {
+  nameZh: string;
+  modernCountry: string;
+  worldWonder: string;
+  constructionPeriod: string;
+};
+
+export const wonders: WorldWonder[] =
     [
         {
             "nameZh": "哥德",
@@ -214,7 +221,7 @@ export const wonders =
             "nameZh": "女真",
             "modernCountry": "",
             "worldWonder": "銀山塔林",
-            "constructionPeriod": "公元1125年 1160年"
+            "constructionPeriod": "公元1125年-1160年"
         },
         {
             "nameZh": "契丹",
@@ -226,7 +233,7 @@ export const wonders =
             "nameZh": "魏國",
             "modernCountry": "",
             "worldWonder": "岳寺塔",
-            "constructionPeriod": "公元520年  525年(北魏孝明帝正光年間)"
+            "constructionPeriod": "公元520年-525年(北魏孝明帝正光年間)"
         },
         {
             "nameZh": "蜀國",
@@ -354,4 +361,23 @@ export const wonders =
             "worldWonder": "",
             "constructionPeriod": ""
         }
-    ]
+    ];
+
+// wonders.ts 的文明簡稱跟 civs.ts 的全稱（多帶「人」字）拼法不完全一致，
+// 這裡列出目前找到的例外，其餘用去掉「人」字尾比對即可
+const NAME_ALIASES: Record<string, string> = {
+  匈人: "匈奴人",
+  波西米亞: "波希米亞人",
+  勃根地: "勃艮第人",
+  伊斯卡: "穆伊斯卡人",
+};
+
+function normalizeCivName(name: string): string {
+  const aliased = NAME_ALIASES[name] ?? name;
+  return aliased.replace(/人$/, "");
+}
+
+export function getWonderByCivNameZh(civNameZh: string): WorldWonder | undefined {
+  const target = normalizeCivName(civNameZh);
+  return wonders.find((w) => normalizeCivName(w.nameZh) === target);
+}
