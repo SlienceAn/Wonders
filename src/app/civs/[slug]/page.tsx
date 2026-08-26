@@ -67,7 +67,7 @@ export default async function CivDetailPage({
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
       <div className="relative overflow-hidden mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
-        
+
         {/* 浮水印：依文明動態切換 */}
         {watermarkImage && (
           <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
@@ -96,15 +96,16 @@ export default async function CivDetailPage({
             ) : (
               <span className="text-2xl sm:text-3xl">{civ.icon}</span>
             )}
-            <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
-              {civ.nameZh}
-            </h1>
+            {wonder?.worldWonder && (
+              <h1 className="font-serif-tc text-base font-bold text-brown sm:text-2xl">
+                {wonder.worldWonder}
+              </h1>
+            )}
           </div>
-          {wonder?.worldWonder && (
-            <h2 className="font-serif-tc text-base font-bold text-brown sm:text-xl">
-              {wonder.worldWonder}
-            </h2>
-          )}
+          <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
+            {civ.nameZh}
+          </h1>
+
         </div>
 
         {/* 主圖 + 推薦文明 */}
@@ -115,31 +116,30 @@ export default async function CivDetailPage({
             nameZh={civ.nameZh}
             nameEn={civ.nameEn}
             icon={civ.icon}
-            navSlot={
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href={`/civs/${slugify(prevCiv.nameEn)}`}
-                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-                >
-                  ‹ 上一個文明
-                </Link>
-                <Link
-                  href={`/civs/${slugify(nextCiv.nameEn)}`}
-                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-                >
-                  下一個文明 ›
-                </Link>
-                <Link
-                  href="/"
-                  className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-                >
-                  🚩 回首頁
-                </Link>
-              </div>
-            }
+            navSlot={<div />}
           />
 
           <aside>
+            <div className="flex flex-wrap gap-1 mb-2 justify-end">
+              <Link
+                href={`/civs/${slugify(prevCiv.nameEn)}`}
+                className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+              >
+                ‹ 上一個文明
+              </Link>
+              <Link
+                href={`/civs/${slugify(nextCiv.nameEn)}`}
+                className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+              >
+                下一個文明 ›
+              </Link>
+              <Link
+                href="/"
+                className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+              >
+                回首頁
+              </Link>
+            </div>
             <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
               推薦文明
             </h2>
