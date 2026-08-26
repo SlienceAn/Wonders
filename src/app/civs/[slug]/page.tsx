@@ -40,7 +40,14 @@ export default async function CivDetailPage({
   const currentIndex = civs.findIndex((c) => slugify(c.nameEn) === slug);
   const prevCiv = civs[(currentIndex - 1 + civs.length) % civs.length];
   const nextCiv = civs[(currentIndex + 1) % civs.length];
-  const otherCivs = civs.filter((c) => slugify(c.nameEn) !== slug);
+
+  const RECOMMENDED_COUNT = 9;
+  const others = civs.filter((c) => slugify(c.nameEn) !== slug);
+  const sameRegionFirst = [
+    ...others.filter((c) => c.region === civ.region),
+    ...others.filter((c) => c.region !== civ.region),
+  ];
+  const otherCivs = sameRegionFirst.slice(0, RECOMMENDED_COUNT);
 
   const heroImage = resolveCivImage(civ.nameEn);
 
@@ -83,7 +90,7 @@ export default async function CivDetailPage({
         {/* 主圖 + 推薦文明 */}
         <div className="grid grid-cols-1 gap-6 p-8 lg:grid-cols-[1fr_320px]">
           <div
-            className={`relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark`}
+            className={`relative flex aspect-[4/3] max-h-[520px] items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark`}
           >
             {heroImage ? (
               <Image
@@ -95,7 +102,7 @@ export default async function CivDetailPage({
                 priority
               />
             ) : (
-              <span className="text-8xl">{civ.icon}</span>
+              <span className="text-[10rem]">{civ.icon}</span>
             )}
           </div>
 

@@ -32,7 +32,7 @@ export default function Home() {
               美學遠征隊
             </p>
             <p className="mt-2 text-4xl font-bold">
-              57
+              59
               <span className="ml-1 align-top text-base font-normal">
                 文明
               </span>
