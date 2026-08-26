@@ -9,6 +9,7 @@ type Props = {
   nameZh: string;
   nameEn: string;
   icon: string;
+  navSlot?: React.ReactNode;
 };
 
 export default function WonderCastleViewer({
@@ -17,6 +18,7 @@ export default function WonderCastleViewer({
   nameZh,
   nameEn,
   icon,
+  navSlot,
 }: Props) {
   const [tab, setTab] = useState<"wonder" | "castle">(
     wonderSrc ? "wonder" : "castle",
@@ -26,32 +28,37 @@ export default function WonderCastleViewer({
 
   return (
     <div className="flex flex-col gap-3">
-      {showTabs && (
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setTab("wonder")}
-            className={`rounded px-4 py-1.5 text-sm font-medium transition-colors ${
-              tab === "wonder"
-                ? "bg-gold-dark text-white"
-                : "border border-border-gold bg-white text-brown-soft hover:bg-parchment-panel"
-            }`}
-          >
-            奇觀
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("castle")}
-            className={`rounded px-4 py-1.5 text-sm font-medium transition-colors ${
-              tab === "castle"
-                ? "bg-gold-dark text-white"
-                : "border border-border-gold bg-white text-brown-soft hover:bg-parchment-panel"
-            }`}
-          >
-            城堡
-          </button>
+          {showTabs && (
+            <>
+              <button
+                type="button"
+                onClick={() => setTab("wonder")}
+                className={`rounded px-4 py-1.5 text-sm font-medium transition-colors ${
+                  tab === "wonder"
+                    ? "bg-gold-dark text-white"
+                    : "border border-border-gold bg-white text-brown-soft hover:bg-parchment-panel"
+                }`}
+              >
+                奇觀
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("castle")}
+                className={`rounded px-4 py-1.5 text-sm font-medium transition-colors ${
+                  tab === "castle"
+                    ? "bg-gold-dark text-white"
+                    : "border border-border-gold bg-white text-brown-soft hover:bg-parchment-panel"
+                }`}
+              >
+                城堡
+              </button>
+            </>
+          )}
         </div>
-      )}
+        {navSlot}
+      </div>
       <div className="relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-transparent sm:max-h-[420px] md:max-h-[520px]">
         {activeSrc ? (
           <Image

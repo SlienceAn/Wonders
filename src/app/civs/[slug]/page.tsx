@@ -32,7 +32,6 @@ const infoFields = [
   { label: "所屬地區", key: "region" as const },
   { label: "建築風格", key: "architecture" as const },
   { label: "登場資料片", key: "expansion" as const },
-  { label: "獨有單位", key: "uniqueUnit" as const },
 ];
 
 export default async function CivDetailPage({
@@ -84,7 +83,7 @@ export default async function CivDetailPage({
           </div>
         )}
         {/* 標題列 */}
-        <div className="flex flex-col gap-3 border-b border-border-gold px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
+        <div className="flex items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
           <div className="flex items-center gap-2 sm:gap-3">
             {iconSrc ? (
               <Image
@@ -100,30 +99,12 @@ export default async function CivDetailPage({
             <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
               {civ.nameZh}
             </h1>
-            <span className="text-base italic text-brown-soft sm:text-lg">
-              {civ.nameEn}
-            </span>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href={`/civs/${slugify(prevCiv.nameEn)}`}
-              className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-            >
-              ‹ 上一個文明
-            </Link>
-            <Link
-              href={`/civs/${slugify(nextCiv.nameEn)}`}
-              className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-            >
-              下一個文明 ›
-            </Link>
-            <Link
-              href="/"
-              className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-            >
-              🚩 回首頁
-            </Link>
-          </div>
+          {wonder?.worldWonder && (
+            <h2 className="font-serif-tc text-base font-bold text-brown sm:text-xl">
+              {wonder.worldWonder}
+            </h2>
+          )}
         </div>
 
         {/* 主圖 + 推薦文明 */}
@@ -134,6 +115,28 @@ export default async function CivDetailPage({
             nameZh={civ.nameZh}
             nameEn={civ.nameEn}
             icon={civ.icon}
+            navSlot={
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href={`/civs/${slugify(prevCiv.nameEn)}`}
+                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  ‹ 上一個文明
+                </Link>
+                <Link
+                  href={`/civs/${slugify(nextCiv.nameEn)}`}
+                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  下一個文明 ›
+                </Link>
+                <Link
+                  href="/"
+                  className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  🚩 回首頁
+                </Link>
+              </div>
+            }
           />
 
           <aside>
@@ -177,16 +180,10 @@ export default async function CivDetailPage({
                 <dd className="text-brown-soft">{civ[field.key]}</dd>
               </div>
             ))}
-            {wonder?.worldWonder && (
-              <div className="flex gap-2 sm:col-span-2">
-                <dt className="shrink-0 font-semibold text-brown">
-                  世界奇觀原型：
-                </dt>
-                <dd className="text-brown-soft">
-                  {wonder.worldWonder}
-                  {wonder.modernCountry && `（${wonder.modernCountry}）`}
-                  {wonder.constructionPeriod && `　${wonder.constructionPeriod}`}
-                </dd>
+            {wonder?.constructionPeriod && (
+              <div className="flex gap-2">
+                <dt className="font-semibold text-brown">建造時間：</dt>
+                <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
               </div>
             )}
           </dl>
