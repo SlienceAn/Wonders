@@ -51,6 +51,9 @@ export default function Home() {
             className="w-full rounded border border-border-gold bg-white px-3 py-2 text-sm text-brown-soft"
           >
             <option>美洲</option>
+            <option>歐洲</option>
+            <option>亞洲</option>
+            <option>非洲</option>
           </select>
 
           <select
@@ -66,7 +69,7 @@ export default function Home() {
             defaultValue="世界100大文化奇景"
             className="w-full rounded border border-border-gold bg-white px-3 py-2 text-sm text-brown-soft"
           >
-            <option>世界100大文化奇景</option>
+            <option>海軍文明</option>
           </select>
 
           <div className="flex flex-col gap-2">
