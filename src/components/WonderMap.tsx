@@ -6,10 +6,9 @@ const GEO_URL = "/data/countries-110m.json";
 
 type Props = {
   coordinates: [number, number] | null;
-  label: string;
 };
 
-export default function WonderMap({ coordinates, label }: Props) {
+export default function WonderMap({ coordinates }: Props) {
   return (
     <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
       <ComposableMap
@@ -42,9 +41,6 @@ export default function WonderMap({ coordinates, label }: Props) {
           </Marker>
         )}
       </ComposableMap>
-      <p className="border-t border-border-gold px-3 py-2 text-center text-xs text-brown-soft">
-        {coordinates ? `📍 ${label}` : "地點資料尚未補齊"}
-      </p>
     </div>
   );
 }
