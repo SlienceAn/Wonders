@@ -11,7 +11,9 @@ import {
   slugify,
 } from "@/lib/civs";
 import { getWonderByCivNameZh } from "@/lib/wonders";
+import { getWonderLocation } from "@/lib/wonderLocations";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
+import WonderMap from "@/components/WonderMap";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -50,19 +52,12 @@ export default async function CivDetailPage({
   const prevCiv = civs[(currentIndex - 1 + civs.length) % civs.length];
   const nextCiv = civs[(currentIndex + 1) % civs.length];
 
-  const RECOMMENDED_COUNT = 9;
-  const others = civs.filter((c) => slugify(c.nameEn) !== slug);
-  const sameRegionFirst = [
-    ...others.filter((c) => c.region === civ.region),
-    ...others.filter((c) => c.region !== civ.region),
-  ];
-  const otherCivs = sameRegionFirst.slice(0, RECOMMENDED_COUNT);
-
   const heroImage = resolveCivImage(civ.nameEn);
   const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkImage = resolveCivWatermark(civ.nameEn);
   const wonder = getWonderByCivNameZh(civ.nameZh);
+  const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
@@ -141,33 +136,12 @@ export default async function CivDetailPage({
 
           <aside>
             <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
-              推薦文明
+              奇觀所在地
             </h2>
-            <div className="grid grid-cols-3 gap-2">
-              {otherCivs.map((other) => {
-                const thumbSrc = resolveCivImage(other.nameEn);
-                return (
-                  <Link
-                    key={other.nameEn}
-                    href={`/civs/${slugify(other.nameEn)}`}
-                    className="relative flex aspect-square items-center justify-center transition-opacity hover:opacity-80 border border-border-gold"
-                    title={`${other.nameZh} ${other.nameEn}`}
-                  >
-                    {thumbSrc ? (
-                      <Image
-                        src={thumbSrc}
-                        alt={`${other.nameZh} ${other.nameEn}`}
-                        fill
-                        className="object-contain"
-                        sizes="120px"
-                      />
-                    ) : (
-                      <span className="text-2xl">{other.icon}</span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
+            <WonderMap
+              coordinates={wonderLocation}
+              label={wonder?.worldWonder ?? civ.nameZh}
+            />
           </aside>
         </div>
 
