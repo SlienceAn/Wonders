@@ -120,7 +120,7 @@ export default function Home() {
                   className="flex h-fit flex-col self-start border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
                 >
                   <div
-                    className={`relative flex items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark ${CARD_ICON_HEIGHT}`}
+                    className={`relative flex items-center justify-center border-b border-border-gold bg-white ${CARD_ICON_HEIGHT}`}
                   >
                     {iconSrc ? (
                       <Image
@@ -135,16 +135,16 @@ export default function Home() {
                     )}
                   </div>
                   <div className="p-4">
-                    <p className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-gold-dark">◈</span>
-                      <span className="text-lg font-bold text-brown">
+                    <div className="flex items-center gap-2">
+                      <span className="shrink-0 text-gold-dark">◈</span>
+                      <span className="truncate text-lg font-bold text-brown">
                         {civ.nameZh}
                       </span>
-                      <span className="text-base text-brown-soft">
-                        {civ.nameEn}
-                        <span className="ml-1 text-gold-dark">
-                          ‧ {civ.civType}
-                        </span>
+                    </div>
+                    <p className="truncate text-sm text-brown-soft">
+                      {civ.nameEn}
+                      <span className="ml-1 text-gold-dark">
+                        ‧ {civ.civType}
                       </span>
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-brown-soft">
