@@ -59,8 +59,8 @@ export default async function CivDetailPage({
   const iconSrc = resolveCivIcon(civ.nameEn);
 
   return (
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10">
-      <div className="mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
+      <div className="mx-auto max-w-6xl border border-border-gold bg-white shadow-sm ">
         {/* 標題列 */}
         <div className="flex flex-col gap-3 border-b border-border-gold px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
           <div className="flex items-center gap-2 sm:gap-3">
