@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { civs, getCivBySlug, resolveCivImage, slugify } from "@/lib/civs";
+import {
+  civs,
+  getCivBySlug,
+  resolveCivIcon,
+  resolveCivImage,
+  slugify,
+} from "@/lib/civs";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -50,14 +56,25 @@ export default async function CivDetailPage({
   const otherCivs = sameRegionFirst.slice(0, RECOMMENDED_COUNT);
 
   const heroImage = resolveCivImage(civ.nameEn);
+  const iconSrc = resolveCivIcon(civ.nameEn);
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10">
       <div className="mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
         {/* 標題列 */}
         <div className="flex flex-col gap-3 border-b border-border-gold px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
-          <div className="flex items-baseline gap-2 sm:gap-3">
-            <span className="text-2xl sm:text-3xl">{civ.icon}</span>
+          <div className="flex items-center gap-2 sm:gap-3">
+            {iconSrc ? (
+              <Image
+                src={iconSrc}
+                alt={`${civ.nameZh} 文明圖徽`}
+                width={32}
+                height={32}
+                className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+              />
+            ) : (
+              <span className="text-2xl sm:text-3xl">{civ.icon}</span>
+            )}
             <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
               {civ.nameZh}
             </h1>
@@ -90,7 +107,7 @@ export default async function CivDetailPage({
         {/* 主圖 + 推薦文明 */}
         <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
           <div
-            className={`relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-gradient-to-br from-gold-light to-gold-dark sm:max-h-[420px] md:max-h-[520px]`}
+            className={`relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-white sm:max-h-[420px] md:max-h-[520px]`}
           >
             {heroImage ? (
               <Image
