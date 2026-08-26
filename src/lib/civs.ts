@@ -65,6 +65,7 @@ export type Civ = {
   expansion: string;
   uniqueUnit: string;
   desc: string;
+  iconTrivia?: string;
 };
 
 export const civs: Civ[] = [
@@ -144,6 +145,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "美洲豹戰士（Jaguar Warrior）",
     desc: "開局附贈鷹眼偵察兵，村民額外負重加成帶來穩定的經濟優勢。獨有單位美洲豹戰士每擊殺一名敵方軍事單位就會提升攻擊力，是相當強勢的步兵剋制單位。",
+    iconTrivia:
+      "阿茲特克的文明圖徽取材自《門多薩手抄本》（1541年）中反覆出現的阿茲特克盾牌圖案，決定版推出前，這個圖案也曾是美洲豹戰士的盾牌設計。",
   },
   {
     icon: "🛖",
@@ -190,6 +193,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "波雅爾（Boyar）",
     desc: "農夫工作速度加快15%，攻城武器造價便宜15%。獨有單位波雅爾是重裝騎兵，格擋近戰傷害的能力強，但相對不耐遠程攻擊。",
+    iconTrivia:
+      "斯拉夫的文明圖徽取材自留里克王朝於智者雅羅斯拉夫時代使用的三叉戟徽記，這個符號如今已成為烏克蘭國徽的核心圖案。",
   },
   {
     icon: "🏹",
@@ -355,6 +360,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：非洲王國",
     uniqueUnit: "駱駝弓騎兵（Camel Archer）",
     desc: "騎乘單位移動速度加快，市場交易手續費也較低，獨有單位駱駝弓騎兵結合了騎乘機動性與遠程攻擊力。",
+    iconTrivia:
+      "柏柏人的文明圖徽是一面稱為「阿達爾加」的蘋果形皮革盾牌，主要產自摩洛哥非斯，原為穆斯林統治下西班牙的輕騎兵所用，後傳入基督徒軍隊。盾面繪製的「亞茲」符號，代表柏柏人自稱的「自由之人」（Amazigh）。",
   },
   {
     icon: "🏹",
@@ -520,6 +527,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：山地王者",
     uniqueUnit: "複合弓兵（Composite Bowman）／戰僧（Warrior Priest）",
     desc: "在凡湖、塞凡湖與烏爾米耶湖一帶的山地重建祖傳王國，獨有單位複合弓兵能貫穿厚重護甲，戰僧則能一邊作戰一邊治療友軍。",
+    iconTrivia:
+      "亞美尼亞的文明圖徽源自巴格拉圖尼王朝的家族紋章，該王朝約於西元885年至1045年間統治亞美尼亞。",
   },
   {
     icon: "🏔️",
@@ -630,6 +639,7 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：印度王朝",
     uniqueUnit: "戰車（Ratha）",
     desc: "專注於海軍與戰象作戰，船隻能自動回復生命值、戰象承受的加成傷害也較低，獨有單位戰車能同時進行遠程與近戰攻擊。",
+    iconTrivia: "孟加拉的文明圖徽是孟加拉萬字紋的一種變體圖案。",
   },
   {
     icon: "🗡️",

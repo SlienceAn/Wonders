@@ -143,7 +143,7 @@ export default function Home() {
                       </span>
                     </div>
                     <p className="mt-2 text-sm leading-relaxed text-brown-soft">
-                      {civ.desc}
+                      {civ.iconTrivia ?? civ.desc}
                     </p>
                   </div>
                 </Link>
