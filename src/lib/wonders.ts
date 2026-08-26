@@ -1,6 +1,7 @@
 export type WorldWonder = {
   nameZh: string;
   modernCountry: string;
+  modernCity?: string;
   worldWonder: string;
   constructionPeriod: string;
 };
@@ -9,13 +10,13 @@ export const wonders: WorldWonder[] =
     [
         {
             "nameZh": "哥德",
-            "modernCountry": "",
+            "modernCountry": "義大利",
             "worldWonder": "狄奧多里克陵墓",
             "constructionPeriod": "約公元520年-526年"
         },
         {
             "nameZh": "匈人",
-            "modernCountry": "",
+            "modernCountry": "義大利",
             "worldWonder": "君士坦丁凱旋門",
             "constructionPeriod": "公元312年-315年"
         },
@@ -27,15 +28,16 @@ export const wonders: WorldWonder[] =
         },
         {
             "nameZh": "西西里",
-            "modernCountry": "",
+            "modernCountry": "義大利",
             "worldWonder": "蒙雷阿莱主教座堂",
             "constructionPeriod": "約公元1172年-1189年"
         },
         {
             "nameZh": "不列顛",
-            "modernCountry": "德國",
-            "worldWonder": "亞琛主教座堂",
-            "constructionPeriod": "約公元790年-805年"
+            "modernCountry": "英國",
+            "modernCity":"西薩塞克斯郡 奇切斯特",
+            "worldWonder": "奇切斯特大教堂",
+            "constructionPeriod": "始建於1075年"
         },
         {
             "nameZh": "條頓",
@@ -232,7 +234,7 @@ export const wonders: WorldWonder[] =
         {
             "nameZh": "魏國",
             "modernCountry": "",
-            "worldWonder": "岳寺塔",
+            "worldWonder": "嵩岳寺塔",
             "constructionPeriod": "公元520年-525年(北魏孝明帝正光年間)"
         },
         {
@@ -303,7 +305,7 @@ export const wonders: WorldWonder[] =
         },
         {
             "nameZh": "印加",
-            "modernCountry": "",
+            "modernCountry": "秘魯",
             "worldWonder": "馬丘比丘太陽神廟",
             "constructionPeriod": "約公元1450年-1470年"
         },
@@ -321,7 +323,7 @@ export const wonders: WorldWonder[] =
         },
         {
             "nameZh": "伊斯卡",
-            "modernCountry": "哥比亞",
+            "modernCountry": "哥倫比亞",
             "worldWonder": "索加莫索太陽神廟(Sun Temple of Sogameso)",
             "constructionPeriod": "約公元1450年-1537年"
         },
@@ -333,7 +335,7 @@ export const wonders: WorldWonder[] =
         },
         {
             "nameZh": "柏柏",
-            "modernCountry": "摩洛",
+            "modernCountry": "摩洛哥",
             "worldWonder": "哈桑塔",
             "constructionPeriod": "公元1195年-1199年主要工期僅4年,後被迫停工"
         },
