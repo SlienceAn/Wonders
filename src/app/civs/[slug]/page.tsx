@@ -66,7 +66,7 @@ export default async function CivDetailPage({
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
 
   return (
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
       <div className="relative mx-auto max-w-6xl">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <Link
