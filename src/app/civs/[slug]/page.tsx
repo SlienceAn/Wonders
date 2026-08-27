@@ -66,10 +66,6 @@ export default async function CivDetailPage({
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
 
   return (
-<<<<<<< HEAD
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-      <div className="relative overflow-hidden mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
-=======
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
       <div className="relative mx-auto max-w-6xl">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
@@ -100,7 +96,6 @@ export default async function CivDetailPage({
         </Link>
 
         <div className="relative overflow-hidden border border-border-gold bg-white shadow-sm">
->>>>>>> e179562754e51c7894f14f74174d1bee05db67a8
 
         {/* 浮水印：依文明動態切換 */}
         {watermarkImage && (
