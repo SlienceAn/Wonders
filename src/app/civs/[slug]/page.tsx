@@ -187,16 +187,16 @@ export default async function CivDetailPage({
             </div>
 
             <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:border-l md:border-t-0 md:p-5 xl:h-full xl:min-h-0">
-              {/* 浮水印：只在右欄中心區塊顯示 */}
+              {/* 浮水印：放大並移到右下角，低透明度避免干擾閱讀 */}
               {watermarkImage && (
-                <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
-                  <div className="relative aspect-square w-2/3 max-w-xs">
+                <div className="pointer-events-none absolute inset-0 z-0 flex items-end justify-end p-4 opacity-[0.07] mix-blend-multiply sm:p-6">
+                  <div className="relative aspect-square w-4/5 max-w-sm sm:max-w-md xl:max-w-lg">
                     <Image
                       src={watermarkImage}
                       alt=""
                       fill
                       className="object-contain"
-                      sizes="(min-width: 1024px) 30vw, 60vw"
+                      sizes="(min-width: 1280px) 28vw, 60vw"
                     />
                   </div>
                 </div>
