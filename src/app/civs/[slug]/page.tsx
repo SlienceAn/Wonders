@@ -138,28 +138,26 @@ export default async function CivDetailPage({
                 />
               </div>
 
-              {/* 奇觀所在地／現存奇觀樣貌：放回右上，上下堆疊 */}
-              <div className="w-20px h-200px absolute right-4">
-                <div className="flex min-h-0 flex-col mb-2 lg:flex-[3]">
-                  <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+              {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，手機維持正常堆疊 */}
+              <div className="flex flex-col gap-3 lg:absolute lg:right-4 lg:top-4 lg:z-10 lg:w-56 xl:w-64">
+                <div>
+                  <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
                     奇觀所在地
                   </h2>
-                  <div className="min-h-0 flex-1">
-                    <WonderMap coordinates={wonderLocation} />
-                  </div>
+                  <WonderMap coordinates={wonderLocation} />
                 </div>
                 {realWonderPhoto && (
-                  <div className="flex min-h-0 flex-col lg:flex-[3]">
-                    <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                  <div>
+                    <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
                       現存奇觀樣貌
                     </h2>
-                    <div className="relative aspect-[4/3] min-h-0 flex-1 overflow-hidden rounded border border-border-gold bg-parchment-panel lg:aspect-auto">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
                       <FadeImage
                         src={realWonderPhoto}
                         alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
                         fill
                         className="object-cover"
-                        sizes="(min-width: 1024px) 38vw, 45vw"
+                        sizes="(min-width: 1024px) 256px, 45vw"
                       />
                     </div>
                   </div>
