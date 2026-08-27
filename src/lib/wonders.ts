@@ -346,21 +346,21 @@ export const wonders: WorldWonder[] =
             "constructionPeriod": "約公元1200年-1907年(多次重建、現存主體工期約1年)"
         },
         {
-            "nameZh": "色雷斯",
+            "nameZh": "色雷斯人",
             "modernCountry": "",
-            "worldWonder": "",
+            "worldWonder": "Tatul Sanctuary",
             "constructionPeriod": ""
         },
         {
-            "nameZh": "馬其頓",
+            "nameZh": "馬其頓人",
             "modernCountry": "",
-            "worldWonder": "",
+            "worldWonder": "Palace of Pella",
             "constructionPeriod": ""
         },
         {
-            "nameZh": "波魯",
+            "nameZh": "波魯人",
             "modernCountry": "",
-            "worldWonder": "",
+            "worldWonder": "Sath Graha Temple(at Katas Raj)",
             "constructionPeriod": ""
         }
     ];
