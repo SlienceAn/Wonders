@@ -79,6 +79,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "投斧兵（Throwing Axeman）",
     desc: "以卡洛林王朝與中世紀法蘭西為原型，農場升級全部免費，騎乘單位額外獲得20%生命值，獨有單位投斧兵能在遠距離投擲戰斧。",
+    iconTrivia:
+      "決定版中法蘭克的文明圖徽取材自鳶尾花紋章，這個圖案曾被卡佩王朝及其分支家族用於自家紋章之中。",
   },
   {
     icon: "🏯",
