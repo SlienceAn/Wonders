@@ -34,7 +34,7 @@ export default function ScrollFadeBox({
   }, [children]);
 
   return (
-    <div className="relative">
+    <div className="relative h-full min-h-0 flex-1">
       <div ref={ref} className={`scroll-fade-box overflow-y-auto pr-2 ${className}`}>
         {children}
       </div>

@@ -68,8 +68,8 @@ export default async function CivDetailPage({
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
 
   return (
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-      <div className="relative mx-auto w-full lg:w-[95%]">
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat lg:h-screen lg:overflow-hidden">
+      <div className="relative mx-auto w-full lg:h-full lg:w-[95%]">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <Link
           href={`/civs/${slugify(prevCiv.nameEn)}`}
@@ -97,10 +97,10 @@ export default async function CivDetailPage({
           🏠
         </Link>
 
-        <div className="animate-page-in relative overflow-hidden border border-border-gold bg-white shadow-sm">
+        <div className="animate-page-in relative flex flex-col overflow-hidden border border-border-gold bg-white shadow-sm lg:h-full">
 
         {/* 標題列：橫跨左右兩欄最上方 */}
-        <div className="flex items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
           <div className="flex items-center gap-2 sm:gap-3">
             {iconSrc ? (
               <FadeImage
@@ -125,19 +125,21 @@ export default async function CivDetailPage({
         </div>
 
         {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[6fr_4fr]">
-          <div className="flex flex-col gap-3 p-4 sm:p-5 md:p-5">
-            <WonderCastleViewer
-              wonderSrc={heroImage}
-              castleSrc={castleImage}
-              nameZh={civ.nameZh}
-              nameEn={civ.nameEn}
-              icon={civ.icon}
-              navSlot={<div />}
-            />
+        <div className="grid grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-cols-[6fr_4fr]">
+          <div className="flex flex-col gap-3 p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0">
+            <div className="min-h-0 lg:flex-[7]">
+              <WonderCastleViewer
+                wonderSrc={heroImage}
+                castleSrc={castleImage}
+                nameZh={civ.nameZh}
+                nameEn={civ.nameEn}
+                icon={civ.icon}
+                navSlot={<div />}
+              />
+            </div>
 
             {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
-            <div className="flex flex-wrap gap-1 justify-between md:hidden">
+            <div className="flex shrink-0 flex-wrap gap-1 justify-between md:hidden">
               <Link
                 href={`/civs/${slugify(prevCiv.nameEn)}`}
                 className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
@@ -159,34 +161,38 @@ export default async function CivDetailPage({
             </div>
 
             {/* 地圖／現存樣貌：並排、同尺寸，放在奇觀圖片下方 */}
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-                  奇觀所在地
-                </h2>
-                <WonderMap coordinates={wonderLocation}/>
-              </div>
-
-              {realWonderPhoto && (
-                <div>
-                  <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-                    現存奇觀樣貌
+            <div className="min-h-0 lg:flex-[3]">
+              <div className="grid grid-cols-2 gap-4 lg:h-full">
+                <div className="flex flex-col lg:h-full">
+                  <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                    奇觀所在地
                   </h2>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
-                    <FadeImage
-                      src={realWonderPhoto}
-                      alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 23vw, 45vw"
-                    />
+                  <div className="min-h-0 lg:flex-1">
+                    <WonderMap coordinates={wonderLocation}/>
                   </div>
                 </div>
-              )}
+
+                {realWonderPhoto && (
+                  <div className="flex flex-col lg:h-full">
+                    <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                      現存奇觀樣貌
+                    </h2>
+                    <div className="relative aspect-[4/3] min-h-0 overflow-hidden rounded border border-border-gold bg-parchment-panel lg:aspect-auto lg:flex-1">
+                      <FadeImage
+                        src={realWonderPhoto}
+                        alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 1024px) 23vw, 45vw"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 lg:border-l lg:border-t-0">
+          <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0 lg:border-l lg:border-t-0">
             {/* 浮水印：只在右欄中心區塊顯示 */}
             {watermarkImage && (
               <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
@@ -203,7 +209,7 @@ export default async function CivDetailPage({
             )}
 
             {/* 文明資訊欄位 */}
-            <div>
+            <div className="shrink-0">
               <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
                 {infoFields.map((field) => (
                   <div key={field.key} className="flex gap-2">
@@ -221,11 +227,11 @@ export default async function CivDetailPage({
             </div>
 
             {/* 奇觀歷史與建築特色 / 文明特色 */}
-            <div className="border-t border-border-gold pt-6">
-              <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
+            <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 lg:flex-1">
+              <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
                 {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
               </h2>
-              <ScrollFadeBox className="h-[220px] sm:h-[260px]">
+              <ScrollFadeBox className="h-[220px] sm:h-[260px] lg:h-full">
                 {wonderArticle ? (
                   <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>

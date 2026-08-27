@@ -23,12 +23,12 @@ export default function WonderMap({ coordinates }: Props) {
   const [zoom, setZoom] = useState(coordinates ? INITIAL_ZOOM : MIN_ZOOM);
 
   return (
-    <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
-      <div className="relative">
+    <div className="flex aspect-[4/3] flex-col overflow-hidden rounded border border-border-gold bg-parchment-panel lg:aspect-auto lg:h-full">
+      <div className="relative min-h-0 flex-1">
         <ComposableMap
           projection="geoEqualEarth"
           projectionConfig={{ scale: 140 }}
-          style={{ width: "100%", height: "auto" }}
+          style={{ width: "100%", height: "100%" }}
         >
           <ZoomableGroup
             center={coordinates ?? DEFAULT_CENTER}

@@ -27,8 +27,8 @@ export default function WonderCastleViewer({
   const showTabs = Boolean(wonderSrc && castleSrc);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex">
           {showTabs && (
             <div className="relative inline-flex rounded-full border border-border-gold bg-white p-1">
@@ -62,7 +62,7 @@ export default function WonderCastleViewer({
         </div>
         {navSlot}
       </div>
-      <div className="relative flex aspect-[4/3] max-h-[220px] items-center justify-center bg-transparent sm:max-h-[280px] md:max-h-[320px]">
+      <div className="relative flex aspect-[4/3] max-h-[220px] min-h-0 flex-1 items-center justify-center bg-transparent sm:max-h-[280px] lg:aspect-auto lg:max-h-none">
         {wonderSrc && (
           <Image
             src={wonderSrc}
