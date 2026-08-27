@@ -62,7 +62,7 @@ export default function WonderCastleViewer({
         </div>
         {navSlot}
       </div>
-      <div className="relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-transparent sm:max-h-[420px] md:max-h-[520px]">
+      <div className="relative flex aspect-[4/3] max-h-[220px] items-center justify-center bg-transparent sm:max-h-[280px] md:max-h-[320px]">
         {wonderSrc && (
           <Image
             src={wonderSrc}
