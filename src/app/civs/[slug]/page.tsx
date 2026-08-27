@@ -69,7 +69,7 @@ export default async function CivDetailPage({
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-      <div className="relative mx-auto w-full lg:w-[80%]">
+      <div className="relative mx-auto w-full lg:w-[95%]">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <Link
           href={`/civs/${slugify(prevCiv.nameEn)}`}
@@ -97,140 +97,142 @@ export default async function CivDetailPage({
           🏠
         </Link>
 
-        <div className="animate-page-in relative overflow-hidden border border-border-gold bg-white shadow-sm">
+        <div className="animate-page-in relative overflow-hidden border border-border-gold bg-white shadow-sm flex">
 
-        {/* 浮水印：依文明動態切換 */}
-        {watermarkImage && (
-          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
-            <div className="relative aspect-square w-2/3 max-w-3xl">
-              <Image
-                src={watermarkImage}
-                alt=""
-                fill
-                className="object-contain"
-                sizes="(max-width: 1024px) 80vw, 1024px"
-              />
+          {/* 標題列 */}
+          {/* <div className="flex items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
+            <div className="flex items-center gap-2 sm:gap-3">
+              {iconSrc ? (
+                <FadeImage
+                  src={iconSrc}
+                  alt={`${civ.nameZh} 文明圖徽`}
+                  width={32}
+                  height={32}
+                  className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+                />
+              ) : (
+                <span className="text-2xl sm:text-3xl">{civ.icon}</span>
+              )}
+              {wonder?.worldWonder && (
+                <h1 className="font-serif-tc text-base font-bold text-brown sm:text-2xl">
+                  {wonder.worldWonder}
+                </h1>
+              )}
             </div>
+            <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
+              {civ.nameZh}
+            </h1>
+
+          </div> */}
+
+          {/* 主圖 + 推薦文明 */}
+          <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
+            <WonderCastleViewer
+              wonderSrc={heroImage}
+              castleSrc={castleImage}
+              nameZh={civ.nameZh}
+              nameEn={civ.nameEn}
+              icon={civ.icon}
+              navSlot={<div />}
+            />
+
+            <aside>
+              {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
+              <div className="flex flex-wrap gap-1 mb-4 justify-between md:hidden">
+                <Link
+                  href={`/civs/${slugify(prevCiv.nameEn)}`}
+                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  ‹ 上一個文明
+                </Link>
+                <Link
+                  href={`/civs/${slugify(nextCiv.nameEn)}`}
+                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  下一個文明 ›
+                </Link>
+                <Link
+                  href="/"
+                  className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  回首頁
+                </Link>
+              </div>
+              <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
+                奇觀所在地
+              </h2>
+              <WonderMap coordinates={wonderLocation} />
+
+              {realWonderPhoto && (
+                <>
+                  <h2 className="mb-3 mt-6 text-center font-serif-tc text-lg font-bold text-brown">
+                    現存奇觀樣貌
+                  </h2>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
+                    <FadeImage
+                      src={realWonderPhoto}
+                      alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                      fill
+                      className="object-cover"
+                      sizes="320px"
+                    />
+                  </div>
+                </>
+              )}
+            </aside>
           </div>
-        )}
-        {/* 標題列 */}
-        <div className="flex items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
-          <div className="flex items-center gap-2 sm:gap-3">
-            {iconSrc ? (
-              <FadeImage
-                src={iconSrc}
-                alt={`${civ.nameZh} 文明圖徽`}
-                width={32}
-                height={32}
-                className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
-              />
-            ) : (
-              <span className="text-2xl sm:text-3xl">{civ.icon}</span>
-            )}
-            {wonder?.worldWonder && (
-              <h1 className="font-serif-tc text-base font-bold text-brown sm:text-2xl">
-                {wonder.worldWonder}
-              </h1>
-            )}
-          </div>
-          <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
-            {civ.nameZh}
-          </h1>
-
-        </div>
-
-        {/* 主圖 + 推薦文明 */}
-        <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
-          <WonderCastleViewer
-            wonderSrc={heroImage}
-            castleSrc={castleImage}
-            nameZh={civ.nameZh}
-            nameEn={civ.nameEn}
-            icon={civ.icon}
-            navSlot={<div />}
-          />
-
-          <aside>
-            {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
-            <div className="flex flex-wrap gap-1 mb-4 justify-between md:hidden">
-              <Link
-                href={`/civs/${slugify(prevCiv.nameEn)}`}
-                className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-              >
-                ‹ 上一個文明
-              </Link>
-              <Link
-                href={`/civs/${slugify(nextCiv.nameEn)}`}
-                className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-              >
-                下一個文明 ›
-              </Link>
-              <Link
-                href="/"
-                className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-              >
-                回首頁
-              </Link>
-            </div>
-            <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
-              奇觀所在地
-            </h2>
-            <WonderMap coordinates={wonderLocation}/>
-
-            {realWonderPhoto && (
-              <>
-                <h2 className="mb-3 mt-6 text-center font-serif-tc text-lg font-bold text-brown">
-                  現存奇觀樣貌
-                </h2>
-                <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
-                  <FadeImage
-                    src={realWonderPhoto}
-                    alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+          <div className="border relative">
+            {/* 浮水印：依文明動態切換 */}
+            {watermarkImage && (
+              <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
+                <div className="relative aspect-square w-2/3 max-w-3xl">
+                  <Image
+                    src={watermarkImage}
+                    alt=""
                     fill
-                    className="object-cover"
-                    sizes="320px"
+                    className="object-contain"
+                    sizes="(max-width: 1024px) 80vw, 1024px"
                   />
                 </div>
-              </>
+              </div>
             )}
-          </aside>
-        </div>
+            <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+                {infoFields.map((field) => (
+                  <div key={field.key} className="flex gap-2">
+                    <dt className="font-semibold text-brown">{field.label}：</dt>
+                    <dd className="text-brown-soft">{civ[field.key]}</dd>
+                  </div>
+                ))}
+                {wonder?.constructionPeriod && (
+                  <div className="flex gap-2">
+                    <dt className="font-semibold text-brown">建造時間：</dt>
+                    <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
+                  </div>
+                )}
+              </dl>
+            </div>  <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
+              <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
+                {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
+              </h2>
+              <ScrollFadeBox className="h-[380px] sm:h-[460px]">
+                {wonderArticle ? (
+                  <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      {wonderArticle}
+                    </ReactMarkdown>
+                  </div>
+                ) : (
+                  <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
+                )}
+              </ScrollFadeBox>
+            </div>
+          </div>
+          {/* 文明資訊欄位 */}
 
-        {/* 文明資訊欄位 */}
-        <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-            {infoFields.map((field) => (
-              <div key={field.key} className="flex gap-2">
-                <dt className="font-semibold text-brown">{field.label}：</dt>
-                <dd className="text-brown-soft">{civ[field.key]}</dd>
-              </div>
-            ))}
-            {wonder?.constructionPeriod && (
-              <div className="flex gap-2">
-                <dt className="font-semibold text-brown">建造時間：</dt>
-                <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
-              </div>
-            )}
-          </dl>
-        </div>
 
-        {/* 奇觀歷史與建築特色 / 文明特色 */}
-        <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
-          <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
-            {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
-          </h2>
-          <ScrollFadeBox className="h-[380px] sm:h-[460px]">
-            {wonderArticle ? (
-              <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {wonderArticle}
-                </ReactMarkdown>
-              </div>
-            ) : (
-              <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
-            )}
-          </ScrollFadeBox>
-        </div>
+          {/* 奇觀歷史與建築特色 / 文明特色 */}
+
         </div>
       </div>
     </div>
