@@ -69,7 +69,7 @@ export default async function CivDetailPage({
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto w-full lg:w-[80%]">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <Link
           href={`/civs/${slugify(prevCiv.nameEn)}`}
@@ -139,20 +139,20 @@ export default async function CivDetailPage({
 
         </div>
 
-        {/* 左：圖片／地圖／現存樣貌　右：文明資訊／奇觀歷史 */}
-        <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <WonderCastleViewer
-              wonderSrc={heroImage}
-              castleSrc={castleImage}
-              nameZh={civ.nameZh}
-              nameEn={civ.nameEn}
-              icon={civ.icon}
-              navSlot={<div />}
-            />
+        {/* 主圖 + 推薦文明 */}
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_320px]">
+          <WonderCastleViewer
+            wonderSrc={heroImage}
+            castleSrc={castleImage}
+            nameZh={civ.nameZh}
+            nameEn={civ.nameEn}
+            icon={civ.icon}
+            navSlot={<div />}
+          />
 
+          <aside>
             {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
-            <div className="flex flex-wrap gap-1 justify-between md:hidden">
+            <div className="flex flex-wrap gap-1 mb-4 justify-between md:hidden">
               <Link
                 href={`/civs/${slugify(prevCiv.nameEn)}`}
                 className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
@@ -172,17 +172,14 @@ export default async function CivDetailPage({
                 回首頁
               </Link>
             </div>
-
-            <div>
-              <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
-                奇觀所在地
-              </h2>
-              <WonderMap coordinates={wonderLocation}/>
-            </div>
+            <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
+              奇觀所在地
+            </h2>
+            <WonderMap coordinates={wonderLocation}/>
 
             {realWonderPhoto && (
-              <div>
-                <h2 className="mb-3 text-center font-serif-tc text-lg font-bold text-brown">
+              <>
+                <h2 className="mb-3 mt-6 text-center font-serif-tc text-lg font-bold text-brown">
                   現存奇觀樣貌
                 </h2>
                 <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
@@ -191,50 +188,48 @@ export default async function CivDetailPage({
                     alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
                     fill
                     className="object-cover"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="320px"
                   />
                 </div>
+              </>
+            )}
+          </aside>
+        </div>
+
+        {/* 文明資訊欄位 */}
+        <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            {infoFields.map((field) => (
+              <div key={field.key} className="flex gap-2">
+                <dt className="font-semibold text-brown">{field.label}：</dt>
+                <dd className="text-brown-soft">{civ[field.key]}</dd>
+              </div>
+            ))}
+            {wonder?.constructionPeriod && (
+              <div className="flex gap-2">
+                <dt className="font-semibold text-brown">建造時間：</dt>
+                <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
               </div>
             )}
-          </div>
+          </dl>
+        </div>
 
-          <div className="flex flex-col gap-6">
-            {/* 文明資訊欄位 */}
-            <div>
-              <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
-                {infoFields.map((field) => (
-                  <div key={field.key} className="flex gap-2">
-                    <dt className="font-semibold text-brown">{field.label}：</dt>
-                    <dd className="text-brown-soft">{civ[field.key]}</dd>
-                  </div>
-                ))}
-                {wonder?.constructionPeriod && (
-                  <div className="flex gap-2">
-                    <dt className="font-semibold text-brown">建造時間：</dt>
-                    <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
-                  </div>
-                )}
-              </dl>
-            </div>
-
-            {/* 奇觀歷史與建築特色 / 文明特色 */}
-            <div className="border-t border-border-gold pt-6">
-              <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
-                {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
-              </h2>
-              <ScrollFadeBox className="h-[380px] sm:h-[560px]">
-                {wonderArticle ? (
-                  <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                      {wonderArticle}
-                    </ReactMarkdown>
-                  </div>
-                ) : (
-                  <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
-                )}
-              </ScrollFadeBox>
-            </div>
-          </div>
+        {/* 奇觀歷史與建築特色 / 文明特色 */}
+        <div className="border-t border-border-gold px-4 py-4 sm:px-8 sm:py-6">
+          <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
+            {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
+          </h2>
+          <ScrollFadeBox className="h-[380px] sm:h-[460px]">
+            {wonderArticle ? (
+              <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {wonderArticle}
+                </ReactMarkdown>
+              </div>
+            ) : (
+              <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
+            )}
+          </ScrollFadeBox>
         </div>
         </div>
       </div>
