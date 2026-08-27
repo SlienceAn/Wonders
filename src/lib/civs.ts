@@ -272,6 +272,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "土耳其火槍兵（Janissary）",
     desc: "火藥單位攻擊力與生產速度都有加成，礦產資源採集量提升，獨有單位土耳其火槍兵是遠距離的精銳火槍手。",
+    iconTrivia:
+      "土耳其的文明圖徽參考了鄂圖曼帝國時期多面旗幟的設計，例如魯米利亞省的旗幟，配色則取自君士坦丁堡海軍旗。",
   },
   {
     icon: "🛶",
@@ -476,6 +478,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：崛起的拉惹",
     uniqueUnit: "藤甲弓兵（Rattan Archer）",
     desc: "弓箭手生命值較高，獨有單位藤甲弓兵擁有優異的護甲，是相當耐打的遠程單位。",
+    iconTrivia:
+      "越南的文明圖徽可能是嘉隆帝在位時期阮朝旗幟的圓形化版本，不過這面旗幟是否真實存在、是否曾被使用，至今仍有爭議；也有一說認為圖徽其實是繪有越南太陽符號的藤製盾牌，獨有單位藤甲弓兵所持的正是一面小型藤盾。",
   },
   {
     icon: "🚚",
@@ -699,6 +703,7 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：末代酋長",
     uniqueUnit: "黑木弓兵（Blackwood Archer）／伊比拉佩馬戰士（Ibirapema Warrior）",
     desc: "以巴西一帶的圖皮人為原型，獨有單位黑木弓兵會成對訓練、效率極佳，伊比拉佩馬戰士則是強悍的重裝步兵。",
+    iconTrivia: "圖皮的文明圖徽神似瓜拉尼文化傳統臉部彩繪的藝術圖案。",
   },
   {
     icon: "⛵",
