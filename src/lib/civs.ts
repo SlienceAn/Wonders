@@ -105,6 +105,7 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "武士（Samurai）",
     desc: "步兵攻擊速度自封建時代起提升33%，漁船生命值加倍且工作更快，獨有單位武士對敵方獨有單位有額外加成。",
+    iconTrivia: "日本的文明圖徽取材自「菊紋」，也就是日本皇室的家徽。",
   },
   {
     icon: "🏛️",
@@ -329,6 +330,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "卡馬約克戰士（Kamayuk）",
     desc: "建築不需鋪路即可興建，村民生命值也較高，獨有單位卡馬約克戰士是能有效對抗騎兵的長矛型步兵。",
+    iconTrivia:
+      "印加的文明圖徽取材自印加盾牌「瓦爾坎卡」（hualcanca），投石兵、精銳查姆比戰士與瓜查戰士使用的也是同款盾牌。",
   },
   {
     icon: "🐘",
@@ -353,6 +356,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "熱那亞弩手（Genoese Crossbowman）",
     desc: "商人與運輸船造價便宜，科技研發速度也較快，獨有單位熱那亞弩手是對抗騎兵有加成的精銳弩手。",
+    iconTrivia:
+      "義大利的文明圖徽取材自「聖喬治十字」，米蘭、熱那亞等多座義大利城市都曾使用這面十字，不過在這些城市的傳統中，它其實是用來紀念聖安波羅修，而非聖喬治。",
   },
   {
     icon: "🐎",
@@ -613,6 +618,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：三國",
     uniqueUnit: "擲彈兵（Grenadier）",
     desc: "以女真部族為原型的東亞文明，獨有單位擲彈兵能投擲爆炸性武器，對敵軍造成範圍傷害。",
+    iconTrivia:
+      "女真的文明圖徽取材自金朝的旗幟，這面旗幟的圖案在《瑞應圖》這幅古畫卷中就能見到。",
   },
   {
     icon: "🐪",
@@ -624,6 +631,7 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：三國",
     uniqueUnit: "遼刀兵（Liao Dao）／駱駝投石車（Mounted Trebuchet）",
     desc: "以遼朝與西遼為原型，不需要耕種農地、改以牧場放牧取得食物，獨有單位遼刀兵能造成持續傷害，駱駝投石車則是能隨軍移動的攻城武器。",
+    iconTrivia: "契丹的文明圖徽看起來取材自朱雀（Vermilion Bird）的形象。",
   },
   {
     icon: "🪃",
