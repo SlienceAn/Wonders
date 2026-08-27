@@ -441,6 +441,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：崛起的拉惹",
     uniqueUnit: "弩砲戰象（Ballista Elephant）",
     desc: "建築不需鋪路即可興建，農民也能直接建造攻城武器，獨有單位弩砲戰象是能有效對抗大量步兵的攻城型戰象。",
+    iconTrivia:
+      "遊戲介面導覽列左右下角的人臉圖像，取材自巴戎寺石像上描繪的觀世音菩薩容顏；決定版中高棉的文明圖徽也採用了同一張臉。",
   },
   {
     icon: "🏹",
