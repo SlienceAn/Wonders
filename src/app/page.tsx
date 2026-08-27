@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { civs, resolveCivIcon, slugify } from "@/lib/civs";
+import FadeImage from "@/components/FadeImage";
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
 
@@ -88,7 +88,7 @@ export default function Home() {
       </aside>
 
       {/* 右側內容：桌機可獨立捲動，行動裝置隨整頁捲動 */}
-      <main className="flex flex-1 flex-col gap-6 p-4 md:h-full md:overflow-y-auto md:p-6">
+      <main className="animate-page-in flex flex-1 flex-col gap-6 p-4 md:h-full md:overflow-y-auto md:p-6">
         <header className="border-y-8 border-double border-gold-dark bg-white px-4 py-4 md:px-10 md:py-6">
           <div className="flex flex-col items-center gap-3 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
             <div className="hidden md:block" />
@@ -115,7 +115,7 @@ export default function Home() {
                 >
                   <div className="relative flex h-40 items-center justify-center bg-white sm:h-28">
                     {iconSrc ? (
-                      <Image
+                      <FadeImage
                         src={iconSrc}
                         alt={`${civ.nameZh} ${civ.nameEn}`}
                         fill

@@ -18,6 +18,7 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
 import WonderMap from "@/components/WonderMap";
+import FadeImage from "@/components/FadeImage";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -95,7 +96,7 @@ export default async function CivDetailPage({
           🏠
         </Link>
 
-        <div className="relative overflow-hidden border border-border-gold bg-white shadow-sm">
+        <div className="animate-page-in relative overflow-hidden border border-border-gold bg-white shadow-sm">
 
         {/* 浮水印：依文明動態切換 */}
         {watermarkImage && (
@@ -115,7 +116,7 @@ export default async function CivDetailPage({
         <div className="flex items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
           <div className="flex items-center gap-2 sm:gap-3">
             {iconSrc ? (
-              <Image
+              <FadeImage
                 src={iconSrc}
                 alt={`${civ.nameZh} 文明圖徽`}
                 width={32}
@@ -181,7 +182,7 @@ export default async function CivDetailPage({
                   現存奇觀樣貌
                 </h2>
                 <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
-                  <Image
+                  <FadeImage
                     src={realWonderPhoto}
                     alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
                     fill

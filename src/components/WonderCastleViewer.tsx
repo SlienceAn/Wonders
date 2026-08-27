@@ -63,17 +63,30 @@ export default function WonderCastleViewer({
         {navSlot}
       </div>
       <div className="relative flex aspect-[4/3] max-h-[320px] items-center justify-center bg-transparent sm:max-h-[420px] md:max-h-[520px]">
-        {activeSrc ? (
+        {wonderSrc && (
           <Image
-            key={activeSrc}
-            src={activeSrc}
-            alt={`${nameZh} ${nameEn} ${tab === "wonder" ? "奇觀" : "城堡"}`}
+            src={wonderSrc}
+            alt={`${nameZh} ${nameEn} 奇觀`}
             fill
-            className="object-contain"
+            className={`object-contain transition-opacity duration-300 ease-out ${
+              tab === "wonder" ? "opacity-100" : "opacity-0"
+            }`}
             sizes="(min-width: 1024px) 60vw, 100vw"
             priority
           />
-        ) : (
+        )}
+        {castleSrc && (
+          <Image
+            src={castleSrc}
+            alt={`${nameZh} ${nameEn} 城堡`}
+            fill
+            className={`object-contain transition-opacity duration-300 ease-out ${
+              tab === "castle" ? "opacity-100" : "opacity-0"
+            }`}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
+        )}
+        {!activeSrc && (
           <span className="text-8xl sm:text-9xl md:text-[10rem]">{icon}</span>
         )}
       </div>
