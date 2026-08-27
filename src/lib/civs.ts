@@ -221,6 +221,7 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "苔原突擊兵（Woad Raider）",
     desc: "攻城武器移動速度加快，步兵移動速度也有提升，獨有單位苔原突擊兵速度快、攻擊力高，是優秀的騷擾單位。",
+    iconTrivia: "決定版中塞爾特的文明圖徽取材自凱爾特文化的三重螺旋紋（triskelion）圖案。",
   },
   {
     icon: "🛡️",
