@@ -520,6 +520,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：最後的可汗",
     uniqueUnit: "柯尼克騎兵（Konnik）",
     desc: "步兵相關科技可以提前研發，獨有單位柯尼克騎兵能在近戰與遠程形態間切換，戰術彈性高。",
+    iconTrivia:
+      "保加利亞的文明圖徽取材自希什曼王朝的紋章，該王朝在中世紀統治著保加利亞帝國。",
   },
   {
     icon: "🏹",
