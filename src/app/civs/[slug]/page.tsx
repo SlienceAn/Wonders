@@ -139,18 +139,18 @@ export default async function CivDetailPage({
 
         </div>
 
-        {/* 主圖（左）＋ 所在地／資訊／歷史（右） */}
-        <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-[1fr_360px]">
-          <WonderCastleViewer
-            wonderSrc={heroImage}
-            castleSrc={castleImage}
-            nameZh={civ.nameZh}
-            nameEn={civ.nameEn}
-            icon={civ.icon}
-            navSlot={<div />}
-          />
+        {/* 左：圖片／地圖／現存樣貌　右：文明資訊／奇觀歷史 */}
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-2">
+          <div className="flex flex-col gap-6">
+            <WonderCastleViewer
+              wonderSrc={heroImage}
+              castleSrc={castleImage}
+              nameZh={civ.nameZh}
+              nameEn={civ.nameEn}
+              icon={civ.icon}
+              navSlot={<div />}
+            />
 
-          <aside className="flex flex-col gap-6">
             {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
             <div className="flex flex-wrap gap-1 justify-between md:hidden">
               <Link
@@ -191,15 +191,17 @@ export default async function CivDetailPage({
                     alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
                     fill
                     className="object-cover"
-                    sizes="360px"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                   />
                 </div>
               </div>
             )}
+          </div>
 
+          <div className="flex flex-col gap-6">
             {/* 文明資訊欄位 */}
-            <div className="border-t border-border-gold pt-6">
-              <dl className="grid grid-cols-1 gap-y-2 text-sm">
+            <div>
+              <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
                 {infoFields.map((field) => (
                   <div key={field.key} className="flex gap-2">
                     <dt className="font-semibold text-brown">{field.label}：</dt>
@@ -220,7 +222,7 @@ export default async function CivDetailPage({
               <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
                 {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
               </h2>
-              <ScrollFadeBox className="h-[380px] sm:h-[460px]">
+              <ScrollFadeBox className="h-[380px] sm:h-[560px]">
                 {wonderArticle ? (
                   <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
@@ -232,7 +234,7 @@ export default async function CivDetailPage({
                 )}
               </ScrollFadeBox>
             </div>
-          </aside>
+          </div>
         </div>
         </div>
       </div>
