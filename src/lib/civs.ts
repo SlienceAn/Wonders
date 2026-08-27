@@ -380,6 +380,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：非洲王國",
     uniqueUnit: "修塔戰士（Shotel Warrior）",
     desc: "科技研發速度加快，弓箭手攻擊速度也有提升，獨有單位修塔戰士是攻擊速度極快的步兵。",
+    iconTrivia:
+      "衣索比亞的文明圖徽是一面衣索比亞盾牌，上面裝飾著代表衣索比亞十字（又稱科普特十字）的圖案。",
   },
   {
     icon: "🗡️",
