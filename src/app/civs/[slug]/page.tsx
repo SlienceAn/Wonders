@@ -68,8 +68,8 @@ export default async function CivDetailPage({
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
 
   return (
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat lg:h-screen lg:overflow-hidden">
-      <div className="relative mx-auto w-full lg:h-full lg:w-[95%]">
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat xl:h-screen xl:overflow-hidden">
+      <div className="relative mx-auto w-full md:w-[94%] xl:h-full xl:w-[95%]">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <Link
           href={`/civs/${slugify(prevCiv.nameEn)}`}
@@ -97,7 +97,7 @@ export default async function CivDetailPage({
           🏠
         </Link>
 
-        <div className="animate-page-in relative flex flex-col overflow-hidden border border-border-gold bg-white shadow-sm lg:h-full">
+        <div className="animate-page-in relative flex flex-col overflow-hidden border border-border-gold bg-white shadow-sm xl:h-full">
 
           {/* 標題列：橫跨左右兩欄最上方 */}
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
@@ -125,9 +125,9 @@ export default async function CivDetailPage({
           </div>
 
           {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
-          <div className="grid grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-cols-[6fr_4fr]">
-            <div className="relative flex flex-col gap-3 p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0">
-              <div className="min-h-0 flex-1 lg:pr-64 xl:pr-72">
+          <div className="grid grid-cols-1 md:grid-cols-[6fr_4fr] xl:min-h-0 xl:flex-1">
+            <div className="relative flex flex-col gap-3 p-4 sm:p-5 md:p-5 xl:h-full xl:min-h-0">
+              <div className="min-h-0 flex-1 xl:pr-72">
                 <WonderCastleViewer
                   wonderSrc={heroImage}
                   castleSrc={castleImage}
@@ -138,8 +138,8 @@ export default async function CivDetailPage({
                 />
               </div>
 
-              {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，手機維持正常堆疊 */}
-              <div className="flex flex-col gap-3 lg:absolute lg:right-4 lg:top-4 lg:z-10 lg:w-56 xl:w-64">
+              {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，平板/手機維持正常堆疊 */}
+              <div className="flex flex-col gap-3 xl:absolute xl:right-4 xl:top-4 xl:z-10 xl:w-64">
                 <div>
                   <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
                     奇觀所在地
@@ -186,7 +186,7 @@ export default async function CivDetailPage({
               </div>
             </div>
 
-            <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0 lg:border-l lg:border-t-0">
+            <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:border-l md:border-t-0 md:p-5 xl:h-full xl:min-h-0">
               {/* 浮水印：只在右欄中心區塊顯示 */}
               {watermarkImage && (
                 <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-25 mix-blend-multiply">
@@ -203,7 +203,7 @@ export default async function CivDetailPage({
               )}
               {/* 文明資訊欄位 */}
               <div className="shrink-0">
-                <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
+                <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
                   {infoFields.map((field) => (
                     <div key={field.key} className="flex gap-2">
                       <dt className="font-semibold text-brown">{field.label}：</dt>
@@ -220,11 +220,11 @@ export default async function CivDetailPage({
               </div>
 
               {/* 奇觀歷史與建築特色 / 文明特色 */}
-              <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 lg:flex-[5]">
+              <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 xl:flex-[5]">
                 <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
                   {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
                 </h2>
-                <ScrollFadeBox className="h-[220px] sm:h-[260px] lg:h-full">
+                <ScrollFadeBox className="h-[220px] sm:h-[260px] xl:h-full">
                   {wonderArticle ? (
                     <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
