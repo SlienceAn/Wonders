@@ -206,6 +206,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "長弓兵（Longbowman）",
     desc: "弓箭手射程隨科技提升而加大，牧羊放牧範圍也較大，獨有單位長弓兵擁有全遊戲數一數二的攻擊距離。",
+    iconTrivia:
+      "決定版中不列顛的文明圖徽取材自安茹王朝的紋章，這面紋章後來演變為英格蘭王室紋章。",
   },
   {
     icon: "🌾",
