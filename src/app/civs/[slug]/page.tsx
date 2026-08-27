@@ -127,7 +127,7 @@ export default async function CivDetailPage({
         {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
         <div className="grid grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-cols-[6fr_4fr]">
           <div className="flex flex-col gap-3 p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0">
-            <div className="min-h-0 lg:flex-[7]">
+            <div className="min-h-0 flex-1">
               <WonderCastleViewer
                 wonderSrc={heroImage}
                 castleSrc={castleImage}
@@ -159,37 +159,6 @@ export default async function CivDetailPage({
                 回首頁
               </Link>
             </div>
-
-            {/* 地圖／現存樣貌：並排、同尺寸，放在奇觀圖片下方 */}
-            <div className="min-h-0 lg:flex-[3]">
-              <div className="grid grid-cols-2 gap-4 lg:h-full">
-                <div className="flex flex-col lg:h-full">
-                  <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-                    奇觀所在地
-                  </h2>
-                  <div className="min-h-0 lg:flex-1">
-                    <WonderMap coordinates={wonderLocation}/>
-                  </div>
-                </div>
-
-                {realWonderPhoto && (
-                  <div className="flex flex-col lg:h-full">
-                    <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-                      現存奇觀樣貌
-                    </h2>
-                    <div className="relative aspect-[4/3] min-h-0 overflow-hidden rounded border border-border-gold bg-parchment-panel lg:aspect-auto lg:flex-1">
-                      <FadeImage
-                        src={realWonderPhoto}
-                        alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
-                        fill
-                        className="object-cover"
-                        sizes="(min-width: 1024px) 23vw, 45vw"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
           </div>
 
           <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0 lg:border-l lg:border-t-0">
@@ -203,6 +172,33 @@ export default async function CivDetailPage({
                     fill
                     className="object-contain"
                     sizes="(min-width: 1024px) 30vw, 60vw"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* 奇觀所在地／現存奇觀樣貌：放回右上，上下堆疊 */}
+            <div className="flex min-h-0 flex-col lg:flex-[3]">
+              <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                奇觀所在地
+              </h2>
+              <div className="min-h-0 flex-1">
+                <WonderMap coordinates={wonderLocation}/>
+              </div>
+            </div>
+
+            {realWonderPhoto && (
+              <div className="flex min-h-0 flex-col lg:flex-[3]">
+                <h2 className="mb-2 shrink-0 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                  現存奇觀樣貌
+                </h2>
+                <div className="relative aspect-[4/3] min-h-0 flex-1 overflow-hidden rounded border border-border-gold bg-parchment-panel lg:aspect-auto">
+                  <FadeImage
+                    src={realWonderPhoto}
+                    alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 1024px) 38vw, 45vw"
                   />
                 </div>
               </div>
@@ -227,7 +223,7 @@ export default async function CivDetailPage({
             </div>
 
             {/* 奇觀歷史與建築特色 / 文明特色 */}
-            <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 lg:flex-1">
+            <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 lg:flex-[5]">
               <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
                 {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
               </h2>

@@ -68,7 +68,7 @@ export default function WonderCastleViewer({
             src={wonderSrc}
             alt={`${nameZh} ${nameEn} 奇觀`}
             fill
-            className={`object-contain transition-opacity duration-300 ease-out ${
+            className={`object-contain object-center transition-opacity duration-300 ease-out lg:object-left ${
               tab === "wonder" ? "opacity-100" : "opacity-0"
             }`}
             sizes="(min-width: 1024px) 60vw, 100vw"
@@ -80,7 +80,7 @@ export default function WonderCastleViewer({
             src={castleSrc}
             alt={`${nameZh} ${nameEn} 城堡`}
             fill
-            className={`object-contain transition-opacity duration-300 ease-out ${
+            className={`object-contain object-center transition-opacity duration-300 ease-out lg:object-left ${
               tab === "castle" ? "opacity-100" : "opacity-0"
             }`}
             sizes="(min-width: 1024px) 60vw, 100vw"
