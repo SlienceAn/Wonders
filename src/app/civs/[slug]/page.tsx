@@ -19,6 +19,7 @@ import { getWonderArticle } from "@/lib/wonderArticle";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
+import ScrollFadeBox from "@/components/ScrollFadeBox";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -218,15 +219,17 @@ export default async function CivDetailPage({
           <h2 className="mb-2 font-serif-tc text-lg font-bold text-brown">
             {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
           </h2>
-          {wonderArticle ? (
-            <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {wonderArticle}
-              </ReactMarkdown>
-            </div>
-          ) : (
-            <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
-          )}
+          <ScrollFadeBox className="h-[380px] sm:h-[460px]">
+            {wonderArticle ? (
+              <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {wonderArticle}
+                </ReactMarkdown>
+              </div>
+            ) : (
+              <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
+            )}
+          </ScrollFadeBox>
         </div>
         </div>
       </div>

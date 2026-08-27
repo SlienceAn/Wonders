@@ -100,3 +100,21 @@ body {
     animation: none;
   }
 }
+
+.scroll-fade-box {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--parchment-panel);
+}
+
+.scroll-fade-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-fade-box::-webkit-scrollbar-track {
+  background: var(--parchment-panel);
+}
+
+.scroll-fade-box::-webkit-scrollbar-thumb {
+  background-color: var(--gold);
+  border-radius: 999px;
+}
