@@ -1,0 +1,71 @@
+import fs from "node:fs";
+import path from "node:path";
+import { NextResponse } from "next/server";
+import { civs, slugify } from "@/lib/civs";
+import { UPLOAD_EXTENSIONS, UPLOAD_TYPES, type UploadType } from "@/lib/uploadTypes";
+
+const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
+
+const TYPE_TO_DIR: Record<UploadType, string> = {
+  wonder: CIV_IMAGE_DIR,
+  castle: path.join(CIV_IMAGE_DIR, "castle"),
+  icon: path.join(CIV_IMAGE_DIR, "icons"),
+  watermark: path.join(CIV_IMAGE_DIR, "ui_icon"),
+  real_wonder: path.join(CIV_IMAGE_DIR, "real_wonders"),
+};
+
+const VALID_TYPES = new Set(UPLOAD_TYPES.map((t) => t.value));
+
+export async function POST(request: Request) {
+  // 僅限本機開發模式使用，正式建置／部署一律回 404
+  if (process.env.NODE_ENV !== "development") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
+  const formData = await request.formData();
+  const nameEn = formData.get("nameEn");
+  const type = formData.get("type");
+  const file = formData.get("file");
+
+  if (typeof nameEn !== "string" || !civs.some((c) => c.nameEn === nameEn)) {
+    return NextResponse.json({ error: "無效的文明" }, { status: 400 });
+  }
+  if (typeof type !== "string" || !VALID_TYPES.has(type as UploadType)) {
+    return NextResponse.json({ error: "無效的圖片類型" }, { status: 400 });
+  }
+  if (!(file instanceof File)) {
+    return NextResponse.json({ error: "請選擇檔案" }, { status: 400 });
+  }
+
+  const ext = path.extname(file.name).toLowerCase();
+  if (!UPLOAD_EXTENSIONS.includes(ext)) {
+    return NextResponse.json(
+      { error: `不支援的副檔名，僅接受 ${UPLOAD_EXTENSIONS.join("、")}` },
+      { status: 400 },
+    );
+  }
+
+  const targetDir = TYPE_TO_DIR[type as UploadType];
+  const slug = slugify(nameEn);
+
+  fs.mkdirSync(targetDir, { recursive: true });
+
+  // 清掉同 slug 其他副檔名的舊檔，避免解析優先權較高的舊圖蓋掉新上傳的圖
+  for (const otherExt of UPLOAD_EXTENSIONS) {
+    const otherPath = path.join(targetDir, `${slug}${otherExt}`);
+    if (fs.existsSync(otherPath)) {
+      fs.unlinkSync(otherPath);
+    }
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const targetPath = path.join(targetDir, `${slug}${ext}`);
+  fs.writeFileSync(targetPath, buffer);
+
+  const publicPath = targetPath
+    .replace(path.join(process.cwd(), "public"), "")
+    .split(path.sep)
+    .join("/");
+
+  return NextResponse.json({ ok: true, path: publicPath });
+}
