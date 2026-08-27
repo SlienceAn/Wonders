@@ -9,6 +9,7 @@ import {
   resolveCivCastle,
   resolveCivIcon,
   resolveCivImage,
+  resolveCivRealWonderPhoto,
   resolveCivWatermark,
   slugify,
 } from "@/lib/civs";
@@ -62,6 +63,7 @@ export default async function CivDetailPage({
   const wonder = getWonderByCivNameZh(civ.nameZh);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
+  const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
@@ -143,6 +145,23 @@ export default async function CivDetailPage({
               奇觀所在地
             </h2>
             <WonderMap coordinates={wonderLocation}/>
+
+            {realWonderPhoto && (
+              <>
+                <h2 className="mb-3 mt-6 text-center font-serif-tc text-lg font-bold text-brown">
+                  現存奇觀樣貌
+                </h2>
+                <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
+                  <Image
+                    src={realWonderPhoto}
+                    alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                    fill
+                    className="object-cover"
+                    sizes="320px"
+                  />
+                </div>
+              </>
+            )}
           </aside>
         </div>
 
