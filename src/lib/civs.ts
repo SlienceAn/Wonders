@@ -797,6 +797,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：編年史－亞歷山大大帝",
     uniqueUnit: "隆法亞戰士（Rhomphaia Warriors）",
     desc: "《編年史：亞歷山大大帝》登場的色雷斯文明，作戰速度快、能直接從戰鬥中獲取金幣，獨有單位隆法亞戰士出手快、傷害高。",
+    iconTrivia:
+      "色雷斯的文明圖徽是一面「佩爾特」盾牌，這也是目前《編年史》系列中唯一一個圖徽不是圓形的文明。",
   },
   {
     icon: "🐎",
