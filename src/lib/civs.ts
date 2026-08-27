@@ -823,6 +823,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：編年史－亞歷山大大帝",
     uniqueUnit: "帕提優達長弓兵（Pattiyodha Longbowman）／薩納赫亞戰象（Sannāhya）",
     desc: "《編年史：亞歷山大大帝》登場的古印度文明，獨有單位帕提優達長弓兵在近距離能造成額外傷害，薩納赫亞戰象則能抵抗剋制傷害與策反效果。",
+    iconTrivia:
+      "波魯的文明圖徽／紋章疑似是一枚刻有大象圖案的銅幣，這類設計在歷史上的印度錢幣中相當常見。",
   },
   {
     icon: "🏛️",
