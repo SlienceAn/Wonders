@@ -64,7 +64,7 @@ export default async function CivDetailPage({
   const wonderArticle = getWonderArticle(civ.nameEn);
 
   return (
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
       <div className="relative overflow-hidden mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
 
         {/* 浮水印：依文明動態切換 */}
