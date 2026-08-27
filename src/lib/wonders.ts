@@ -198,7 +198,7 @@ export const wonders: WorldWonder[] =
         {
             "nameZh": "達羅毗荼",
             "modernCountry": "印度",
-            "worldWonder": "布里哈迪希瓦拉神南",
+            "worldWonder": "布里哈迪希瓦拉神廟",
             "constructionPeriod": "公元1003年-1010年"
         },
         {
