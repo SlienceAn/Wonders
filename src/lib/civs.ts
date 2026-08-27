@@ -285,6 +285,7 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "狂戰士（Berserk）／龍船（Longboat）",
     desc: "步兵不需要消耗食物、船隻造價也較便宜，獨有單位狂戰士能自動回復生命值，龍船則是攻擊速度極快的戰船。",
+    iconTrivia: "維京的文明圖徽取材自「渡鴉旗」。",
   },
   {
     icon: "🏹",
@@ -631,6 +632,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：三國",
     uniqueUnit: "虎騎兵（Tiger Cavalry）",
     desc: "曹操從騎兵統帥崛起，成為掌控中國朝廷的真正權力核心，獨有單位虎騎兵會隨著擊殺敵軍不斷升級變強。",
+    iconTrivia:
+      "魏國的文明圖徽／紋章以藍色為主色調，這也是《真・三國無雙》系列作品中魏國陣營的慣用代表色。",
   },
   {
     icon: "🔥",
@@ -642,6 +645,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：三國",
     uniqueUnit: "火弓兵（Fire Archer）",
     desc: "孫氏兄弟為復仇而戰，逐步建立起統治中國南方的勢力，獨有單位火弓兵擅長縱火攻擊敵方部隊與建築。",
+    iconTrivia:
+      "吳國的紋章描繪的是一面「雙弧盾」，上面繪有古體「吳」字；紋章以紅色為主色調，這也是《真・三國無雙》系列作品中吳國陣營的慣用代表色。",
   },
   {
     icon: "💣",
