@@ -66,8 +66,41 @@ export default async function CivDetailPage({
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
 
   return (
+<<<<<<< HEAD
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
       <div className="relative overflow-hidden mx-auto max-w-6xl border border-border-gold bg-white shadow-sm">
+=======
+    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-10 bg-[url(/images/world.jpg)] bg-cover bg-center bg-no-repeat">
+      <div className="relative mx-auto max-w-6xl">
+        {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
+        <Link
+          href={`/civs/${slugify(prevCiv.nameEn)}`}
+          aria-label="上一個文明"
+          title={`上一個文明：${prevCiv.nameZh}`}
+          className="absolute -left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
+        >
+          ‹
+        </Link>
+        <Link
+          href={`/civs/${slugify(nextCiv.nameEn)}`}
+          aria-label="下一個文明"
+          title={`下一個文明：${nextCiv.nameZh}`}
+          className="absolute -right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
+        >
+          ›
+        </Link>
+        {/* 回首頁：卡片外側純圖示按鈕，僅桌機顯示 */}
+        <Link
+          href="/"
+          aria-label="回首頁"
+          title="回首頁"
+          className="absolute -right-3 -top-3 z-10 hidden h-9 w-9 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-base text-white shadow-md transition-colors hover:bg-brown md:flex"
+        >
+          🏠
+        </Link>
+
+        <div className="relative overflow-hidden border border-border-gold bg-white shadow-sm">
+>>>>>>> e179562754e51c7894f14f74174d1bee05db67a8
 
         {/* 浮水印：依文明動態切換 */}
         {watermarkImage && (
@@ -121,7 +154,8 @@ export default async function CivDetailPage({
           />
 
           <aside>
-            <div className="flex flex-wrap gap-1 mb-4 justify-between">
+            {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
+            <div className="flex flex-wrap gap-1 mb-4 justify-between md:hidden">
               <Link
                 href={`/civs/${slugify(prevCiv.nameEn)}`}
                 className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
@@ -197,6 +231,7 @@ export default async function CivDetailPage({
           ) : (
             <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
           )}
+        </div>
         </div>
       </div>
     </div>
