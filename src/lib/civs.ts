@@ -259,6 +259,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "條頓騎士（Teutonic Knight）",
     desc: "修道院造價便宜、影響範圍更大，農場提供的食物較多，獨有單位條頓騎士護甲極高但移動緩慢，適合防守陣地。",
+    iconTrivia:
+      "條頓的文明圖徽取材自12世紀神聖羅馬帝國皇帝亨利七世與路易四世所用的「帝國之鷹」（Reichsadler）。",
   },
   {
     icon: "🔫",
@@ -331,6 +333,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "征服者（Conquistador）",
     desc: "火藥單位生產速度加快，運輸船容量也較大，獨有單位征服者是能騎馬移動的遠程火槍手，機動性極佳。",
+    iconTrivia:
+      "西班牙的文明圖徽取材自卡斯提亞王國的紋章，代表著萊昂與卡斯提亞兩個王國的結合。",
   },
   {
     icon: "🦙",
@@ -521,6 +525,8 @@ export const civs: Civ[] = [
     expansion: "世紀帝國II：西方領主",
     uniqueUnit: "士官長（Serjeant）",
     desc: "攻城武器與船隻生命值較高，獨有單位士官長是造價低廉、可大量生產的步兵，適合快速填充陣線。",
+    iconTrivia:
+      "西西里的文明圖徽是一面繪有諾曼豪特維爾家族紋章的風箏盾，這個家族在11、12世紀統一了義大利南部與西西里島；獨有單位士官長使用的也是同款盾牌。",
   },
   {
     icon: "🏇",
