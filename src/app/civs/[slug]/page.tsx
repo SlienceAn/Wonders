@@ -127,7 +127,7 @@ export default async function CivDetailPage({
           {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
           <div className="grid grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-cols-[6fr_4fr]">
             <div className="relative flex flex-col gap-3 p-4 sm:p-5 md:p-5 lg:h-full lg:min-h-0">
-              <div className="min-h-0 flex-1">
+              <div className="min-h-0 flex-1 lg:pr-64 xl:pr-72">
                 <WonderCastleViewer
                   wonderSrc={heroImage}
                   castleSrc={castleImage}
