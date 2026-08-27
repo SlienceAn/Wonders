@@ -3,7 +3,6 @@ import Link from "next/link";
 import { civs, resolveCivIcon, slugify } from "@/lib/civs";
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
-const CARD_ICON_HEIGHT = "h-28";
 
 export default function Home() {
   return (
@@ -105,44 +104,42 @@ export default function Home() {
         </header>
 
         <section className="flex-1">
-          <div className="columns-2 gap-4 sm:columns-3 md:columns-2 lg:columns-4 xl:columns-5">
+          <div className="columns-1 gap-4 sm:columns-3 md:columns-2 lg:columns-4 xl:columns-5">
             {civs.map((civ) => {
               const iconSrc = resolveCivIcon(civ.nameEn);
               return (
                 <Link
                   key={civ.nameEn}
                   href={`/civs/${slugify(civ.nameEn)}`}
-                  className="mb-4 flex break-inside-avoid flex-col border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg"
+                  className="mb-5 flex break-inside-avoid flex-col border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg sm:mb-4"
                 >
-                  <div
-                    className={`relative flex items-center justify-center bg-white ${CARD_ICON_HEIGHT}`}
-                  >
+                  <div className="relative flex h-40 items-center justify-center bg-white sm:h-28">
                     {iconSrc ? (
                       <Image
                         src={iconSrc}
                         alt={`${civ.nameZh} ${civ.nameEn}`}
                         fill
-                        className="object-contain p-3"
-                        sizes="112px"
+                        className="object-contain p-4 sm:p-3"
+                        sizes="(max-width: 640px) 100vw, 112px"
                       />
                     ) : (
-                      <span className="text-5xl">{civ.icon}</span>
+                      <span className="text-6xl sm:text-5xl">{civ.icon}</span>
                     )}
                   </div>
-                  <div className="p-4">
-                    <div className="flex items-center gap-1 overflow-hidden whitespace-nowrap">
+                  <div className="p-5 sm:p-4">
+                    <div className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap sm:gap-1">
                       <span className="shrink-0 text-gold-dark">◈</span>
-                      <span className="shrink-0 text-lg font-bold text-brown">
+                      <span className="shrink-0 text-xl font-bold text-brown sm:text-lg">
                         {civ.nameZh}
                       </span>
-                      <span className="truncate text-sm text-brown-soft">
+                      <span className="truncate text-base text-brown-soft sm:text-sm">
                         {civ.nameEn}
                         <span className="ml-1 text-gold-dark">
                           ‧ {civ.civType}
                         </span>
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-brown-soft">
+                    <p className="mt-2.5 text-base leading-relaxed text-brown-soft sm:mt-2 sm:text-sm">
                       {civ.iconTrivia ?? civ.desc}
                     </p>
                   </div>
