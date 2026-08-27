@@ -5,6 +5,7 @@ const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
 const CIV_ICON_DIR = path.join(CIV_IMAGE_DIR, "icons");
 const CIV_CASTLE_DIR = path.join(CIV_IMAGE_DIR, "castle");
 const CIV_WATERMARK_DIR = path.join(CIV_IMAGE_DIR, "ui_icon");
+const CIV_REAL_WONDER_DIR = path.join(CIV_IMAGE_DIR, "real_wonders");
 const CIV_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png"];
 
 export function slugify(nameEn: string): string {
@@ -50,6 +51,17 @@ export function resolveCivWatermark(nameEn: string): string | null {
   for (const ext of CIV_IMAGE_EXTENSIONS) {
     if (fs.existsSync(path.join(CIV_WATERMARK_DIR, `${slug}${ext}`))) {
       return `/images/civs/ui_icon/${slug}${ext}`;
+    }
+  }
+  return null;
+}
+
+// 現存奇觀的實際照片，詳細頁地圖旁使用
+export function resolveCivRealWonderPhoto(nameEn: string): string | null {
+  const slug = slugify(nameEn);
+  for (const ext of CIV_IMAGE_EXTENSIONS) {
+    if (fs.existsSync(path.join(CIV_REAL_WONDER_DIR, `${slug}${ext}`))) {
+      return `/images/civs/real_wonders/${slug}${ext}`;
     }
   }
   return null;
