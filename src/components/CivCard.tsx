@@ -32,14 +32,15 @@ export default function CivCard({
       className="relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-shadow hover:shadow-lg"
     >
       {watermarkSrc && (
-        <div className="absolute top-3 right-[-35px] z-10 flex h-50 w-50 items-center justify-center shadow-sm opacity-70">
+        <div className="absolute top-3 right-[-35px] z-10 flex h-50 w-50 items-center justify-center opacity-60">
           <div className="relative h-full w-full">
             <Image
               src={watermarkSrc}
               alt=""
               fill
               className="object-contain"
-              sizes="40px"
+              sizes="(max-width: 768px) 150px, 200px"
+              priority
             />
           </div>
         </div>
