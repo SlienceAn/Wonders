@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { civs, resolveCivIcon, slugify } from "@/lib/civs";
-import FadeImage from "@/components/FadeImage";
+import { civs, resolveCivIcon, resolveCivWatermark, slugify } from "@/lib/civs";
+import CivCard from "@/components/CivCard";
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
 
@@ -104,46 +103,21 @@ export default function Home() {
         </header>
 
         <section className="flex-1">
-          <div className="columns-1 gap-4 sm:columns-3 md:columns-2 lg:columns-4 xl:columns-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
             {civs.map((civ) => {
               const iconSrc = resolveCivIcon(civ.nameEn);
+              const watermarkSrc = resolveCivWatermark(civ.nameEn);
               return (
-                <Link
+                <CivCard
                   key={civ.nameEn}
                   href={`/civs/${slugify(civ.nameEn)}`}
-                  className="mb-5 flex break-inside-avoid flex-col border border-border-gold bg-white shadow-sm transition-shadow hover:shadow-lg sm:mb-4"
-                >
-                  <div className="relative flex h-40 items-center justify-center bg-white sm:h-28">
-                    {iconSrc ? (
-                      <FadeImage
-                        src={iconSrc}
-                        alt={`${civ.nameZh} ${civ.nameEn}`}
-                        fill
-                        className="object-contain p-4 sm:p-3"
-                        sizes="(max-width: 640px) 100vw, 112px"
-                      />
-                    ) : (
-                      <span className="text-6xl sm:text-5xl">{civ.icon}</span>
-                    )}
-                  </div>
-                  <div className="p-5 sm:p-4">
-                    <div className="flex items-center gap-1.5 sm:gap-1">
-                      <span className="shrink-0 text-gold-dark">◈</span>
-                      <span className="text-xl font-bold text-brown sm:text-lg">
-                        {civ.nameZh}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-base text-brown-soft sm:text-sm">
-                      {civ.nameEn}
-                      <span className="ml-1 text-gold-dark">
-                        ‧ {civ.civType}
-                      </span>
-                    </p>
-                    <p className="mt-2.5 text-base leading-relaxed text-brown-soft sm:mt-2 sm:text-sm">
-                      {civ.iconTrivia ?? civ.desc}
-                    </p>
-                  </div>
-                </Link>
+                  iconSrc={iconSrc}
+                  icon={civ.icon}
+                  nameZh={civ.nameZh}
+                  nameEn={civ.nameEn}
+                  civType={civ.civType}
+                  watermarkSrc={watermarkSrc}
+                />
               );
             })}
           </div>

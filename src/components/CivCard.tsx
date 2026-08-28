@@ -1,0 +1,83 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import FadeImage from "@/components/FadeImage";
+import { useIsVisited } from "@/lib/visited";
+
+type Props = {
+  href: string;
+  iconSrc: string | null;
+  icon: string;
+  nameZh: string;
+  nameEn: string;
+  civType: string;
+  watermarkSrc: string | null;
+};
+
+export default function CivCard({
+  href,
+  iconSrc,
+  icon,
+  nameZh,
+  nameEn,
+  civType,
+  watermarkSrc,
+}: Props) {
+  const visited = useIsVisited(nameEn);
+
+  return (
+    <Link
+      href={href}
+      className="relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-shadow hover:shadow-lg"
+    >
+      {watermarkSrc && (
+        <div className="pointer-events-none absolute inset-0 z-0 flex items-end justify-end opacity-[0.06] mix-blend-multiply">
+          <div className="relative h-28 w-28">
+            <Image
+              src={watermarkSrc}
+              alt=""
+              fill
+              className="object-contain"
+              sizes="112px"
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="relative z-10 flex items-start justify-between gap-2">
+        <div className="relative h-16 w-16 shrink-0">
+          {iconSrc ? (
+            <FadeImage
+              src={iconSrc}
+              alt={`${nameZh} ${nameEn}`}
+              fill
+              className="object-contain"
+              sizes="64px"
+            />
+          ) : (
+            <span className="text-5xl">{icon}</span>
+          )}
+        </div>
+        <span className="mt-1 text-right text-xs text-brown-soft">
+          {civType}
+        </span>
+      </div>
+
+      {visited && (
+        <span className="relative z-10 mt-3 inline-flex w-fit items-center gap-1 rounded-full bg-emerald-700 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">
+          🐾 已到訪
+        </span>
+      )}
+
+      <div
+        className={`relative z-10 flex items-baseline gap-1.5 ${visited ? "mt-2" : "mt-4"}`}
+      >
+        <span className="font-serif-tc text-lg font-bold text-brown">
+          {nameZh}
+        </span>
+        <span className="text-sm text-brown-soft">{nameEn}</span>
+      </div>
+    </Link>
+  );
+}
