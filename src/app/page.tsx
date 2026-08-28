@@ -127,18 +127,18 @@ export default function Home() {
                     )}
                   </div>
                   <div className="p-5 sm:p-4">
-                    <div className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap sm:gap-1">
+                    <div className="flex items-center gap-1.5 sm:gap-1">
                       <span className="shrink-0 text-gold-dark">◈</span>
-                      <span className="shrink-0 text-xl font-bold text-brown sm:text-lg">
+                      <span className="text-xl font-bold text-brown sm:text-lg">
                         {civ.nameZh}
                       </span>
-                      <span className="truncate text-base text-brown-soft sm:text-sm">
-                        {civ.nameEn}
-                        <span className="ml-1 text-gold-dark">
-                          ‧ {civ.civType}
-                        </span>
-                      </span>
                     </div>
+                    <p className="mt-1 text-base text-brown-soft sm:text-sm">
+                      {civ.nameEn}
+                      <span className="ml-1 text-gold-dark">
+                        ‧ {civ.civType}
+                      </span>
+                    </p>
                     <p className="mt-2.5 text-base leading-relaxed text-brown-soft sm:mt-2 sm:text-sm">
                       {civ.iconTrivia ?? civ.desc}
                     </p>

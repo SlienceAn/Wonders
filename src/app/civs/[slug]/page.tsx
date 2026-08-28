@@ -20,6 +20,8 @@ import WonderCastleViewer from "@/components/WonderCastleViewer";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
+import NavLink from "@/components/NavLink";
+import PageTransition from "@/components/PageTransition";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -71,22 +73,24 @@ export default async function CivDetailPage({
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat xl:h-screen xl:overflow-hidden">
       <div className="relative mx-auto w-full md:w-[94%] xl:h-full xl:w-[95%]">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
-        <Link
+        <NavLink
+          direction="prev"
           href={`/civs/${slugify(prevCiv.nameEn)}`}
           aria-label="上一個文明"
           title={`上一個文明：${prevCiv.nameZh}`}
           className="absolute -left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
         >
           ‹
-        </Link>
-        <Link
+        </NavLink>
+        <NavLink
+          direction="next"
           href={`/civs/${slugify(nextCiv.nameEn)}`}
           aria-label="下一個文明"
           title={`下一個文明：${nextCiv.nameZh}`}
           className="absolute -right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
         >
           ›
-        </Link>
+        </NavLink>
         {/* 回首頁：卡片外側純圖示按鈕，僅桌機顯示 */}
         <Link
           href="/"
@@ -97,7 +101,7 @@ export default async function CivDetailPage({
           🏠
         </Link>
 
-        <div className="animate-page-in relative flex flex-col overflow-hidden border border-border-gold bg-white shadow-sm xl:h-full">
+        <PageTransition>
 
           {/* 標題列：橫跨左右兩欄最上方 */}
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
@@ -165,18 +169,20 @@ export default async function CivDetailPage({
               </div>
               {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
               <div className="flex shrink-0 flex-wrap gap-1 justify-between md:hidden">
-                <Link
+                <NavLink
+                  direction="prev"
                   href={`/civs/${slugify(prevCiv.nameEn)}`}
                   className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
                 >
                   ‹ 上一個文明
-                </Link>
-                <Link
+                </NavLink>
+                <NavLink
+                  direction="next"
                   href={`/civs/${slugify(nextCiv.nameEn)}`}
                   className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
                 >
                   下一個文明 ›
-                </Link>
+                </NavLink>
                 <Link
                   href="/"
                   className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
@@ -226,19 +232,19 @@ export default async function CivDetailPage({
                 </h2>
                 <ScrollFadeBox className="h-[220px] sm:h-[260px] xl:h-full">
                   {wonderArticle ? (
-                    <div className="prose-wonder max-w-none leading-relaxed text-brown-soft">
+                    <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {wonderArticle}
                       </ReactMarkdown>
                     </div>
                   ) : (
-                    <p className="leading-relaxed text-brown-soft">{civ.desc}</p>
+                    <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">{civ.desc}</p>
                   )}
                 </ScrollFadeBox>
               </div>
             </div>
           </div>
-        </div>
+        </PageTransition>
       </div>
     </div>
   );

@@ -21,6 +21,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif-tc: var(--font-noto-serif-tc);
+  --font-sans-tc: var(--font-noto-sans-tc);
 
   --color-parchment: var(--parchment);
   --color-parchment-panel: var(--parchment-panel);
@@ -45,6 +46,7 @@ body {
   font-size: 1.05em;
   font-weight: 700;
   color: var(--brown);
+  font-family: var(--font-noto-serif-tc);
 }
 
 .prose-wonder h2:first-child {
@@ -56,6 +58,7 @@ body {
   margin-bottom: 0.4em;
   font-weight: 700;
   color: var(--brown);
+  font-family: var(--font-noto-serif-tc);
 }
 
 .prose-wonder p {
@@ -95,8 +98,40 @@ body {
   animation: page-in 320ms ease-out;
 }
 
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 320ms ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 320ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-page-in {
+  .animate-page-in,
+  .animate-slide-in-right,
+  .animate-slide-in-left {
     animation: none;
   }
 }
