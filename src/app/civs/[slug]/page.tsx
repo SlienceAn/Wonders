@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -10,7 +9,6 @@ import {
   resolveCivIcon,
   resolveCivImage,
   resolveCivRealWonderPhoto,
-  resolveCivWatermark,
   slugify,
 } from "@/lib/civs";
 import { getWonderByCivNameZh } from "@/lib/wonders";
@@ -64,7 +62,6 @@ export default async function CivDetailPage({
   const heroImage = resolveCivImage(civ.nameEn);
   const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
-  const watermarkImage = resolveCivWatermark(civ.nameEn);
   const wonder = getWonderByCivNameZh(civ.nameZh);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
@@ -197,20 +194,6 @@ export default async function CivDetailPage({
             </div>
 
             <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:border-l md:border-t-0 md:p-5 xl:h-full xl:min-h-0">
-              {/* 浮水印：放大並移到右下角，低透明度避免干擾閱讀 */}
-              {watermarkImage && (
-                <div className="pointer-events-none absolute inset-0 z-0 flex items-end justify-end p-4 opacity-[0.07] mix-blend-multiply sm:p-6">
-                  <div className="relative aspect-square w-4/5 max-w-sm sm:max-w-md xl:max-w-lg">
-                    <Image
-                      src={watermarkImage}
-                      alt=""
-                      fill
-                      className="object-contain"
-                      sizes="(min-width: 1280px) 28vw, 60vw"
-                    />
-                  </div>
-                </div>
-              )}
               {/* 文明資訊欄位 */}
               <div className="shrink-0">
                 <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">

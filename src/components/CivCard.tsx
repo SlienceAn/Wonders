@@ -32,14 +32,14 @@ export default function CivCard({
       className="relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-shadow hover:shadow-lg"
     >
       {watermarkSrc && (
-        <div className="pointer-events-none absolute inset-0 z-0 flex items-end justify-end opacity-[0.06] mix-blend-multiply">
-          <div className="relative h-28 w-28">
+        <div className="absolute bottom-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border-gold bg-parchment-panel p-1.5 shadow-sm">
+          <div className="relative h-full w-full">
             <Image
               src={watermarkSrc}
               alt=""
               fill
               className="object-contain"
-              sizes="112px"
+              sizes="40px"
             />
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function CivCard({
       )}
 
       <div
-        className={`relative z-10 flex items-baseline gap-1.5 ${visited ? "mt-2" : "mt-4"}`}
+        className={`relative z-10 flex flex-wrap items-baseline gap-x-1.5 pr-11 ${visited ? "mt-2" : "mt-4"}`}
       >
         <span className="font-serif-tc text-lg font-bold text-brown">
           {nameZh}
