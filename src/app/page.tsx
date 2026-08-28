@@ -1,13 +1,17 @@
 import { civs, resolveCivIcon, resolveCivWatermark, slugify } from "@/lib/civs";
 import CivCard from "@/components/CivCard";
+import MobileFilterAccordion from "@/components/MobileFilterAccordion";
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-parchment md:h-screen md:flex-row md:overflow-hidden">
-      {/* 左側側邊欄：md:w-64 (256px) -> lg:w-72 (288px) -> xl:w-80 (320px) 階梯式縮放 */}
-      <aside className="flex w-full shrink-0 flex-col gap-6 border-b border-border-gold bg-parchment-panel pb-8 md:h-full md:w-64 md:overflow-y-auto md:border-b-0 md:border-r lg:w-72 xl:w-80">
+      {/* 手機版：50px 導覽列，點擊「篩選」才下拉展開篩選欄位 */}
+      <MobileFilterAccordion />
+
+      {/* 左側側邊欄：桌機版才顯示；md:w-64 (256px) -> lg:w-72 (288px) -> xl:w-80 (320px) 階梯式縮放 */}
+      <aside className="hidden shrink-0 flex-col gap-6 border-b border-border-gold bg-parchment-panel pb-8 md:flex md:h-full md:w-64 md:overflow-y-auto md:border-b-0 md:border-r lg:w-72 xl:w-80">
         {/* 景點地圖 標籤 */}
         <div
           className="mx-6 bg-gold-dark px-[5px] pb-[5px] pt-0 shadow-md lg:mx-8 xl:mx-10"
