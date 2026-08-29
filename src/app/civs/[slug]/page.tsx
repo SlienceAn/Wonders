@@ -136,6 +136,7 @@ export default async function CivDetailPage({
                   nameZh={civ.nameZh}
                   nameEn={civ.nameEn}
                   icon={civ.icon}
+                  iconTrivia={civ.iconTrivia}
                   navSlot={<div />}
                 />
               </div>
