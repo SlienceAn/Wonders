@@ -13,6 +13,7 @@ import {
 } from "@/lib/civMeta";
 import { useVisitedSet } from "@/lib/visited";
 import IconTooltip from "@/components/IconTooltip";
+import { monasteryGroups } from "@/lib/monasteries";
 
 export type CivWithAssets = {
   nameZh: string;
@@ -118,7 +119,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
           </div>
         </div>
 
-        {/* 分區導覽牌：文明總覽（目前所在）／修道院總覽（籌備中） */}
+        {/* 分區導覽牌：文明總覽（目前所在）／修道院總覽 */}
         <div className="flex flex-col gap-2 px-3 lg:px-4">
           <div
             className="flex items-center gap-2 bg-gold-dark px-3.5 py-2.5 text-white shadow-md"
@@ -144,8 +145,9 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             </span>
           </div>
 
-          <div
-            className="flex items-center gap-2 border-y border-border-gold bg-white px-3.5 py-2.5 text-brown-soft/70"
+          <Link
+            href="/monasteries"
+            className="flex items-center gap-2 border-y border-border-gold bg-white px-3.5 py-2.5 text-brown-soft/70 transition-colors hover:bg-parchment-panel hover:text-brown"
             style={{ clipPath: plaqueClip }}
           >
             <svg
@@ -165,9 +167,9 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
               修道院總覽
             </span>
             <span className="ml-auto text-[10px] font-normal tracking-wide text-brown-soft/50">
-              籌備中
+              {monasteryGroups.length}
             </span>
-          </div>
+          </Link>
         </div>
 
         {/* 快速搜尋 */}
