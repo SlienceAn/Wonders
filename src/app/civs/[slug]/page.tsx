@@ -184,11 +184,11 @@ export default async function CivDetailPage({
                   </h2>
                   <WonderMap coordinates={wonderLocation} />
                 </div>
-                {realWonderPhoto && (
-                  <div>
-                    <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-                      現存奇觀樣貌
-                    </h2>
+                <div>
+                  <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                    現存奇觀樣貌
+                  </h2>
+                  {realWonderPhoto ? (
                     <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
                       <FadeImage
                         src={realWonderPhoto}
@@ -198,8 +198,29 @@ export default async function CivDetailPage({
                         sizes="(min-width: 1024px) 256px, 45vw"
                       />
                     </div>
-                  </div>
-                )}
+                  ) : (
+                    <div className="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-6 w-6 text-brown-soft/50"
+                        aria-hidden
+                      >
+                        <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+                        <circle cx="9" cy="10" r="1.6" />
+                        <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
+                        <path d="M4 20l16-15" />
+                      </svg>
+                      <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
+                        無現存樣貌影像可考
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
               {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
               <div className="flex shrink-0 flex-wrap gap-1 justify-between md:hidden">
