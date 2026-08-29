@@ -223,11 +223,13 @@ export default async function CivDetailPage({
                 </dl>
               </div>
 
-              {/* 奇觀歷史與建築特色 / 文明特色 */}
+              {/* 奇觀歷史與建築特色 / 文明特色：有文章時直接從文章自己的「一、」標題開始，不重複顯示區塊標題 */}
               <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 2xl:flex-[5]">
-                <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
-                  {wonderArticle ? "奇觀歷史與建築特色" : "文明特色"}
-                </h2>
+                {!wonderArticle && (
+                  <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
+                    文明特色
+                  </h2>
+                )}
                 <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
                   {wonderArticle ? (
                     <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
