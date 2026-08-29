@@ -91,39 +91,41 @@ export default function Home() {
       </aside>
 
       {/* 右側內容 */}
-      <main className="animate-page-in flex flex-1 flex-col gap-6 p-4 md:h-full md:overflow-y-auto md:p-6">
-        <header className="border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
-              文明總覽
-            </h1>
-            <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
-              AoE II World Wonders
-            </p>
-          </div>
-        </header>
+      <main className="animate-page-in flex flex-1 flex-col md:h-full md:overflow-y-auto">
+        <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+          <header className="sticky top-0 z-10 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
+            <div className="flex flex-col items-center gap-2 text-center">
+              <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+                文明總覽
+              </h1>
+              <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
+                AoE II World Wonders
+              </p>
+            </div>
+          </header>
 
-        <section className="flex-1">
-          {/* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-            {civs.map((civ) => {
-              const iconSrc = resolveCivIcon(civ.nameEn);
-              const watermarkSrc = resolveCivWatermark(civ.nameEn);
-              return (
-                <CivCard
-                  key={civ.nameEn}
-                  href={`/civs/${slugify(civ.nameEn)}`}
-                  iconSrc={iconSrc}
-                  icon={civ.icon}
-                  nameZh={civ.nameZh}
-                  nameEn={civ.nameEn}
-                  civType={civ.civType}
-                  watermarkSrc={watermarkSrc}
-                />
-              );
-            })}
-          </div>
-        </section>
+          <section className="flex-1">
+            {/* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+              {civs.map((civ) => {
+                const iconSrc = resolveCivIcon(civ.nameEn);
+                const watermarkSrc = resolveCivWatermark(civ.nameEn);
+                return (
+                  <CivCard
+                    key={civ.nameEn}
+                    href={`/civs/${slugify(civ.nameEn)}`}
+                    iconSrc={iconSrc}
+                    icon={civ.icon}
+                    nameZh={civ.nameZh}
+                    nameEn={civ.nameEn}
+                    civType={civ.civType}
+                    watermarkSrc={watermarkSrc}
+                  />
+                );
+              })}
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   );
