@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import FadeImage from "@/components/FadeImage";
+import VisitedStamp from "@/components/VisitedStamp";
 
 type Props = {
   href: string;
@@ -69,6 +70,8 @@ export default function CivCard({
           {nameEn}
         </span>
       </div>
+
+      <VisitedStamp nameEn={nameEn} />
     </Link>
   );
 }
