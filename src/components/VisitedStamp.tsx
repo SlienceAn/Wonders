@@ -10,12 +10,19 @@ type Props = {
 
 function FootprintIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <ellipse cx="12" cy="15.5" rx="5.2" ry="7" />
-      <circle cx="7.2" cy="5.4" r="1.7" />
-      <circle cx="10.6" cy="3.2" r="1.8" />
-      <circle cx="14.1" cy="3" r="1.8" />
-      <circle cx="17.2" cy="4.6" r="1.6" />
+    <svg viewBox="0 0 28 26" fill="currentColor" className={className} aria-hidden>
+      {/* 左腳（較低） */}
+      <ellipse cx="8.5" cy="18" rx="4.3" ry="6.5" />
+      <circle cx="5.5" cy="10.8" r="1.3" />
+      <circle cx="7.6" cy="9" r="1.4" />
+      <circle cx="9.8" cy="8.8" r="1.4" />
+      <circle cx="11.7" cy="10.1" r="1.2" />
+      {/* 右腳（較高，錯開） */}
+      <ellipse cx="19.5" cy="11" rx="4.3" ry="6.5" />
+      <circle cx="16.5" cy="3.8" r="1.3" />
+      <circle cx="18.6" cy="2" r="1.4" />
+      <circle cx="20.8" cy="1.8" r="1.4" />
+      <circle cx="22.7" cy="3.1" r="1.2" />
     </svg>
   );
 }
