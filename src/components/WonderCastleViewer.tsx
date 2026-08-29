@@ -64,24 +64,13 @@ export default function WonderCastleViewer({
         </div>
         {navSlot}
       </div>
-      {iconTrivia && (
-        <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
-          <span aria-hidden className="mt-0.5 shrink-0 text-sm">
-            💡
-          </span>
-          <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
-            <span className="mr-1 font-semibold text-brown">小知識：</span>
-            {iconTrivia}
-          </p>
-        </div>
-      )}
-      <div className="relative flex aspect-[4/3] max-h-[220px] min-h-0 flex-1 items-center justify-center bg-transparent sm:max-h-[280px] md:max-h-[380px] xl:aspect-auto xl:max-h-none">
+      <div className="relative flex aspect-[4/3] max-h-[220px] min-h-0 flex-1 items-start justify-center bg-transparent sm:max-h-[280px] md:max-h-[380px] xl:aspect-auto xl:max-h-none">
         {wonderSrc && (
           <Image
             src={wonderSrc}
             alt={`${nameZh} ${nameEn} 奇觀`}
             fill
-            className={`object-contain object-center transition-opacity duration-300 ease-out ${
+            className={`object-contain object-top transition-opacity duration-300 ease-out ${
               tab === "wonder" ? "opacity-100" : "opacity-0"
             }`}
             sizes="(min-width: 1024px) 60vw, 100vw"
@@ -93,7 +82,7 @@ export default function WonderCastleViewer({
             src={castleSrc}
             alt={`${nameZh} ${nameEn} 城堡`}
             fill
-            className={`object-contain object-center transition-opacity duration-300 ease-out ${
+            className={`object-contain object-top transition-opacity duration-300 ease-out ${
               tab === "castle" ? "opacity-100" : "opacity-0"
             }`}
             sizes="(min-width: 1024px) 60vw, 100vw"
@@ -103,6 +92,17 @@ export default function WonderCastleViewer({
           <span className="text-8xl sm:text-9xl md:text-[10rem]">{icon}</span>
         )}
       </div>
+      {iconTrivia && (
+        <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
+          <span aria-hidden className="mt-0.5 shrink-0 text-sm">
+            💡
+          </span>
+          <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
+            <span className="mr-1 font-semibold text-brown">小知識：</span>
+            {iconTrivia}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
