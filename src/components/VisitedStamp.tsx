@@ -57,17 +57,15 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
     );
   }
 
+  if (!visited) return null;
+
   return (
     <button
       type="button"
       onClick={handleClick}
       aria-pressed={visited}
       aria-label={label}
-      className={`absolute bottom-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all duration-300 ease-out ${
-        visited
-          ? "border-gold-dark bg-gold-dark text-white shadow-md"
-          : "border-dashed border-border-gold/70 bg-white/50 text-brown-soft/50 hover:border-gold-dark hover:text-brown-soft group-hover:border-white/50 group-hover:text-white/60"
-      }`}
+      className="absolute bottom-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out"
     >
       <FootprintIcon className="h-5 w-5" />
     </button>
