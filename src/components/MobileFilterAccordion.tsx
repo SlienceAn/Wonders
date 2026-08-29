@@ -1,8 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { CONTINENTS, type Continent } from "@/lib/civMeta";
+import type { CivWithAssets, FilterState } from "@/components/HomeContent";
 
-export default function MobileFilterAccordion() {
+type Props = {
+  totalCount: number;
+  resultCount: number;
+  filters: FilterState;
+  onFiltersChange: (updater: (f: FilterState) => FilterState) => void;
+  civOptions: CivWithAssets[];
+  civTypeOptions: string[];
+};
+
+export default function MobileFilterAccordion({
+  totalCount,
+  resultCount,
+  filters,
+  onFiltersChange,
+  civOptions,
+  civTypeOptions,
+}: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -10,7 +28,9 @@ export default function MobileFilterAccordion() {
       <div className="flex h-[50px] items-center justify-between px-4">
         <span className="flex items-center gap-1.5 text-sm font-bold text-brown">
           <span aria-hidden>⛩</span> 世界奇觀{" "}
-          <span className="font-normal text-brown-soft">(59)</span>
+          <span className="font-normal text-brown-soft">
+            ({resultCount}/{totalCount})
+          </span>
         </span>
         <button
           type="button"
@@ -35,39 +55,76 @@ export default function MobileFilterAccordion() {
       >
         <div className="grid grid-cols-2 gap-2 px-4 pb-4 pt-1">
           <select
-            defaultValue="美洲"
+            value={filters.continent}
+            onChange={(e) =>
+              onFiltersChange((f) => ({
+                ...f,
+                continent: e.target.value as Continent | "",
+              }))
+            }
             className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
           >
-            <option>美洲</option>
-            <option>歐洲</option>
-            <option>亞洲</option>
-            <option>非洲</option>
+            <option value="">地區</option>
+            {CONTINENTS.map((continent) => (
+              <option key={continent} value={continent}>
+                {continent}
+              </option>
+            ))}
           </select>
 
           <select
-            defaultValue=""
+            value={filters.civName}
+            onChange={(e) =>
+              onFiltersChange((f) => ({ ...f, civName: e.target.value }))
+            }
             className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
           >
-            <option value="" disabled>
-              國家
-            </option>
+            <option value="">文明</option>
+            {civOptions.map((civ) => (
+              <option key={civ.nameEn} value={civ.nameEn}>
+                {civ.nameZh}({civ.nameEn})
+              </option>
+            ))}
           </select>
 
           <select
-            defaultValue="世界100大文化奇景"
+            value={filters.civType}
+            onChange={(e) =>
+              onFiltersChange((f) => ({ ...f, civType: e.target.value }))
+            }
             className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
           >
-            <option>海軍文明</option>
+            <option value="">文明分類</option>
+            {civTypeOptions.map((civType) => (
+              <option key={civType} value={civType}>
+                {civType}
+              </option>
+            ))}
           </select>
 
           <input
             type="text"
+            value={filters.keyword}
+            onChange={(e) =>
+              onFiltersChange((f) => ({ ...f, keyword: e.target.value }))
+            }
             placeholder="關鍵字搜尋"
             className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
           />
 
-          <button className="col-span-2 rounded bg-gold-dark py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brown">
-            🔍 搜尋
+          <button
+            type="button"
+            onClick={() =>
+              onFiltersChange(() => ({
+                continent: "",
+                civName: "",
+                civType: "",
+                keyword: "",
+              }))
+            }
+            className="col-span-2 rounded bg-gold-dark py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brown"
+          >
+            ↺ 清除篩選
           </button>
         </div>
       </div>

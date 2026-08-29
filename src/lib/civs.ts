@@ -1,16 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
+import type { Continent } from "@/lib/civMeta";
+
+export { slugify, CONTINENTS, getCivContinent };
+export type { Continent };
+
 const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
 const CIV_ICON_DIR = path.join(CIV_IMAGE_DIR, "icons");
 const CIV_CASTLE_DIR = path.join(CIV_IMAGE_DIR, "castle");
 const CIV_WATERMARK_DIR = path.join(CIV_IMAGE_DIR, "ui_icon");
 const CIV_REAL_WONDER_DIR = path.join(CIV_IMAGE_DIR, "real_wonders");
 const CIV_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png"];
-
-export function slugify(nameEn: string): string {
-  return nameEn.toLowerCase();
-}
 
 // 奇觀建築照片，只在詳細頁使用
 export function resolveCivImage(nameEn: string): string | null {
