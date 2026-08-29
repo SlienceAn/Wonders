@@ -20,6 +20,7 @@ import FadeImage from "@/components/FadeImage";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import NavLink from "@/components/NavLink";
 import VisitedStamp from "@/components/VisitedStamp";
+import TourInfoPlaceholder from "@/components/TourInfoPlaceholder";
 import PageTransition from "@/components/PageTransition";
 
 export function generateStaticParams() {
@@ -118,6 +119,7 @@ export default async function CivDetailPage({
               </h1>
               <div className="flex items-center gap-2 border-l border-border-gold pl-3">
                 <VisitedStamp nameEn={civ.nameEn} variant="toolbar" />
+                <TourInfoPlaceholder />
                 <Link
                   href="/"
                   aria-label="回首頁"
