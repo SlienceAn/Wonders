@@ -25,6 +25,7 @@ export type CivWithAssets = {
 };
 
 const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
+const plaqueClip = "polygon(3% 0, 97% 0, 100% 50%, 97% 100%, 3% 100%, 0 50%)";
 
 export type FilterState = {
   continent: Continent | "";
@@ -114,6 +115,58 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
                 文明
               </span>
             </p>
+          </div>
+        </div>
+
+        {/* 分區導覽牌：文明總覽（目前所在）／修道院總覽（籌備中） */}
+        <div className="flex flex-col gap-2 px-3 lg:px-4">
+          <div
+            className="flex items-center gap-2 bg-gold-dark px-3.5 py-2.5 text-white shadow-md"
+            style={{ clipPath: plaqueClip }}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4 shrink-0"
+              aria-hidden
+            >
+              <path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-6h4v6" />
+            </svg>
+            <span className="font-serif-tc text-xs font-bold lg:text-sm">
+              文明總覽
+            </span>
+            <span className="ml-auto text-[10px] font-normal tracking-wide text-white/80">
+              {civs.length}
+            </span>
+          </div>
+
+          <div
+            className="flex items-center gap-2 border-y border-border-gold bg-white px-3.5 py-2.5 text-brown-soft/70"
+            style={{ clipPath: plaqueClip }}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4 shrink-0"
+              aria-hidden
+            >
+              <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
+              <path d="M6 21V11M18 21V11M4 21h16" />
+            </svg>
+            <span className="font-serif-tc text-xs font-medium lg:text-sm">
+              修道院總覽
+            </span>
+            <span className="ml-auto text-[10px] font-normal tracking-wide text-brown-soft/50">
+              籌備中
+            </span>
           </div>
         </div>
 
