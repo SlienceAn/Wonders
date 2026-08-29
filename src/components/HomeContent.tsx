@@ -190,7 +190,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
       {/* 右側內容 */}
       <main className="animate-page-in flex flex-1 flex-col md:h-full md:overflow-y-auto">
         <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-          <header className="sticky top-0 z-10 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
+          <header className="sticky top-0 z-20 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
             <div className="flex flex-col items-center gap-2 text-center">
               <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
                 文明總覽
