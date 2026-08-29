@@ -127,8 +127,8 @@ export default async function CivDetailPage({
           </div>
 
           {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
-          <div className="grid grid-cols-1 md:grid-cols-[6fr_4fr] xl:min-h-0 xl:flex-1">
-            <div className="relative flex flex-col gap-3 p-4 sm:p-5 md:p-5 xl:h-full xl:min-h-0">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] xl:min-h-0 xl:flex-1">
+            <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 xl:h-full xl:min-h-0">
               <div className="min-h-0 flex-1 xl:pr-72">
                 <WonderCastleViewer
                   wonderSrc={heroImage}
@@ -193,7 +193,7 @@ export default async function CivDetailPage({
               </div>
             </div>
 
-            <div className="relative flex flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:border-l md:border-t-0 md:p-5 xl:h-full xl:min-h-0">
+            <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:border-l md:border-t-0 md:p-5 xl:h-full xl:min-h-0">
               {/* 文明資訊欄位 */}
               <div className="shrink-0">
                 <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
