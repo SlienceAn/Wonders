@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import CivCard from "@/components/CivCard";
+import MonasteryCard from "@/components/MonasteryCard";
 import MobileFilterAccordion from "@/components/MobileFilterAccordion";
 import {
   CONTINENTS,
@@ -14,6 +15,8 @@ import {
 import { useVisitedSet } from "@/lib/visited";
 import IconTooltip from "@/components/IconTooltip";
 import { monasteryGroups } from "@/lib/monasteries";
+
+type View = "civs" | "monasteries";
 
 export type CivWithAssets = {
   nameZh: string;
@@ -35,6 +38,7 @@ export type FilterState = {
 };
 
 export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
+  const [view, setView] = useState<View>("civs");
   const [filters, setFilters] = useState<FilterState>({
     continent: "",
     civName: "",
@@ -119,10 +123,16 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
           </div>
         </div>
 
-        {/* 分區導覽牌：文明總覽（目前所在）／修道院總覽 */}
+        {/* 分區導覽牌：文明總覽／修道院總覽，切換右側內容區，不換頁 */}
         <div className="flex flex-col gap-2 px-3 lg:px-4">
-          <div
-            className="flex items-center gap-2 bg-gold-dark px-3.5 py-2.5 text-white shadow-md"
+          <button
+            type="button"
+            onClick={() => setView("civs")}
+            className={`flex items-center gap-2 px-3.5 py-2.5 text-left transition-colors ${
+              view === "civs"
+                ? "bg-gold-dark text-white shadow-md"
+                : "border-y border-border-gold bg-white text-brown-soft/70 hover:bg-parchment-panel hover:text-brown"
+            }`}
             style={{ clipPath: plaqueClip }}
           >
             <svg
@@ -137,17 +147,26 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             >
               <path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-6h4v6" />
             </svg>
-            <span className="font-serif-tc text-xs font-bold lg:text-sm">
+            <span
+              className={`font-serif-tc text-xs lg:text-sm ${view === "civs" ? "font-bold" : "font-medium"}`}
+            >
               文明總覽
             </span>
-            <span className="ml-auto text-[10px] font-normal tracking-wide text-white/80">
+            <span
+              className={`ml-auto text-[10px] font-normal tracking-wide ${view === "civs" ? "text-white/80" : "text-brown-soft/50"}`}
+            >
               {civs.length}
             </span>
-          </div>
+          </button>
 
-          <Link
-            href="/monasteries"
-            className="flex items-center gap-2 border-y border-border-gold bg-white px-3.5 py-2.5 text-brown-soft/70 transition-colors hover:bg-parchment-panel hover:text-brown"
+          <button
+            type="button"
+            onClick={() => setView("monasteries")}
+            className={`flex items-center gap-2 px-3.5 py-2.5 text-left transition-colors ${
+              view === "monasteries"
+                ? "bg-gold-dark text-white shadow-md"
+                : "border-y border-border-gold bg-white text-brown-soft/70 hover:bg-parchment-panel hover:text-brown"
+            }`}
             style={{ clipPath: plaqueClip }}
           >
             <svg
@@ -163,16 +182,21 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
               <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
               <path d="M6 21V11M18 21V11M4 21h16" />
             </svg>
-            <span className="font-serif-tc text-xs font-medium lg:text-sm">
+            <span
+              className={`font-serif-tc text-xs lg:text-sm ${view === "monasteries" ? "font-bold" : "font-medium"}`}
+            >
               修道院總覽
             </span>
-            <span className="ml-auto text-[10px] font-normal tracking-wide text-brown-soft/50">
+            <span
+              className={`ml-auto text-[10px] font-normal tracking-wide ${view === "monasteries" ? "text-white/80" : "text-brown-soft/50"}`}
+            >
               {monasteryGroups.length}
             </span>
-          </Link>
+          </button>
         </div>
 
-        {/* 快速搜尋 */}
+        {/* 快速搜尋：只在文明總覽時顯示，修道院目前沒有篩選需求 */}
+        {view === "civs" && (
         <div className="flex flex-col gap-3 px-4 lg:px-6">
           <p className="text-center text-xs font-semibold tracking-widest text-brown lg:text-sm">
             快速搜尋
@@ -226,6 +250,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             </IconTooltip>
           </div>
         </div>
+        )}
 
         <Link
           href="/admin/upload"
@@ -246,37 +271,52 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
           <header className="sticky top-0 z-30 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
             <div className="flex flex-col items-center gap-2 text-center">
               <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
-                文明總覽
+                {view === "civs" ? "文明總覽" : "修道院總覽"}
               </h1>
               <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
-                AoE II World Wonders
+                {view === "civs"
+                  ? "AoE II World Wonders"
+                  : "AoE II Monastery Architecture Sets"}
               </p>
             </div>
           </header>
 
-          <section className="flex-1">
-            {filteredCivs.length === 0 ? (
-              <p className="py-16 text-center text-sm text-brown-soft">
-                沒有符合條件的文明
+          {view === "civs" ? (
+            <section className="flex-1">
+              {filteredCivs.length === 0 ? (
+                <p className="py-16 text-center text-sm text-brown-soft">
+                  沒有符合條件的文明
+                </p>
+              ) : (
+                /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+                  {filteredCivs.map((civ) => (
+                    <CivCard
+                      key={civ.nameEn}
+                      href={`/civs/${slugify(civ.nameEn)}`}
+                      iconSrc={civ.iconSrc}
+                      icon={civ.icon}
+                      nameZh={civ.nameZh}
+                      nameEn={civ.nameEn}
+                      civType={civ.civType}
+                      watermarkSrc={civ.watermarkSrc}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : (
+            <section className="flex-1">
+              <p className="mb-4 text-center text-xs text-brown-soft/70">
+                目前整理出 {monasteryGroups.length} 組修道院建築模組，各組所屬文明尚在比對整理中
               </p>
-            ) : (
-              /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-                {filteredCivs.map((civ) => (
-                  <CivCard
-                    key={civ.nameEn}
-                    href={`/civs/${slugify(civ.nameEn)}`}
-                    iconSrc={civ.iconSrc}
-                    icon={civ.icon}
-                    nameZh={civ.nameZh}
-                    nameEn={civ.nameEn}
-                    civType={civ.civType}
-                    watermarkSrc={civ.watermarkSrc}
-                  />
+                {monasteryGroups.map((group) => (
+                  <MonasteryCard key={group.id} group={group} />
                 ))}
               </div>
-            )}
-          </section>
+            </section>
+          )}
         </div>
       </main>
     </div>

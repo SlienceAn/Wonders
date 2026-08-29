@@ -5,9 +5,9 @@ export type MonasteryGroup = {
   civs: string[];
 };
 
-// 17 組修道院建築模組，civs 尚待實際比對填入
+// 18 組修道院建築模組，civs 尚待實際比對填入
 export const monasteryGroups: MonasteryGroup[] = Array.from(
-  { length: 17 },
+  { length: 18 },
   (_, i) => ({
     id: `group-${i + 1}`,
     styleName: `修道院模組 ${i + 1}`,
