@@ -128,7 +128,7 @@ export default async function CivDetailPage({
           {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
           <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] 2xl:min-h-0 2xl:flex-1">
             <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
-              <div className="min-h-0 flex-1 2xl:pr-72">
+              <div className="min-h-0 flex-1 lg:pr-72">
                 <WonderCastleViewer
                   wonderSrc={heroImage}
                   castleSrc={castleImage}
@@ -155,7 +155,7 @@ export default async function CivDetailPage({
               )}
 
               {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，平板/手機維持正常堆疊 */}
-              <div className="flex flex-col gap-3 sm:mx-auto sm:max-w-sm 2xl:absolute 2xl:right-4 2xl:top-4 2xl:z-10 2xl:mx-0 2xl:w-64">
+              <div className="flex flex-col gap-3 sm:mx-auto sm:max-w-sm lg:absolute lg:right-4 lg:top-4 lg:z-10 lg:mx-0 lg:w-64">
                 <div>
                   <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
                     奇觀所在地
