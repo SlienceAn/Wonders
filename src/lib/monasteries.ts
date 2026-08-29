@@ -32,6 +32,7 @@ const CIV_GROUPS: Record<string, string[]> = {
   印加: ["Inca", "Mapuche", "Tupi", "Muisca"],
   斯巴達: ["Spartans", "Athenians"],
   拜占庭: ["Byzantines", "Romans", "Sicilians"],
+  波斯人: ["Persians", "Berber", "Turks", "Saracens"],
 };
 
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
