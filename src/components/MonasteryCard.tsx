@@ -1,4 +1,5 @@
 import type { MonasteryGroup } from "@/lib/monasteries";
+import FadeImage from "@/components/FadeImage";
 
 const AVATAR_COLORS = [
   "#7a8b6f",
@@ -15,19 +16,29 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border-gold bg-white shadow-sm">
       <div className="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-parchment-panel to-[#f1e6cf]">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-[58%] w-[58%] text-gold-dark opacity-85"
-          aria-hidden
-        >
-          <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
-          <path d="M6 21V11M18 21V11M4 21h16" />
-        </svg>
+        {group.imageSrc ? (
+          <FadeImage
+            src={group.imageSrc}
+            alt={group.styleName}
+            fill
+            className="object-contain p-4"
+            sizes="(min-width: 1280px) 20vw, (min-width: 768px) 25vw, 45vw"
+          />
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-[58%] w-[58%] text-gold-dark opacity-85"
+            aria-hidden
+          >
+            <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
+            <path d="M6 21V11M18 21V11M4 21h16" />
+          </svg>
+        )}
         <span className="absolute right-2.5 top-2.5 rounded-full bg-gold-dark px-2.5 py-1 text-[10.5px] font-bold tracking-wide text-white shadow-md">
           {group.civs.length > 0 ? `${group.civs.length} 文明共用` : "待歸類"}
         </span>

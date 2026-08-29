@@ -14,7 +14,7 @@ import {
 } from "@/lib/civMeta";
 import { useVisitedSet } from "@/lib/visited";
 import IconTooltip from "@/components/IconTooltip";
-import { monasteryGroups } from "@/lib/monasteries";
+import type { MonasteryGroup } from "@/lib/monasteries";
 
 type View = "civs" | "monasteries";
 
@@ -37,7 +37,13 @@ export type FilterState = {
   civType: string;
 };
 
-export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
+export default function HomeContent({
+  civs,
+  monasteryGroups,
+}: {
+  civs: CivWithAssets[];
+  monasteryGroups: MonasteryGroup[];
+}) {
   const [view, setView] = useState<View>("civs");
   const [filters, setFilters] = useState<FilterState>({
     continent: "",
