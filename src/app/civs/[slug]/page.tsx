@@ -136,10 +136,24 @@ export default async function CivDetailPage({
                   nameZh={civ.nameZh}
                   nameEn={civ.nameEn}
                   icon={civ.icon}
-                  iconTrivia={civ.iconTrivia}
                   navSlot={<div />}
                 />
               </div>
+
+              {/* 文明圖徽小知識：滿版寬度，右緣對齊奇觀所在地／現存奇觀樣貌欄 */}
+              {civ.iconTrivia && (
+                <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
+                  <span aria-hidden className="mt-0.5 shrink-0 text-sm">
+                    💡
+                  </span>
+                  <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
+                    <span className="mr-1 font-semibold text-brown">
+                      小知識：
+                    </span>
+                    {civ.iconTrivia}
+                  </p>
+                </div>
+              )}
 
               {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，平板/手機維持正常堆疊 */}
               <div className="flex flex-col gap-3 xl:absolute xl:right-4 xl:top-4 xl:z-10 xl:w-64">

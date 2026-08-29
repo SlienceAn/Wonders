@@ -9,7 +9,6 @@ type Props = {
   nameZh: string;
   nameEn: string;
   icon: string;
-  iconTrivia?: string;
   navSlot?: React.ReactNode;
 };
 
@@ -19,7 +18,6 @@ export default function WonderCastleViewer({
   nameZh,
   nameEn,
   icon,
-  iconTrivia,
   navSlot,
 }: Props) {
   const [tab, setTab] = useState<"wonder" | "castle">(
@@ -92,17 +90,6 @@ export default function WonderCastleViewer({
           <span className="text-8xl sm:text-9xl md:text-[10rem]">{icon}</span>
         )}
       </div>
-      {iconTrivia && (
-        <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
-          <span aria-hidden className="mt-0.5 shrink-0 text-sm">
-            💡
-          </span>
-          <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
-            <span className="mr-1 font-semibold text-brown">小知識：</span>
-            {iconTrivia}
-          </p>
-        </div>
-      )}
     </div>
   );
 }
