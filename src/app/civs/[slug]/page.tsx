@@ -76,7 +76,7 @@ export default async function CivDetailPage({
           href={`/civs/${slugify(prevCiv.nameEn)}`}
           aria-label="上一個文明"
           title={`上一個文明：${prevCiv.nameZh}`}
-          className="absolute -left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
+          className="absolute -left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
         >
           ‹
         </NavLink>
@@ -85,7 +85,7 @@ export default async function CivDetailPage({
           href={`/civs/${slugify(nextCiv.nameEn)}`}
           aria-label="下一個文明"
           title={`下一個文明：${nextCiv.nameZh}`}
-          className="absolute -right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
+          className="absolute -right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
         >
           ›
         </NavLink>
@@ -122,7 +122,7 @@ export default async function CivDetailPage({
                   href="/"
                   aria-label="回首頁"
                   title="回首頁"
-                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-base text-white shadow-md transition-colors hover:bg-brown md:flex"
+                  className="hidden h-9 w-9 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-base text-white shadow-md transition-colors hover:bg-brown md:flex"
                 >
                   🏠
                 </Link>

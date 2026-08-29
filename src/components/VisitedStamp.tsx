@@ -27,7 +27,7 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
         aria-pressed={visited}
         aria-label={label}
         title={visited ? "已到訪" : "標記已到訪"}
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-base shadow-md transition-all duration-300 ease-out ${
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-base shadow-md transition-all duration-300 ease-out ${
           visited
             ? "-rotate-6 border-gold-dark bg-gold-dark text-white"
             : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown"
