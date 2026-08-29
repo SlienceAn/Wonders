@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import CivCard from "@/components/CivCard";
 import MobileFilterAccordion from "@/components/MobileFilterAccordion";
 import {
@@ -27,7 +28,6 @@ export type FilterState = {
   continent: Continent | "";
   civName: string;
   civType: string;
-  keyword: string;
 };
 
 export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
@@ -35,7 +35,6 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
     continent: "",
     civName: "",
     civType: "",
-    keyword: "",
   });
 
   const civOptions = useMemo(
@@ -52,7 +51,6 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
   );
 
   const filteredCivs = useMemo(() => {
-    const keyword = filters.keyword.trim().toLowerCase();
     return civs.filter((civ) => {
       if (filters.continent && getCivContinent(civ.region) !== filters.continent) {
         return false;
@@ -61,13 +59,6 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
         return false;
       }
       if (filters.civType && !getCivTypeTags(civ.civType).includes(filters.civType)) {
-        return false;
-      }
-      if (
-        keyword &&
-        !civ.nameZh.toLowerCase().includes(keyword) &&
-        !civ.nameEn.toLowerCase().includes(keyword)
-      ) {
         return false;
       }
       return true;
@@ -172,31 +163,28 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             ))}
           </select>
 
-          <div className="flex flex-col gap-1.5">
-            <p className="text-center text-xs font-semibold tracking-widest text-brown lg:text-sm">
-              關鍵字搜尋
-            </p>
-            <input
-              type="text"
-              value={filters.keyword}
-              onChange={(e) =>
-                setFilters((f) => ({ ...f, keyword: e.target.value }))
-              }
-              placeholder="輸入文明名稱"
-              className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft lg:text-sm"
-            />
-          </div>
-
           <button
             type="button"
             onClick={() =>
-              setFilters({ continent: "", civName: "", civType: "", keyword: "" })
+              setFilters({ continent: "", civName: "", civType: "" })
             }
             className="mt-1 w-full rounded bg-gold-dark py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brown lg:text-sm"
           >
             ↺ 清除篩選
           </button>
         </div>
+
+        <Link
+          href="/admin/upload"
+          aria-label="後台管理"
+          title="後台管理"
+          className="mt-auto flex items-center gap-1.5 self-start px-4 text-xs text-brown-soft/60 transition-colors hover:text-brown lg:px-6"
+        >
+          <span aria-hidden className="text-base">
+            ⚙
+          </span>
+          後台管理
+        </Link>
       </aside>
 
       {/* 右側內容 */}

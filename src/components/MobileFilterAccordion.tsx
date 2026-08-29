@@ -92,7 +92,7 @@ export default function MobileFilterAccordion({
             onChange={(e) =>
               onFiltersChange((f) => ({ ...f, civType: e.target.value }))
             }
-            className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
+            className="col-span-2 w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
           >
             <option value="">文明分類</option>
             {civTypeOptions.map((civType) => (
@@ -102,16 +102,6 @@ export default function MobileFilterAccordion({
             ))}
           </select>
 
-          <input
-            type="text"
-            value={filters.keyword}
-            onChange={(e) =>
-              onFiltersChange((f) => ({ ...f, keyword: e.target.value }))
-            }
-            placeholder="關鍵字搜尋"
-            className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft"
-          />
-
           <button
             type="button"
             onClick={() =>
@@ -119,7 +109,6 @@ export default function MobileFilterAccordion({
                 continent: "",
                 civName: "",
                 civType: "",
-                keyword: "",
               }))
             }
             className="col-span-2 rounded bg-gold-dark py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brown"
