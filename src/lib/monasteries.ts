@@ -37,6 +37,10 @@ const CIV_GROUPS: Record<string, string[]> = {
   義大利人: ["Italians", "Portuguese", "Spanish"],
   亞美尼亞: ["Armenians", "Georgians"],
   瑪雅: ["Mayans", "Aztecs"],
+  瑪利人: ["Malians"],
+  衣索比亞: ["Ethiopians"],
+  阿氣美妮德: ["Achaemenids"],
+  韃靼: ["Tatars"],
 };
 
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
