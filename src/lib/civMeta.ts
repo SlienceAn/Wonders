@@ -35,3 +35,20 @@ const REGION_TO_CONTINENT: Record<string, Continent> = {
 export function getCivContinent(region: string): Continent | undefined {
   return REGION_TO_CONTINENT[region];
 }
+
+// 文明分類原始字串是複合詞（如「大象與海軍文明」），拆成單一標籤
+// （大象、海軍），篩選時符合其中一項即算符合條件。
+const CIV_TYPE_TAG_ALIASES: Record<string, string> = {
+  弓箭手: "弓兵",
+  防禦性: "防禦",
+  攻城武器: "攻城",
+};
+
+export function getCivTypeTags(civType: string): string[] {
+  const base = civType.replace(/文明$/, "");
+  return base
+    .split(/與|及|和/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((tag) => CIV_TYPE_TAG_ALIASES[tag] ?? tag);
+}

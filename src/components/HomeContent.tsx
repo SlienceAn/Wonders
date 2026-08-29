@@ -3,7 +3,13 @@
 import { useMemo, useState } from "react";
 import CivCard from "@/components/CivCard";
 import MobileFilterAccordion from "@/components/MobileFilterAccordion";
-import { CONTINENTS, getCivContinent, slugify, type Continent } from "@/lib/civMeta";
+import {
+  CONTINENTS,
+  getCivContinent,
+  getCivTypeTags,
+  slugify,
+  type Continent,
+} from "@/lib/civMeta";
 
 export type CivWithAssets = {
   nameZh: string;
@@ -39,8 +45,8 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
 
   const civTypeOptions = useMemo(
     () =>
-      Array.from(new Set(civs.map((c) => c.civType))).sort((a, b) =>
-        a.localeCompare(b, "zh-Hant"),
+      Array.from(new Set(civs.flatMap((c) => getCivTypeTags(c.civType)))).sort(
+        (a, b) => a.localeCompare(b, "zh-Hant"),
       ),
     [civs],
   );
@@ -54,7 +60,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
       if (filters.civName && civ.nameEn !== filters.civName) {
         return false;
       }
-      if (filters.civType && civ.civType !== filters.civType) {
+      if (filters.civType && !getCivTypeTags(civ.civType).includes(filters.civType)) {
         return false;
       }
       if (
