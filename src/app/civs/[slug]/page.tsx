@@ -19,6 +19,7 @@ import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import NavLink from "@/components/NavLink";
+import VisitedStamp from "@/components/VisitedStamp";
 import PageTransition from "@/components/PageTransition";
 
 export function generateStaticParams() {
@@ -88,21 +89,11 @@ export default async function CivDetailPage({
         >
           ›
         </NavLink>
-        {/* 回首頁：卡片外側純圖示按鈕，僅桌機顯示 */}
-        <Link
-          href="/"
-          aria-label="回首頁"
-          title="回首頁"
-          className="absolute -right-3 -top-3 z-10 hidden h-9 w-9 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-base text-white shadow-md transition-colors hover:bg-brown md:flex"
-        >
-          🏠
-        </Link>
-
         <PageTransition>
 
-          {/* 標題列：橫跨左右兩欄最上方 */}
+          {/* 標題列：橫跨左右兩欄最上方，右側收攏為工具列群組 */}
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               {iconSrc ? (
                 <FadeImage
                   src={iconSrc}
@@ -112,17 +103,31 @@ export default async function CivDetailPage({
                   className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
                 />
               ) : (
-                <span className="text-3xl sm:text-4xl">{civ.icon}</span>
+                <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
               )}
               {wonder?.worldWonder && (
-                <h1 className="font-serif-tc text-base font-bold text-brown sm:text-2xl">
+                <h1 className="truncate font-serif-tc text-base font-bold text-brown sm:text-2xl">
                   {wonder.worldWonder}
                 </h1>
               )}
             </div>
-            <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
-              {civ.nameZh}
-            </h1>
+
+            <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+              <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
+                {civ.nameZh}
+              </h1>
+              <div className="flex items-center gap-2 border-l border-border-gold pl-3">
+                <VisitedStamp nameEn={civ.nameEn} variant="toolbar" />
+                <Link
+                  href="/"
+                  aria-label="回首頁"
+                  title="回首頁"
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-border-gold bg-gold-dark text-base text-white shadow-md transition-colors hover:bg-brown md:flex"
+                >
+                  🏠
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* 左：圖片／地圖／現存樣貌(6)　右：文明資訊／奇觀歷史(4) */}
