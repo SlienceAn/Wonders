@@ -28,6 +28,7 @@ const CIV_GROUPS: Record<string, string[]> = {
   保加利亞: ["Bulgarians", "Slavs", "Bohemians", "Poles", "Lithuanians", "Magyars"],
   哥德: ["Celts", "Britons", "Burgundians", "Franks", "Goths", "Teutons", "Vikings"],
   契丹: ["Khitans", "Cumans", "Huns", "Mongols"],
+  印度: ["Indians", "Bengalis", "Gurjaras", "Dravidians"],
 };
 
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
