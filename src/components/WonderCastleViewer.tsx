@@ -29,7 +29,7 @@ export default function WonderCastleViewer({
   const showTabs = Boolean(wonderSrc && castleSrc);
 
   return (
-    <div className="flex h-full flex-col gap-2 xl:justify-center">
+    <div className="flex h-full flex-col gap-2">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex">
           {showTabs && (
@@ -64,7 +64,18 @@ export default function WonderCastleViewer({
         </div>
         {navSlot}
       </div>
-      <div className="relative flex aspect-[4/3] max-h-[220px] min-h-0 flex-1 items-center justify-center bg-transparent sm:max-h-[280px] md:max-h-[320px] xl:flex-none xl:max-h-[280px]">
+      {iconTrivia && (
+        <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
+          <span aria-hidden className="mt-0.5 shrink-0 text-sm">
+            💡
+          </span>
+          <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
+            <span className="mr-1 font-semibold text-brown">小知識：</span>
+            {iconTrivia}
+          </p>
+        </div>
+      )}
+      <div className="relative flex aspect-[4/3] max-h-[220px] min-h-0 flex-1 items-center justify-center bg-transparent sm:max-h-[280px] md:max-h-[380px] xl:aspect-auto xl:max-h-none">
         {wonderSrc && (
           <Image
             src={wonderSrc}
@@ -92,17 +103,6 @@ export default function WonderCastleViewer({
           <span className="text-8xl sm:text-9xl md:text-[10rem]">{icon}</span>
         )}
       </div>
-      {iconTrivia && (
-        <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
-          <span aria-hidden className="mt-0.5 shrink-0 text-sm">
-            💡
-          </span>
-          <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
-            <span className="mr-1 font-semibold text-brown">小知識：</span>
-            {iconTrivia}
-          </p>
-        </div>
-      )}
     </div>
   );
 }

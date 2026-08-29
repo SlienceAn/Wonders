@@ -141,8 +141,8 @@ export default async function CivDetailPage({
                 />
               </div>
 
-              {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右側並垂直置中，平板/手機維持正常堆疊 */}
-              <div className="flex flex-col gap-3 xl:absolute xl:right-4 xl:top-1/2 xl:z-10 xl:w-64 xl:-translate-y-1/2">
+              {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，平板/手機維持正常堆疊 */}
+              <div className="flex flex-col gap-3 xl:absolute xl:right-4 xl:top-4 xl:z-10 xl:w-64">
                 <div>
                   <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
                     奇觀所在地
