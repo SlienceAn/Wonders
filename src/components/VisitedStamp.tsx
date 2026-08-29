@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { toggleVisited, useIsVisited } from "@/lib/visited";
+import IconTooltip from "@/components/IconTooltip";
 
 type Props = {
   nameEn: string;
@@ -33,20 +34,21 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
 
   if (variant === "toolbar") {
     return (
-      <button
-        type="button"
-        onClick={handleClick}
-        aria-pressed={visited}
-        aria-label={label}
-        title={visited ? "已到訪" : "標記已到訪"}
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow-md transition-all duration-300 ease-out ${
-          visited
-            ? "border-gold-dark bg-gold-dark text-white"
-            : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown"
-        }`}
-      >
-        <FootprintIcon className="h-4 w-4" />
-      </button>
+      <IconTooltip label={visited ? "已到訪" : "標記已到訪"}>
+        <button
+          type="button"
+          onClick={handleClick}
+          aria-pressed={visited}
+          aria-label={label}
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow-md transition-all duration-300 ease-out ${
+            visited
+              ? "border-gold-dark bg-gold-dark text-white"
+              : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown"
+          }`}
+        >
+          <FootprintIcon className="h-4 w-4" />
+        </button>
+      </IconTooltip>
     );
   }
 
