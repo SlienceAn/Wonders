@@ -11,6 +11,7 @@ import {
   slugify,
   type Continent,
 } from "@/lib/civMeta";
+import { useVisitedSet } from "@/lib/visited";
 
 export type CivWithAssets = {
   nameZh: string;
@@ -50,8 +51,10 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
     [civs],
   );
 
+  const visited = useVisitedSet();
+
   const filteredCivs = useMemo(() => {
-    return civs.filter((civ) => {
+    const result = civs.filter((civ) => {
       if (filters.continent && getCivContinent(civ.region) !== filters.continent) {
         return false;
       }
@@ -63,7 +66,11 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
       }
       return true;
     });
-  }, [civs, filters]);
+    // 已到訪的文明優先排到前面，同一組內維持原本順序
+    return [...result].sort(
+      (a, b) => Number(!visited.has(a.nameEn)) - Number(!visited.has(b.nameEn)),
+    );
+  }, [civs, filters, visited]);
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment md:h-screen md:flex-row md:overflow-hidden">
@@ -190,7 +197,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
       {/* 右側內容 */}
       <main className="animate-page-in flex flex-1 flex-col md:h-full md:overflow-y-auto">
         <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-          <header className="sticky top-0 z-20 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
+          <header className="sticky top-0 z-30 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
             <div className="flex flex-col items-center gap-2 text-center">
               <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
                 文明總覽

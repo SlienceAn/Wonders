@@ -2,18 +2,24 @@ import { useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "wonders-visited";
 const listeners = new Set<() => void>();
+const EMPTY_SET: Set<string> = new Set();
+
+let cachedSet: Set<string> | null = null;
 
 function readSet(): Set<string> {
-  if (typeof window === "undefined") return new Set();
+  if (typeof window === "undefined") return EMPTY_SET;
+  if (cachedSet) return cachedSet;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return new Set(raw ? (JSON.parse(raw) as string[]) : []);
+    cachedSet = new Set(raw ? (JSON.parse(raw) as string[]) : []);
   } catch {
-    return new Set();
+    cachedSet = new Set();
   }
+  return cachedSet;
 }
 
 function writeSet(set: Set<string>) {
+  cachedSet = set;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
   } catch {
@@ -38,11 +44,17 @@ export function toggleVisited(nameEn: string): boolean {
 }
 
 function subscribe(callback: () => void) {
+  const handleStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY || e.key === null) {
+      cachedSet = null;
+    }
+    callback();
+  };
   listeners.add(callback);
-  window.addEventListener("storage", callback);
+  window.addEventListener("storage", handleStorage);
   return () => {
     listeners.delete(callback);
-    window.removeEventListener("storage", callback);
+    window.removeEventListener("storage", handleStorage);
   };
 }
 
@@ -52,4 +64,8 @@ export function useIsVisited(nameEn: string): boolean {
     () => isVisited(nameEn),
     () => false,
   );
+}
+
+export function useVisitedSet(): Set<string> {
+  return useSyncExternalStore(subscribe, readSet, () => EMPTY_SET);
 }
