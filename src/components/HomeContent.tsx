@@ -313,9 +313,6 @@ export default function HomeContent({
             </section>
           ) : (
             <section className="flex-1">
-              <p className="mb-4 text-center text-xs text-brown-soft/70">
-                目前整理出 {monasteryGroups.length} 組修道院建築模組，各組所屬文明尚在比對整理中
-              </p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {monasteryGroups.map((group) => (
                   <MonasteryCard key={group.id} group={group} />
