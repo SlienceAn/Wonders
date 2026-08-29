@@ -29,7 +29,7 @@ export default function CivCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-colors duration-300 ease-out hover:border-brown hover:bg-black hover:shadow-lg"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-colors duration-300 ease-out hover:border-gold-dark hover:bg-brown hover:shadow-lg"
     >
       {watermarkSrc && (
         <div className="absolute right-[-35px] top-3 z-10 flex h-[150px] w-[150px] items-center justify-center opacity-60 transition-opacity duration-300 ease-out group-hover:opacity-30 md:h-[200px] md:w-[200px]">
