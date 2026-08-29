@@ -122,9 +122,22 @@ export default async function CivDetailPage({
                   href="/"
                   aria-label="回首頁"
                   title="回首頁"
-                  className="hidden h-9 w-9 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-base text-white shadow-md transition-colors hover:bg-brown md:flex"
+                  className="hidden h-9 w-9 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-white shadow-md transition-colors hover:bg-brown md:flex"
                 >
-                  🏠
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden
+                  >
+                    <path d="M3 9.5 10 3l7 6.5" />
+                    <path d="M5 8v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" />
+                    <path d="M8 17v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4" />
+                  </svg>
                 </Link>
               </div>
             </div>
