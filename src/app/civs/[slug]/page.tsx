@@ -108,12 +108,12 @@ export default async function CivDetailPage({
                 <FadeImage
                   src={iconSrc}
                   alt={`${civ.nameZh} 文明圖徽`}
-                  width={32}
-                  height={32}
-                  className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+                  width={44}
+                  height={44}
+                  className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
                 />
               ) : (
-                <span className="text-2xl sm:text-3xl">{civ.icon}</span>
+                <span className="text-3xl sm:text-4xl">{civ.icon}</span>
               )}
               {wonder?.worldWonder && (
                 <h1 className="font-serif-tc text-base font-bold text-brown sm:text-2xl">
