@@ -15,14 +15,14 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border-gold bg-white shadow-sm">
-      <div className="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-parchment-panel to-[#f1e6cf]">
+      <div className="relative flex aspect-[4/3] items-center justify-center bg-white">
         {group.imageSrc ? (
           <FadeImage
             src={group.imageSrc}
             alt={group.styleName}
             fill
-            className="object-contain p-4"
-            sizes="(min-width: 1280px) 20vw, (min-width: 768px) 25vw, 45vw"
+            className="object-contain p-6"
+            sizes="(min-width: 1280px) 23vw, (min-width: 1024px) 31vw, (min-width: 640px) 47vw, 92vw"
           />
         ) : (
           <svg
