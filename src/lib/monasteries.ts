@@ -26,8 +26,8 @@ function labelFromFilename(filename: string): string {
 const CIV_GROUPS: Record<string, string[]> = {
   中國: ["Chinese", "Jurchens", "Wu", "Japanese", "Koreans", "Vietnamese", "Wei", "Shu"],
   保加利亞: ["Bulgarians", "Slavs", "Bohemians", "Poles", "Lithuanians", "Magyars"],
-  // 使用者確認為「塞爾特那張」，檔案代表文明實際是哥德，暫以此四個文明歸入待確認
-  哥德: ["Celts", "Britons", "Burgundians", "Franks"],
+  哥德: ["Celts", "Britons", "Burgundians", "Franks", "Goths", "Teutons", "Vikings"],
+  契丹: ["Khitans", "Cumans", "Huns", "Mongols"],
 };
 
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
