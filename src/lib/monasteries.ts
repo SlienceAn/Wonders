@@ -22,6 +22,14 @@ function labelFromFilename(filename: string): string {
   return withoutExt.replace(/-Photoroom$/i, "");
 }
 
+// 各修道院模組（以代表圖片檔名為 key）實際共用該建築模組的文明（nameEn），資料由使用者逐一確認後填入
+const CIV_GROUPS: Record<string, string[]> = {
+  中國: ["Chinese", "Jurchens", "Wu", "Japanese", "Koreans", "Vietnamese", "Wei", "Shu"],
+  保加利亞: ["Bulgarians", "Slavs", "Bohemians", "Poles", "Lithuanians", "Magyars"],
+  // 使用者確認為「塞爾特那張」，檔案代表文明實際是哥德，暫以此四個文明歸入待確認
+  哥德: ["Celts", "Britons", "Burgundians", "Franks"],
+};
+
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
 export function getMonasteryGroups(): MonasteryGroup[] {
   let filenames: string[] = [];
@@ -34,10 +42,13 @@ export function getMonasteryGroups(): MonasteryGroup[] {
     return [];
   }
 
-  return filenames.map((filename, i) => ({
-    id: `group-${i + 1}`,
-    styleName: labelFromFilename(filename),
-    imageSrc: `/images/civs/monastery/${filename}`,
-    civs: [],
-  }));
+  return filenames.map((filename, i) => {
+    const styleName = labelFromFilename(filename);
+    return {
+      id: `group-${i + 1}`,
+      styleName,
+      imageSrc: `/images/civs/monastery/${filename}`,
+      civs: CIV_GROUPS[styleName] ?? [],
+    };
+  });
 }
