@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import FadeImage from "@/components/FadeImage";
-import { useIsVisited } from "@/lib/visited";
 
 type Props = {
   href: string;
@@ -24,8 +23,6 @@ export default function CivCard({
   civType,
   watermarkSrc,
 }: Props) {
-  const visited = useIsVisited(nameEn);
-
   return (
     <Link
       href={href}
@@ -64,15 +61,7 @@ export default function CivCard({
         </span>
       </div>
 
-      {visited && (
-        <span className="relative z-10 mt-3 inline-flex w-fit items-center gap-1 rounded-full bg-emerald-700 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">
-          🐾 已到訪
-        </span>
-      )}
-
-      <div
-        className={`mb-4 relative z-10 flex flex-wrap items-baseline font-bold gap-x-1.5 pr-11 ${visited ? "mt-2" : "mt-4"}`}
-      >
+      <div className="mb-4 mt-4 relative z-10 flex flex-wrap items-baseline font-bold gap-x-1.5 pr-11">
         <span className="font-serif-tc text-lg font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
           {nameZh}
         </span>

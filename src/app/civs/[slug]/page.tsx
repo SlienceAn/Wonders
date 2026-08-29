@@ -20,7 +20,6 @@ import FadeImage from "@/components/FadeImage";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import NavLink from "@/components/NavLink";
 import PageTransition from "@/components/PageTransition";
-import VisitedToggle from "@/components/VisitedToggle";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -165,12 +164,9 @@ export default async function CivDetailPage({
                 </div>
                 {realWonderPhoto && (
                   <div>
-                    <div className="mb-2 flex items-center justify-center gap-2">
-                      <h2 className="font-serif-tc text-sm font-bold text-brown sm:text-base">
-                        現存奇觀樣貌
-                      </h2>
-                      <VisitedToggle nameEn={civ.nameEn} />
-                    </div>
+                    <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                      現存奇觀樣貌
+                    </h2>
                     <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
                       <FadeImage
                         src={realWonderPhoto}
