@@ -201,63 +201,6 @@ export default function HomeContent({
           </button>
         </div>
 
-        {/* 快速搜尋：只在文明總覽時顯示，修道院目前沒有篩選需求 */}
-        {view === "civs" && (
-        <div className="flex flex-col gap-3 px-4 lg:px-6">
-          <p className="text-center text-xs font-semibold tracking-widest text-brown lg:text-sm">
-            快速搜尋
-          </p>
-
-          <div className="flex items-center gap-2">
-            <select
-              value={filters.continent}
-              onChange={(e) =>
-                setFilters((f) => ({
-                  ...f,
-                  continent: e.target.value as Continent | "",
-                }))
-              }
-              className="min-w-0 flex-1 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
-            >
-              <option value="">地區</option>
-              {CONTINENTS.map((continent) => (
-                <option key={continent} value={continent}>
-                  {continent}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={filters.civType}
-              onChange={(e) =>
-                setFilters((f) => ({ ...f, civType: e.target.value }))
-              }
-              className="min-w-0 flex-1 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
-            >
-              <option value="">文明分類</option>
-              {civTypeOptions.map((civType) => (
-                <option key={civType} value={civType}>
-                  {civType}
-                </option>
-              ))}
-            </select>
-
-            <IconTooltip label="清除篩選">
-              <button
-                type="button"
-                onClick={() =>
-                  setFilters({ continent: "", civName: "", civType: "" })
-                }
-                aria-label="清除篩選"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
-              >
-                ↺
-              </button>
-            </IconTooltip>
-          </div>
-        </div>
-        )}
-
         <Link
           href="/admin/upload"
           aria-label="後台管理"
@@ -274,18 +217,76 @@ export default function HomeContent({
       {/* 右側內容 */}
       <main className="animate-page-in flex flex-1 flex-col md:h-full md:overflow-y-auto">
         <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-          <header className="sticky top-0 z-30 border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
-                {view === "civs" ? "文明總覽" : "修道院總覽"}
-              </h1>
-              <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
-                {view === "civs"
-                  ? "AoE II World Wonders"
-                  : "AoE II Monastery Architecture Sets"}
-              </p>
-            </div>
-          </header>
+          <div className="sticky top-0 z-30 bg-white">
+            <header className="border-y-8 border-double border-gold-dark px-4 py-3 md:px-8 md:py-5">
+              <div className="flex flex-col items-center gap-2 text-center">
+                <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+                  {view === "civs" ? "文明總覽" : "修道院總覽"}
+                </h1>
+                <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
+                  {view === "civs"
+                    ? "AoE II World Wonders"
+                    : "AoE II Monastery Architecture Sets"}
+                </p>
+              </div>
+            </header>
+
+            {view === "civs" && (
+              <div className="flex items-center justify-between gap-3 border-b border-border-gold bg-white px-4 py-3 md:px-8">
+                <p className="text-xs font-semibold tracking-wide text-brown md:text-sm">
+                  已到訪：{visited.size}
+                </p>
+
+                <div className="flex items-center gap-2">
+                  <select
+                    value={filters.continent}
+                    onChange={(e) =>
+                      setFilters((f) => ({
+                        ...f,
+                        continent: e.target.value as Continent | "",
+                      }))
+                    }
+                    className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
+                  >
+                    <option value="">地區</option>
+                    {CONTINENTS.map((continent) => (
+                      <option key={continent} value={continent}>
+                        {continent}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    value={filters.civType}
+                    onChange={(e) =>
+                      setFilters((f) => ({ ...f, civType: e.target.value }))
+                    }
+                    className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
+                  >
+                    <option value="">文明分類</option>
+                    {civTypeOptions.map((civType) => (
+                      <option key={civType} value={civType}>
+                        {civType}
+                      </option>
+                    ))}
+                  </select>
+
+                  <IconTooltip label="清除篩選">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFilters({ continent: "", civName: "", civType: "" })
+                      }
+                      aria-label="清除篩選"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
+                    >
+                      ↺
+                    </button>
+                  </IconTooltip>
+                </div>
+              </div>
+            )}
+          </div>
 
           {view === "civs" ? (
             <section className="flex-1">
