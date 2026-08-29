@@ -12,6 +12,7 @@ import {
   type Continent,
 } from "@/lib/civMeta";
 import { useVisitedSet } from "@/lib/visited";
+import IconTooltip from "@/components/IconTooltip";
 
 export type CivWithAssets = {
   nameZh: string;
@@ -122,63 +123,53 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             快速搜尋
           </p>
 
-          <select
-            value={filters.continent}
-            onChange={(e) =>
-              setFilters((f) => ({
-                ...f,
-                continent: e.target.value as Continent | "",
-              }))
-            }
-            className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft lg:text-sm"
-          >
-            <option value="">地區</option>
-            {CONTINENTS.map((continent) => (
-              <option key={continent} value={continent}>
-                {continent}
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-2">
+            <select
+              value={filters.continent}
+              onChange={(e) =>
+                setFilters((f) => ({
+                  ...f,
+                  continent: e.target.value as Continent | "",
+                }))
+              }
+              className="min-w-0 flex-1 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
+            >
+              <option value="">地區</option>
+              {CONTINENTS.map((continent) => (
+                <option key={continent} value={continent}>
+                  {continent}
+                </option>
+              ))}
+            </select>
 
-          <select
-            value={filters.civName}
-            onChange={(e) =>
-              setFilters((f) => ({ ...f, civName: e.target.value }))
-            }
-            className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft lg:text-sm"
-          >
-            <option value="">文明</option>
-            {civOptions.map((civ) => (
-              <option key={civ.nameEn} value={civ.nameEn}>
-                {civ.nameZh}({civ.nameEn})
-              </option>
-            ))}
-          </select>
+            <select
+              value={filters.civType}
+              onChange={(e) =>
+                setFilters((f) => ({ ...f, civType: e.target.value }))
+              }
+              className="min-w-0 flex-1 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
+            >
+              <option value="">文明分類</option>
+              {civTypeOptions.map((civType) => (
+                <option key={civType} value={civType}>
+                  {civType}
+                </option>
+              ))}
+            </select>
 
-          <select
-            value={filters.civType}
-            onChange={(e) =>
-              setFilters((f) => ({ ...f, civType: e.target.value }))
-            }
-            className="w-full rounded border border-border-gold bg-white px-2.5 py-1.5 text-xs text-brown-soft lg:text-sm"
-          >
-            <option value="">文明分類</option>
-            {civTypeOptions.map((civType) => (
-              <option key={civType} value={civType}>
-                {civType}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={() =>
-              setFilters({ continent: "", civName: "", civType: "" })
-            }
-            className="mt-1 w-full rounded bg-gold-dark py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brown lg:text-sm"
-          >
-            ↺ 清除篩選
-          </button>
+            <IconTooltip label="清除篩選">
+              <button
+                type="button"
+                onClick={() =>
+                  setFilters({ continent: "", civName: "", civType: "" })
+                }
+                aria-label="清除篩選"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
+              >
+                ↺
+              </button>
+            </IconTooltip>
+          </div>
         </div>
 
         <Link
