@@ -29,10 +29,10 @@ export default function CivCard({
   return (
     <Link
       href={href}
-      className="relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-shadow hover:shadow-lg"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-colors duration-300 ease-out hover:border-brown hover:bg-black hover:shadow-lg"
     >
       {watermarkSrc && (
-        <div className="absolute right-[-35px] top-3 z-10 flex h-[150px] w-[150px] items-center justify-center opacity-60 md:h-[200px] md:w-[200px]">
+        <div className="absolute right-[-35px] top-3 z-10 flex h-[150px] w-[150px] items-center justify-center opacity-60 transition-opacity duration-300 ease-out group-hover:opacity-30 md:h-[200px] md:w-[200px]">
           <div className="relative h-full w-full">
             <Image
               src={watermarkSrc}
@@ -59,7 +59,7 @@ export default function CivCard({
             <span className="text-5xl">{icon}</span>
           )}
         </div>
-        <span className="mt-1 text-right text-brown-soft text-sm">
+        <span className="mt-1 text-right text-sm text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
           {civType}
         </span>
       </div>
@@ -73,10 +73,12 @@ export default function CivCard({
       <div
         className={`mb-4 relative z-10 flex flex-wrap items-baseline font-bold gap-x-1.5 pr-11 ${visited ? "mt-2" : "mt-4"}`}
       >
-        <span className="font-serif-tc text-lg font-bold text-brown">
+        <span className="font-serif-tc text-lg font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
           {nameZh}
         </span>
-        <span className="text-sm text-brown-soft">{nameEn}</span>
+        <span className="text-sm text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
+          {nameEn}
+        </span>
       </div>
     </Link>
   );
