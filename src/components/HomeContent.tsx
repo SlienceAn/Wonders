@@ -216,7 +216,7 @@ export default function HomeContent({
 
       {/* 右側內容 */}
       <main className="animate-page-in flex flex-1 flex-col md:h-full md:overflow-y-auto">
-        <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+        <div className="flex flex-1 flex-col gap-3 p-4 md:p-6">
           <div className="sticky top-0 z-30 bg-white">
             <header className="border-y-8 border-double border-gold-dark px-4 py-3 md:px-8 md:py-5">
               <div className="flex flex-col items-center gap-2 text-center">
@@ -232,7 +232,7 @@ export default function HomeContent({
             </header>
 
             {view === "civs" && (
-              <div className="flex items-center justify-between gap-3 border-b border-border-gold bg-white px-4 py-3 md:px-8">
+              <div className="flex items-center justify-between gap-3 border-b border-border-gold px-4 py-3 md:px-8">
                 <p className="text-xs font-semibold tracking-wide text-brown md:text-sm">
                   已到訪：{visited.size}
                 </p>
