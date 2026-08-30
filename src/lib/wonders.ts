@@ -1,9 +1,12 @@
+export type PreservationStatus = "intact" | "partial" | "gone";
+
 export type WorldWonder = {
   nameZh: string;
   modernCountry: string;
   modernCity?: string;
   worldWonder: string;
   constructionPeriod: string;
+  preservationStatus?: PreservationStatus;
 };
 
 export const wonders: WorldWonder[] =
@@ -82,7 +85,8 @@ export const wonders: WorldWonder[] =
             "nameZh": "蒙古",
             "modernCountry": "蒙古國",
             "worldWonder": "成吉思汗金帳",
-            "constructionPeriod": ""
+            "constructionPeriod": "",
+            "preservationStatus": "gone"
         },
         {
             "nameZh": "法蘭克",
@@ -250,7 +254,8 @@ export const wonders: WorldWonder[] =
             "modernCountry": "中國",
             "modernCity": "北京市",
             "worldWonder": "天壇(祈年殿)",
-            "constructionPeriod": "公元1420年-1890年"
+            "constructionPeriod": "公元1420年-1890年",
+            "preservationStatus": "intact"
         },
         {
             "nameZh": "女真",
@@ -306,7 +311,8 @@ export const wonders: WorldWonder[] =
             "modernCountry": "柬埔寨",
             "modernCity": "暹粒省",
             "worldWonder": "吳哥窟",
-            "constructionPeriod": "公元1113年-1150年"
+            "constructionPeriod": "公元1113年-1150年",
+            "preservationStatus": "partial"
         },
         {
             "nameZh": "緬甸",

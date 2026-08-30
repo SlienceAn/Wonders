@@ -17,6 +17,7 @@ import { splitArticleSections } from "@/lib/articleSections";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
+import PreservationBadge from "@/components/PreservationBadge";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
 import CollapsibleSection from "@/components/CollapsibleSection";
@@ -201,9 +202,12 @@ export default async function CivDetailPage({
                         className="object-cover"
                         sizes="(min-width: 1024px) 256px, 45vw"
                       />
+                      {wonder?.preservationStatus && (
+                        <PreservationBadge status={wonder.preservationStatus} />
+                      )}
                     </div>
                   ) : (
-                    <div className="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
+                    <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"
@@ -222,6 +226,12 @@ export default async function CivDetailPage({
                       <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
                         無現存樣貌影像可考
                       </p>
+                      {wonder?.preservationStatus && (
+                        <PreservationBadge
+                          status={wonder.preservationStatus}
+                          onParchment
+                        />
+                      )}
                     </div>
                   )}
                 </div>
