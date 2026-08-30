@@ -197,8 +197,8 @@ export default async function CivDetailPage({
                 </div>
               )}
 
-              {/* 奇觀所在地／現存奇觀樣貌：桌機浮在圖片右上角，平板/手機維持正常堆疊 */}
-              <div className="flex flex-col gap-3 sm:mx-auto sm:max-w-sm lg:absolute lg:right-4 lg:top-4 lg:z-10 lg:mx-0 lg:w-64">
+              {/* 奇觀所在地／現存奇觀樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄 */}
+              <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10">
                 <div>
                   <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
                     奇觀所在地
@@ -297,15 +297,15 @@ export default async function CivDetailPage({
             </div>
 
             <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
-              {/* 文明資訊欄位：桌機維持常駐顯示，手機／平板摺疊成「遊戲資訊」區塊 */}
-              <div className="shrink-0">
-                <div className="hidden 2xl:block">{infoFieldsContent}</div>
-                <div className="2xl:hidden">
+              {/* 文明資訊欄位：桌機維持常駐顯示；手機／平板時，有文章就併入下方摺疊卡片的「遊戲資訊」列，避免視覺分裂成兩塊，沒有文章才單獨摺疊 */}
+              <div className="hidden shrink-0 2xl:block">{infoFieldsContent}</div>
+              {!articleSections && (
+                <div className="shrink-0 2xl:hidden">
                   <CollapsibleSection title="遊戲資訊" defaultOpen>
                     {infoFieldsContent}
                   </CollapsibleSection>
                 </div>
-              </div>
+              )}
 
               {/* 奇觀歷史與建築特色 / 文明特色：有文章時直接從文章自己的「一、」標題開始，不重複顯示區塊標題 */}
               <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 2xl:flex-[5]">
@@ -325,11 +325,13 @@ export default async function CivDetailPage({
                       </div>
                     </ScrollFadeBox>
 
-                    {/* 手機／平板（<2xl）：依文章章節標題摺疊，仿維基百科手機版 */}
+                    {/* 手機／平板（<2xl）：遊戲資訊＋文章章節放進同一張卡片，仿維基百科手機版 */}
                     <div className="2xl:hidden">
                       <ArticleAccordion
                         intro={articleSections.intro}
                         sections={articleSections.sections}
+                        infoTitle="遊戲資訊"
+                        infoContent={infoFieldsContent}
                       />
                     </div>
                   </>

@@ -1,18 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ArticleSection } from "@/lib/articleSections";
 
 // 手機／平板版的文章區塊，依文章自己的章節標題摺疊，仿維基百科手機版
+// 選擇性接受一個「遊戲資訊」列，跟章節放在同一張卡片、同一個 divide-y 清單裡，避免視覺上分裂成兩塊
 export default function ArticleAccordion({
   intro,
   sections,
+  infoTitle,
+  infoContent,
 }: {
   intro: string;
   sections: ArticleSection[];
+  infoTitle?: string;
+  infoContent?: ReactNode;
 }) {
+  const [infoOpen, setInfoOpen] = useState(true);
   const [openSet, setOpenSet] = useState<Set<number>>(new Set());
 
   function toggle(index: number) {
@@ -28,10 +34,44 @@ export default function ArticleAccordion({
   }
 
   return (
-    <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
-      {intro && <ReactMarkdown remarkPlugins={[remarkGfm]}>{intro}</ReactMarkdown>}
+    <div className="overflow-hidden rounded-lg border border-border-gold bg-white">
+      {intro && (
+        <div className="prose-wonder max-w-none border-b border-border-gold px-4 py-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{intro}</ReactMarkdown>
+        </div>
+      )}
 
-      <div className="mt-2 divide-y divide-border-gold border-t border-border-gold">
+      <div className="divide-y divide-border-gold">
+        {infoContent && (
+          <div>
+            <button
+              type="button"
+              onClick={() => setInfoOpen((v) => !v)}
+              aria-expanded={infoOpen}
+              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+            >
+              <span className="font-serif-tc text-base font-bold text-brown">
+                {infoTitle}
+              </span>
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`h-4 w-4 shrink-0 text-gold-dark transition-transform duration-200 ${
+                  infoOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden
+              >
+                <path d="M5 7.5 10 12.5 15 7.5" />
+              </svg>
+            </button>
+            {infoOpen && <div className="px-4 pb-4 text-[15px]">{infoContent}</div>}
+          </div>
+        )}
+
         {sections.map((section, index) => {
           const isOpen = openSet.has(index);
           return (
@@ -40,7 +80,7 @@ export default function ArticleAccordion({
                 type="button"
                 onClick={() => toggle(index)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-3 py-3 text-left"
+                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
               >
                 <span className="font-serif-tc text-base font-bold text-brown">
                   {section.heading}
@@ -61,7 +101,7 @@ export default function ArticleAccordion({
                 </svg>
               </button>
               {isOpen && (
-                <div className="pb-4">
+                <div className="prose-wonder max-w-none px-4 pb-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{section.body}</ReactMarkdown>
                 </div>
               )}
