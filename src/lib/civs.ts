@@ -78,6 +78,7 @@ export type Civ = {
   architecture: string;
   expansion: string;
   uniqueUnit: string;
+  uniqueTechs?: string;
   desc: string;
   iconTrivia?: string;
 };

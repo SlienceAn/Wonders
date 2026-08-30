@@ -72,7 +72,8 @@ export default async function CivDetailPage({
     : civ.region;
   const infoFields = [
     { label: "文明分類", value: civ.civType },
-    { label: "所屬地區", value: location },
+    { label: "獨特單位", value: civ.uniqueUnit },
+    { label: "獨特科技", value: civ.uniqueTechs },
     { label: "建築風格", value: civ.architecture },
     { label: "登場資料片", value: civ.expansion },
   ];
@@ -184,8 +185,8 @@ export default async function CivDetailPage({
               {/* 奇觀所在地／現存奇觀樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄 */}
               <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10">
                 <div>
-                  <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-                    奇觀所在地
+                  <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+                    {location}
                   </h2>
                   <WonderMap coordinates={wonderLocation} />
                 </div>
