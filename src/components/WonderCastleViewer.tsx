@@ -42,7 +42,7 @@ export default function WonderCastleViewer({
               <button
                 type="button"
                 onClick={() => setTab("wonder")}
-                className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                className={`relative z-10 rounded-full px-3.5 py-1 text-xs font-medium transition-colors sm:px-5 sm:py-1.5 sm:text-sm ${
                   tab === "wonder" ? "text-white" : "text-brown-soft"
                 }`}
               >
@@ -51,7 +51,7 @@ export default function WonderCastleViewer({
               <button
                 type="button"
                 onClick={() => setTab("castle")}
-                className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                className={`relative z-10 rounded-full px-3.5 py-1 text-xs font-medium transition-colors sm:px-5 sm:py-1.5 sm:text-sm ${
                   tab === "castle" ? "text-white" : "text-brown-soft"
                 }`}
               >
