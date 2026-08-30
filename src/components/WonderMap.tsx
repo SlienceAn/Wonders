@@ -11,9 +11,9 @@ import {
 
 const GEO_URL = "/data/countries-110m.json";
 const DEFAULT_CENTER: [number, number] = [10, 20];
-const INITIAL_ZOOM = 6;
+const INITIAL_ZOOM = 9;
 const MIN_ZOOM = 1;
-const MAX_ZOOM = 12;
+const MAX_ZOOM = 14;
 
 type Props = {
   coordinates: [number, number] | null;
@@ -57,12 +57,12 @@ export default function WonderMap({ coordinates }: Props) {
             </Geographies>
             {coordinates && (
               <Marker coordinates={coordinates}>
-                <circle r={16 / zoom} fill="#b3261e" fillOpacity={0.2} />
+                <circle r={24 / zoom} fill="#b3261e" fillOpacity={0.2} />
                 <circle
-                  r={7 / zoom}
+                  r={11 / zoom}
                   fill="#b3261e"
                   stroke="#fbf7ec"
-                  strokeWidth={2 / zoom}
+                  strokeWidth={2.5 / zoom}
                 />
               </Marker>
             )}
