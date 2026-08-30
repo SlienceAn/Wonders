@@ -84,14 +84,14 @@ export default async function CivDetailPage({
         (field) =>
           field.value && (
             <div key={field.label} className="flex gap-2">
-              <dt className="font-semibold text-brown">{field.label}：</dt>
+              <dt className="shrink-0 font-semibold text-brown">{field.label}：</dt>
               <dd className="text-brown-soft">{field.value}</dd>
             </div>
           ),
       )}
       {wonder?.constructionPeriod && (
         <div className="flex gap-2">
-          <dt className="font-semibold text-brown">建造時間：</dt>
+          <dt className="shrink-0 font-semibold text-brown">建造時間：</dt>
           <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
         </div>
       )}

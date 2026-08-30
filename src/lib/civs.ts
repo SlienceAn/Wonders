@@ -93,6 +93,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "投斧兵（Throwing Axeman）",
+    uniqueTechs: "鬍鬚戰斧（Bearded Axe）、騎士精神（Chivalry）",
     desc: "以卡洛林王朝與中世紀法蘭西為原型，農場升級全部免費，騎乘單位額外獲得20%生命值，獨有單位投斧兵能在遠距離投擲戰斧。",
     iconTrivia:
       "決定版中法蘭克的文明圖徽取材自鳶尾花紋章，這個圖案曾被卡佩王朝及其分支家族用於自家紋章之中。",
@@ -106,6 +107,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "諸葛弩（Chu Ko Nu）",
+    uniqueTechs: "長城（Great Wall）、火箭術（Rocketry）",
     desc: "開局多3名村民但初始資源較少，科技花費隨時代遞減，獨有單位諸葛弩可連續射出多支箭矢，火力驚人。",
     iconTrivia:
       "中國的文明圖徽取材自傳統中國結。這個圖案剛好也是中國電信業者「中國聯通」的商標，因此「聯通」在中國玩家之間也成了這個文明的非官方暱稱（《世紀帝國IV》的中國文明也有相同現象）。",
@@ -119,6 +121,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "武士（Samurai）",
+    uniqueTechs: "矢狹間（Yasama）、投石機強化（Kataparuto）",
     desc: "步兵攻擊速度自封建時代起提升33%，漁船生命值加倍且工作更快，獨有單位武士對敵方獨有單位有額外加成。",
     iconTrivia: "日本的文明圖徽取材自「菊紋」，也就是日本皇室的家徽。",
   },
@@ -131,6 +134,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "鐵甲聖騎兵（Cataphract）",
+    uniqueTechs: "希臘火（Greek Fire）、兵站術（Logistica）",
     desc: "建築、城牆與農場的生命值上限隨時代提升，駱駝騎兵、掠奪者與長矛兵系列便宜25%，晉升帝王時代費用減少三分之一。獨有單位鐵甲聖騎兵是擅長對抗步兵與駱駝騎兵的重裝騎兵，配合防禦向的科技組合，很適合打持久戰、以守代攻的玩法，也是拜占庭在多人對戰中經常被稱為「全能」文明的原因。",
     iconTrivia:
       "決定版中拜占庭的文明圖徽是一面跟鐵甲聖騎兵所用相同款式的風箏盾，上面繪有「四字十字」紋章，這個符號自13世紀中葉起被巴列奧略王朝採用為家族徽記。",
@@ -144,6 +148,7 @@ export const civs: Civ[] = [
     architecture: "美洲建築",
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "羽飾弓箭手（Plumed Archer）",
+    uniqueTechs: "呼爾切標槍兵（Hul'che Javelineers）、霍爾坎戰士（Holcans）",
     desc: "中美洲文明，步行弓箭手隨時代遞減造價，城牆造價減半，資源存量也比其他文明多兩成。獨有單位羽飾弓箭手擁有更高的生命值與護甲、移動速度也較快，攻擊力則略低於一般弓箭手，適合以數量與機動性彌補單體輸出的不足，搭配鷹眼戰士系列可以組成相當靈活的騷擾部隊。",
     iconTrivia:
       "馬雅的文明圖徽取材自馬雅文字中的「Men」符號，意思是「老鷹」，是卓爾金曆（滾動式260天曆法）中的一個日名符號。",
@@ -157,6 +162,7 @@ export const civs: Civ[] = [
     architecture: "中東建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "戰象（War Elephant）",
+    uniqueTechs: "卡曼達蘭（Kamandaran）、城塞化（Citadels）",
     desc: "以薩珊、薩法維等波斯王朝為原型，開局多50食物與50木材，城鎮中心與碼頭生命值加倍。獨有單位戰象生命值高達620，是遊戲中最耐打的單位之一，但移動緩慢，需要善用其對建築的加成傷害。",
     iconTrivia:
       "波斯的文明圖徽取材自「西摩夫」的形象，這是波斯神話中的奇幻生物，擁有鳥的翅膀、狗的頭與獅子的爪。",
@@ -170,6 +176,7 @@ export const civs: Civ[] = [
     architecture: "美洲建築",
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "美洲豹戰士（Jaguar Warrior）",
+    uniqueTechs: "阿特拉特爾（Atlatl）、花之戰爭（Garland Wars）",
     desc: "開局附贈鷹眼偵察兵，村民額外負重加成帶來穩定的經濟優勢。獨有單位美洲豹戰士每擊殺一名敵方軍事單位就會提升攻擊力，是相當強勢的步兵剋制單位。",
     iconTrivia:
       "阿茲特克的文明圖徽取材自《門多薩手抄本》（1541年）中反覆出現的阿茲特克盾牌圖案，決定版推出前，這個圖案也曾是美洲豹戰士的盾牌設計。",
@@ -183,6 +190,7 @@ export const civs: Civ[] = [
     architecture: "東南亞建築",
     expansion: "世紀帝國II：崛起的拉惹",
     uniqueUnit: "克里士短劍兵（Karambit Warrior）",
+    uniqueTechs: "海洋霸權（Thalassocracy）、強制徵兵（Forced Levy）",
     iconTrivia:
       "馬來的文明圖徽取材自亞齊傳統盾牌「Peurise Awe」，這種盾牌以藤條編成，並飾有六角形黃銅裝飾。",
     desc: "以滿者伯夷、室利佛逝等東南亞海上王國為原型，升級時代速度加快66%，步兵護甲升級全部免費。獨有單位克里士短劍兵造價低廉、只佔半人口空間，適合大量生產打人海戰術；碼頭可升級為能連射箭矢的港口建築，海軍戰力同樣不容小覷。",
@@ -196,6 +204,7 @@ export const civs: Civ[] = [
     architecture: "中東建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "馬木路克（Mameluke）",
+    uniqueTechs: "配重投石機（Counterweights）、醫院（Bimaristan）",
     desc: "以中東地區為背景，駱駝騎兵與馬木路克額外獲得生命值加成，戰船攻擊速度提升25%。獨有單位馬木路克能在遠距離投擲武器剋制騎兵，是相當靈活的駱駝系單位。",
     iconTrivia:
       "薩拉森的文明圖徽取材自伊斯蘭符號「魯卜勒欣」，黑色底色則代表阿拔斯王朝。",
@@ -209,6 +218,7 @@ export const civs: Civ[] = [
     architecture: "東歐建築",
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "波雅爾（Boyar）",
+    uniqueTechs: "要塞（Detinets）、德魯日納（Druzhina）",
     desc: "農夫工作速度加快15%，攻城武器造價便宜15%。獨有單位波雅爾是重裝騎兵，格擋近戰傷害的能力強，但相對不耐遠程攻擊。",
     iconTrivia:
       "斯拉夫的文明圖徽取材自留里克王朝於智者雅羅斯拉夫時代使用的三叉戟徽記，這個符號如今已成為烏克蘭國徽的核心圖案。",
@@ -222,6 +232,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "長弓兵（Longbowman）",
+    uniqueTechs: "自耕農（Yeomen）、戰狼（Warwolf）",
     desc: "弓箭手射程隨科技提升而加大，牧羊放牧範圍也較大，獨有單位長弓兵擁有全遊戲數一數二的攻擊距離。",
     iconTrivia:
       "決定版中不列顛的文明圖徽取材自安茹王朝的紋章，這面紋章後來演變為英格蘭王室紋章。",
@@ -235,6 +246,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "苔原突擊兵（Woad Raider）",
+    uniqueTechs: "堡壘（Stronghold）、凱爾特狂怒（Furor Celtica）",
     desc: "攻城武器移動速度加快，步兵移動速度也有提升，獨有單位苔原突擊兵速度快、攻擊力高，是優秀的騷擾單位。",
     iconTrivia: "決定版中塞爾特的文明圖徽取材自凱爾特文化的三重螺旋紋（triskelion）圖案。",
   },
@@ -247,6 +259,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "徒卒戰士（Huskarl）",
+    uniqueTechs: "無政府狀態（Anarchy）、灌注（Perfusion）",
     desc: "步兵造價隨村民數量增加而遞減，人口上限額外提升，獨有單位徒卒戰士能抵抗弓箭攻擊，是剋制弓箭手的步兵。",
     iconTrivia:
       "哥德的文明圖徽是晚期古代到中世紀早期常見的圓盾，上面的老鷹圖案則參考了東哥德與西哥德文化的鷹形飾針。",
@@ -260,6 +273,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "條頓騎士（Teutonic Knight）",
+    uniqueTechs: "鐵甲（Ironclad）、城垛（Crenellations）",
     desc: "修道院造價便宜、影響範圍更大，農場提供的食物較多，獨有單位條頓騎士護甲極高但移動緩慢，適合防守陣地。",
     iconTrivia:
       "條頓的文明圖徽取材自12世紀神聖羅馬帝國皇帝亨利七世與路易四世所用的「帝國之鷹」（Reichsadler）。",
@@ -273,6 +287,7 @@ export const civs: Civ[] = [
     architecture: "中東建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "土耳其火槍兵（Janissary）",
+    uniqueTechs: "西帕希（Sipahi）、火砲術（Artillery）",
     desc: "火藥單位攻擊力與生產速度都有加成，礦產資源採集量提升，獨有單位土耳其火槍兵是遠距離的精銳火槍手。",
     iconTrivia:
       "土耳其的文明圖徽參考了鄂圖曼帝國時期多面旗幟的設計，例如魯米利亞省的旗幟，配色則取自君士坦丁堡海軍旗。",
@@ -286,6 +301,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "狂戰士（Berserk）／龍船（Longboat）",
+    uniqueTechs: "酋長制（Chieftains）、博格斯維加爾（Bogsveigar）",
     desc: "步兵不需要消耗食物、船隻造價也較便宜，獨有單位狂戰士能自動回復生命值，龍船則是攻擊速度極快的戰船。",
     iconTrivia: "維京的文明圖徽取材自「渡鴉旗」。",
   },
@@ -298,6 +314,7 @@ export const civs: Civ[] = [
     architecture: "中亞建築",
     expansion: "世紀帝國II：帝王世紀",
     uniqueUnit: "蒙古騎射手（Mangudai）",
+    uniqueTechs: "遊牧民（Nomads）、操練（Drill）",
     desc: "騎乘單位視野加大、狩獵效率提升，獨有單位蒙古騎射手是移動速度極快、擅長打帶跑的騎射手。",
     iconTrivia:
       "蒙古的文明圖徽取材自「索永布」符號，這個符號同樣出現在現今的蒙古國國旗上；蒙古與法蘭克（在《世紀帝國II》中代表法國）是系列作中唯二每一代圖徽都維持一致的文明。",
@@ -311,6 +328,7 @@ export const civs: Civ[] = [
     architecture: "中亞建築",
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "塔爾坎（Tarkan）",
+    uniqueTechs: "掠奪者（Marauders）、無神論（Atheism）",
     desc: "不需要建造房屋即可提升人口上限，獨有單位塔爾坎能對建築造成大量額外傷害，適合快速突襲敵方經濟建設。",
     iconTrivia:
       "匈奴的文明圖徽其實沒有確切的歷史依據，因為匈奴人幾乎完全從歷史中消失，沒有留下文化痕跡；這個圖示很可能描繪的是匈牙利傳說中的神鳥「圖魯爾」（Turul），因為有說法認為馬扎爾人是匈奴人的後裔。根據《匈人與匈牙利人的事蹟》一書記載，阿提拉的盾牌上也裝飾著圖魯爾的圖案。",
@@ -324,6 +342,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "戰車弩（War Wagon）",
+    uniqueTechs: "邑城（Eupseong）、神機箭（Shinkichon）",
     desc: "瞭望塔與城堡的攻擊範圍加大，獨有單位戰車弩是移動速度快、生命值高的攻城單位，能有效清理敵方步兵與弓兵。",
     iconTrivia:
       "朝鮮的文明圖徽取材自「太極」，也就是韓式陰陽符號；《羅馬歸來》資料片中的朝鮮文明也使用了同樣的圖案。",
@@ -337,6 +356,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：征服者入侵",
     uniqueUnit: "征服者（Conquistador）",
+    uniqueTechs: "宗教裁判所（Inquisition）、至尊制度（Supremacy）",
     desc: "火藥單位生產速度加快，運輸船容量也較大，獨有單位征服者是能騎馬移動的遠程火槍手，機動性極佳。",
     iconTrivia:
       "西班牙的文明圖徽取材自卡斯提亞王國的紋章，代表著萊昂與卡斯提亞兩個王國的結合。",
@@ -350,6 +370,7 @@ export const civs: Civ[] = [
     architecture: "美洲建築",
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "卡馬約克戰士（Kamayuk）",
+    uniqueTechs: "安地斯投石索（Andean Sling）、纖維盾牌（Fabric Shields）",
     desc: "建築不需鋪路即可興建，村民生命值也較高，獨有單位卡馬約克戰士是能有效對抗騎兵的長矛型步兵。",
     iconTrivia:
       "印加的文明圖徽取材自印加盾牌「瓦爾坎卡」（hualcanca），投石兵、精銳查姆比戰士與瓜查戰士使用的也是同款盾牌。",
@@ -363,6 +384,7 @@ export const civs: Civ[] = [
     architecture: "南亞建築",
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "象弓兵（Elephant Archer）",
+    uniqueTechs: "大幹道（Grand Trunk Road）、沙塔格尼（Shatagni）",
     desc: "各項科技造價普遍較低，獨有單位象弓兵是生命值高、可持續升級的騎象弓箭手，後期戰力相當可觀。",
     iconTrivia:
       "印度斯坦的文明圖徽是一面圓盾，上面繪有伊斯蘭教中象徵吉祥的「耶路撒冷八角星」，這個圖案衍生自魯卜勒欣符號（同樣出現在薩拉森的圖徽上）。獨有單位古拉姆的盾牌造型也與這個文明圖徽相似。",
@@ -376,6 +398,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "熱那亞弩手（Genoese Crossbowman）",
+    uniqueTechs: "絲路（Silk Road）、煙火術（Pirotechnia）",
     desc: "商人與運輸船造價便宜，科技研發速度也較快，獨有單位熱那亞弩手是對抗騎兵有加成的精銳弩手。",
     iconTrivia:
       "義大利的文明圖徽取材自「聖喬治十字」，米蘭、熱那亞等多座義大利城市都曾使用這面十字，不過在這些城市的傳統中，它其實是用來紀念聖安波羅修，而非聖喬治。",
@@ -389,6 +412,7 @@ export const civs: Civ[] = [
     architecture: "東歐建築",
     expansion: "世紀帝國II：遺忘帝國",
     uniqueUnit: "馬扎爾驃騎兵（Magyar Huszar）",
+    uniqueTechs: "科維努斯軍隊（Corvinian Army）、反曲弓（Recurve Bow）",
     desc: "獵殺野生動物取得的食物較多，獨有單位馬扎爾驃騎兵是造價低廉、機動性極高的輕騎兵，適合大範圍騷擾。",
     iconTrivia:
       "馬扎爾的文明圖徽繪有「阿爾帕德條紋」，獨有單位馬扎爾驃騎兵的盾牌上也有同樣的條紋圖案。",
@@ -402,6 +426,7 @@ export const civs: Civ[] = [
     architecture: "非洲建築",
     expansion: "世紀帝國II：非洲王國",
     uniqueUnit: "駱駝弓騎兵（Camel Archer）",
+    uniqueTechs: "城堡區（Kasbah）、馬格里布駱駝（Maghrebi Camels）",
     desc: "騎乘單位移動速度加快，市場交易手續費也較低，獨有單位駱駝弓騎兵結合了騎乘機動性與遠程攻擊力。",
     iconTrivia:
       "柏柏人的文明圖徽是一面稱為「阿達爾加」的蘋果形皮革盾牌，主要產自摩洛哥非斯，原為穆斯林統治下西班牙的輕騎兵所用，後傳入基督徒軍隊。盾面繪製的「亞茲」符號，代表柏柏人自稱的「自由之人」（Amazigh）。",
@@ -415,6 +440,7 @@ export const civs: Civ[] = [
     architecture: "非洲建築",
     expansion: "世紀帝國II：非洲王國",
     uniqueUnit: "修塔戰士（Shotel Warrior）",
+    uniqueTechs: "扭力引擎（Torsion Engines）、皇室繼承人（Royal Heirs）",
     desc: "科技研發速度加快，弓箭手攻擊速度也有提升，獨有單位修塔戰士是攻擊速度極快的步兵。",
     iconTrivia:
       "衣索比亞的文明圖徽是一面衣索比亞盾牌，上面裝飾著代表衣索比亞十字（又稱科普特十字）的圖案。",
@@ -428,6 +454,7 @@ export const civs: Civ[] = [
     architecture: "非洲建築",
     expansion: "世紀帝國II：非洲王國",
     uniqueUnit: "格貝托女戰士（Gbeto）",
+    uniqueTechs: "提圭（Tigui）、法林巴（Farimba）",
     desc: "建築造價便宜、生產速度也較快，獨有單位格貝托女戰士是遠程投擲的步兵，能有效剋制其他步兵單位。",
     iconTrivia:
       "馬利的文明圖徽同時也是《非洲王國》資料片（馬利正是在此資料片加入遊戲）的整體代表圖示，造型類似迦納、貝南等西非地區傳統的鳥面面具。",
@@ -441,6 +468,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：非洲王國",
     uniqueUnit: "風琴炮（Organ Gun）／卡拉維爾帆船（Caravel）",
+    uniqueTechs: "環球航行（Circumnavigation）、火繩槍（Arquebus）",
     desc: "各項科技與船隻造價都較便宜，獨有單位風琴炮是多管齊發的火藥單位，卡拉維爾帆船則是造價低廉的戰船。",
     iconTrivia:
       "決定版介面畫面用的是葡萄牙獨有戰船卡拉維爾帆船；在此之前，導覽列左右下角原本是西葡地區傳統的藍白瓷磚畫「阿祖雷賀」，中央則是葡萄牙王室傳統紋章——這面HD版的紋章如今就是決定版葡萄牙的文明圖徽。",
@@ -454,6 +482,7 @@ export const civs: Civ[] = [
     architecture: "東南亞建築",
     expansion: "世紀帝國II：崛起的拉惹",
     uniqueUnit: "象戰弓兵（Arambai）",
+    uniqueTechs: "曼尼普爾騎兵（Manipur Cavalry）、象轎（Howdah）",
     desc: "攻城武器與步兵升級費用較低，獨有單位象戰弓兵是投擲武器的騎象單位，攻擊力會隨等級持續提升。",
     iconTrivia:
       "決定版之前，遊戲導覽列中央顯示的是一隻綠孔雀，這是緬甸歷代王朝自11世紀以來的王室象徵，18世紀貢榜王朝的紋章上也採用了牠；決定版中緬甸的文明圖徽正是取自這隻綠孔雀。",
@@ -467,6 +496,7 @@ export const civs: Civ[] = [
     architecture: "東南亞建築",
     expansion: "世紀帝國II：崛起的拉惹",
     uniqueUnit: "弩砲戰象（Ballista Elephant）",
+    uniqueTechs: "象牙劍（Tusk Swords）、雙弩（Double Crossbow）",
     desc: "建築不需鋪路即可興建，農民也能直接建造攻城武器，獨有單位弩砲戰象是能有效對抗大量步兵的攻城型戰象。",
     iconTrivia:
       "遊戲介面導覽列左右下角的人臉圖像，取材自巴戎寺石像上描繪的觀世音菩薩容顏；決定版中高棉的文明圖徽也採用了同一張臉。",
@@ -480,6 +510,7 @@ export const civs: Civ[] = [
     architecture: "東南亞建築",
     expansion: "世紀帝國II：崛起的拉惹",
     uniqueUnit: "藤甲弓兵（Rattan Archer）",
+    uniqueTechs: "傘蓋（Chatras）、紙幣（Paper Money）",
     desc: "弓箭手生命值較高，獨有單位藤甲弓兵擁有優異的護甲，是相當耐打的遠程單位。",
     iconTrivia:
       "越南的文明圖徽可能是嘉隆帝在位時期阮朝旗幟的圓形化版本，不過這面旗幟是否真實存在、是否曾被使用，至今仍有爭議；也有一說認為圖徽其實是繪有越南太陽符號的藤製盾牌，獨有單位藤甲弓兵所持的正是一面小型藤盾。",
@@ -493,6 +524,7 @@ export const civs: Civ[] = [
     architecture: "東歐建築",
     expansion: "世紀帝國II：公爵崛起",
     uniqueUnit: "胡斯戰車（Hussite Wagon）",
+    uniqueTechs: "堡壘戰術（Wagenburg Tactics）、胡斯改革（Hussite Reforms）",
     desc: "採礦與伐木效率提升，獨有單位胡斯戰車是可移動、可攻擊的防禦馬車，攻守兼具。",
     iconTrivia:
       "波希米亞的文明圖徽結合了純紅底的波希米亞王室紋章，以及紅黑配色的塔博爾城旗幟——塔博爾正是由激進的胡斯派（塔博爾派）建立並定都之地，旗上除了白獅圖案外還加入了胡斯派的聖杯符號。這面純紅色紋章在遊戲中也繪於波希米亞城堡建築的正門上方。",
@@ -506,6 +538,7 @@ export const civs: Civ[] = [
     architecture: "東歐建築",
     expansion: "世紀帝國II：公爵崛起",
     uniqueUnit: "掃棍騎兵（Obuch）",
+    uniqueTechs: "什拉赫塔特權（Szlachta Privileges）、列赫遺產（Lechitic Legacy）",
     desc: "城堡造價便宜，農場能提供更多食物，獨有單位掃棍騎兵能無視護甲，是剋制重甲單位的利器。",
     iconTrivia: "波蘭的文明圖徽取材自14世紀波蘭王國的紋章。",
   },
@@ -518,6 +551,7 @@ export const civs: Civ[] = [
     architecture: "西歐建築",
     expansion: "世紀帝國II：西方領主",
     uniqueUnit: "庫斯提雅騎士（Coustillier）",
+    uniqueTechs: "勃艮第葡萄園（Burgundian Vineyards）、法蘭德斯起義（Flemish Revolution）",
     desc: "科技研發速度快，村民生產速度也有提升，獨有單位庫斯提雅騎士連續衝鋒能造成額外傷害。",
     iconTrivia:
       "勃艮第的文明圖徽是繪有「勃艮第十字」的盾牌，這是15世紀初勃艮第公國軍隊採用的符號（公國真正的紋章其實是藍金相間的斜紋，據推測是因為太接近西西里人的豪特維爾紋章才改用十字）。這面十字後來隨王室聯姻傳入哈布斯堡與西班牙王室，圖案也縫在勃艮第第一款獨有單位庫斯提雅騎士的外衣上。",
@@ -531,6 +565,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：西方領主",
     uniqueUnit: "士官長（Serjeant）",
+    uniqueTechs: "鎖子甲（Hauberk）、第一次十字軍東征（First Crusade）",
     desc: "攻城武器與船隻生命值較高，獨有單位士官長是造價低廉、可大量生產的步兵，適合快速填充陣線。",
     iconTrivia:
       "西西里的文明圖徽是一面繪有諾曼豪特維爾家族紋章的風箏盾，這個家族在11、12世紀統一了義大利南部與西西里島；獨有單位士官長使用的也是同款盾牌。",
@@ -544,6 +579,7 @@ export const civs: Civ[] = [
     architecture: "中亞建築",
     expansion: "世紀帝國II：最後的可汗",
     uniqueUnit: "欽察騎兵（Kipchak）",
+    uniqueTechs: "草原畜牧（Steppe Husbandry）、庫曼傭兵（Cuman Mercenaries）",
     desc: "開局附贈額外資源與建築，起步比其他文明更快，獨有單位欽察騎兵連續攻擊能提升射速。",
     iconTrivia:
       "庫曼的文明圖徽被認為取材自欽察－庫曼武士配戴的面具，不過這個現代普遍的聯想其實缺乏紮實的歷史根據；類似造型的面具在薩珊、塞琉古、古典時期、晚期羅馬、15世紀波斯騎兵乃至蒙古人之間也都能見到蹤跡。遊戲中精銳草原長槍兵配戴的面具造型也與此相似。",
@@ -557,6 +593,7 @@ export const civs: Civ[] = [
     architecture: "東歐建築",
     expansion: "世紀帝國II：最後的可汗",
     uniqueUnit: "立陶宛輕騎兵（Leitis）",
+    uniqueTechs: "丘陵要塞（Hill Forts）、塔盾（Tower Shields）",
     desc: "騎兵單位帶有對抗遠程攻擊的額外加成，獨有單位立陶宛輕騎兵特別擅長突襲敵方弓箭手。",
     iconTrivia:
       "立陶宛的文明圖徽是一面繪有「格迪米納斯之柱」的塔盾，這個符號源自14至16世紀統治立陶宛的格迪米納斯王朝；獨有單位立陶宛輕騎兵所持的塔盾外型雖與此相似，但並不受同名科技「塔盾」的加成影響。",
@@ -570,6 +607,7 @@ export const civs: Civ[] = [
     architecture: "中亞建築",
     expansion: "世紀帝國II：最後的可汗",
     uniqueUnit: "怯薛軍（Keshik）",
+    uniqueTechs: "絲綢鎧甲（Silk Armor）、帖木兒攻城術（Timurid Siegecraft）",
     desc: "資源採集點附近可獲得額外資源加成，獨有單位怯薛軍升級單位時能免費獲得金幣。",
     iconTrivia:
       "韃靼的文明圖徽取材自金帳汗國的印記「塔姆加」（Tamga）；歷史上金帳汗國與遊戲中韃靼所代表的帖木兒帝國互為敵對，但韃靼人其實同時出現在雙方陣營之中，這個選擇也呼應了這層微妙的歷史關係。",
@@ -583,6 +621,7 @@ export const civs: Civ[] = [
     architecture: "東歐建築",
     expansion: "世紀帝國II：最後的可汗",
     uniqueUnit: "柯尼克騎兵（Konnik）",
+    uniqueTechs: "馬鐙（Stirrups）、巴蓋恩斯（Bagains）",
     desc: "步兵相關科技可以提前研發，獨有單位柯尼克騎兵能在近戰與遠程形態間切換，戰術彈性高。",
     iconTrivia:
       "保加利亞的文明圖徽取材自希什曼王朝的紋章，該王朝在中世紀統治著保加利亞帝國。",
@@ -596,6 +635,7 @@ export const civs: Civ[] = [
     architecture: "高加索建築",
     expansion: "世紀帝國II：山地王者",
     uniqueUnit: "複合弓兵（Composite Bowman）／戰僧（Warrior Priest）",
+    uniqueTechs: "奇里乞亞艦隊（Cilician Fleet）、費雷特斯（Fereters）",
     desc: "在凡湖、塞凡湖與烏爾米耶湖一帶的山地重建祖傳王國，獨有單位複合弓兵能貫穿厚重護甲，戰僧則能一邊作戰一邊治療友軍。",
     iconTrivia:
       "亞美尼亞的文明圖徽源自巴格拉圖尼王朝的家族紋章，該王朝約於西元885年至1045年間統治亞美尼亞。",
@@ -609,6 +649,7 @@ export const civs: Civ[] = [
     architecture: "高加索建築",
     expansion: "世紀帝國II：山地王者",
     uniqueUnit: "莫納斯帕（Monaspa）",
+    uniqueTechs: "斯萬塔樓（Svan Towers）、阿茲瑙里騎兵（Aznauri Cavalry）",
     desc: "在高加索山脈的庇護下建立堅韌的王國，善用崎嶇地形抵禦外敵，獨有單位莫納斯帕是數量越多、戰力越強的壯碩騎兵。",
     iconTrivia:
       "喬治亞的文明圖徽取材自耶路撒冷十字，這個符號也出現在現今喬治亞國旗上；獨有單位莫納斯帕的盾牌上同樣繪有耶路撒冷十字。",
@@ -622,6 +663,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：三國",
     uniqueUnit: "戰車（War Chariot）",
+    uniqueTechs: "蟠蛇陣（Coiled Serpent Array）、連弩匣（Bolt Magazine）",
     desc: "劉備率領結義兄弟在內戰中奮戰、意圖復興漢室，是《三國》資料片登場的三大文明之一。",
     iconTrivia:
       "蜀國的文明圖徽與蜀國戰役中玩家的代表色都是綠色，這也是《真・三國無雙》系列作品中蜀國陣營的慣用代表色。",
@@ -635,6 +677,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：三國",
     uniqueUnit: "虎騎兵（Tiger Cavalry）",
+    uniqueTechs: "屯田（Tuntian）、明光鎧（Ming Guang Armor）",
     desc: "曹操從騎兵統帥崛起，成為掌控中國朝廷的真正權力核心，獨有單位虎騎兵會隨著擊殺敵軍不斷升級變強。",
     iconTrivia:
       "魏國的文明圖徽／紋章以藍色為主色調，這也是《真・三國無雙》系列作品中魏國陣營的慣用代表色。",
@@ -648,6 +691,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：三國",
     uniqueUnit: "火弓兵（Fire Archer）",
+    uniqueTechs: "赤壁戰術（Red Cliffs Tactics）、臥虎（Sitting Tiger）",
     desc: "孫氏兄弟為復仇而戰，逐步建立起統治中國南方的勢力，獨有單位火弓兵擅長縱火攻擊敵方部隊與建築。",
     iconTrivia:
       "吳國的紋章描繪的是一面「雙弧盾」，上面繪有古體「吳」字；紋章以紅色為主色調，這也是《真・三國無雙》系列作品中吳國陣營的慣用代表色。",
@@ -661,6 +705,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：三國",
     uniqueUnit: "擲彈兵（Grenadier）",
+    uniqueTechs: "堡壘強化（Fortified Bastions）、驚雷彈（Thunderclap Bombs）",
     desc: "以女真部族為原型的東亞文明，獨有單位擲彈兵能投擲爆炸性武器，對敵軍造成範圍傷害。",
     iconTrivia:
       "女真的文明圖徽取材自金朝的旗幟，這面旗幟的圖案在《瑞應圖》這幅古畫卷中就能見到。",
@@ -674,6 +719,7 @@ export const civs: Civ[] = [
     architecture: "東亞建築",
     expansion: "世紀帝國II：三國",
     uniqueUnit: "遼刀兵（Liao Dao）／駱駝投石車（Mounted Trebuchet）",
+    uniqueTechs: "札甲（Lamellar Armor）、斡魯朵騎兵（Ordo Cavalry）",
     desc: "以遼朝與西遼為原型，不需要耕種農地、改以牧場放牧取得食物，獨有單位遼刀兵能造成持續傷害，駱駝投石車則是能隨軍移動的攻城武器。",
     iconTrivia: "契丹的文明圖徽看起來取材自朱雀（Vermilion Bird）的形象。",
   },
@@ -686,6 +732,7 @@ export const civs: Civ[] = [
     architecture: "南美建築",
     expansion: "世紀帝國II：末代酋長",
     uniqueUnit: "科納（Kona）／飛石騎兵（Bolas Rider）",
+    uniqueTechs: "馬隆（Malon）、布塔馬普（Butalmapu）",
     desc: "以智利與阿根廷一帶的馬普切人為原型，獨有單位科納對負傷敵人能造成額外傷害，飛石騎兵的攻擊則會減緩敵方移動速度。",
     iconTrivia:
       "馬普切的文明圖徽是一面圓盾，上面繪有馬普切手工藝品中常見、類似「查卡納」（安地斯十字）的對稱圖案，中央還有一顆阿勞科之星。",
@@ -699,6 +746,7 @@ export const civs: Civ[] = [
     architecture: "南美建築",
     expansion: "世紀帝國II：末代酋長",
     uniqueUnit: "圭查戰士（Guecha Warrior）／神殿守衛（Temple Guard）",
+    uniqueTechs: "草藥學（Herbalism）、瓦拉卡斯（Huaracas）",
     desc: "以哥倫比亞一帶的穆伊斯卡人為原型，獨有單位圭查戰士陣亡時會治療周圍友軍，神殿守衛則越戰越勇，攻擊速度隨戰鬥時間提升。",
     iconTrivia: "穆伊斯卡的文明圖徽神似一件相傳出自穆伊斯卡文化的陶製人頭像。",
   },
@@ -711,6 +759,7 @@ export const civs: Civ[] = [
     architecture: "南美建築",
     expansion: "世紀帝國II：末代酋長",
     uniqueUnit: "黑木弓兵（Blackwood Archer）／伊比拉佩馬戰士（Ibirapema Warrior）",
+    uniqueTechs: "酋長制（Caciques）、箭毒（Curare）",
     desc: "以巴西一帶的圖皮人為原型，獨有單位黑木弓兵會成對訓練、效率極佳，伊比拉佩馬戰士則是強悍的重裝步兵。",
     iconTrivia: "圖皮的文明圖徽神似瓜拉尼文化傳統臉部彩繪的藝術圖案。",
   },
@@ -723,6 +772,7 @@ export const civs: Civ[] = [
     architecture: "南亞建築",
     expansion: "世紀帝國II：印度王朝",
     uniqueUnit: "戰車（Ratha）",
+    uniqueTechs: "帕克步兵（Paiks）、大乘佛教（Mahayana）",
     desc: "專注於海軍與戰象作戰，船隻能自動回復生命值、戰象承受的加成傷害也較低，獨有單位戰車能同時進行遠程與近戰攻擊。",
     iconTrivia: "孟加拉的文明圖徽是孟加拉萬字紋的一種變體圖案。",
   },
@@ -735,6 +785,7 @@ export const civs: Civ[] = [
     architecture: "南亞建築",
     expansion: "世紀帝國II：印度王朝",
     uniqueUnit: "烏魯米劍士（Urumi Swordsman）",
+    uniqueTechs: "醫療隊（Medical Corps）、烏茲鋼（Wootz Steel）",
     desc: "專注於步兵與海軍戰力，獨有單位烏魯米劍士能蓄力後造成大量傷害，另外也擁有能快速破壞建築的戰象。",
     iconTrivia:
       "達羅毗荼的文明圖徽很可能取材自泰米爾傳統防禦武器「馬杜武」（maduvu），但省略了原本的獸角造型；獨有單位烏魯米劍士的盾牌造型也與這個文明圖徽相似。",
@@ -748,6 +799,7 @@ export const civs: Civ[] = [
     architecture: "南亞建築",
     expansion: "世紀帝國II：印度王朝",
     uniqueUnit: "施里瓦姆沙騎兵（Shrivamsha Rider）",
+    uniqueTechs: "剎帝利（Kshatriyas）、邊境守衛（Frontier Guards）",
     desc: "專注於騎兵與駱駝部隊，騎乘單位能造成大量額外傷害，獨有單位施里瓦姆沙騎兵能夠閃避敵方攻擊。",
     iconTrivia:
       "瞿折羅的文明圖徽是一面印度盾牌，中央繪有印度教法輪圖案；發售前的版本原本畫的是天城文的「唵」字，這兩個符號在《印度王朝》資料片推出前，都曾是印度斯坦文明圖徽的一部分。這面印度盾牌同樣出現在獨有單位施里瓦姆沙騎兵的裝備上。",
@@ -761,6 +813,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：編年史－希臘之戰",
     uniqueUnit: "投石弩兵（Gastraphetoros）",
+    uniqueTechs: "古典二選一：塔克夏克斯制（Taxiarchs）／三列槳船指揮術（Trierarchies）；帝國二選一：提洛同盟（Delian League）／戰爭稅（Eisphora）",
     desc: "《編年史：希臘之戰》登場的古典時代文明，擁有專屬的投石弩兵作為火藥單位的替代選擇。",
     iconTrivia:
       "雅典的圖徽／紋章是「雅典娜的貓頭鷹」。雅典之名正是源自女神雅典娜，貓頭鷹作為她的象徵，也被雅典人採用來表示對女神的敬奉。",
@@ -774,6 +827,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：編年史－希臘之戰",
     uniqueUnit: "波勒馬克（Polemarch）",
+    uniqueTechs: "古典二選一：希洛徵兵制（Helot Levies）／希臘短劍術（Xyphos）；帝國二選一：阿哥革（Agoge）／伯羅奔尼撒同盟（Peloponnesian League）",
     desc: "《編年史：希臘之戰》登場的古典時代文明，獨有單位波勒馬克在市政廳時代就能於城鎮中心訓練，玩法與傳統獨有單位截然不同。",
     iconTrivia:
       "斯巴達的圖徽／紋章是一面繪有希臘字母「Λ」（Lambda）的希臘式圓盾，許多真實的斯巴達盾牌上都有這個記號，代表著這座城邦的古希臘名稱「拉刻代蒙」。",
@@ -787,6 +841,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：羅馬再起",
     uniqueUnit: "無獨有單位（羅馬再起機制）",
+    uniqueTechs: "古典二選一：世界盡頭（Ends of the World）／老兵千夫長制（Veteran Chiliarchs）；帝國二選一：步兵夥友制（Pezhetairoi）／薩里沙騎兵衝鋒（Sarissophoroi）",
     desc: "《羅馬再起》資料片重現的古典時代文明，與該資料片其他文明一樣沒有傳統的獨有單位或科技，改以文明加成塑造特色玩法。",
     iconTrivia:
       "馬其頓的文明圖徽描繪的是「維爾吉納太陽」，這個符號可能是亞歷山大大帝所屬阿吉德王朝的象徵，其父腓力二世的陵墓中也曾發現這個圖案；《羅馬歸來》資料片中對應的馬其頓文明也採用了同樣的圖徽。",
@@ -800,6 +855,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：編年史－亞歷山大大帝",
     uniqueUnit: "隆法亞戰士（Rhomphaia Warriors）",
+    uniqueTechs: "古典二選一：奧多曼提亞掠奪者（Odomantian Raiders）／迪伊掠奪者（Dii Plunderers）；帝國二選一：貝西冶金術（Bessian Metalworking）／輕盾兵制（Peltasts）",
     desc: "《編年史：亞歷山大大帝》登場的色雷斯文明，作戰速度快、能直接從戰鬥中獲取金幣，獨有單位隆法亞戰士出手快、傷害高。",
     iconTrivia:
       "色雷斯的文明圖徽是一面「佩爾特」盾牌，這也是目前《編年史》系列中唯一一個圖徽不是圓形的文明。",
@@ -813,6 +869,7 @@ export const civs: Civ[] = [
     architecture: "中東建築",
     expansion: "世紀帝國II：編年史－亞歷山大大帝",
     uniqueUnit: "戰車（War Chariot）",
+    uniqueTechs: "古典二選一：蘆葦箭（Reed Arrows）／持盾衛隊（Sparabaras）；帝國二選一：鐮刀戰車（Scythed Chariots）／薩加里斯戰斧（Sagaris）",
     desc: "《編年史：亞歷山大大帝》登場的古波斯帝國文明，擁有專屬的戰車系列作為區域限定單位。",
     iconTrivia:
       "阿契美尼德的圖徽／紋章是波斯版的獅身人面像（或稱拉瑪蘇），這類壁畫與雕塑常見於阿契美尼德藝術與建築之中，尤以帝國的儀式性首都波斯波利斯最具代表性。",
@@ -826,6 +883,7 @@ export const civs: Civ[] = [
     architecture: "南亞建築",
     expansion: "世紀帝國II：編年史－亞歷山大大帝",
     uniqueUnit: "帕提優達長弓兵（Pattiyodha Longbowman）／薩納赫亞戰象（Sannāhya）",
+    uniqueTechs: "古典二選一：瓦達瓦達（Vadhāvadha）／葉形箭鏃（Leaf-Headed Shafts）；帝國二選一：吠陀教義（Vedic Teachings）／斯坎達瓦拉斯堡壘強化（Skandhavaras）",
     desc: "《編年史：亞歷山大大帝》登場的古印度文明，獨有單位帕提優達長弓兵在近距離能造成額外傷害，薩納赫亞戰象則能抵抗剋制傷害與策反效果。",
     iconTrivia:
       "波魯的文明圖徽／紋章疑似是一枚刻有大象圖案的銅幣，這類設計在歷史上的印度錢幣中相當常見。",
@@ -839,6 +897,7 @@ export const civs: Civ[] = [
     architecture: "地中海建築",
     expansion: "世紀帝國II：羅馬再起",
     uniqueUnit: "無獨有單位（羅馬再起機制）",
+    uniqueTechs: "弩砲（Ballistas）、禁衛軍突擊（Comitatenses）",
     desc: "《羅馬再起》資料片重現的古羅馬文明，與該資料片其他文明一樣沒有傳統的獨有單位或科技，改以文明加成塑造特色玩法。",
     iconTrivia:
       "羅馬的文明圖徽（刻有羅馬軍鷹圖案的盾牌）取材自西羅馬帝國晚期禁衛軍「帕拉提尼」（取代了原本的近衛軍）所使用的盾牌徽記，其中又以約維安與海克力斯軍團最為知名。",
