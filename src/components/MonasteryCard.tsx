@@ -1,11 +1,9 @@
 import Image from "next/image";
 import type { MonasteryGroup } from "@/lib/monasteries";
 import FadeImage from "@/components/FadeImage";
+import IconTooltip from "@/components/IconTooltip";
 
 export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
-  const visibleCivs = group.civs.slice(0, 5);
-  const overflow = group.civs.length - visibleCivs.length;
-
   return (
     <div className="overflow-hidden rounded-2xl border border-border-gold bg-white shadow-sm">
       <div className="relative flex aspect-[4/3] items-center justify-center bg-white">
@@ -42,34 +40,27 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
           {group.styleName}
         </p>
 
-        {visibleCivs.length > 0 ? (
+        {group.civs.length > 0 ? (
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            {visibleCivs.map((civ) => (
-              <div
-                key={civ.nameEn}
-                title={`${civ.nameZh} ${civ.nameEn}`}
-                className="relative h-[26px] w-[26px] shrink-0 overflow-hidden rounded-full border border-border-gold bg-white shadow-sm"
-              >
-                {civ.iconSrc ? (
-                  <Image
-                    src={civ.iconSrc}
-                    alt={`${civ.nameZh} ${civ.nameEn}`}
-                    width={26}
-                    height={26}
-                    className="h-full w-full object-contain p-0.5"
-                  />
-                ) : (
-                  <span className="flex h-full w-full items-center justify-center text-[10px] font-bold text-brown-soft">
-                    {civ.nameEn.slice(0, 1)}
-                  </span>
-                )}
-              </div>
+            {group.civs.map((civ) => (
+              <IconTooltip key={civ.nameEn} label={`${civ.nameZh} ${civ.nameEn}`}>
+                <div className="relative h-[26px] w-[26px] shrink-0">
+                  {civ.iconSrc ? (
+                    <Image
+                      src={civ.iconSrc}
+                      alt={`${civ.nameZh} ${civ.nameEn}`}
+                      width={26}
+                      height={26}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center text-[10px] font-bold text-brown-soft">
+                      {civ.nameEn.slice(0, 1)}
+                    </span>
+                  )}
+                </div>
+              </IconTooltip>
             ))}
-            {overflow > 0 && (
-              <div className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border border-border-gold bg-parchment-panel text-[10px] font-bold text-brown-soft shadow-sm">
-                +{overflow}
-              </div>
-            )}
           </div>
         ) : (
           <p className="mt-2.5 text-[11px] text-brown-soft/60">
