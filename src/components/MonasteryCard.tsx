@@ -39,6 +39,11 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
         <p className="font-serif-tc text-[15.5px] font-bold text-brown">
           {group.styleName}
         </p>
+        {group.description && (
+          <p className="mt-1.5 text-[12px] leading-relaxed text-brown-soft">
+            {group.description}
+          </p>
+        )}
 
         {group.civs.length > 0 ? (
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
