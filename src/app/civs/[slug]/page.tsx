@@ -38,12 +38,6 @@ export async function generateMetadata({
   return { title: civ ? `${civ.nameZh} ${civ.nameEn}` : "找不到文明" };
 }
 
-const infoFields = [
-  { label: "文明分類", key: "civType" as const },
-  { label: "所屬地區", key: "region" as const },
-  { label: "建築風格", key: "architecture" as const },
-  { label: "登場資料片", key: "expansion" as const },
-];
 
 export default async function CivDetailPage({
   params,
@@ -71,15 +65,28 @@ export default async function CivDetailPage({
   const articleSections = wonderArticle ? splitArticleSections(wonderArticle) : null;
   // 有奇觀名稱時，奇觀名稱才是頁面主標題（h1）；沒有時文明名稱退而擔任 h1，確保頁面一定有唯一標題
   const CivNameTag = wonder?.worldWonder ? "p" : "h1";
+  // 所屬地區改顯示奇觀實際所在的現代國家／城市，沒有奇觀資料時退回文明的地區分類
+  const location = wonder
+    ? [wonder.modernCountry, wonder.modernCity].filter(Boolean).join("，")
+    : civ.region;
+  const infoFields = [
+    { label: "文明分類", value: civ.civType },
+    { label: "所屬地區", value: location },
+    { label: "建築風格", value: civ.architecture },
+    { label: "登場資料片", value: civ.expansion },
+  ];
 
   const infoFieldsContent = (
     <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
-      {infoFields.map((field) => (
-        <div key={field.key} className="flex gap-2">
-          <dt className="font-semibold text-brown">{field.label}：</dt>
-          <dd className="text-brown-soft">{civ[field.key]}</dd>
-        </div>
-      ))}
+      {infoFields.map(
+        (field) =>
+          field.value && (
+            <div key={field.label} className="flex gap-2">
+              <dt className="font-semibold text-brown">{field.label}：</dt>
+              <dd className="text-brown-soft">{field.value}</dd>
+            </div>
+          ),
+      )}
       {wonder?.constructionPeriod && (
         <div className="flex gap-2">
           <dt className="font-semibold text-brown">建造時間：</dt>
