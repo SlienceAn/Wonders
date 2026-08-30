@@ -11,7 +11,7 @@ import {
 
 const GEO_URL = "/data/countries-110m.json";
 const DEFAULT_CENTER: [number, number] = [10, 20];
-const INITIAL_ZOOM = 4;
+const INITIAL_ZOOM = 6;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 12;
 
@@ -23,7 +23,7 @@ export default function WonderMap({ coordinates }: Props) {
   const [zoom, setZoom] = useState(coordinates ? INITIAL_ZOOM : MIN_ZOOM);
 
   return (
-    <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
+    <div className="overflow-hidden rounded border border-border-gold" style={{ background: "#b7d1d8" }}>
       <div className="relative aspect-[4/3]">
         <ComposableMap
           projection="geoEqualEarth"
@@ -43,12 +43,12 @@ export default function WonderMap({ coordinates }: Props) {
                   <Geography
                     key={geo.rsmKey}
                     geography={geo}
-                    fill="#e4d3aa"
-                    stroke="#b08d57"
+                    fill="#a3b686"
+                    stroke="#7c8f5f"
                     strokeWidth={0.5}
                     style={{
                       default: { outline: "none" },
-                      hover: { outline: "none", fill: "#d9bd86" },
+                      hover: { outline: "none", fill: "#b6c896" },
                       pressed: { outline: "none" },
                     }}
                   />
@@ -57,12 +57,12 @@ export default function WonderMap({ coordinates }: Props) {
             </Geographies>
             {coordinates && (
               <Marker coordinates={coordinates}>
-                <circle r={10 / zoom} fill="#b3261e" fillOpacity={0.2} />
+                <circle r={16 / zoom} fill="#b3261e" fillOpacity={0.2} />
                 <circle
-                  r={4.5 / zoom}
+                  r={7 / zoom}
                   fill="#b3261e"
                   stroke="#fbf7ec"
-                  strokeWidth={1.5 / zoom}
+                  strokeWidth={2 / zoom}
                 />
               </Marker>
             )}
