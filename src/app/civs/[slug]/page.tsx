@@ -74,8 +74,6 @@ export default async function CivDetailPage({
     { label: "文明分類", value: civ.civType },
     { label: "獨特單位", value: civ.uniqueUnit },
     { label: "獨特科技", value: civ.uniqueTechs },
-    { label: "建築風格", value: civ.architecture },
-    { label: "登場資料片", value: civ.expansion },
   ];
 
   const infoFieldsContent = (
@@ -88,12 +86,6 @@ export default async function CivDetailPage({
               <dd className="text-brown-soft">{field.value}</dd>
             </div>
           ),
-      )}
-      {wonder?.constructionPeriod && (
-        <div className="flex gap-2">
-          <dt className="shrink-0 font-semibold text-brown">建造時間：</dt>
-          <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
-        </div>
       )}
     </dl>
   );
