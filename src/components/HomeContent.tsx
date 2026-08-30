@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import CivCard from "@/components/CivCard";
 import MonasteryCard from "@/components/MonasteryCard";
-import MobileFilterAccordion from "@/components/MobileFilterAccordion";
 import {
   CONTINENTS,
   getCivContinent,
@@ -33,7 +32,6 @@ const plaqueClip = "polygon(3% 0, 97% 0, 100% 50%, 97% 100%, 3% 100%, 0 50%)";
 
 export type FilterState = {
   continent: Continent | "";
-  civName: string;
   civType: string;
 };
 
@@ -47,14 +45,8 @@ export default function HomeContent({
   const [view, setView] = useState<View>("civs");
   const [filters, setFilters] = useState<FilterState>({
     continent: "",
-    civName: "",
     civType: "",
   });
-
-  const civOptions = useMemo(
-    () => [...civs].sort((a, b) => a.nameEn.localeCompare(b.nameEn)),
-    [civs],
-  );
 
   const civTypeOptions = useMemo(
     () =>
@@ -71,9 +63,6 @@ export default function HomeContent({
       if (filters.continent && getCivContinent(civ.region) !== filters.continent) {
         return false;
       }
-      if (filters.civName && civ.nameEn !== filters.civName) {
-        return false;
-      }
       if (filters.civType && !getCivTypeTags(civ.civType).includes(filters.civType)) {
         return false;
       }
@@ -87,16 +76,6 @@ export default function HomeContent({
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment md:h-screen md:flex-row md:overflow-hidden">
-      {/* 手機版：50px 導覽列，點擊「篩選」才下拉展開篩選欄位 */}
-      <MobileFilterAccordion
-        totalCount={civs.length}
-        resultCount={filteredCivs.length}
-        filters={filters}
-        onFiltersChange={setFilters}
-        civOptions={civOptions}
-        civTypeOptions={civTypeOptions}
-      />
-
       {/* 左側側邊欄：桌機版才顯示；md:w-64 (256px) -> lg:w-72 (288px) -> xl:w-80 (320px) 階梯式縮放 */}
       <aside className="hidden shrink-0 flex-col gap-6 border-b border-border-gold bg-parchment-panel pb-8 md:flex md:h-full md:w-64 md:overflow-y-auto md:border-b-0 md:border-r lg:w-72 xl:w-80">
         {/* 景點地圖 標籤 */}
@@ -275,7 +254,7 @@ export default function HomeContent({
                     <button
                       type="button"
                       onClick={() =>
-                        setFilters({ continent: "", civName: "", civType: "" })
+                        setFilters({ continent: "", civType: "" })
                       }
                       aria-label="清除篩選"
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
