@@ -18,8 +18,9 @@ export default function ArticleAccordion({
   infoTitle?: string;
   infoContent?: ReactNode;
 }) {
-  const [infoOpen, setInfoOpen] = useState(true);
-  const [openSet, setOpenSet] = useState<Set<number>>(new Set());
+  const [openKey, setOpenKey] = useState<number | "info" | null>(
+    infoContent ? "info" : null,
+  );
 
   // intro 通常只有文章自己的 H1 標題（已用 CSS 隱藏，跟頁面上方的文明名稱重複），
   // 偶爾標題後面還接一條 "---" 分隔線（同樣隱藏），拿掉這兩者後如果沒有其他內容，
@@ -29,16 +30,8 @@ export default function ArticleAccordion({
     .replace(/^\s*-{3,}\s*$/gm, "")
     .trim();
 
-  function toggle(index: number) {
-    setOpenSet((prev) => {
-      const next = new Set(prev);
-      if (next.has(index)) {
-        next.delete(index);
-      } else {
-        next.add(index);
-      }
-      return next;
-    });
+  function toggle(key: number | "info") {
+    setOpenKey((prev) => (prev === key ? null : key));
   }
 
   return (
@@ -54,8 +47,8 @@ export default function ArticleAccordion({
           <div>
             <button
               type="button"
-              onClick={() => setInfoOpen((v) => !v)}
-              aria-expanded={infoOpen}
+              onClick={() => toggle("info")}
+              aria-expanded={openKey === "info"}
               className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
             >
               <span className="font-serif-tc text-base font-bold text-brown">
@@ -69,19 +62,21 @@ export default function ArticleAccordion({
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className={`h-4 w-4 shrink-0 text-gold-dark transition-transform duration-200 ${
-                  infoOpen ? "rotate-180" : ""
+                  openKey === "info" ? "rotate-180" : ""
                 }`}
                 aria-hidden
               >
                 <path d="M5 7.5 10 12.5 15 7.5" />
               </svg>
             </button>
-            {infoOpen && <div className="px-4 pb-4 text-[15px]">{infoContent}</div>}
+            {openKey === "info" && (
+              <div className="px-4 pb-4 text-[15px]">{infoContent}</div>
+            )}
           </div>
         )}
 
         {sections.map((section, index) => {
-          const isOpen = openSet.has(index);
+          const isOpen = openKey === index;
           return (
             <div key={section.heading}>
               <button
