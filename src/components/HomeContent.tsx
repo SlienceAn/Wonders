@@ -251,112 +251,106 @@ export default function HomeContent({
         </Link>
       </aside>
 
-      {/* 右側內容 */}
-      <main className="animate-page-in flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <div className="flex flex-1 flex-col p-4 md:p-6">
-          <div className="sticky top-0 z-30">
-            <header className="border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
-              <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
-                  {view === "civs" ? "文明總覽" : "修道院總覽"}
-                </h1>
-                <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
-                  {view === "civs"
-                    ? "AoE II World Wonders"
-                    : "AoE II Monastery Architecture Sets"}
-                </p>
-              </div>
-            </header>
+      {/* 右側內容：標題／篩選列固定不捲動，只有下方卡片區塊自己捲動 */}
+      <main className="animate-page-in flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="shrink-0 p-4 pb-0 md:p-6 md:pb-0">
+          <header className="border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
+            <div className="flex flex-col items-center gap-2 text-center">
+              <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+                {view === "civs" ? "文明總覽" : "修道院總覽"}
+              </h1>
+              <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
+                {view === "civs"
+                  ? "AoE II World Wonders"
+                  : "AoE II Monastery Architecture Sets"}
+              </p>
+            </div>
+          </header>
 
-            {view === "civs" && (
-              <div className="flex items-center justify-between gap-3 bg-parchment py-3">
-                <p className="text-xs font-semibold tracking-wide text-brown md:text-sm">
-                  已到訪：{visited.size}
-                </p>
+          {view === "civs" && (
+            <div className="flex items-center justify-between gap-3 bg-parchment py-3">
+              <p className="text-xs font-semibold tracking-wide text-brown md:text-sm">
+                已到訪：{visited.size}
+              </p>
 
-                <div className="flex items-center gap-2">
-                  <select
-                    value={filters.continent}
-                    onChange={(e) =>
-                      setFilters((f) => ({
-                        ...f,
-                        continent: e.target.value as Continent | "",
-                      }))
-                    }
-                    className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
-                  >
-                    <option value="">地區</option>
-                    {CONTINENTS.map((continent) => (
-                      <option key={continent} value={continent}>
-                        {continent}
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    value={filters.civType}
-                    onChange={(e) =>
-                      setFilters((f) => ({ ...f, civType: e.target.value }))
-                    }
-                    className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
-                  >
-                    <option value="">文明分類</option>
-                    {civTypeOptions.map((civType) => (
-                      <option key={civType} value={civType}>
-                        {civType}
-                      </option>
-                    ))}
-                  </select>
-
-                  <IconTooltip label="清除篩選">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setFilters({ continent: "", civType: "" })
-                      }
-                      aria-label="清除篩選"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
-                    >
-                      ↺
-                    </button>
-                  </IconTooltip>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {view === "civs" ? (
-            <section className="flex-1">
-              {filteredCivs.length === 0 ? (
-                <p className="py-16 text-center text-sm text-brown-soft">
-                  沒有符合條件的文明
-                </p>
-              ) : (
-                /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-                  {filteredCivs.map((civ) => (
-                    <CivCard
-                      key={civ.nameEn}
-                      href={`/civs/${slugify(civ.nameEn)}`}
-                      iconSrc={civ.iconSrc}
-                      icon={civ.icon}
-                      nameZh={civ.nameZh}
-                      nameEn={civ.nameEn}
-                      civType={civ.civType}
-                      watermarkSrc={civ.watermarkSrc}
-                    />
+              <div className="flex items-center gap-2">
+                <select
+                  value={filters.continent}
+                  onChange={(e) =>
+                    setFilters((f) => ({
+                      ...f,
+                      continent: e.target.value as Continent | "",
+                    }))
+                  }
+                  className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
+                >
+                  <option value="">地區</option>
+                  {CONTINENTS.map((continent) => (
+                    <option key={continent} value={continent}>
+                      {continent}
+                    </option>
                   ))}
-                </div>
-              )}
-            </section>
-          ) : (
-            <section className="flex-1 pt-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {monasteryGroups.map((group) => (
-                  <MonasteryCard key={group.id} group={group} />
+                </select>
+
+                <select
+                  value={filters.civType}
+                  onChange={(e) =>
+                    setFilters((f) => ({ ...f, civType: e.target.value }))
+                  }
+                  className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
+                >
+                  <option value="">文明分類</option>
+                  {civTypeOptions.map((civType) => (
+                    <option key={civType} value={civType}>
+                      {civType}
+                    </option>
+                  ))}
+                </select>
+
+                <IconTooltip label="清除篩選">
+                  <button
+                    type="button"
+                    onClick={() => setFilters({ continent: "", civType: "" })}
+                    aria-label="清除篩選"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
+                  >
+                    ↺
+                  </button>
+                </IconTooltip>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 pt-4 md:p-6 md:pt-4">
+          {view === "civs" ? (
+            filteredCivs.length === 0 ? (
+              <p className="py-16 text-center text-sm text-brown-soft">
+                沒有符合條件的文明
+              </p>
+            ) : (
+              /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+                {filteredCivs.map((civ) => (
+                  <CivCard
+                    key={civ.nameEn}
+                    href={`/civs/${slugify(civ.nameEn)}`}
+                    iconSrc={civ.iconSrc}
+                    icon={civ.icon}
+                    nameZh={civ.nameZh}
+                    nameEn={civ.nameEn}
+                    civType={civ.civType}
+                    watermarkSrc={civ.watermarkSrc}
+                  />
                 ))}
               </div>
-            </section>
+            )
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {monasteryGroups.map((group) => (
+                <MonasteryCard key={group.id} group={group} />
+              ))}
+            </div>
           )}
         </div>
       </main>
