@@ -18,9 +18,7 @@ export default function ArticleAccordion({
   infoTitle?: string;
   infoContent?: ReactNode;
 }) {
-  const [openKey, setOpenKey] = useState<number | "info" | null>(
-    infoContent ? "info" : null,
-  );
+  const [openKey, setOpenKey] = useState<number | "info" | null>(null);
 
   // intro 通常只有文章自己的 H1 標題（已用 CSS 隱藏，跟頁面上方的文明名稱重複），
   // 偶爾標題後面還接一條 "---" 分隔線（同樣隱藏），拿掉這兩者後如果沒有其他內容，

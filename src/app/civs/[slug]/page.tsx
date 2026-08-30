@@ -289,7 +289,7 @@ export default async function CivDetailPage({
               <div className="hidden shrink-0 2xl:block">{infoFieldsContent}</div>
               {!articleSections && (
                 <div className="shrink-0 2xl:hidden">
-                  <CollapsibleSection title="遊戲資訊" defaultOpen>
+                  <CollapsibleSection title="遊戲資訊">
                     {infoFieldsContent}
                   </CollapsibleSection>
                 </div>
