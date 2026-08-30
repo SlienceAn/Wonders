@@ -14,10 +14,12 @@ import {
 import { getWonderByCivNameZh } from "@/lib/wonders";
 import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
+import { splitArticleSections } from "@/lib/articleSections";
 import WonderCastleViewer from "@/components/WonderCastleViewer";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
+import ArticleAccordion from "@/components/ArticleAccordion";
 import NavLink from "@/components/NavLink";
 import VisitedStamp from "@/components/VisitedStamp";
 import TourInfoPlaceholder from "@/components/TourInfoPlaceholder";
@@ -68,6 +70,7 @@ export default async function CivDetailPage({
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
+  const articleSections = wonderArticle ? splitArticleSections(wonderArticle) : null;
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
@@ -273,17 +276,30 @@ export default async function CivDetailPage({
                     文明特色
                   </h2>
                 )}
-                <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
-                  {wonderArticle ? (
-                    <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                        {wonderArticle}
-                      </ReactMarkdown>
+                {articleSections ? (
+                  <>
+                    {/* 桌機（2xl+）：維持原本可捲動的整篇文章 */}
+                    <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
+                      <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                          {wonderArticle}
+                        </ReactMarkdown>
+                      </div>
+                    </ScrollFadeBox>
+
+                    {/* 手機／平板（<2xl）：依文章章節標題摺疊，仿維基百科手機版 */}
+                    <div className="2xl:hidden">
+                      <ArticleAccordion
+                        intro={articleSections.intro}
+                        sections={articleSections.sections}
+                      />
                     </div>
-                  ) : (
+                  </>
+                ) : (
+                  <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
                     <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">{civ.desc}</p>
-                  )}
-                </ScrollFadeBox>
+                  </ScrollFadeBox>
+                )}
               </div>
             </div>
           </div>
