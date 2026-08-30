@@ -96,6 +96,7 @@ export default async function CivDetailPage({
         <NavLink
           direction="prev"
           href={`/civs/${slugify(prevCiv.nameEn)}`}
+          replace
           aria-label="上一個文明"
           title={`上一個文明：${prevCiv.nameZh}`}
           className="absolute -left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
@@ -105,6 +106,7 @@ export default async function CivDetailPage({
         <NavLink
           direction="next"
           href={`/civs/${slugify(nextCiv.nameEn)}`}
+          replace
           aria-label="下一個文明"
           title={`下一個文明：${nextCiv.nameZh}`}
           className="absolute -right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl border border-border-gold bg-gold-dark text-lg text-white shadow-md transition-colors hover:bg-brown md:flex"
@@ -222,6 +224,7 @@ export default async function CivDetailPage({
                 <NavLink
                   direction="prev"
                   href={`/civs/${slugify(prevCiv.nameEn)}`}
+                  replace
                   className="flex flex-1 items-center gap-1.5 bg-white px-3 py-2.5 transition-colors hover:bg-parchment-panel"
                 >
                   <svg
@@ -246,6 +249,7 @@ export default async function CivDetailPage({
                 <NavLink
                   direction="next"
                   href={`/civs/${slugify(nextCiv.nameEn)}`}
+                  replace
                   className="flex flex-1 items-center justify-end gap-1.5 border-l border-border-gold bg-white px-3 py-2.5 text-right transition-colors hover:bg-parchment-panel"
                 >
                   <span className="truncate font-serif-tc text-sm font-bold text-brown">
