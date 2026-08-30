@@ -229,59 +229,6 @@ export default async function CivDetailPage({
                   )}
                 </div>
               </div>
-              {/* 手機版翻頁列：pager 樣式，顯示上一個/下一個實際文明名稱；回首頁已併入頂部工具列。桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
-              <div className="flex shrink-0 overflow-hidden rounded-lg border border-border-gold md:hidden">
-                <NavLink
-                  direction="prev"
-                  href={`/civs/${slugify(prevCiv.nameEn)}`}
-                  replace
-                  className="flex flex-1 items-center gap-1.5 bg-white px-3 py-2.5 transition-colors hover:bg-parchment-panel"
-                >
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-2.5 w-2.5 shrink-0 text-gold-dark"
-                    aria-hidden
-                  >
-                    <path d="M12.5 4 7 10l5.5 6" />
-                  </svg>
-                  <span className="shrink-0 text-[10px] font-bold text-gold-dark">
-                    上一個
-                  </span>
-                  <span className="truncate font-serif-tc text-sm font-bold text-brown">
-                    {prevCiv.nameZh}
-                  </span>
-                </NavLink>
-                <NavLink
-                  direction="next"
-                  href={`/civs/${slugify(nextCiv.nameEn)}`}
-                  replace
-                  className="flex flex-1 items-center justify-end gap-1.5 border-l border-border-gold bg-white px-3 py-2.5 text-right transition-colors hover:bg-parchment-panel"
-                >
-                  <span className="truncate font-serif-tc text-sm font-bold text-brown">
-                    {nextCiv.nameZh}
-                  </span>
-                  <span className="shrink-0 text-[10px] font-bold text-gold-dark">
-                    下一個
-                  </span>
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-2.5 w-2.5 shrink-0 text-gold-dark"
-                    aria-hidden
-                  >
-                    <path d="M7.5 4 13 10l-5.5 6" />
-                  </svg>
-                </NavLink>
-              </div>
             </div>
 
             <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
@@ -335,6 +282,60 @@ export default async function CivDetailPage({
                     <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">{civ.desc}</p>
                   </ScrollFadeBox>
                 )}
+              </div>
+
+              {/* 手機版翻頁列：讀完遊戲資訊與文章章節後才出現，pager 樣式，顯示上一個/下一個實際文明名稱；回首頁已併入頂部工具列。桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
+              <div className="flex shrink-0 overflow-hidden rounded-lg border border-border-gold md:hidden">
+                <NavLink
+                  direction="prev"
+                  href={`/civs/${slugify(prevCiv.nameEn)}`}
+                  replace
+                  className="flex flex-1 items-center gap-1.5 bg-white px-3 py-2.5 transition-colors hover:bg-parchment-panel"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-2.5 w-2.5 shrink-0 text-gold-dark"
+                    aria-hidden
+                  >
+                    <path d="M12.5 4 7 10l5.5 6" />
+                  </svg>
+                  <span className="shrink-0 text-[10px] font-bold text-gold-dark">
+                    上一個
+                  </span>
+                  <span className="truncate font-serif-tc text-sm font-bold text-brown">
+                    {prevCiv.nameZh}
+                  </span>
+                </NavLink>
+                <NavLink
+                  direction="next"
+                  href={`/civs/${slugify(nextCiv.nameEn)}`}
+                  replace
+                  className="flex flex-1 items-center justify-end gap-1.5 border-l border-border-gold bg-white px-3 py-2.5 text-right transition-colors hover:bg-parchment-panel"
+                >
+                  <span className="truncate font-serif-tc text-sm font-bold text-brown">
+                    {nextCiv.nameZh}
+                  </span>
+                  <span className="shrink-0 text-[10px] font-bold text-gold-dark">
+                    下一個
+                  </span>
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-2.5 w-2.5 shrink-0 text-gold-dark"
+                    aria-hidden
+                  >
+                    <path d="M7.5 4 13 10l-5.5 6" />
+                  </svg>
+                </NavLink>
               </div>
             </div>
           </div>
