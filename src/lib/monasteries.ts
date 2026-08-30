@@ -43,6 +43,28 @@ const CIV_GROUPS: Record<string, string[]> = {
   韃靼: ["Tatars"],
 };
 
+// 卡片顯示用的建築風格名稱，依 AoE II Wiki 的 architecture set 分類查證後填入，
+// key 對應代表圖片檔名（與 CIV_GROUPS 相同）
+const STYLE_DISPLAY_NAMES: Record<string, string> = {
+  中國: "東亞建築",
+  保加利亞: "東歐建築",
+  哥德: "西歐建築",
+  契丹: "草原建築",
+  印度: "印度建築",
+  印加: "南美建築",
+  斯巴達: "古希臘建築",
+  拜占庭: "拜占庭建築",
+  波斯人: "中東建築",
+  緬甸人: "東南亞建築",
+  義大利人: "南歐建築",
+  亞美尼亞: "高加索建築",
+  瑪雅: "中美建築",
+  瑪利人: "馬利建築",
+  衣索比亞: "衣索比亞建築",
+  阿氣美妮德: "阿契美尼德建築",
+  韃靼: "韃靼建築",
+};
+
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
 export function getMonasteryGroups(): MonasteryGroup[] {
   let filenames: string[] = [];
@@ -56,12 +78,12 @@ export function getMonasteryGroups(): MonasteryGroup[] {
   }
 
   return filenames.map((filename, i) => {
-    const styleName = labelFromFilename(filename);
+    const key = labelFromFilename(filename);
     return {
       id: `group-${i + 1}`,
-      styleName,
+      styleName: STYLE_DISPLAY_NAMES[key] ?? key,
       imageSrc: `/images/civs/monastery/${filename}`,
-      civs: CIV_GROUPS[styleName] ?? [],
+      civs: CIV_GROUPS[key] ?? [],
     };
   });
 }
