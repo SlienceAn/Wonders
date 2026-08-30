@@ -1,7 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { toggleVisited, useIsVisited } from "@/lib/visited";
+
+function HomeIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M3 9.5 10 3l7 6.5" />
+      <path d="M5 8v8h10V8" />
+    </svg>
+  );
+}
 
 function FootprintIcon({ className }: { className?: string }) {
   return (
@@ -68,6 +87,16 @@ export default function DetailToolbarMenu({ nameEn }: { nameEn: string }) {
 
       {open && (
         <div className="absolute right-0 top-[calc(100%+10px)] z-20 w-56 rounded-lg border border-border-gold bg-white p-1.5 shadow-lg">
+          <Link
+            href="/"
+            className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm font-semibold text-brown transition-colors hover:bg-parchment-panel"
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border-gold bg-white text-brown-soft">
+              <HomeIcon className="h-3.5 w-3.5" />
+            </span>
+            回首頁
+          </Link>
+
           <button
             type="button"
             onClick={() => {
