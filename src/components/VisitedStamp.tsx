@@ -9,14 +9,20 @@ type Props = {
   variant?: "card" | "toolbar";
 };
 
-function FootprintIcon({ className }: { className?: string }) {
+function FlagIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <ellipse cx="12" cy="15.5" rx="5.2" ry="7" />
-      <circle cx="7.2" cy="5.4" r="1.7" />
-      <circle cx="10.6" cy="3.2" r="1.8" />
-      <circle cx="14.1" cy="3" r="1.8" />
-      <circle cx="17.2" cy="4.6" r="1.6" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+      <path d="M4 22V4" />
     </svg>
   );
 }
@@ -46,7 +52,7 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
               : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown"
           }`}
         >
-          <FootprintIcon className="h-4 w-4" />
+          <FlagIcon className="h-4 w-4" />
         </button>
       </IconTooltip>
     );
@@ -62,7 +68,7 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
       aria-label={label}
       className="absolute bottom-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out"
     >
-      <FootprintIcon className="h-3.5 w-3.5" />
+      <FlagIcon className="h-3.5 w-3.5" />
     </button>
   );
 }
