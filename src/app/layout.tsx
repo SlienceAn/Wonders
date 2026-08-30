@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import "./globals.css";
 
@@ -27,6 +27,14 @@ const notoSansTC = Noto_Sans_TC({
 export const metadata: Metadata = {
   title: "Aesthetic Expedition",
   description: "AoE II World Wonders",
+  appleWebApp: {
+    title: "世界奇觀",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#8b6635",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
