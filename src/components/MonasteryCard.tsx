@@ -1,13 +1,6 @@
+import Image from "next/image";
 import type { MonasteryGroup } from "@/lib/monasteries";
 import FadeImage from "@/components/FadeImage";
-
-const AVATAR_COLORS = [
-  "#7a8b6f",
-  "#9c5c4a",
-  "#4f6f8a",
-  "#a3823f",
-  "#6b5b8f",
-];
 
 export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
   const visibleCivs = group.civs.slice(0, 5);
@@ -50,18 +43,30 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
         </p>
 
         {visibleCivs.length > 0 ? (
-          <div className="mt-2.5 flex items-center">
-            {visibleCivs.map((civ, i) => (
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            {visibleCivs.map((civ) => (
               <div
-                key={civ}
-                className="-ml-2 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold text-white shadow first:ml-0"
-                style={{ backgroundColor: AVATAR_COLORS[i % AVATAR_COLORS.length] }}
+                key={civ.nameEn}
+                title={`${civ.nameZh} ${civ.nameEn}`}
+                className="relative h-[26px] w-[26px] shrink-0 overflow-hidden rounded-full border border-border-gold bg-white shadow-sm"
               >
-                {civ.slice(0, 1)}
+                {civ.iconSrc ? (
+                  <Image
+                    src={civ.iconSrc}
+                    alt={`${civ.nameZh} ${civ.nameEn}`}
+                    width={26}
+                    height={26}
+                    className="h-full w-full object-contain p-0.5"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center text-[10px] font-bold text-brown-soft">
+                    {civ.nameEn.slice(0, 1)}
+                  </span>
+                )}
               </div>
             ))}
             {overflow > 0 && (
-              <div className="-ml-2 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 border-white bg-parchment-panel text-[10px] font-bold text-brown-soft shadow">
+              <div className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border border-border-gold bg-parchment-panel text-[10px] font-bold text-brown-soft shadow-sm">
                 +{overflow}
               </div>
             )}

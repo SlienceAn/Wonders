@@ -1,12 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { civs, resolveCivIcon } from "@/lib/civs";
+
+export type MonasteryCiv = {
+  nameEn: string;
+  nameZh: string;
+  iconSrc: string | null;
+};
+
 export type MonasteryGroup = {
   id: string;
   styleName: string;
   imageSrc: string | null;
-  /** 共用此修道院模組的文明（nameEn），資料尚待整理時留空 */
-  civs: string[];
+  /** 共用此修道院模組的文明，資料尚待整理時留空 */
+  civs: MonasteryCiv[];
 };
 
 const MONASTERY_DIR = path.join(
@@ -65,6 +73,16 @@ const STYLE_DISPLAY_NAMES: Record<string, string> = {
   韃靼: "韃靼建築",
 };
 
+const civsByNameEn = new Map(civs.map((civ) => [civ.nameEn, civ]));
+
+function resolveGroupCivs(nameEnList: string[]): MonasteryCiv[] {
+  return nameEnList.map((nameEn) => ({
+    nameEn,
+    nameZh: civsByNameEn.get(nameEn)?.nameZh ?? nameEn,
+    iconSrc: resolveCivIcon(nameEn),
+  }));
+}
+
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
 export function getMonasteryGroups(): MonasteryGroup[] {
   let filenames: string[] = [];
@@ -83,7 +101,7 @@ export function getMonasteryGroups(): MonasteryGroup[] {
       id: `group-${i + 1}`,
       styleName: STYLE_DISPLAY_NAMES[key] ?? key,
       imageSrc: `/images/civs/monastery/${filename}`,
-      civs: CIV_GROUPS[key] ?? [],
+      civs: resolveGroupCivs(CIV_GROUPS[key] ?? []),
     };
   });
 }
