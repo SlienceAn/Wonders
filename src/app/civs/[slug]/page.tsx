@@ -299,7 +299,7 @@ export default async function CivDetailPage({
             direction="prev"
             href={`/civs/${slugify(prevCiv.nameEn)}`}
             replace
-            className="flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
+            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
           >
             <svg
               viewBox="0 0 20 20"
@@ -321,7 +321,7 @@ export default async function CivDetailPage({
           <Link
             href="/"
             aria-label="回首頁"
-            className="flex flex-1 items-center justify-center gap-1.5 border-x border-border-gold text-gold-dark transition-colors hover:bg-parchment-panel"
+            className="flex w-[60%] shrink-0 items-center justify-center gap-1.5 border-x border-border-gold text-gold-dark transition-colors hover:bg-parchment-panel"
           >
             <svg
               viewBox="0 0 20 20"
@@ -343,7 +343,7 @@ export default async function CivDetailPage({
             direction="next"
             href={`/civs/${slugify(nextCiv.nameEn)}`}
             replace
-            className="flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
+            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
           >
             <svg
               viewBox="0 0 20 20"
