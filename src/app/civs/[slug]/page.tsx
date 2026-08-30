@@ -69,6 +69,8 @@ export default async function CivDetailPage({
   const wonderArticle = getWonderArticle(civ.nameEn);
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
   const articleSections = wonderArticle ? splitArticleSections(wonderArticle) : null;
+  // 有奇觀名稱時，奇觀名稱才是頁面主標題（h1）；沒有時文明名稱退而擔任 h1，確保頁面一定有唯一標題
+  const CivNameTag = wonder?.worldWonder ? "p" : "h1";
 
   const infoFieldsContent = (
     <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
@@ -126,16 +128,16 @@ export default async function CivDetailPage({
                 <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
               )}
               {wonder?.worldWonder && (
-                <h1 className="truncate font-serif-tc text-base font-bold text-brown sm:text-2xl">
+                <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-3xl">
                   {wonder.worldWonder}
                 </h1>
               )}
             </div>
 
             <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-              <h1 className="font-serif-tc text-xl font-bold text-brown sm:text-2xl">
+              <CivNameTag className="font-serif-tc text-sm font-semibold text-brown-soft sm:text-base">
                 {civ.nameZh}
-              </h1>
+              </CivNameTag>
               <DetailToolbarMenu nameEn={civ.nameEn} />
             </div>
           </div>
