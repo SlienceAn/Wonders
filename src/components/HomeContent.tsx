@@ -75,7 +75,7 @@ export default function HomeContent({
   }, [civs, filters, visited]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-parchment md:h-screen md:flex-row md:overflow-hidden">
+    <div className="flex h-screen flex-col overflow-hidden bg-parchment md:flex-row">
       {/* 手機版標題列：篩選已移到右側內容區，右側改成文明／修道院切換 */}
       <div className="flex h-[50px] items-center justify-between border-b border-border-gold bg-parchment-panel px-4 md:hidden">
         <span className="flex items-center gap-1.5 text-sm font-bold text-brown">
@@ -252,7 +252,7 @@ export default function HomeContent({
       </aside>
 
       {/* 右側內容 */}
-      <main className="animate-page-in flex flex-1 flex-col md:h-full md:overflow-y-auto">
+      <main className="animate-page-in flex min-h-0 flex-1 flex-col overflow-y-auto">
         <div className="flex flex-1 flex-col p-4 md:p-6">
           <div className="sticky top-0 z-30">
             <header className="border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
