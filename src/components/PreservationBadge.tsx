@@ -4,9 +4,9 @@ const STATUS_CONFIG: Record<
   PreservationStatus,
   { label: string; filled: number; color: string }
 > = {
-  intact: { label: "保存完整", filled: 3, color: "#8fd16f" },
-  partial: { label: "部分留存", filled: 2, color: "#e0b34a" },
-  gone: { label: "已不存在", filled: 1, color: "#c98a6b" },
+  intact: { label: "完整", filled: 3, color: "#8fd16f" },
+  partial: { label: "部分", filled: 2, color: "#e0b34a" },
+  gone: { label: "毀損", filled: 1, color: "#c98a6b" },
 };
 
 export default function PreservationBadge({
