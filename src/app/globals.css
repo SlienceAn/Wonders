@@ -59,7 +59,8 @@ body {
 }
 
 .prose-wonder h2:first-child,
-.prose-wonder h1 + h2 {
+.prose-wonder h1 + h2,
+.prose-wonder hr + h2 {
   margin-top: 0;
 }
 
