@@ -90,7 +90,7 @@ export default async function CivDetailPage({
   );
 
   return (
-    <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
+    <div className="min-h-screen bg-parchment sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
       <div className="relative mx-auto w-full md:w-[94%] 2xl:h-full 2xl:w-[95%]">
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <NavLink
@@ -270,7 +270,7 @@ export default async function CivDetailPage({
               </div>
             </div>
 
-            <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
+            <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
               {/* 文明資訊欄位：桌機維持常駐顯示；手機／平板時，有文章就併入下方摺疊卡片的「遊戲資訊」列，避免視覺分裂成兩塊，沒有文章才單獨摺疊 */}
               <div className="hidden shrink-0 2xl:block">{infoFieldsContent}</div>
               {!articleSections && (
