@@ -76,6 +76,16 @@ export default function HomeContent({
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment md:h-screen md:flex-row md:overflow-hidden">
+      {/* 手機版標題列：篩選已移到右側內容區，這裡只留標題與計數 */}
+      <div className="flex h-[50px] items-center border-b border-border-gold bg-parchment-panel px-4 md:hidden">
+        <span className="flex items-center gap-1.5 text-sm font-bold text-brown">
+          <span aria-hidden>⛩</span> 世界奇觀{" "}
+          <span className="font-normal text-brown-soft">
+            ({filteredCivs.length}/{civs.length})
+          </span>
+        </span>
+      </div>
+
       {/* 左側側邊欄：桌機版才顯示；md:w-64 (256px) -> lg:w-72 (288px) -> xl:w-80 (320px) 階梯式縮放 */}
       <aside className="hidden shrink-0 flex-col gap-6 border-b border-border-gold bg-parchment-panel pb-8 md:flex md:h-full md:w-64 md:overflow-y-auto md:border-b-0 md:border-r lg:w-72 xl:w-80">
         {/* 景點地圖 標籤 */}
