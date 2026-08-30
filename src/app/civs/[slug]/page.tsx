@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -24,6 +23,7 @@ import ArticleAccordion from "@/components/ArticleAccordion";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import NavLink from "@/components/NavLink";
 import DetailToolbarMenu from "@/components/DetailToolbarMenu";
+import PagerMiddleActions from "@/components/PagerMiddleActions";
 import PageTransition from "@/components/PageTransition";
 
 export function generateStaticParams() {
@@ -142,7 +142,10 @@ export default async function CivDetailPage({
               <CivNameTag className="font-serif-tc text-sm font-semibold text-brown-soft sm:text-base">
                 {civ.nameZh}
               </CivNameTag>
-              <DetailToolbarMenu nameEn={civ.nameEn} />
+              {/* 手機版已到訪／回首頁／跟團旅遊改收進底部固定列，標題列右側空出來；桌機沒有底部列，維持漢堡選單 */}
+              <div className="hidden md:block">
+                <DetailToolbarMenu nameEn={civ.nameEn} />
+              </div>
             </div>
           </div>
 
@@ -318,26 +321,7 @@ export default async function CivDetailPage({
             </span>
           </NavLink>
 
-          <Link
-            href="/"
-            aria-label="回首頁"
-            className="flex w-[60%] shrink-0 items-center justify-center gap-1.5 border-x border-border-gold text-gold-dark transition-colors hover:bg-parchment-panel"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
-              aria-hidden
-            >
-              <path d="M3 9.5 10 3l7 6.5" />
-              <path d="M5 8v8h10V8" />
-            </svg>
-            <span className="text-xs font-bold">回首頁</span>
-          </Link>
+          <PagerMiddleActions nameEn={civ.nameEn} />
 
           <NavLink
             direction="next"
