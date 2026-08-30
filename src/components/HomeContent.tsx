@@ -76,14 +76,62 @@ export default function HomeContent({
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment md:h-screen md:flex-row md:overflow-hidden">
-      {/* 手機版標題列：篩選已移到右側內容區，這裡只留標題與計數 */}
-      <div className="flex h-[50px] items-center border-b border-border-gold bg-parchment-panel px-4 md:hidden">
+      {/* 手機版標題列：篩選已移到右側內容區，右側改成文明／修道院切換 */}
+      <div className="flex h-[50px] items-center justify-between border-b border-border-gold bg-parchment-panel px-4 md:hidden">
         <span className="flex items-center gap-1.5 text-sm font-bold text-brown">
           <span aria-hidden>⛩</span> 世界奇觀{" "}
           <span className="font-normal text-brown-soft">
-            ({filteredCivs.length}/{civs.length})
+            {view === "civs"
+              ? `(${filteredCivs.length}/${civs.length})`
+              : `(${monasteryGroups.length})`}
           </span>
         </span>
+
+        <div className="flex gap-0.5 rounded-full border border-border-gold bg-white p-0.5">
+          <button
+            type="button"
+            onClick={() => setView("civs")}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
+              view === "civs" ? "bg-gold-dark text-white" : "text-brown-soft"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3 w-3 shrink-0"
+              aria-hidden
+            >
+              <path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-6h4v6" />
+            </svg>
+            文明
+          </button>
+          <button
+            type="button"
+            onClick={() => setView("monasteries")}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
+              view === "monasteries" ? "bg-gold-dark text-white" : "text-brown-soft"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3 w-3 shrink-0"
+              aria-hidden
+            >
+              <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
+              <path d="M6 21V11M18 21V11M4 21h16" />
+            </svg>
+            寺
+          </button>
+        </div>
       </div>
 
       {/* 左側側邊欄：桌機版才顯示；md:w-64 (256px) -> lg:w-72 (288px) -> xl:w-80 (320px) 階梯式縮放 */}
