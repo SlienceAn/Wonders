@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -290,14 +291,15 @@ export default async function CivDetailPage({
           <div className="h-16 shrink-0 md:hidden" aria-hidden />
         </PageTransition>
 
-        {/* 手機版文明切換固定列：貼在螢幕底部，不管捲到哪一段都能切換，跟桌機版兩側浮動箭頭邏輯一致。
+        {/* 手機版文明切換固定列：貼在螢幕底部，不管捲到哪一段都能切換，跟桌機版兩側浮動箭頭邏輯一致；
+            中間加回首頁（方案 B：兩側縮成純箭頭＋文明名稱，回首頁那格放大最好按，因為是唯一離開瀏覽動線的出口）。
             刻意放在 PageTransition 外層，避免受它的進場位移動畫影響 fixed 定位 */}
         <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-white/90 shadow-[0_-4px_14px_rgba(74,53,32,0.1)] backdrop-blur-sm md:hidden">
           <NavLink
             direction="prev"
             href={`/civs/${slugify(prevCiv.nameEn)}`}
             replace
-            className="flex flex-1 items-center gap-2 px-4 py-2.5 transition-colors hover:bg-parchment-panel"
+            className="flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
           >
             <svg
               viewBox="0 0 20 20"
@@ -311,29 +313,38 @@ export default async function CivDetailPage({
             >
               <path d="M12.5 4 7 10l5.5 6" />
             </svg>
-            <span className="min-w-0">
-              <span className="block text-[9px] font-bold text-gold-dark">
-                上一個
-              </span>
-              <span className="block truncate font-serif-tc text-sm font-bold text-brown">
-                {prevCiv.nameZh}
-              </span>
+            <span className="w-full truncate text-center font-serif-tc text-[11px] font-bold text-brown">
+              {prevCiv.nameZh}
             </span>
           </NavLink>
+
+          <Link
+            href="/"
+            aria-label="回首頁"
+            className="flex flex-1 items-center justify-center gap-1.5 border-x border-border-gold text-gold-dark transition-colors hover:bg-parchment-panel"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+              aria-hidden
+            >
+              <path d="M3 9.5 10 3l7 6.5" />
+              <path d="M5 8v8h10V8" />
+            </svg>
+            <span className="text-xs font-bold">回首頁</span>
+          </Link>
+
           <NavLink
             direction="next"
             href={`/civs/${slugify(nextCiv.nameEn)}`}
             replace
-            className="flex flex-1 items-center justify-end gap-2 border-l border-border-gold px-4 py-2.5 text-right transition-colors hover:bg-parchment-panel"
+            className="flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
           >
-            <span className="min-w-0">
-              <span className="block text-[9px] font-bold text-gold-dark">
-                下一個
-              </span>
-              <span className="block truncate font-serif-tc text-sm font-bold text-brown">
-                {nextCiv.nameZh}
-              </span>
-            </span>
             <svg
               viewBox="0 0 20 20"
               fill="none"
@@ -346,6 +357,9 @@ export default async function CivDetailPage({
             >
               <path d="M7.5 4 13 10l-5.5 6" />
             </svg>
+            <span className="w-full truncate text-center font-serif-tc text-[11px] font-bold text-brown">
+              {nextCiv.nameZh}
+            </span>
           </NavLink>
         </div>
       </div>
