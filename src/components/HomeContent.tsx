@@ -313,7 +313,7 @@ export default function HomeContent({
               )}
             </section>
           ) : (
-            <section className="flex-1">
+            <section className="flex-1 pt-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {monasteryGroups.map((group) => (
                   <MonasteryCard key={group.id} group={group} />
