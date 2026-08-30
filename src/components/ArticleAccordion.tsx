@@ -21,6 +21,14 @@ export default function ArticleAccordion({
   const [infoOpen, setInfoOpen] = useState(true);
   const [openSet, setOpenSet] = useState<Set<number>>(new Set());
 
+  // intro 通常只有文章自己的 H1 標題（已用 CSS 隱藏，跟頁面上方的文明名稱重複），
+  // 偶爾標題後面還接一條 "---" 分隔線（同樣隱藏），拿掉這兩者後如果沒有其他內容，
+  // 就不要留一整塊空白的框
+  const visibleIntro = intro
+    .replace(/^#[^\n]*\n?/, "")
+    .replace(/^\s*-{3,}\s*$/gm, "")
+    .trim();
+
   function toggle(index: number) {
     setOpenSet((prev) => {
       const next = new Set(prev);
@@ -35,7 +43,7 @@ export default function ArticleAccordion({
 
   return (
     <div className="overflow-hidden rounded-lg border border-border-gold bg-white">
-      {intro && (
+      {visibleIntro && (
         <div className="prose-wonder max-w-none border-b border-border-gold px-4 py-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{intro}</ReactMarkdown>
         </div>

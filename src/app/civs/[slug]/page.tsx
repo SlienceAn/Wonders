@@ -248,21 +248,21 @@ export default async function CivDetailPage({
                 <NavLink
                   direction="prev"
                   href={`/civs/${slugify(prevCiv.nameEn)}`}
-                  className="flex flex-1 flex-col gap-0.5 bg-white px-3 py-2 transition-colors hover:bg-parchment-panel"
+                  className="flex flex-1 items-center gap-1.5 bg-white px-3 py-2.5 transition-colors hover:bg-parchment-panel"
                 >
-                  <span className="flex items-center gap-1 text-[10px] font-bold text-gold-dark">
-                    <svg
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-2.5 w-2.5 shrink-0"
-                      aria-hidden
-                    >
-                      <path d="M12.5 4 7 10l5.5 6" />
-                    </svg>
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-2.5 w-2.5 shrink-0 text-gold-dark"
+                    aria-hidden
+                  >
+                    <path d="M12.5 4 7 10l5.5 6" />
+                  </svg>
+                  <span className="shrink-0 text-[10px] font-bold text-gold-dark">
                     上一個
                   </span>
                   <span className="truncate font-serif-tc text-sm font-bold text-brown">
@@ -272,26 +272,26 @@ export default async function CivDetailPage({
                 <NavLink
                   direction="next"
                   href={`/civs/${slugify(nextCiv.nameEn)}`}
-                  className="flex flex-1 flex-col items-end gap-0.5 border-l border-border-gold bg-white px-3 py-2 text-right transition-colors hover:bg-parchment-panel"
+                  className="flex flex-1 items-center justify-end gap-1.5 border-l border-border-gold bg-white px-3 py-2.5 text-right transition-colors hover:bg-parchment-panel"
                 >
-                  <span className="flex items-center gap-1 text-[10px] font-bold text-gold-dark">
-                    下一個
-                    <svg
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-2.5 w-2.5 shrink-0"
-                      aria-hidden
-                    >
-                      <path d="M7.5 4 13 10l-5.5 6" />
-                    </svg>
-                  </span>
                   <span className="truncate font-serif-tc text-sm font-bold text-brown">
                     {nextCiv.nameZh}
                   </span>
+                  <span className="shrink-0 text-[10px] font-bold text-gold-dark">
+                    下一個
+                  </span>
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-2.5 w-2.5 shrink-0 text-gold-dark"
+                    aria-hidden
+                  >
+                    <path d="M7.5 4 13 10l-5.5 6" />
+                  </svg>
                 </NavLink>
               </div>
             </div>
