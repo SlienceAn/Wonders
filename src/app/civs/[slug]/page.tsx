@@ -308,7 +308,14 @@ export default async function CivDetailPage({
               )}
 
               {/* 奇觀歷史與建築特色 / 文明特色：有文章時直接從文章自己的「一、」標題開始，不重複顯示區塊標題 */}
-              <div className="flex min-h-0 flex-col border-t border-border-gold pt-6 2xl:flex-[5]">
+              {/* 手機／平板合併卡片時，這條分隔線改由卡片自己的邊框負責，外層不再多加一條、多留一段空白 */}
+              <div
+                className={
+                  articleSections
+                    ? "flex min-h-0 flex-col 2xl:border-t 2xl:border-border-gold 2xl:pt-6 2xl:flex-[5]"
+                    : "flex min-h-0 flex-col border-t border-border-gold pt-6 2xl:flex-[5]"
+                }
+              >
                 {!wonderArticle && (
                   <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
                     文明特色
