@@ -221,7 +221,7 @@ export default function HomeContent({
             </header>
 
             {view === "civs" && (
-              <div className="flex items-center justify-between gap-3 border-b border-border-gold bg-parchment py-3">
+              <div className="flex items-center justify-between gap-3 bg-parchment py-3">
                 <p className="text-xs font-semibold tracking-wide text-brown md:text-sm">
                   已到訪：{visited.size}
                 </p>
