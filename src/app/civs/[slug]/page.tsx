@@ -20,6 +20,7 @@ import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
+import CollapsibleSection from "@/components/CollapsibleSection";
 import NavLink from "@/components/NavLink";
 import VisitedStamp from "@/components/VisitedStamp";
 import TourInfoPlaceholder from "@/components/TourInfoPlaceholder";
@@ -71,6 +72,23 @@ export default async function CivDetailPage({
   const wonderArticle = getWonderArticle(civ.nameEn);
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
   const articleSections = wonderArticle ? splitArticleSections(wonderArticle) : null;
+
+  const infoFieldsContent = (
+    <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
+      {infoFields.map((field) => (
+        <div key={field.key} className="flex gap-2">
+          <dt className="font-semibold text-brown">{field.label}：</dt>
+          <dd className="text-brown-soft">{civ[field.key]}</dd>
+        </div>
+      ))}
+      {wonder?.constructionPeriod && (
+        <div className="flex gap-2">
+          <dt className="font-semibold text-brown">建造時間：</dt>
+          <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
+        </div>
+      )}
+    </dl>
+  );
 
   return (
     <div className="min-h-screen bg-parchment p-4 sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
@@ -124,7 +142,7 @@ export default async function CivDetailPage({
               <div className="flex items-center gap-2 border-l border-border-gold pl-3">
                 <VisitedStamp nameEn={civ.nameEn} variant="toolbar" />
                 <TourInfoPlaceholder />
-                <IconTooltip label="回首頁" className="hidden md:inline-flex">
+                <IconTooltip label="回首頁">
                   <Link
                     href="/"
                     aria-label="回首頁"
@@ -225,48 +243,68 @@ export default async function CivDetailPage({
                   )}
                 </div>
               </div>
-              {/* 手機版沿用原本按鈕列；桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
-              <div className="flex shrink-0 flex-wrap gap-1 justify-between md:hidden">
+              {/* 手機版翻頁列：pager 樣式，顯示上一個/下一個實際文明名稱；回首頁已併入頂部工具列。桌機改用卡片外側的翻頁箭頭與圖示按鈕 */}
+              <div className="flex shrink-0 overflow-hidden rounded-lg border border-border-gold md:hidden">
                 <NavLink
                   direction="prev"
                   href={`/civs/${slugify(prevCiv.nameEn)}`}
-                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                  className="flex flex-1 flex-col gap-0.5 bg-white px-3 py-2 transition-colors hover:bg-parchment-panel"
                 >
-                  ‹ 上一個文明
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-gold-dark">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-2.5 w-2.5 shrink-0"
+                      aria-hidden
+                    >
+                      <path d="M12.5 4 7 10l5.5 6" />
+                    </svg>
+                    上一個
+                  </span>
+                  <span className="truncate font-serif-tc text-sm font-bold text-brown">
+                    {prevCiv.nameZh}
+                  </span>
                 </NavLink>
                 <NavLink
                   direction="next"
                   href={`/civs/${slugify(nextCiv.nameEn)}`}
-                  className="rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
+                  className="flex flex-1 flex-col items-end gap-0.5 border-l border-border-gold bg-white px-3 py-2 text-right transition-colors hover:bg-parchment-panel"
                 >
-                  下一個文明 ›
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-gold-dark">
+                    下一個
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-2.5 w-2.5 shrink-0"
+                      aria-hidden
+                    >
+                      <path d="M7.5 4 13 10l-5.5 6" />
+                    </svg>
+                  </span>
+                  <span className="truncate font-serif-tc text-sm font-bold text-brown">
+                    {nextCiv.nameZh}
+                  </span>
                 </NavLink>
-                <Link
-                  href="/"
-                  className="flex items-center gap-1 rounded bg-gold-dark px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brown sm:px-4 sm:py-2 sm:text-sm"
-                >
-                  回首頁
-                </Link>
               </div>
             </div>
 
             <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
-              {/* 文明資訊欄位 */}
+              {/* 文明資訊欄位：桌機維持常駐顯示，手機／平板摺疊成「遊戲資訊」區塊 */}
               <div className="shrink-0">
-                <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
-                  {infoFields.map((field) => (
-                    <div key={field.key} className="flex gap-2">
-                      <dt className="font-semibold text-brown">{field.label}：</dt>
-                      <dd className="text-brown-soft">{civ[field.key]}</dd>
-                    </div>
-                  ))}
-                  {wonder?.constructionPeriod && (
-                    <div className="flex gap-2">
-                      <dt className="font-semibold text-brown">建造時間：</dt>
-                      <dd className="text-brown-soft">{wonder.constructionPeriod}</dd>
-                    </div>
-                  )}
-                </dl>
+                <div className="hidden 2xl:block">{infoFieldsContent}</div>
+                <div className="2xl:hidden">
+                  <CollapsibleSection title="遊戲資訊" defaultOpen>
+                    {infoFieldsContent}
+                  </CollapsibleSection>
+                </div>
               </div>
 
               {/* 奇觀歷史與建築特色 / 文明特色：有文章時直接從文章自己的「一、」標題開始，不重複顯示區塊標題 */}
