@@ -22,7 +22,7 @@ import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import NavLink from "@/components/NavLink";
-import DetailToolbarMenu from "@/components/DetailToolbarMenu";
+import DetailToolbar from "@/components/DetailToolbar";
 import PagerMiddleActions from "@/components/PagerMiddleActions";
 import PageTransition from "@/components/PageTransition";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
@@ -124,7 +124,7 @@ export default async function CivDetailPage({
         </NavLink>
         <PageTransition>
 
-          {/* 標題列：橫跨左右兩欄最上方，右側收攏為工具列群組 */}
+          {/* 標題列：橫跨左右兩欄最上方，奇觀名稱跟文明名稱歸在一起放左側，右側是工具列 */}
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               {iconSrc ? (
@@ -138,21 +138,21 @@ export default async function CivDetailPage({
               ) : (
                 <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
               )}
-              {wonder?.worldWonder && (
-                <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-3xl">
-                  {wonder.worldWonder}
-                </h1>
-              )}
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                {wonder?.worldWonder && (
+                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-3xl">
+                    {wonder.worldWonder}
+                  </h1>
+                )}
+                <CivNameTag className="font-serif-tc text-sm font-semibold text-brown-soft sm:text-base">
+                  {civ.nameZh}
+                </CivNameTag>
+              </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-              <CivNameTag className="font-serif-tc text-sm font-semibold text-brown-soft sm:text-base">
-                {civ.nameZh}
-              </CivNameTag>
-              {/* 手機版已到訪／回首頁／跟團旅遊改收進底部固定列，標題列右側空出來；桌機沒有底部列，維持漢堡選單 */}
-              <div className="hidden md:block">
-                <DetailToolbarMenu nameEn={civ.nameEn} />
-              </div>
+            {/* 手機版已到訪／回首頁／跟團旅遊收進底部固定列；桌機直接排出可見的工具列按鈕，不再藏進漢堡選單 */}
+            <div className="hidden shrink-0 md:block">
+              <DetailToolbar nameEn={civ.nameEn} />
             </div>
           </div>
 
