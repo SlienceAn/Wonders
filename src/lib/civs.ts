@@ -83,6 +83,8 @@ export type Civ = {
   iconTrivia?: string;
   /** 城堡建築考究：這個文明所屬建築風格的城堡真實參考原型，資料尚待逐一查證補齊 */
   castleReference?: string;
+  /** UI 圖示（卡片背景浮水印，ui_icon 資料夾）取材自哪個真實圖案，跟一般文明圖徽（icons 資料夾）是不同的兩張圖，資料尚待逐一查證補齊 */
+  watermarkTrivia?: string;
 };
 
 export const civs: Civ[] = [
@@ -530,6 +532,8 @@ export const civs: Civ[] = [
     desc: "採礦與伐木效率提升，獨有單位胡斯戰車是可移動、可攻擊的防禦馬車，攻守兼具。",
     iconTrivia:
       "波希米亞的文明圖徽結合了純紅底的波希米亞王室紋章，以及紅黑配色的塔博爾城旗幟——塔博爾正是由激進的胡斯派（塔博爾派）建立並定都之地，旗上除了白獅圖案外還加入了胡斯派的聖杯符號。這面純紅色紋章在遊戲中也繪於波希米亞城堡建築的正門上方。",
+    watermarkTrivia:
+      "卡片背景的浮水印圖案則取自布拉格天文鐘（Prague Astronomical Clock，捷克語稱 Orloj），這座天文鐘於1410年完工，是全世界現存第三古老的天文鐘，也是目前仍在運作中歷史最悠久的天文鐘。",
   },
   {
     icon: "🐎",

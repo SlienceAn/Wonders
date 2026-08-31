@@ -199,6 +199,11 @@ export default async function CivDetailPage({
                       文明圖徽
                     </p>
                     <p className="text-sm leading-relaxed text-brown-soft">{civ.iconTrivia}</p>
+                    {civ.watermarkTrivia && (
+                      <p className="mt-1.5 text-sm leading-relaxed text-brown-soft">
+                        {civ.watermarkTrivia}
+                      </p>
+                    )}
                   </div>
                 )}
 
