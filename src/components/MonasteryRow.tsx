@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { MonasteryGroup } from "@/lib/monasteries";
+import { slugify } from "@/lib/civMeta";
 import FadeImage from "@/components/FadeImage";
 import IconTooltip from "@/components/IconTooltip";
 
@@ -81,7 +83,10 @@ export default function MonasteryRow({ group }: { group: MonasteryGroup }) {
           <div className="mt-2 flex items-center">
             {group.civs.map((civ) => (
               <IconTooltip key={civ.nameEn} label={`${civ.nameZh} ${civ.nameEn}`}>
-                <div className="relative -ml-1.5 h-6 w-6 shrink-0 overflow-hidden rounded-full border-2 border-white bg-parchment-header shadow-sm first:ml-0">
+                <Link
+                  href={`/civs/${slugify(civ.nameEn)}`}
+                  className="relative -ml-1.5 block h-6 w-6 shrink-0 overflow-hidden rounded-full border-2 border-white bg-parchment-header shadow-sm transition-transform first:ml-0 hover:z-10 hover:scale-125"
+                >
                   {civ.iconSrc ? (
                     <Image
                       src={civ.iconSrc}
@@ -95,7 +100,7 @@ export default function MonasteryRow({ group }: { group: MonasteryGroup }) {
                       {civ.nameEn.slice(0, 1)}
                     </span>
                   )}
-                </div>
+                </Link>
               </IconTooltip>
             ))}
           </div>

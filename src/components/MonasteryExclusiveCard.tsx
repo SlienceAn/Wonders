@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { MonasteryGroup } from "@/lib/monasteries";
+import { slugify } from "@/lib/civMeta";
 import FadeImage from "@/components/FadeImage";
 
 // 只有 0～1 個文明使用的建築風格：全遊戲僅此一家，用「限定」角標獨立呈現，
@@ -39,9 +41,16 @@ export default function MonasteryExclusiveCard({ group }: { group: MonasteryGrou
       </div>
 
       <p className="font-serif-tc text-sm font-bold text-brown">{group.styleName}</p>
-      <p className="mb-1.5 mt-0.5 text-[11px] font-semibold text-gold-dark">
-        {civ ? `${civ.nameZh} 專屬` : "所屬文明尚未整理"}
-      </p>
+      {civ ? (
+        <Link
+          href={`/civs/${slugify(civ.nameEn)}`}
+          className="mb-1.5 mt-0.5 block text-[11px] font-semibold text-gold-dark hover:underline"
+        >
+          {civ.nameZh} 專屬
+        </Link>
+      ) : (
+        <p className="mb-1.5 mt-0.5 text-[11px] font-semibold text-gold-dark">所屬文明尚未整理</p>
+      )}
       {group.description && (
         <p className="text-[11.5px] leading-relaxed text-brown-soft">{group.description}</p>
       )}
