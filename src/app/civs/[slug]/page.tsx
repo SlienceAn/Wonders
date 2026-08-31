@@ -73,24 +73,39 @@ export default async function CivDetailPage({
   const location = wonder
     ? [wonder.modernCountry, wonder.modernCity].filter(Boolean).join("，")
     : civ.region;
-  const infoFields = [
-    { label: "文明分類", value: civ.civType },
-    { label: "獨特單位", value: civ.uniqueUnit },
-    { label: "獨特科技", value: civ.uniqueTechs },
-  ];
-
-  const infoFieldsContent = (
-    <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
-      {infoFields.map(
-        (field) =>
-          field.value && (
-            <div key={field.label} className="flex gap-2">
-              <dt className="shrink-0 font-semibold text-brown">{field.label}：</dt>
-              <dd className="text-brown-soft">{field.value}</dd>
-            </div>
-          ),
+  // 文明圖徽／浮水印圖示／城堡考究：桌機 2xl 合併卡片跟手機版「遊戲資訊」摺疊區共用同一份內容
+  const civTriviaContent = (
+    <>
+      {civ.iconTrivia && (
+        <div>
+          <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+            <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+            文明圖徽
+          </p>
+          <p className="text-sm leading-relaxed text-brown-soft">{civ.iconTrivia}</p>
+        </div>
       )}
-    </dl>
+
+      {civ.watermarkTrivia && (
+        <div className="mt-3.5">
+          <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+            <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+            浮水印圖示
+          </p>
+          <p className="text-sm leading-relaxed text-brown-soft">{civ.watermarkTrivia}</p>
+        </div>
+      )}
+
+      {civ.castleReference && (
+        <div className="mt-3.5">
+          <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+            <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+            城堡考究
+          </p>
+          <p className="text-sm leading-relaxed text-brown-soft">{civ.castleReference}</p>
+        </div>
+      )}
+    </>
   );
 
   return (
@@ -192,52 +207,9 @@ export default async function CivDetailPage({
                 />
               </div>
 
-              {/* 文明圖徽小知識：滿版寬度，右緣對齊奇觀所在地／現存奇觀樣貌欄；2xl 改併入下方合併卡片 */}
-              {civ.iconTrivia && (
-                <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2 2xl:hidden">
-                  <span aria-hidden className="mt-0.5 shrink-0 text-sm">
-                    💡
-                  </span>
-                  <p className="text-xs leading-relaxed text-brown-soft sm:text-sm">
-                    <span className="mr-1 font-semibold text-brown">
-                      小知識：
-                    </span>
-                    {civ.iconTrivia}
-                  </p>
-                </div>
-              )}
-
-              {/* 2xl 專用：文明圖徽／浮水印圖示／城堡考究，合併成一張卡片，取代原本分開的小知識框跟右欄遊戲資訊 */}
+              {/* 2xl 專用：文明圖徽／浮水印圖示／城堡考究，合併成一張卡片；手機／平板版同樣的內容改併入下方「遊戲資訊」摺疊區 */}
               <div className="hidden shrink-0 rounded-lg border border-border-gold bg-white p-4 2xl:block">
-                {civ.iconTrivia && (
-                  <div>
-                    <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-                      <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-                      文明圖徽
-                    </p>
-                    <p className="text-sm leading-relaxed text-brown-soft">{civ.iconTrivia}</p>
-                  </div>
-                )}
-
-                {civ.watermarkTrivia && (
-                  <div className="mt-3.5">
-                    <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-                      <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-                      浮水印圖示
-                    </p>
-                    <p className="text-sm leading-relaxed text-brown-soft">{civ.watermarkTrivia}</p>
-                  </div>
-                )}
-
-                {civ.castleReference && (
-                  <div className="mt-3.5">
-                    <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-                      <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-                      城堡考究
-                    </p>
-                    <p className="text-sm leading-relaxed text-brown-soft">{civ.castleReference}</p>
-                  </div>
-                )}
+                {civTriviaContent}
               </div>
 
               {/* 奇觀所在地／現存奇觀樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄 */}
@@ -303,7 +275,7 @@ export default async function CivDetailPage({
               {!articleSections && (
                 <div className="shrink-0 2xl:hidden">
                   <CollapsibleSection title="遊戲資訊">
-                    {infoFieldsContent}
+                    {civTriviaContent}
                   </CollapsibleSection>
                 </div>
               )}
@@ -343,7 +315,7 @@ export default async function CivDetailPage({
                         intro={articleSections.intro}
                         sections={articleSections.sections}
                         infoTitle="遊戲資訊"
-                        infoContent={infoFieldsContent}
+                        infoContent={civTriviaContent}
                       />
                     </div>
                   </>
