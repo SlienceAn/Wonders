@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ArticleSection } from "@/lib/articleSections";
+import { articleMarkdownComponents } from "@/components/articleMarkdownComponents";
 
 // 手機／平板版的文章區塊，依文章自己的章節標題摺疊，仿維基百科手機版
 // 選擇性接受一個「遊戲資訊」列，跟章節放在同一張卡片、同一個 divide-y 清單裡，避免視覺上分裂成兩塊
@@ -36,7 +37,9 @@ export default function ArticleAccordion({
     <div className="overflow-hidden rounded-lg border border-border-gold bg-white">
       {visibleIntro && (
         <div className="prose-wonder max-w-none border-b border-border-gold px-4 py-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{intro}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={articleMarkdownComponents}>
+            {intro}
+          </ReactMarkdown>
         </div>
       )}
 
@@ -103,7 +106,9 @@ export default function ArticleAccordion({
               </button>
               {isOpen && (
                 <div className="prose-wonder max-w-none px-4 pb-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{section.body}</ReactMarkdown>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={articleMarkdownComponents}>
+                    {section.body}
+                  </ReactMarkdown>
                 </div>
               )}
             </div>

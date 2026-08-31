@@ -13,6 +13,7 @@
   --brown: #4a3520;
   --brown-soft: #6b4e2e;
   --border-gold: #d8c39c;
+  --ink: #33302b;
 }
 
 @theme inline {
@@ -40,6 +41,10 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.prose-wonder {
+  color: var(--ink);
+}
+
 .prose-wonder h1 {
   display: none;
 }
@@ -49,13 +54,13 @@ body {
 }
 
 .prose-wonder h2 {
-  margin-top: 1.25em;
-  margin-bottom: 0.5em;
-  font-size: 18pt;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  font-size: 26px;
   font-weight: 700;
   color: var(--brown);
   font-family: var(--font-noto-serif-tc);
-  text-align: center;
+  text-align: left;
 }
 
 .prose-wonder h2:first-child,
@@ -65,23 +70,32 @@ body {
 }
 
 .prose-wonder h3 {
-  margin-top: 1em;
-  margin-bottom: 0.4em;
-  font-size: 16pt;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  font-size: 20px;
   font-weight: 700;
   color: var(--brown);
   font-family: var(--font-noto-serif-tc);
+  text-align: left;
+}
+
+.prose-wonder h2 + h3 {
+  margin-top: 0.8em;
 }
 
 .prose-wonder p {
-  margin-bottom: 0.9em;
-  font-size: 12pt;
+  margin-bottom: 1em;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink);
 }
 
 .prose-wonder ul,
 .prose-wonder ol {
-  margin-bottom: 0.9em;
+  margin-bottom: 1em;
   padding-left: 1.4em;
+  font-size: 17px;
+  line-height: 1.8;
 }
 
 .prose-wonder ul {
@@ -93,8 +107,7 @@ body {
 }
 
 .prose-wonder strong {
-  color: var(--brown);
-  font-size: 14pt;
+  font-weight: 700;
 }
 
 @keyframes page-in {

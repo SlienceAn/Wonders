@@ -26,6 +26,7 @@ import DetailToolbarMenu from "@/components/DetailToolbarMenu";
 import PagerMiddleActions from "@/components/PagerMiddleActions";
 import PageTransition from "@/components/PageTransition";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
+import { articleMarkdownComponents } from "@/components/articleMarkdownComponents";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -317,7 +318,10 @@ export default async function CivDetailPage({
                     {/* 桌機（2xl+）：維持原本可捲動的整篇文章 */}
                     <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
                       <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm]}
+                          components={articleMarkdownComponents}
+                        >
                           {wonderArticle}
                         </ReactMarkdown>
                       </div>
