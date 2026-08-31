@@ -53,18 +53,18 @@ export default function PagerMiddleActions({ nameEn }: { nameEn: string }) {
   const visited = useIsVisited(nameEn);
 
   return (
-    <div className="flex w-[60%] shrink-0 items-stretch border-x border-border-gold">
+    <div className="flex w-[60%] shrink-0 items-stretch">
       <button
         type="button"
         onClick={() => toggleVisited(nameEn)}
         aria-pressed={visited}
         aria-label={visited ? "取消標記已到訪" : "標記已到訪"}
-        className={`flex flex-1 flex-col items-center justify-center gap-0.5 border-r border-border-gold py-2.5 transition-colors ${
-          visited ? "bg-gold-dark text-white" : "text-gold-dark hover:bg-parchment-panel"
+        className={`flex flex-1 flex-col items-center justify-center gap-1.5 py-3.5 transition-colors ${
+          visited ? "bg-gold-dark text-white" : "text-gold-dark hover:bg-white/40"
         }`}
       >
-        <FlagIcon className="h-4 w-4" />
-        <span className={`text-[9px] font-bold ${visited ? "text-white" : "text-brown-soft"}`}>
+        <FlagIcon className="h-5 w-5" />
+        <span className={`text-[11px] font-bold ${visited ? "text-white" : "text-brown-soft"}`}>
           已到訪
         </span>
       </button>
@@ -72,20 +72,20 @@ export default function PagerMiddleActions({ nameEn }: { nameEn: string }) {
       <Link
         href="/"
         aria-label="回首頁"
-        className="flex flex-1 flex-col items-center justify-center gap-0.5 border-r border-border-gold py-2.5 text-gold-dark transition-colors hover:bg-parchment-panel"
+        className="flex flex-1 flex-col items-center justify-center gap-1.5 py-3.5 text-gold-dark transition-colors hover:bg-white/40"
       >
-        <HomeIcon className="h-4 w-4" />
-        <span className="text-[9px] font-bold text-brown-soft">首頁</span>
+        <HomeIcon className="h-5 w-5" />
+        <span className="text-[11px] font-bold text-brown-soft">首頁</span>
       </Link>
 
       <button
         type="button"
         disabled
         aria-label="跟團旅遊，即將推出"
-        className="flex flex-1 cursor-not-allowed flex-col items-center justify-center gap-0.5 py-2.5 text-gold-dark opacity-40"
+        className="flex flex-1 cursor-not-allowed flex-col items-center justify-center gap-1.5 py-3.5 text-gold-dark opacity-40"
       >
-        <TourIcon className="h-4 w-4" />
-        <span className="text-[9px] font-bold text-brown-soft">跟團</span>
+        <TourIcon className="h-5 w-5" />
+        <span className="text-[11px] font-bold text-brown-soft">跟團</span>
       </button>
     </div>
   );

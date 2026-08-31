@@ -347,18 +347,18 @@ export default async function CivDetailPage({
           </div>
 
           {/* 手機版底部留白：避開下方固定翻頁列的高度，避免遮住最後內容 */}
-          <div className="h-16 shrink-0 md:hidden" aria-hidden />
+          <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
         </PageTransition>
 
         {/* 手機版文明切換固定列：貼在螢幕底部，不管捲到哪一段都能切換，跟桌機版兩側浮動箭頭邏輯一致；
             中間加回首頁（方案 B：兩側縮成純箭頭＋文明名稱，回首頁那格放大最好按，因為是唯一離開瀏覽動線的出口）。
             刻意放在 PageTransition 外層，避免受它的進場位移動畫影響 fixed 定位 */}
-        <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-white/90 shadow-[0_-4px_14px_rgba(74,53,32,0.1)] backdrop-blur-sm md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-parchment-header shadow-[0_-4px_14px_rgba(74,53,32,0.15)] md:hidden">
           <NavLink
             direction="prev"
             href={`/civs/${slugify(prevCiv.nameEn)}`}
             replace
-            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
+            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-3.5 transition-colors hover:bg-white/40"
           >
             <svg
               viewBox="0 0 20 20"
@@ -367,7 +367,7 @@ export default async function CivDetailPage({
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-3.5 w-3.5 shrink-0 text-gold-dark"
+              className="h-5 w-5 shrink-0 text-gold-dark"
               aria-hidden
             >
               <path d="M12.5 4 7 10l5.5 6" />
@@ -383,7 +383,7 @@ export default async function CivDetailPage({
             direction="next"
             href={`/civs/${slugify(nextCiv.nameEn)}`}
             replace
-            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-0.5 px-1 py-2.5 transition-colors hover:bg-parchment-panel"
+            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-3.5 transition-colors hover:bg-white/40"
           >
             <svg
               viewBox="0 0 20 20"
@@ -392,7 +392,7 @@ export default async function CivDetailPage({
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-3.5 w-3.5 shrink-0 text-gold-dark"
+              className="h-5 w-5 shrink-0 text-gold-dark"
               aria-hidden
             >
               <path d="M7.5 4 13 10l-5.5 6" />
