@@ -269,7 +269,7 @@ export default async function CivDetailPage({
               </div>
             </div>
 
-            <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
+            <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
               {/* 文明資訊欄位：手機／平板時，有文章就併入下方摺疊卡片的「遊戲資訊」列，避免視覺分裂成兩塊，沒有文章才單獨摺疊；
                   2xl 已併入左欄的合併卡片（文明圖徽／浮水印圖示／城堡考究），右欄不再重複顯示 */}
               {!articleSections && (
