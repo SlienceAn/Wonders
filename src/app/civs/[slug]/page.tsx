@@ -205,11 +205,16 @@ export default async function CivDetailPage({
                       文明圖徽
                     </p>
                     <p className="text-sm leading-relaxed text-brown-soft">{civ.iconTrivia}</p>
-                    {civ.watermarkTrivia && (
-                      <p className="mt-1.5 text-sm leading-relaxed text-brown-soft">
-                        {civ.watermarkTrivia}
-                      </p>
-                    )}
+                  </div>
+                )}
+
+                {civ.watermarkTrivia && (
+                  <div className="mt-3.5">
+                    <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+                      <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+                      浮水印圖示
+                    </p>
+                    <p className="text-sm leading-relaxed text-brown-soft">{civ.watermarkTrivia}</p>
                   </div>
                 )}
 
