@@ -118,7 +118,7 @@ export function getMonasteryGroups(): MonasteryGroup[] {
     return [];
   }
 
-  return filenames.map((filename, i) => {
+  const groups = filenames.map((filename, i) => {
     const key = labelFromFilename(filename);
     return {
       id: `group-${i + 1}`,
@@ -128,4 +128,7 @@ export function getMonasteryGroups(): MonasteryGroup[] {
       civs: resolveGroupCivs(CIV_GROUPS[key] ?? []),
     };
   });
+
+  // 依共用文明數量由多到少排序，讓總覽頁能直接依此份量呈現
+  return groups.sort((a, b) => b.civs.length - a.civs.length);
 }

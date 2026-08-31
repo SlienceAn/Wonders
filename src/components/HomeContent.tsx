@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import CivCard from "@/components/CivCard";
-import MonasteryCard from "@/components/MonasteryCard";
+import MonasteryRow from "@/components/MonasteryRow";
+import MonasteryExclusiveCard from "@/components/MonasteryExclusiveCard";
 import {
   CONTINENTS,
   getCivContinent,
@@ -57,6 +58,16 @@ export default function HomeContent({
   );
 
   const visited = useVisitedSet();
+
+  // 修道院總覽依共用文明數量分成兩群：多個文明共用的風格排成清單，只有 0～1 個文明的獨立成「限定」區塊
+  const sharedMonasteryGroups = useMemo(
+    () => monasteryGroups.filter((group) => group.civs.length > 1),
+    [monasteryGroups],
+  );
+  const exclusiveMonasteryGroups = useMemo(
+    () => monasteryGroups.filter((group) => group.civs.length <= 1),
+    [monasteryGroups],
+  );
 
   const filteredCivs = useMemo(() => {
     const result = civs.filter((civ) => {
@@ -347,10 +358,34 @@ export default function HomeContent({
               </div>
             )
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {monasteryGroups.map((group) => (
-                <MonasteryCard key={group.id} group={group} />
-              ))}
+            <div className="flex flex-col gap-10">
+              <section>
+                <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
+                  <h2 className="font-serif-tc text-xl font-black text-brown">共用建築風格</h2>
+                  <span className="shrink-0 text-xs text-brown-soft">依共用文明數量排序</span>
+                </div>
+                <div className="flex flex-col gap-3.5">
+                  {sharedMonasteryGroups.map((group) => (
+                    <MonasteryRow key={group.id} group={group} />
+                  ))}
+                </div>
+              </section>
+
+              {exclusiveMonasteryGroups.length > 0 && (
+                <section>
+                  <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
+                    <h2 className="font-serif-tc text-xl font-black text-brown">文明限定建築</h2>
+                    <span className="shrink-0 text-xs text-brown-soft">全遊戲僅此一家</span>
+                  </div>
+                  <div className="rounded-2xl border border-gold bg-parchment-header p-5">
+                    <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+                      {exclusiveMonasteryGroups.map((group) => (
+                        <MonasteryExclusiveCard key={group.id} group={group} />
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              )}
             </div>
           )}
         </div>
