@@ -13,6 +13,8 @@ type Props = {
   nameEn: string;
   civType: string;
   watermarkSrc: string | null;
+  /** 第一張卡片通常是首頁的 LCP 元素，設 true 讓瀏覽器優先載入 */
+  priority?: boolean;
 };
 
 export default function CivCard({
@@ -23,6 +25,7 @@ export default function CivCard({
   nameEn,
   civType,
   watermarkSrc,
+  priority = false,
 }: Props) {
   return (
     <Link
@@ -38,6 +41,7 @@ export default function CivCard({
               fill
               className="object-contain"
               sizes="(max-width: 768px) 150px, 200px"
+              priority={priority}
             />
           </div>
         </div>
