@@ -60,7 +60,7 @@ body {
   font-weight: 700;
   color: var(--brown);
   font-family: var(--font-noto-sans-tc);
-  text-align: left;
+  text-align: center;
 }
 
 .prose-wonder h2:first-child,
