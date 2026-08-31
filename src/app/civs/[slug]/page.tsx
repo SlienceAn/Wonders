@@ -163,9 +163,9 @@ export default async function CivDetailPage({
                 />
               </div>
 
-              {/* 文明圖徽小知識：滿版寬度，右緣對齊奇觀所在地／現存奇觀樣貌欄 */}
+              {/* 文明圖徽小知識：滿版寬度，右緣對齊奇觀所在地／現存奇觀樣貌欄；2xl 改併入下方合併卡片 */}
               {civ.iconTrivia && (
-                <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2">
+                <div className="flex shrink-0 items-start gap-2 rounded-lg border border-border-gold bg-white px-3 py-2 2xl:hidden">
                   <span aria-hidden className="mt-0.5 shrink-0 text-sm">
                     💡
                   </span>
@@ -177,6 +177,41 @@ export default async function CivDetailPage({
                   </p>
                 </div>
               )}
+
+              {/* 2xl 專用：關於{文明}／文明圖徽／城堡考究，合併成一張卡片，取代原本分開的小知識框跟右欄遊戲資訊 */}
+              <div className="hidden shrink-0 rounded-lg border border-border-gold bg-white p-4 2xl:block">
+                <div>
+                  <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+                    <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+                    關於{civ.nameZh}
+                  </p>
+                  <p className="text-sm leading-relaxed text-brown-soft">
+                    {civ.nameZh}是一支{civ.civType}
+                    {civ.uniqueUnit && `，獨有單位為${civ.uniqueUnit}`}
+                    {civ.uniqueTechs && `，獨有科技為${civ.uniqueTechs}`}。
+                  </p>
+                </div>
+
+                {civ.iconTrivia && (
+                  <div className="mt-3.5">
+                    <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+                      <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+                      文明圖徽
+                    </p>
+                    <p className="text-sm leading-relaxed text-brown-soft">{civ.iconTrivia}</p>
+                  </div>
+                )}
+
+                {civ.castleReference && (
+                  <div className="mt-3.5">
+                    <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+                      <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+                      城堡考究
+                    </p>
+                    <p className="text-sm leading-relaxed text-brown-soft">{civ.castleReference}</p>
+                  </div>
+                )}
+              </div>
 
               {/* 奇觀所在地／現存奇觀樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄 */}
               <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10">
@@ -236,8 +271,8 @@ export default async function CivDetailPage({
             </div>
 
             <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
-              {/* 文明資訊欄位：桌機維持常駐顯示；手機／平板時，有文章就併入下方摺疊卡片的「遊戲資訊」列，避免視覺分裂成兩塊，沒有文章才單獨摺疊 */}
-              <div className="hidden shrink-0 2xl:block">{infoFieldsContent}</div>
+              {/* 文明資訊欄位：手機／平板時，有文章就併入下方摺疊卡片的「遊戲資訊」列，避免視覺分裂成兩塊，沒有文章才單獨摺疊；
+                  2xl 已併入左欄的合併卡片（關於{文明}／文明圖徽／城堡考究），右欄不再重複顯示 */}
               {!articleSections && (
                 <div className="shrink-0 2xl:hidden">
                   <CollapsibleSection title="遊戲資訊">
@@ -247,12 +282,13 @@ export default async function CivDetailPage({
               )}
 
               {/* 奇觀歷史與建築特色 / 文明特色：有文章時直接從文章自己的「一、」標題開始，不重複顯示區塊標題 */}
-              {/* 手機／平板合併卡片時，這條分隔線改由卡片自己的邊框負責，外層不再多加一條、多留一段空白 */}
+              {/* 手機／平板合併卡片時，這條分隔線改由卡片自己的邊框負責，外層不再多加一條、多留一段空白；
+                  2xl 現在是右欄最上方的內容，不需要再加頂部邊框跟留白 */}
               <div
                 className={
                   articleSections
-                    ? "flex min-h-0 flex-col 2xl:border-t 2xl:border-border-gold 2xl:pt-6 2xl:flex-[5]"
-                    : "flex min-h-0 flex-col border-t border-border-gold pt-6 2xl:flex-[5]"
+                    ? "flex min-h-0 flex-col 2xl:flex-[5]"
+                    : "flex min-h-0 flex-col border-t border-border-gold pt-6 2xl:border-t-0 2xl:pt-0 2xl:flex-[5]"
                 }
               >
                 {!wonderArticle && (

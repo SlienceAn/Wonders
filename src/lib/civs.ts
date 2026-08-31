@@ -81,6 +81,8 @@ export type Civ = {
   uniqueTechs?: string;
   desc: string;
   iconTrivia?: string;
+  /** 城堡建築考究：這個文明所屬建築風格的城堡真實參考原型，資料尚待逐一查證補齊 */
+  castleReference?: string;
 };
 
 export const civs: Civ[] = [
@@ -625,6 +627,8 @@ export const civs: Civ[] = [
     desc: "步兵相關科技可以提前研發，獨有單位柯尼克騎兵能在近戰與遠程形態間切換，戰術彈性高。",
     iconTrivia:
       "保加利亞的文明圖徽取材自希什曼王朝的紋章，該王朝在中世紀統治著保加利亞帝國。",
+    castleReference:
+      "保加利亞所屬的東歐建築風格城堡，推測是以羅馬尼亞的科維努斯城堡（Corvin Castle）為參考原型，該城堡與匈雅提家族（Corvinus）淵源深厚；同組另有斯拉夫、波希米亞、波蘭、立陶宛、馬扎爾共用相同城堡樣式。",
   },
   {
     icon: "🏹",
