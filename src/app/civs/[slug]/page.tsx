@@ -138,13 +138,13 @@ export default async function CivDetailPage({
               ) : (
                 <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
               )}
-              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
                 {wonder?.worldWonder && (
-                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-3xl">
+                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
                     {wonder.worldWonder}
                   </h1>
                 )}
-                <CivNameTag className="font-serif-tc text-sm font-semibold text-brown-soft sm:text-base">
+                <CivNameTag className="shrink-0 truncate rounded-full bg-parchment-header px-2.5 py-1 font-serif-tc text-xs font-bold text-brown">
                   {civ.nameZh}
                 </CivNameTag>
               </div>
