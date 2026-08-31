@@ -207,22 +207,10 @@ export default async function CivDetailPage({
                 </div>
               )}
 
-              {/* 2xl 專用：關於{文明}／文明圖徽／城堡考究，合併成一張卡片，取代原本分開的小知識框跟右欄遊戲資訊 */}
+              {/* 2xl 專用：文明圖徽／浮水印圖示／城堡考究，合併成一張卡片，取代原本分開的小知識框跟右欄遊戲資訊 */}
               <div className="hidden shrink-0 rounded-lg border border-border-gold bg-white p-4 2xl:block">
-                <div>
-                  <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-                    <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-                    關於{civ.nameZh}
-                  </p>
-                  <p className="text-sm leading-relaxed text-brown-soft">
-                    {civ.nameZh}是一支{civ.civType}
-                    {civ.uniqueUnit && `，獨有單位為${civ.uniqueUnit}`}
-                    {civ.uniqueTechs && `，獨有科技為${civ.uniqueTechs}`}。
-                  </p>
-                </div>
-
                 {civ.iconTrivia && (
-                  <div className="mt-3.5">
+                  <div>
                     <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
                       <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
                       文明圖徽
@@ -311,7 +299,7 @@ export default async function CivDetailPage({
 
             <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
               {/* 文明資訊欄位：手機／平板時，有文章就併入下方摺疊卡片的「遊戲資訊」列，避免視覺分裂成兩塊，沒有文章才單獨摺疊；
-                  2xl 已併入左欄的合併卡片（關於{文明}／文明圖徽／城堡考究），右欄不再重複顯示 */}
+                  2xl 已併入左欄的合併卡片（文明圖徽／浮水印圖示／城堡考究），右欄不再重複顯示 */}
               {!articleSections && (
                 <div className="shrink-0 2xl:hidden">
                   <CollapsibleSection title="遊戲資訊">
