@@ -21,8 +21,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif-tc: var(--font-noto-serif-tc);
-  --font-sans-tc: var(--font-noto-sans-tc);
+  --font-serif-tc: var(--font-noto-sans-tc);
+  --font-sans-tc: var(--font-noto-serif-tc);
 
   --color-parchment: var(--parchment);
   --color-parchment-panel: var(--parchment-panel);
@@ -59,7 +59,7 @@ body {
   font-size: 26px;
   font-weight: 700;
   color: var(--brown);
-  font-family: var(--font-noto-serif-tc);
+  font-family: var(--font-noto-sans-tc);
   text-align: left;
 }
 
@@ -75,7 +75,7 @@ body {
   font-size: 20px;
   font-weight: 700;
   color: var(--brown);
-  font-family: var(--font-noto-serif-tc);
+  font-family: var(--font-noto-sans-tc);
   text-align: left;
 }
 
