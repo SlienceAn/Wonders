@@ -47,44 +47,49 @@ function TourIcon({ className }: { className?: string }) {
   );
 }
 
-// 桌機詳細頁標題列右側工具列：直接排出「回首頁／標記已到訪／跟團旅遊」三顆按鈕，
-// 取代原本藏在漢堡選單裡的做法（使用者反映回首頁不明顯，藏在選單裡不容易發現）
+// 桌機詳細頁標題列右側工具列，依重要性分層：
+// 回首頁是唯一離開瀏覽動線的出口，維持實心按鈕最好認；
+// 標記已到訪是狀態開關、跟團旅遊還沒開放，兩者收成次要的小圖示，用顏色深淺表示狀態、用滑鼠提示文字說明
 export default function DetailToolbar({ nameEn }: { nameEn: string }) {
   const visited = useIsVisited(nameEn);
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-3.5">
       <Link
         href="/"
-        className="flex items-center gap-1.5 rounded-lg border border-border-gold bg-white px-3 py-2 text-sm font-semibold text-brown-soft shadow-sm transition-colors hover:border-gold-dark hover:text-brown"
+        className="flex items-center gap-1.5 rounded-full bg-gold-dark px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brown"
       >
         <HomeIcon className="h-4 w-4 shrink-0" />
         回首頁
       </Link>
 
-      <button
-        type="button"
-        onClick={() => toggleVisited(nameEn)}
-        aria-pressed={visited}
-        className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold shadow-sm transition-colors ${
-          visited
-            ? "border-gold-dark bg-gold-dark text-white"
-            : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown"
-        }`}
-      >
-        <FlagIcon className="h-4 w-4 shrink-0" />
-        {visited ? "已到訪" : "標記已到訪"}
-      </button>
+      <div className="flex items-center gap-1 border-l border-border-gold pl-3">
+        <button
+          type="button"
+          onClick={() => toggleVisited(nameEn)}
+          aria-pressed={visited}
+          title={visited ? "已標記到訪" : "標記已到訪"}
+          className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+            visited
+              ? "bg-gold-dark text-white"
+              : "text-gold-dark hover:border hover:border-border-gold hover:bg-parchment-panel"
+          }`}
+        >
+          <FlagIcon className="h-4 w-4" />
+        </button>
 
-      <button
-        type="button"
-        disabled
-        title="跟團旅遊，即將推出"
-        className="flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-border-gold bg-white px-3 py-2 text-sm font-semibold text-brown-soft opacity-40 shadow-sm"
-      >
-        <TourIcon className="h-4 w-4 shrink-0" />
-        跟團旅遊
-      </button>
+        <button
+          type="button"
+          disabled
+          title="跟團旅遊，即將推出"
+          className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full text-brown-soft opacity-40"
+        >
+          <TourIcon className="h-4 w-4" />
+          <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-border-gold bg-parchment-panel text-[7px] font-bold text-gold-dark">
+            ‥
+          </span>
+        </button>
+      </div>
     </div>
   );
 }
