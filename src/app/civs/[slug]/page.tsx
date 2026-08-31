@@ -25,6 +25,7 @@ import NavLink from "@/components/NavLink";
 import DetailToolbarMenu from "@/components/DetailToolbarMenu";
 import PagerMiddleActions from "@/components/PagerMiddleActions";
 import PageTransition from "@/components/PageTransition";
+import KeyboardCivNav from "@/components/KeyboardCivNav";
 
 export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
@@ -94,6 +95,11 @@ export default async function CivDetailPage({
   return (
     <div className="min-h-screen bg-parchment sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
       <div className="relative mx-auto w-full md:w-[94%] 2xl:h-full 2xl:w-[95%]">
+        {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
+        <KeyboardCivNav
+          prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
+          nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
+        />
         {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
         <NavLink
           direction="prev"
