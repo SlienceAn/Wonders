@@ -130,6 +130,18 @@ export const civs: Civ[] = [
       "決定版中法蘭克的文明圖徽取材自鳶尾花紋章，這個圖案曾被卡佩王朝及其分支家族用於自家紋章之中。",
     watermarkTrivia:
       "決定版中法蘭克的浮水印圖案取自「富爾達加洛林十字」（Fulda Carolingian Cross），源於加洛林王朝時期富爾達修道院的十字紋樣；決定版推出前，此處原本是一頂王冠搭配交叉雙劍與垂旗的圖案。",
+    uniqueUnitDetails: [{ name: "擲斧兵", nameEn: "Throwing Axeman", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "倒鉤斧", nameEn: "Bearded Axe", effect: "擲斧兵射程 +2" },
+      { name: "騎士精神", nameEn: "Chivalry", effect: "馬廄工作速度 +40%" },
+    ],
+    civBonuses: [
+      "漿果採集者工作速度 +15%",
+      "磨坊科技免費",
+      "封建時代開始騎馬單位生命值 +20%",
+      "城堡/帝王時代城堡費用 -15/25%",
+    ],
+    teamBonus: "騎士系視野 +2",
   },
   {
     icon: "🏯",
@@ -600,6 +612,25 @@ export const civs: Civ[] = [
       "朝鮮的浮水印圖案取材自韓國民間畫（Minhwa）中的「鵲虎圖」題材，描繪老虎與喜鵲相對的構圖，是朝鮮王朝時期常見、帶有辟邪祈福意涵的民俗畫風格。",
     castleReference:
       "朝鮮的城堡是以建於18世紀末、朝鮮正祖時期的水原華城為原型；由於水原華城真正建成的年代其實晚於遊戲設定的中世紀，這項設計也被認為是刻意的時代錯置。",
+    uniqueUnitDetails: [
+      { name: "馬戰車", effect: "馬弓騎兵" },
+      { name: "龜甲船", effect: "戰艦" },
+    ],
+    uniqueTechDetails: [
+      { name: "邑城", nameEn: "Eupseong", effect: "瞭望台系 +2 射程" },
+      {
+        name: "神機箭",
+        nameEn: "Shinkichon",
+        effect: "火箭車與龜甲船 +1 射程, 發射額外投射物",
+      },
+    ],
+    civBonuses: [
+      "石礦工工作速度 +20%",
+      "遠程士兵與步兵減少 50% 木材成本",
+      "弓兵護甲與箭塔免費升級 (火炮塔需要化學)",
+      "戰船減少 20% 木材成本",
+    ],
+    teamBonus: "村民 +3 視野",
   },
   {
     icon: "🔫",
@@ -735,6 +766,24 @@ export const civs: Civ[] = [
       "柏柏人的文明圖徽是一面稱為「阿達爾加」的蘋果形皮革盾牌，主要產自摩洛哥非斯，原為穆斯林統治下西班牙的輕騎兵所用，後傳入基督徒軍隊。盾面繪製的「亞茲」符號，代表柏柏人自稱的「自由之人」（Amazigh）。",
     watermarkTrivia:
       "柏柏人的浮水印圖案取自納斯里王朝的紋章，這是伊比利半島最後一個穆斯林政權，統治格拉納達酋長國，直到1492年被卡斯提亞攻陷為止。",
+    uniqueUnitDetails: [
+      { name: "駱駝弓兵", nameEn: "Camel Archer", effect: "騎馬弓兵" },
+      { name: "標槍騎兵", effect: "騎馬矛兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "聚居堡壘", nameEn: "Kasbah", effect: "團隊城堡工作速度 +25%" },
+      {
+        name: "馬格里布駱駝",
+        nameEn: "Maghrebi Camels",
+        effect: "駱駝單位每分鐘恢復 15 點生命值",
+      },
+    ],
+    civBonuses: [
+      "黑暗時代村民移動速度 +5%，封建時代開始速度 +10%",
+      "城堡/帝王時代馬廄單位費用 -15/20%",
+      "船艦移動速度 +10%",
+    ],
+    teamBonus: "城堡時代開始可在射箭場生產標槍騎兵",
   },
   {
     icon: "🏹",
@@ -984,28 +1033,26 @@ export const civs: Civ[] = [
       "庫曼的文明圖徽被認為取材自欽察－庫曼武士配戴的面具，不過這個現代普遍的聯想其實缺乏紮實的歷史根據；類似造型的面具在薩珊、塞琉古、古典時期、晚期羅馬、15世紀波斯騎兵乃至蒙古人之間也都能見到蹤跡。遊戲中精銳草原長槍兵配戴的面具造型也與此相似。",
     watermarkTrivia:
       "庫曼的浮水印圖案取材自庫曼人的石人像（kurgan stelae），這類石雕人像常豎立於歐亞草原上的古代墓塚旁，是欽察草原游牧民族常見的喪葬紀念物。",
-    uniqueUnitDetails: [
-      { name: "科納", effect: "騎兵" },
-      { name: "擲石繩騎兵", nameEn: "Kipchak", effect: "馬弓騎兵" },
-    ],
+    uniqueUnitDetails: [{ name: "欽察", nameEn: "Kipchak", effect: "馬騎弓兵" }],
     uniqueTechDetails: [
       {
-        name: "突襲",
-        effect: "擲石繩騎兵、投石手與矛兵造成貫穿傷害",
+        name: "大草原畜牧",
+        nameEn: "Steppe Husbandry",
+        effect: "偵察騎兵系、草原長矛騎兵和馬騎弓兵訓練速度 +100%",
       },
       {
-        name: "布塔爾騎普",
-        effect: "團隊城堡特殊單位與擲石繩騎兵成本 -15%",
+        name: "庫曼傭兵",
+        nameEn: "Cuman Mercenaries",
+        effect: "團隊所有成員都可以在每個城堡免費訓練 5 名精銳欽察",
       },
     ],
     civBonuses: [
-      "漿果採集者繳回食物量 +25%",
-      "聚落可訓練長槍兵系與矛兵",
-      "步兵、投石手與矛兵在封建/城堡/帝王時代生命值 +5/10/15",
-      "騎馬單位擊敗軍事單位時產生 +3 金幣",
-      "在地圖上顯現敵方城堡",
+      "封建時代可以建造一個額外的城鎮中心",
+      "騎馬單位在封建/城堡/帝王時代時移動速度 +5/10/15%",
+      "射箭場和馬廄的木材花費 -75",
+      "封建時代即可建造攻城器製造所生產輕型衝撞車；城堡時代即可生產裝甲衝撞車",
     ],
-    teamBonus: "長槍兵系與矛兵視野 +2",
+    teamBonus: "木柵圍牆生命值 +33%",
   },
   {
     icon: "🐎",
@@ -1322,6 +1369,21 @@ export const civs: Civ[] = [
       "圖皮的浮水印圖案描繪的是一對「伊比拉佩馬」（ibirapema）木棍，正是獨有單位伊比拉佩馬勇士所使用的武器。",
     castleReference:
       "圖皮的城堡推測是以德國畫家德布里筆下描繪16世紀圖皮人村落的版畫為參考原型。",
+    uniqueUnitDetails: [
+      { name: "黑檀木弓兵", nameEn: "Blackwood Archer", effect: "弓兵" },
+      { name: "伊比拉佩馬戰士", nameEn: "Ibirapema Warrior", effect: "步兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "卡西克斯", nameEn: "Caciques", effect: "贊皮戰士與投石手攻擊速度 +25%" },
+      { name: "箭毒", nameEn: "Curare", effect: "弓兵與防禦工事會造成中毒傷害" },
+    ],
+    civBonuses: [
+      "初始資源各 +25",
+      "村民可駐軍於聚落",
+      "陣亡單位退還 15% 成本",
+      "射箭場與軍營升級食物成本 -50%",
+    ],
+    teamBonus: "箭塔與城堡提供 +10 人口空間",
   },
   {
     icon: "⛵",
