@@ -152,8 +152,8 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-// 沒有原型建築照片時，只顯示城堡遊戲預覽圖（維持原本樣子）；有照片時改成
-// 「遊戲預覽圖／原型建築樣貌」左右並排對照，手機寬度不夠時改上下堆疊
+// 城堡圖片區固定顯示「遊戲預覽圖／原型建築樣貌」左右並排對照（手機寬度不夠時改上下堆疊）；
+// 原型建築沒有照片可考時，改用跟「現存奇觀樣貌」一致的虛線佔位區塊，不整組隱藏
 function CastleImages({
   castleImage,
   castleAlt,
@@ -165,9 +165,6 @@ function CastleImages({
   prototypePhoto: string | null;
   prototypeAlt: string;
 }) {
-  if (!prototypePhoto) {
-    return <DetailImageBox src={castleImage} alt={castleAlt} icon="🏰" />;
-  }
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div>
@@ -176,15 +173,38 @@ function CastleImages({
       </div>
       <div>
         <p className="mb-1.5 text-center font-serif-tc text-sm font-bold text-brown">原型建築樣貌</p>
-        <div className="relative aspect-[4/3] max-h-[280px] overflow-hidden rounded border border-border-gold bg-parchment-panel sm:max-h-[340px] md:max-h-[420px]">
-          <Image
-            src={prototypePhoto}
-            alt={prototypeAlt}
-            fill
-            className="object-cover"
-            sizes="(min-width: 640px) 30vw, 100vw"
-          />
-        </div>
+        {prototypePhoto ? (
+          <div className="relative aspect-[4/3] max-h-[280px] overflow-hidden rounded border border-border-gold bg-parchment-panel sm:max-h-[340px] md:max-h-[420px]">
+            <Image
+              src={prototypePhoto}
+              alt={prototypeAlt}
+              fill
+              className="object-cover"
+              sizes="(min-width: 640px) 30vw, 100vw"
+            />
+          </div>
+        ) : (
+          <div className="relative flex aspect-[4/3] max-h-[280px] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center sm:max-h-[340px] md:max-h-[420px]">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-6 w-6 text-brown-soft/50"
+              aria-hidden
+            >
+              <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
+              <path d="M4 20l16-15" />
+            </svg>
+            <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
+              無原型建築樣貌影像可考
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -193,7 +213,7 @@ function CastleImages({
 function CastleReferenceCard({ referenceText }: { referenceText?: string }) {
   if (!referenceText) return null;
   return (
-    <div className="shrink-0 rounded-lg border border-border-gold bg-white p-4">
+    <div className="mt-auto shrink-0 rounded-lg border border-border-gold bg-white p-4">
       <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
         <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
         城堡考究 · 原型建築
@@ -456,7 +476,7 @@ export default async function CivDetailPage({
 
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
-      <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
+      <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
         <CastleImages
           castleImage={castleImage}
           castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
