@@ -103,6 +103,32 @@ function TriviaSection({
   );
 }
 
+// 圖片在上、文字在下：圖片大小不受文字行數限制，能放到最大
+function WatermarkSection({
+  label,
+  text,
+  thumbSrc,
+  thumbAlt,
+}: {
+  label: string;
+  text: string;
+  thumbSrc: string | null;
+  thumbAlt: string;
+}) {
+  return (
+    <InfoSection heading={label}>
+      <div className="flex flex-col gap-3">
+        {thumbSrc && (
+          <div className="relative mx-auto h-48 w-48 shrink-0">
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="192px" />
+          </div>
+        )}
+        <p className="text-base leading-relaxed text-brown-soft">{text}</p>
+      </div>
+    </InfoSection>
+  );
+}
+
 function DescQuoteSection({ text }: { text: string }) {
   return (
     <section>
@@ -434,7 +460,7 @@ export default async function CivDetailPage({
           <DescQuoteSection text={civ.desc} />
 
           {civ.watermarkTrivia && (
-            <TriviaSection
+            <WatermarkSection
               label="浮水印圖示"
               text={civ.watermarkTrivia}
               thumbSrc={watermarkSrc}
