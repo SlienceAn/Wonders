@@ -1715,7 +1715,7 @@ export const civs: Civ[] = [
         effect: "擲石繩騎兵、投石手與矛兵造成貫穿傷害",
       },
       {
-        name: "布塔爾騎普",
+        name: "布塔爾馬普",
         nameEn: "Butalmapu",
         effect: "團隊城堡特殊單位與擲石繩騎兵成本 -15%",
       },
