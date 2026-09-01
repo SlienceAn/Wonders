@@ -53,7 +53,7 @@ function InfoSheet({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-0 flex-col 2xl:h-full">
       <ScrollFadeBox className="2xl:h-full">
         <div
-          className="flex flex-col rounded-lg border border-border-gold bg-white p-4
+          className="flex flex-col rounded-lg border border-border-gold bg-white p-4 font-sans-tc
             [&>section]:mb-3.5 [&>section]:border-b [&>section]:border-dashed [&>section]:border-border-gold [&>section]:pb-3.5
             [&>section:last-child]:mb-0 [&>section:last-child]:border-b-0 [&>section:last-child]:pb-0"
         >
@@ -112,7 +112,7 @@ function DescQuoteSection({ text }: { text: string }) {
       >
         “
       </span>
-      <p className="relative mx-1.5 mb-1 font-serif-tc text-sm italic leading-relaxed text-brown">
+      <p className="relative mx-1.5 mb-1 text-sm italic leading-relaxed text-brown">
         {text}
       </p>
       <p className="text-right text-xs font-bold text-brown-soft">— 文明簡介</p>
