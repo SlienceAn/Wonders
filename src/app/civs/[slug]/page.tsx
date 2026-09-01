@@ -318,7 +318,7 @@ export default async function CivDetailPage({
         </div>
 
         {/* 奇觀所在地／現存奇觀樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄 */}
-        <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10">
+        <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10 2xl:top-[78px]">
           <div>
             <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
               {location}
