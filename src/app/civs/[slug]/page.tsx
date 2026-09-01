@@ -53,7 +53,7 @@ function InfoSheet({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-0 flex-col 2xl:h-full">
       <ScrollFadeBox className="2xl:h-full">
         <div
-          className="flex flex-col rounded-lg border border-border-gold bg-white p-4 font-sans-tc
+          className="flex flex-col font-sans-tc
             [&>section]:mb-3.5 [&>section]:border-b [&>section]:border-dashed [&>section]:border-border-gold [&>section]:pb-3.5
             [&>section:last-child]:mb-0 [&>section:last-child]:border-b-0 [&>section:last-child]:pb-0"
         >
@@ -171,10 +171,10 @@ function renderHighlighted(text: string) {
 
 function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueEntry }) {
   return (
-    <li className="flex items-start gap-2">
+    <li className="flex items-center gap-2">
       <span
         aria-hidden
-        className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
+        className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
       >
         {icon}
       </span>
