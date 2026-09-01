@@ -547,6 +547,18 @@ export const civs: Civ[] = [
       "土耳其的文明圖徽參考了鄂圖曼帝國時期多面旗幟的設計，例如魯米利亞省的旗幟，配色則取自君士坦丁堡海軍旗。",
     watermarkTrivia:
       "土耳其的浮水印圖案取材自13世紀羅姆蘇丹國所用的雙頭鷹紋章，與文明圖徽參考的鄂圖曼帝國旗幟屬於不同時期、不同政權的圖案。",
+    uniqueUnitDetails: [{ name: "土耳其火槍兵", nameEn: "Janissary", effect: "火槍步兵" }],
+    uniqueTechDetails: [
+      { name: "采邑騎兵", nameEn: "Sipahi", effect: "騎馬弓兵生命值 +20" },
+      { name: "砲兵", nameEn: "Artillery", effect: "火炮塔、火砲、火砲戰船射程 +2" },
+    ],
+    civBonuses: [
+      "金礦工工作速度 +25%",
+      "偵察騎兵系單位遠距護甲 +1 及升級免費",
+      "化學免費；火藥科技成本 -50%",
+      "火藥單位 +25% 生命值",
+    ],
+    teamBonus: "火藥單位訓練速度 +25%",
   },
   {
     icon: "🛶",
@@ -562,6 +574,28 @@ export const civs: Civ[] = [
     iconTrivia: "維京的文明圖徽取材自「渡鴉旗」。",
     watermarkTrivia:
       "維京的浮水印圖案取材自「維格維希爾」（Vegvísir），這是源自冰島赫爾德手抄本的北歐魔法羅盤符文，相傳能助持有者在惡劣天候中辨明方向；決定版之前，此處圖案類似希臘神話中的海神特里頓（Triton）。",
+    uniqueUnitDetails: [
+      { name: "狂戰士", nameEn: "Berserk", effect: "步兵" },
+      { name: "大艇", nameEn: "Longboat", effect: "戰艦" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "酋長",
+        nameEn: "Chieftains",
+        effect: "步兵對抗騎兵攻擊 +5、對抗駱駝單位 +4；擊敗村民、貿易單位和僧侶時產生黃金 +5",
+      },
+      {
+        name: "狂暴戰士幫",
+        nameEn: "Bogsveigar",
+        effect: "弓兵系單位和大艇攻擊 +1",
+      },
+    ],
+    civBonuses: [
+      "獨輪推車、手推車免費",
+      "封建時代開始步兵生命值 +20%",
+      "封建/城堡/帝王時代戰艦費用 -10/15/20%",
+    ],
+    teamBonus: "碼頭費用 -15%",
   },
   {
     icon: "🏹",
@@ -594,6 +628,22 @@ export const civs: Civ[] = [
       "匈奴的文明圖徽其實沒有確切的歷史依據，因為匈奴人幾乎完全從歷史中消失，沒有留下任何文化痕跡可供參考。",
     watermarkTrivia:
       "匈奴的浮水印圖案很可能描繪的是匈牙利傳說中的神鳥「圖魯爾」（Turul）；有說法認為馬扎爾人（匈牙利人的祖先）是匈奴人的後裔，根據《匈人與匈牙利人的事蹟》（Gesta Hunnorum et Hungarorum）記載，阿提拉的盾牌上也裝飾著圖魯爾的圖案。",
+    uniqueUnitDetails: [{ name: "答剌罕騎兵", nameEn: "Tarkan", effect: "騎兵" }],
+    uniqueTechDetails: [
+      { name: "掠奪者", nameEn: "Marauders", effect: "可以在馬廄訓練答剌罕騎兵" },
+      {
+        name: "無神論",
+        nameEn: "Atheism",
+        effect: "敵方聖物資源產生 -50%；世界奇觀與生物勝利需要 +100 年",
+      },
+    ],
+    civBonuses: [
+      "不需要居住房舍，但開始時木材 -100",
+      "城堡/帝王時代馬弓騎兵的成本 -10/20%",
+      "巨型投石機對單位和小型目標的命中率更高",
+      "在遊牧地圖上，第一座城鎮中心會產生偵察騎兵",
+    ],
+    teamBonus: "馬廄工作速度 +20%",
   },
   {
     icon: "🛡️",
@@ -734,6 +784,26 @@ export const civs: Civ[] = [
       "義大利的文明圖徽取材自「聖喬治十字」，米蘭、熱那亞等多座義大利城市都曾使用這面十字，不過在這些城市的傳統中，它其實是用來紀念聖安波羅修，而非聖喬治。",
     watermarkTrivia:
       "義大利的浮水印圖案取自「比斯奇歐內」（Biscione，吞人巨蛇紋章），是米蘭維斯孔蒂家族流傳已久的城市象徵；決定版之前，這個位置原本使用的是熱那亞共和國的紋章。",
+    uniqueUnitDetails: [
+      { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵" },
+      { name: "傭兵", effect: "步兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "絲綢之路", nameEn: "Silk Road", effect: "貿易單位費用 -50%" },
+      {
+        name: "火器學",
+        nameEn: "Pirotechnia",
+        effect: "火槍兵造成的穿越傷害 +15%，並提升命中率",
+      },
+    ],
+    civBonuses: [
+      "進入下一個時代費用 -15%",
+      "步弓兵和傭兵 +1 近戰護甲/+1 遠程護甲",
+      "碼頭和大學科技費用 -25%",
+      "火藥單位費用 -20%",
+      "漁船費用 -15%",
+    ],
+    teamBonus: "帝王時代軍營可生產傭兵",
   },
   {
     icon: "🐎",
@@ -852,6 +922,18 @@ export const civs: Civ[] = [
       "緬甸的浮水印圖案取自緬甸蒲甘的佛塔群景象，11至13世紀全盛時期蒲甘曾建有逾萬座佛塔、寺廟與僧院，如今仍留存約2,200座，與圖徽所用的綠孔雀是不同圖像。",
     castleReference:
       "緬甸的城堡並非以單一古蹟為原型，而是拼組多處緬甸歷史建築而成：雉堞取材自因瓦古城外牆或曼德勒王宮城牆，主體造型近似永加巴寺或敏貢佛塔，塔頂參考欣畢梅白塔，瞭望塔則取材自難民塔。",
+    uniqueUnitDetails: [{ name: "飛鏢騎兵", nameEn: "Arambai", effect: "遠程騎兵單位" }],
+    uniqueTechDetails: [
+      { name: "曼尼普爾騎兵", nameEn: "Manipur Cavalry", effect: "騎兵對抗遠程士兵時攻擊 +4" },
+      { name: "象轎", nameEn: "Howdah", effect: "矛象伕 +1 近戰護甲/+1 遠程護甲" },
+    ],
+    civBonuses: [
+      "伐木場科技免費",
+      "封建/城堡/帝王時代時步兵攻擊 +1/+2/+3",
+      "矛象伕 +1 近戰護甲/+1 遠程護甲",
+      "修道院科技花費 -50%",
+    ],
+    teamBonus: "遊戲開始時可在地圖上看見聖物",
   },
   {
     icon: "🛕",
@@ -1069,6 +1151,20 @@ export const civs: Civ[] = [
       "立陶宛的文明圖徽是一面繪有「格迪米納斯之柱」的塔盾，這個符號源自14至16世紀統治立陶宛的格迪米納斯王朝；獨有單位立陶宛輕騎兵所持的塔盾外型雖與此相似，但並不受同名科技「塔盾」的加成影響。",
     watermarkTrivia:
       "立陶宛的浮水印圖案是「帕霍尼亞」（Pahonia，又稱維提斯Vytis），為立陶宛大公國歷史上的紋章，描繪一名騎馬持劍的武士；其變體圖案至今仍是立陶宛共和國的國徽。",
+    uniqueUnitDetails: [
+      { name: "烈堤司", nameEn: "Leitis", effect: "騎兵" },
+      { name: "波蘭翼騎兵", effect: "騎兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "山寨", nameEn: "Hill Forts", effect: "城鎮中心射程 +3" },
+      { name: "塔盾", nameEn: "Tower Shields", effect: "長槍兵系單位和矛兵遠程護甲 +2" },
+    ],
+    civBonuses: [
+      "每座城鎮中心提供 +100 食物",
+      "長槍兵系單位和矛兵移動速度 +10%",
+      "每駐守一件聖物，騎士和烈堤司攻擊 +1 (最高 +4)",
+    ],
+    teamBonus: "修道院工作速度 +20%",
   },
   {
     icon: "🏹",
@@ -1132,6 +1228,30 @@ export const civs: Civ[] = [
     watermarkTrivia: "亞美尼亞的浮水印圖案是「太陽十字」（Arevakhach），一個歷史悠久的亞美尼亞民族與文化象徵符號。",
     castleReference:
       "亞美尼亞的城堡是以西里西亞亞美尼亞王國的雷翁城堡（土耳其語稱Yılankale，意為「蛇堡」）為原型，該城堡位於今土耳其境內，是亞美尼亞王國在西里西亞時期保存最完整的要塞之一。",
+    uniqueUnitDetails: [
+      { name: "複合弓箭手", nameEn: "Composite Bowman", effect: "弓兵" },
+      { name: "戰鬥祭司", nameEn: "Warrior Priest", effect: "步兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "奇里乞亞艦隊",
+        nameEn: "Cilician Fleet",
+        effect: "爆破船爆破半徑 +20%，戰船系單位和德羅蒙戰艦射程 +1",
+      },
+      {
+        name: "費雷特斯",
+        nameEn: "Fereters",
+        effect: "長槍兵系單位以外步兵生命值 +30、戰鬥祭司治療速度 +100%",
+      },
+    ],
+    civBonuses: [
+      "驢車成本 -25%",
+      "驢車科技效果 +40%",
+      "可提前一個時代使用長槍兵和民兵系單位的升級 (裝甲步兵除外)",
+      "首座強化教堂獲得免費聖物",
+      "戰船系單位和德羅蒙戰艦發射額外弩箭",
+    ],
+    teamBonus: "步兵視野 +2",
   },
   {
     icon: "🏔️",
@@ -1352,6 +1472,22 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "穆伊斯卡的浮水印圖案描繪的是一件穆伊斯卡文化的黃金鳥形吊飾，呼應該文化以精湛金工聞名、並衍生出「黃金國」（El Dorado）傳說的歷史背景。",
     castleReference: "穆伊斯卡的城堡是以傳統穆伊斯卡人的博伊奧（bohío）茅屋為參考原型設計而成。",
+    uniqueUnitDetails: [
+      { name: "格查戰士", nameEn: "Guecha Warrior", effect: "矛兵" },
+      { name: "神廟衛兵", nameEn: "Temple Guard", effect: "步兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "草藥學", nameEn: "Herbalism", effect: "弓兵系與贊皮戰士移動速度 +15%" },
+      { name: "烏拉卡斯", nameEn: "Huaracas", effect: "投石手射程 +1；訓練速度快 50%" },
+    ],
+    civBonuses: [
+      "進階下一時代的金幣成本 -50%",
+      "聚落成本 -33% 且能治療附近單位",
+      "贊皮戰士與射箭場單位在封建/城堡/帝王時代近戰護甲 +1/2/3",
+      "僧侶回復信仰速度 +50%",
+      "免費研究商隊、公會制度",
+    ],
+    teamBonus: "天然黃金來源採集時間延長 15%",
   },
   {
     icon: "🏹",
@@ -1400,6 +1536,19 @@ export const civs: Civ[] = [
     watermarkTrivia: "孟加拉的浮水印圖案是一頭大象，大象是佛教中常見的象徵圖騰之一。",
     castleReference:
       "孟加拉的城堡是以達卡的拉爾巴格堡（Lalbagh Fort）為參考原型，由蒙兀兒王子阿扎姆沙於1678年起建，仿照紅堡與法泰赫普爾西克里等蒙兀兒名堡建成的縮小版堡壘；此城堡樣式原屬舊版「印度」文明，在文明拆分後劃入孟加拉獨有。",
+    uniqueUnitDetails: [{ name: "戰車", nameEn: "Ratha", effect: "騎馬弓兵" }],
+    uniqueTechDetails: [
+      { name: "派", nameEn: "Paiks", effect: "戰車與大象單位攻擊速度 +20%" },
+      { name: "大乘佛教", nameEn: "Mahayana", effect: "村民與僧侶佔用人口空間 -10%" },
+    ],
+    civBonuses: [
+      "升級到下一個時代時，城鎮中心會產生 2 位村民",
+      "騎兵對抗矛兵攻擊 +2",
+      "大象單位受到的額外傷害 -25%，並提升該單位抵抗招降的能力",
+      "僧侶近戰護甲 +3/遠程護甲 +3",
+      "船艦每分鐘恢復 15 點生命值",
+    ],
+    teamBonus: "貿易單位除了生產黃金外，還可生產 +10% 食物",
   },
   {
     icon: "🗡️",
@@ -1540,6 +1689,29 @@ export const civs: Civ[] = [
       "羅馬的浮水印圖案取材自西元1世紀羅馬帝國首位皇帝奧古斯都的全身大理石雕像。",
     castleReference:
       "羅馬的城堡造型參考自羅馬帝國邊境常見的「軍團要塞」（Castra）雙門樓設計，以城牆將兩座門樓相連，一側為圓塔、另一側為方塔；此類要塞遍布帝國各邊疆行省，如不列顛尼亞哈德良長城沿線、西班牙、日耳曼尼亞等地，並非重現單一特定城堡。",
+    uniqueUnitDetails: [
+      { name: "百夫長", effect: "騎兵" },
+      { name: "軍團兵", effect: "步兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "投射器",
+        nameEn: "Ballistas",
+        effect: "弩砲攻擊速度 +33%；戰船系單位攻擊 +2",
+      },
+      {
+        name: "隨從軍",
+        nameEn: "Comitatenses",
+        effect: "民兵系單位、騎士系和百夫長訓練速度 +50% 並獲得衝鋒攻擊能力",
+      },
+    ],
+    civBonuses: [
+      "村民收集、建造和修復速度 +5%",
+      "步兵護甲升級效果加倍",
+      "弩砲金幣花費 -50%",
+      "戰船系單位和德羅蒙戰艦 +1 近戰/+1 遠程護甲",
+    ],
+    teamBonus: "縮短弩砲的最小射程",
   },
 ];
 
