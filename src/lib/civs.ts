@@ -109,7 +109,8 @@ export type Civ = {
 
 export type UniqueEntry = {
   name: string;
-  nameEn: string;
+  /** 沒有把握英文名稱正確時留空，不要用未經查證的英文名稱猜測填入 */
+  nameEn?: string;
   effect: string;
 };
 
@@ -285,6 +286,29 @@ export const civs: Civ[] = [
       "波斯的浮水印圖案取自瑣羅亞斯德教（祆教）重要象徵「法拉瓦哈」（Faravahar）；決定版推出前，此處則是一塊刻有波斯詩句的六角磚飾，樣式類似土耳其科尼亞希爾恰勒經學院（Sırçalı Medrese）所見的磚雕。",
     castleReference:
       "波斯的城堡是以伊朗巴姆古城（Arg-e Bam）的城門建築為靈感，不過遊戲中改用石材建造並簡化了造型，巴姆古城原建築其實是以土坯磚砌成。",
+    uniqueUnitDetails: [
+      { name: "戰象", nameEn: "War Elephant", effect: "騎兵" },
+      { name: "薩瓦爾", effect: "騎兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "波斯弓兵",
+        nameEn: "Kamandaran",
+        effect: "弓兵系單位黃金花費由額外木材成本取代",
+      },
+      {
+        name: "堡壘",
+        nameEn: "Citadels",
+        effect: "城堡攻擊 +4，對抗衝車 +3，對抗步兵 +3，承受傷害 -25%",
+      },
+    ],
+    civBonuses: [
+      "開始時木材 +50 和食物 +50",
+      "城鎮中心和碼頭生命值 +100%，在黑暗/封建/城堡/帝王時代工作速度提升 +5/10/15/20%",
+      "城堡時代可使用安息人戰術",
+      "可以在帝王時代建造商隊旅館",
+    ],
+    teamBonus: "騎士系單位對遠程士兵攻擊 +2",
   },
   {
     icon: "🗿",
@@ -478,6 +502,23 @@ export const civs: Civ[] = [
       "條頓的文明圖徽取材自12世紀神聖羅馬帝國皇帝亨利七世與路易四世所用的「帝國之鷹」（Reichsadler）。",
     watermarkTrivia:
       "條頓的浮水印圖案取材自「帝國寶球」（Reichsapfel），即神聖羅馬帝國皇帝加冕時使用的十字聖球，屬帝國御用寶器之一；決定版之前，此處圖案原是象徵世界之樹「尤克特拉希爾」（Yggdrasil）的風格化樹形圖案。",
+    uniqueUnitDetails: [{ name: "條頓騎士", nameEn: "Teutonic Knight", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "鋼鐵甲", nameEn: "Ironclad", effect: "攻城武器近戰護甲 +4" },
+      {
+        name: "砲門垛口",
+        nameEn: "Crenellations",
+        effect: "城堡射程 +3，駐守的步兵能發射箭矢",
+      },
+    ],
+    civBonuses: [
+      "農田費用 -40%",
+      "城鎮中心駐守量 +10；塔駐守量 +5",
+      "軍營和馬廄單位在城堡/帝王時代近戰護甲 +1/+2",
+      "僧侶治療射程 +100%",
+      "「近射孔」，「草藥治療」免費",
+    ],
+    teamBonus: "單位更能抵抗招降",
   },
   {
     icon: "🔫",
@@ -814,6 +855,26 @@ export const civs: Civ[] = [
       "波希米亞的文明圖徽結合了純紅底的波希米亞王室紋章，以及紅黑配色的塔博爾城旗幟——塔博爾正是由激進的胡斯派（塔博爾派）建立並定都之地，旗上除了白獅圖案外還加入了胡斯派的聖杯符號。這面純紅色紋章在遊戲中也繪於波希米亞城堡建築的正門上方。",
     watermarkTrivia:
       "卡片背景的浮水印圖案則取自布拉格天文鐘（Prague Astronomical Clock，捷克語稱 Orloj），這座天文鐘於1410年完工，是全世界現存第三古老的天文鐘，也是目前仍在運作中歷史最悠久的天文鐘。",
+    uniqueUnitDetails: [
+      { name: "胡斯派馬車", nameEn: "Hussite Wagon", effect: "攻城火藥單位" },
+      { name: "榴彈砲", effect: "攻城火藥單位" },
+    ],
+    uniqueTechDetails: [
+      { name: "車陣戰術", nameEn: "Wagenburg Tactics", effect: "火藥單位移動速度 +15%" },
+      {
+        name: "胡斯派革新",
+        nameEn: "Hussite Reforms",
+        effect: "僧侶和修道院科技黃金成本由食物成本取代",
+      },
+    ],
+    civBonuses: [
+      "採礦營地科技免費",
+      "兵工廠和大學木材花費 -100",
+      "矛兵系單位能造成 +25% 的加成傷害",
+      "宗教狂熱和神聖思想會影響村民",
+      "城堡時代就能擁有化學並訓練火槍兵",
+    ],
+    teamBonus: "市集工作速度 +80%",
   },
   {
     icon: "🐎",
@@ -829,6 +890,25 @@ export const civs: Civ[] = [
     iconTrivia: "波蘭的文明圖徽取材自14世紀波蘭王國的紋章。",
     watermarkTrivia:
       "波蘭的浮水印圖案結合了齊夏格盔（zischägge，翼騎兵所戴的頭盔樣式）與兩把納齊亞克戰斧（獨有單位歐布赫使用的武器），呈現近代波蘭軍事裝備的意象。",
+    uniqueUnitDetails: [
+      { name: "奧布奇戰錘兵", nameEn: "Obuch", effect: "步兵" },
+      { name: "波蘭翼騎兵", effect: "騎兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "貴族特權", nameEn: "Szlachta Privileges", effect: "騎士系單位黃金花費 -60%" },
+      {
+        name: "列克提克遺產",
+        nameEn: "Lechitic Legacy",
+        effect: "偵察騎兵系單位能造成踐踏傷害",
+      },
+    ],
+    civBonuses: [
+      "大莊園取代磨坊",
+      "村民在封建/城堡/帝王時代時能恢復 10/15/20 生命值",
+      "石礦工除了產生石料外還產生黃金",
+      "品種和偵查騎兵系單位升級食物花費 -50%",
+    ],
+    teamBonus: "偵察騎兵對抗遠程士兵時攻擊 +1",
   },
   {
     icon: "🐴",
@@ -904,6 +984,28 @@ export const civs: Civ[] = [
       "庫曼的文明圖徽被認為取材自欽察－庫曼武士配戴的面具，不過這個現代普遍的聯想其實缺乏紮實的歷史根據；類似造型的面具在薩珊、塞琉古、古典時期、晚期羅馬、15世紀波斯騎兵乃至蒙古人之間也都能見到蹤跡。遊戲中精銳草原長槍兵配戴的面具造型也與此相似。",
     watermarkTrivia:
       "庫曼的浮水印圖案取材自庫曼人的石人像（kurgan stelae），這類石雕人像常豎立於歐亞草原上的古代墓塚旁，是欽察草原游牧民族常見的喪葬紀念物。",
+    uniqueUnitDetails: [
+      { name: "科納", effect: "騎兵" },
+      { name: "擲石繩騎兵", nameEn: "Kipchak", effect: "馬弓騎兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "突襲",
+        effect: "擲石繩騎兵、投石手與矛兵造成貫穿傷害",
+      },
+      {
+        name: "布塔爾騎普",
+        effect: "團隊城堡特殊單位與擲石繩騎兵成本 -15%",
+      },
+    ],
+    civBonuses: [
+      "漿果採集者繳回食物量 +25%",
+      "聚落可訓練長槍兵系與矛兵",
+      "步兵、投石手與矛兵在封建/城堡/帝王時代生命值 +5/10/15",
+      "騎馬單位擊敗軍事單位時產生 +3 金幣",
+      "在地圖上顯現敵方城堡",
+    ],
+    teamBonus: "長槍兵系與矛兵視野 +2",
   },
   {
     icon: "🐎",

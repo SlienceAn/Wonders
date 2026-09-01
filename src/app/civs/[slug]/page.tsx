@@ -180,7 +180,7 @@ function UniqueEntryRow({ icon, entry }: { icon: string; entry: UniqueEntry }) {
       </span>
       <p className="text-sm leading-relaxed text-brown-soft">
         <span className="font-bold text-gold-dark">{entry.name}</span>
-        <span className="text-brown-soft">（{entry.nameEn}）</span>
+        {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
         ：{entry.effect}
       </p>
     </li>
