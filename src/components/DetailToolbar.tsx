@@ -70,12 +70,10 @@ export default function DetailToolbar({ nameEn }: { nameEn: string }) {
           aria-pressed={visited}
           title={visited ? "已標記到訪" : "標記已到訪"}
           className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-            visited
-              ? "bg-gold-dark text-white"
-              : "text-gold-dark hover:border hover:border-border-gold hover:bg-parchment-panel"
+            visited ? "text-gold-dark" : "text-brown-soft/60 hover:text-gold-dark"
           }`}
         >
-          <FlagIcon className="h-4 w-4" />
+          <FlagIcon className="h-[18px] w-[18px]" />
         </button>
 
         <button
@@ -84,10 +82,8 @@ export default function DetailToolbar({ nameEn }: { nameEn: string }) {
           title="跟團旅遊，即將推出"
           className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full text-brown-soft opacity-40"
         >
-          <TourIcon className="h-4 w-4" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-border-gold bg-parchment-panel text-[7px] font-bold text-gold-dark">
-            ‥
-          </span>
+          <TourIcon className="h-[18px] w-[18px]" />
+          <span className="absolute -right-0.5 -top-0.5 text-[9px] font-bold text-gold-dark">‥</span>
         </button>
       </div>
     </div>
