@@ -93,8 +93,8 @@ function TriviaSection({
     <InfoSection heading={label}>
       <div className="flex gap-3">
         {thumbSrc && (
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-border-gold bg-parchment-panel">
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-0.5" sizes="64px" />
+          <div className="relative h-16 w-16 shrink-0">
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="64px" />
           </div>
         )}
         <p className="text-base leading-relaxed text-brown-soft">{text}</p>
@@ -174,12 +174,12 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
     <li className="flex items-start gap-2">
       <span
         aria-hidden
-        className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-parchment-header text-2xl"
+        className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
       >
         {icon}
       </span>
       <p className="text-base leading-relaxed text-brown-soft">
-        <span className="font-bold text-gold-dark">{entry.name}</span>
+        <span className="font-bold text-brown">{entry.name}</span>
         {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
         ：{entry.effect}
       </p>
