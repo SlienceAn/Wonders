@@ -152,38 +152,53 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-function CastlePrototypeCard({
-  photoSrc,
-  photoAlt,
-  referenceText,
+// 沒有原型建築照片時，只顯示城堡遊戲預覽圖（維持原本樣子）；有照片時改成
+// 「遊戲預覽圖／原型建築樣貌」左右並排對照，手機寬度不夠時改上下堆疊
+function CastleImages({
+  castleImage,
+  castleAlt,
+  prototypePhoto,
+  prototypeAlt,
 }: {
-  photoSrc: string | null;
-  photoAlt: string;
-  referenceText?: string;
+  castleImage: string | null;
+  castleAlt: string;
+  prototypePhoto: string | null;
+  prototypeAlt: string;
 }) {
-  if (!photoSrc && !referenceText) return null;
+  if (!prototypePhoto) {
+    return <DetailImageBox src={castleImage} alt={castleAlt} icon="🏰" />;
+  }
   return (
-    <div className="shrink-0 overflow-hidden rounded-lg border border-border-gold bg-white">
-      {photoSrc && (
-        <div className="relative aspect-video">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div>
+        <p className="mb-1.5 text-center font-serif-tc text-sm font-bold text-brown">遊戲預覽圖</p>
+        <DetailImageBox src={castleImage} alt={castleAlt} icon="🏰" />
+      </div>
+      <div>
+        <p className="mb-1.5 text-center font-serif-tc text-sm font-bold text-brown">原型建築樣貌</p>
+        <div className="relative aspect-[4/3] max-h-[280px] overflow-hidden rounded border border-border-gold bg-parchment-panel sm:max-h-[340px] md:max-h-[420px]">
           <Image
-            src={photoSrc}
-            alt={photoAlt}
+            src={prototypePhoto}
+            alt={prototypeAlt}
             fill
             className="object-cover"
-            sizes="(min-width: 1024px) 60vw, 100vw"
+            sizes="(min-width: 640px) 30vw, 100vw"
           />
         </div>
-      )}
-      {referenceText && (
-        <div className="p-4">
-          <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-            <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-            城堡考究 · 原型建築
-          </p>
-          <p className="text-sm leading-relaxed text-brown-soft">{referenceText}</p>
-        </div>
-      )}
+      </div>
+    </div>
+  );
+}
+
+function CastleReferenceCard({ referenceText }: { referenceText?: string }) {
+  if (!referenceText) return null;
+  return (
+    <div className="shrink-0 rounded-lg border border-border-gold bg-white p-4">
+      <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+        <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+        城堡考究 · 原型建築
+      </p>
+      <p className="text-sm leading-relaxed text-brown-soft">{referenceText}</p>
     </div>
   );
 }
@@ -442,17 +457,14 @@ export default async function CivDetailPage({
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
       <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
-        <DetailImageBox
-          src={castleImage}
-          alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
-          icon="🏰"
+        <CastleImages
+          castleImage={castleImage}
+          castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+          prototypePhoto={castlePrototypePhoto}
+          prototypeAlt={`${civ.nameZh} 城堡原型建築`}
         />
 
-        <CastlePrototypeCard
-          photoSrc={castlePrototypePhoto}
-          photoAlt={`${civ.nameZh} 城堡原型建築`}
-          referenceText={civ.castleReference}
-        />
+        <CastleReferenceCard referenceText={civ.castleReference} />
       </div>
 
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
