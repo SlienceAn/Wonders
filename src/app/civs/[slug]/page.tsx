@@ -105,16 +105,22 @@ function TriviaSection({
 
 function DescQuoteSection({ text }: { text: string }) {
   return (
-    <section className="relative">
-      <span
-        aria-hidden
-        className="absolute left-0 top-0 font-serif-tc text-4xl font-black leading-none text-gold-light"
-      >
-        “
-      </span>
-      <p className="relative mx-1.5 mb-1 text-base italic leading-relaxed text-brown">
-        {text}
-      </p>
+    <section>
+      <div className="relative mx-1.5 mb-1">
+        <span
+          aria-hidden
+          className="absolute -left-1 -top-2 font-serif-tc text-4xl font-black leading-none text-gold-light"
+        >
+          “
+        </span>
+        <p className="text-base italic leading-relaxed text-brown">{text}</p>
+        <span
+          aria-hidden
+          className="absolute -bottom-2 -right-1 font-serif-tc text-4xl font-black leading-none text-gold-light"
+        >
+          ”
+        </span>
+      </div>
       <p className="text-right text-xs font-bold text-brown-soft">— 文明簡介</p>
     </section>
   );
