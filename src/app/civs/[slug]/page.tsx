@@ -106,17 +106,17 @@ function TriviaSection({
 function DescQuoteSection({ text }: { text: string }) {
   return (
     <section>
-      <div className="relative mb-1 px-6 pb-1 pt-4">
+      <div className="relative mb-1 px-8 py-7">
         <span
           aria-hidden
-          className="absolute left-0 top-0 font-serif-tc text-4xl font-black leading-none text-gold-light"
+          className="absolute left-1 top-1 font-serif-tc text-4xl font-black leading-none text-gold-light"
         >
           “
         </span>
         <p className="text-base italic leading-relaxed text-brown">{text}</p>
         <span
           aria-hidden
-          className="absolute bottom-0 right-0 font-serif-tc text-4xl font-black leading-none text-gold-light"
+          className="absolute bottom-1 right-1 font-serif-tc text-4xl font-black leading-none text-gold-light"
         >
           ”
         </span>
