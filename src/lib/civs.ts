@@ -97,8 +97,8 @@ export type Civ = {
   castleReference?: string;
   /** UI 圖示（卡片背景浮水印，ui_icon 資料夾）取材自哪個真實圖案，跟一般文明圖徽（icons 資料夾）是不同的兩張圖，資料尚待逐一查證補齊 */
   watermarkTrivia?: string;
-  /** 遊戲資訊頁的獨特單位詳細卡（圖示＋名稱＋效果說明），沒有這筆資料時退回顯示 uniqueUnit 純文字，資料尚待逐一查證補齊 */
-  uniqueUnitDetail?: UniqueEntry;
+  /** 遊戲資訊頁的獨特單位詳細卡（圖示＋名稱＋效果說明），陣列是因為部分文明有兩個獨特單位（如中國的連弩兵、龍舟），沒有這筆資料時退回顯示 uniqueUnit 純文字，資料尚待逐一查證補齊 */
+  uniqueUnitDetails?: UniqueEntry[];
   /** 遊戲資訊頁的獨特科技詳細卡（圖示＋名稱＋效果說明），沒有這筆資料時退回顯示 uniqueTechs 純文字，資料尚待逐一查證補齊 */
   uniqueTechDetails?: UniqueEntry[];
   /** 文明加成條列，每則一句話，重點字用 **粗體** 語法標記；沒有資料時遊戲資訊頁不顯示這段，資料尚待逐一查證補齊 */
@@ -145,6 +145,21 @@ export const civs: Civ[] = [
       "中國的文明圖徽取材自傳統中國結。這個圖案剛好也是中國電信業者「中國聯通」的商標，因此「聯通」在中國玩家之間也成了這個文明的非官方暱稱（《世紀帝國IV》的中國文明也有相同現象）。",
     watermarkTrivia:
       "中國的浮水印圖案是一條中國龍，自古以來龍紋被視為受命於天、統治天下的皇帝象徵。",
+    uniqueUnitDetails: [
+      { name: "連弩兵", nameEn: "Chu Ko Nu", effect: "步弓兵" },
+      { name: "龍舟", nameEn: "Junk", effect: "戰艦" },
+    ],
+    uniqueTechDetails: [
+      { name: "長城", nameEn: "Great Wall", effect: "城牆、瞭望塔系建築和火炮塔生命值 +30%" },
+      { name: "火箭技術", nameEn: "Rocketry", effect: "弩砲、火箭車和樓船攻擊力 +25%；樓船會發射火箭" },
+    ],
+    civBonuses: [
+      "開始時村民 +3，但木材 -50 及食物 -200",
+      "封建/城堡/帝王時代的科技費用 -5/10/15%",
+      "城鎮中心視野 +7 並提供人口空間 +15",
+      "火矛兵和火戰船在城堡/帝王時代移動速度 +5/10%",
+    ],
+    teamBonus: "農場食物 +10%",
   },
   {
     icon: "⛩️",
@@ -194,11 +209,13 @@ export const civs: Civ[] = [
       "馬雅的文明圖徽取材自馬雅文字中的「Men」符號，意思是「老鷹」，是卓爾金曆（滾動式260天曆法）中的一個日名符號。",
     watermarkTrivia:
       "馬雅的浮水印圖案取自庫庫爾坎（Kukulkan，意為「羽蛇」），是猶加敦馬雅人信奉的中美洲羽蛇神，圖樣原型來自亞斯奇蘭（Yaxchilan）遺址的浮雕。",
-    uniqueUnitDetail: {
-      name: "羽毛箭射手",
-      nameEn: "Plumed Archer",
-      effect: "步弓兵",
-    },
+    uniqueUnitDetails: [
+      {
+        name: "羽毛箭射手",
+        nameEn: "Plumed Archer",
+        effect: "步弓兵",
+      },
+    ],
     uniqueTechDetails: [
       {
         name: "胡爾切擲矛兵",
@@ -321,6 +338,21 @@ export const civs: Civ[] = [
       "決定版中不列顛的浮水印圖案取材自蘭開斯特紅玫瑰（Red Rose of Lancaster），這是14世紀蘭開斯特王室採用的紋章徽記，日後也成為玫瑰戰爭中蘭開斯特陣營的代表符號。",
     castleReference:
       "不列顛的城堡是以英格蘭薩塞克斯郡建於14世紀末的博迪亞姆城堡（Bodiam Castle）為原型，這座護城河環繞的城堡是英式中世紀城堡的經典代表。",
+    uniqueUnitDetails: [{ name: "長弓兵", nameEn: "Longbowman", effect: "步弓兵" }],
+    uniqueTechDetails: [
+      {
+        name: "義勇騎兵",
+        nameEn: "Yeomen",
+        effect: "步弓兵和矛兵系單位射程 +1；瞭望塔系建築攻擊 +2",
+      },
+      { name: "戰狼號", nameEn: "Warwolf", effect: "巨型投石機能造成爆炸傷害且更加準確" },
+    ],
+    civBonuses: [
+      "牧羊人工作速度 +25%",
+      "城鎮中心從城堡時代開始木材費用 -50%",
+      "步弓兵在城堡/帝王時代時射程 +1/+2",
+    ],
+    teamBonus: "射箭場工作速度 +10%",
   },
   {
     icon: "🌾",
@@ -336,6 +368,22 @@ export const civs: Civ[] = [
     iconTrivia: "決定版中塞爾特的文明圖徽取材自凱爾特文化的三重螺旋紋（triskelion）圖案。",
     watermarkTrivia:
       "決定版中塞爾特的浮水印圖案取材自三角紋（triquetra），這種三葉結圖案常見於凱爾特藝術與中世紀基督教裝飾中，與文明圖徽所用的三重螺旋紋是不同的凱爾特符號。",
+    uniqueUnitDetails: [{ name: "菘藍武士", nameEn: "Woad Raider", effect: "步兵" }],
+    uniqueTechDetails: [
+      {
+        name: "堡壘",
+        nameEn: "Stronghold",
+        effect: "城堡和瞭望塔系建築攻擊速度 +33%；城堡會治療半徑 7 格內的友方步兵",
+      },
+      { name: "塞爾特狂熱", nameEn: "Furor Celtica", effect: "攻城武器生命值 +40%" },
+    ],
+    civBonuses: [
+      "伐木工工作速度 +15%",
+      "塞爾特單位視線範圍內的牲畜不會被盜",
+      "黑暗/封建/城堡/帝王時代步兵移動速度 +5/10/15/20%",
+      "攻城武器攻擊速度 +25%",
+    ],
+    teamBonus: "攻城器製造所工作速度 +20%",
   },
   {
     icon: "🛡️",
@@ -782,6 +830,18 @@ export const civs: Civ[] = [
       "保加利亞的浮水印圖案是「普利斯卡玫瑰花飾」，普利斯卡是保加利亞第一帝國最初的首都，這個圖案同時也被用作伊瓦伊洛戰役的圖示。",
     castleReference:
       "保加利亞的專屬城堡（2025年4月更新後採用）是以保加利亞維丁市的巴巴維達城堡（Baba Vida）為設計原型，這是保加利亞現存最完整的中世紀要塞。",
+    uniqueUnitDetails: [{ name: "保加利亞騎兵", nameEn: "Konnik", effect: "騎兵" }],
+    uniqueTechDetails: [
+      { name: "馬鐙", nameEn: "Stirrups", effect: "騎兵攻擊速度 +33%" },
+      { name: "協議", nameEn: "Bagains", effect: "民兵系單位近戰護甲 +5" },
+    ],
+    civBonuses: [
+      "民兵系單位升級免費",
+      "兵工廠和攻城器製造所科技食物費用 -50%",
+      "城鎮中心石料費用 -50%",
+      "城堡時代可建造營壘",
+    ],
+    teamBonus: "兵工廠工作速度 +80%",
   },
   {
     icon: "🏹",
@@ -817,6 +877,22 @@ export const civs: Civ[] = [
       "喬治亞的浮水印圖案描繪聖瑪馬斯騎獅的場景，典故出自他的聖徒傳說；現存最早的圖像參考見於喬治亞格拉提修道院一幅14至15世紀的聖瑪馬斯騎獅圓形畫作。",
     castleReference:
       "喬治亞的城堡是以喬治亞南部的阿哈爾齊赫城堡（Akhaltsikhe Castle，亦稱Rabati）為原型，這座中世紀要塞最早可追溯至9世紀。",
+    uniqueUnitDetails: [{ name: "莫納斯帕騎兵", nameEn: "Monaspa", effect: "騎兵" }],
+    uniqueTechDetails: [
+      {
+        name: "斯萬塔",
+        nameEn: "Svan Towers",
+        effect: "防禦建築攻擊 +2，瞭望塔系建築能造成穿透傷害",
+      },
+      { name: "阿茲諾騎兵", nameEn: "Aznauri Cavalry", effect: "騎兵單位佔用人口空間減少 20%" },
+    ],
+    civBonuses: [
+      "從一輛驢車開始",
+      "單位和建築居高臨下戰鬥時傷害 -15%",
+      "騎馬單位在封建/城堡/帝王時代時每分鐘恢復生命值 2/8/14 點",
+      "強化教堂讓半徑 9 格內的村民工作效率 +10%",
+    ],
+    teamBonus: "建築修復成本 -25%",
   },
   {
     icon: "🛡️",

@@ -187,12 +187,20 @@ function UniqueEntryRow({ icon, entry }: { icon: string; entry: UniqueEntry }) {
   );
 }
 
-function UniqueUnitSection({ uniqueUnit, uniqueUnitDetail }: { uniqueUnit: string; uniqueUnitDetail?: UniqueEntry }) {
+function UniqueUnitSection({
+  uniqueUnit,
+  uniqueUnitDetails,
+}: {
+  uniqueUnit: string;
+  uniqueUnitDetails?: UniqueEntry[];
+}) {
   return (
     <InfoSection heading="獨特單位">
-      {uniqueUnitDetail ? (
+      {uniqueUnitDetails ? (
         <ul className="flex flex-col gap-2">
-          <UniqueEntryRow icon="🏹" entry={uniqueUnitDetail} />
+          {uniqueUnitDetails.map((unit) => (
+            <UniqueEntryRow key={unit.nameEn} icon="🏹" entry={unit} />
+          ))}
         </ul>
       ) : (
         <p className="text-sm text-brown-soft">{uniqueUnit}</p>
@@ -424,7 +432,7 @@ export default async function CivDetailPage({
             />
           )}
 
-          <UniqueUnitSection uniqueUnit={civ.uniqueUnit} uniqueUnitDetail={civ.uniqueUnitDetail} />
+          <UniqueUnitSection uniqueUnit={civ.uniqueUnit} uniqueUnitDetails={civ.uniqueUnitDetails} />
           <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
           <CivBonusesSection civBonuses={civ.civBonuses} />
           <TeamBonusSection teamBonus={civ.teamBonus} />
