@@ -125,6 +125,7 @@ export default async function CivDetailPage({
             src={heroImage}
             alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
             icon={civ.icon}
+            stretch
           />
         </div>
 
@@ -219,15 +220,13 @@ export default async function CivDetailPage({
   );
 
   const infoContent = (
-    <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] 2xl:min-h-0 2xl:flex-1">
-      <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
-        <div className="min-h-0 flex-1">
-          <DetailImageBox
-            src={castleImage}
-            alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
-            icon="🏰"
-          />
-        </div>
+    <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
+      <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
+        <DetailImageBox
+          src={castleImage}
+          alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+          icon="🏰"
+        />
 
         {civ.castleReference && (
           <div className="shrink-0 rounded-lg border border-border-gold bg-white p-4">
@@ -250,7 +249,7 @@ export default async function CivDetailPage({
         </div>
       </div>
 
-      <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
+      <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:border-l 2xl:border-t-0">
         {civ.iconTrivia && (
           <TriviaCard
             label="文明圖徽"

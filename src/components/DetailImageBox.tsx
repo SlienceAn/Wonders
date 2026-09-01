@@ -4,19 +4,25 @@ type Props = {
   src: string | null;
   alt: string;
   icon: string;
+  /** 奇觀歷史頁需要撐滿欄位高度當主視覺；遊戲資訊頁內容較短，維持固定比例就好，不撐滿高度留下空白 */
+  stretch?: boolean;
 };
 
 // 詳細頁單張圖片顯示框：奇觀歷史頁放奇觀圖，遊戲資訊頁放城堡圖，各自只顯示一張圖，
 // 不再需要 WonderCastleViewer 原本的奇觀／城堡切換分頁邏輯
-export default function DetailImageBox({ src, alt, icon }: Props) {
+export default function DetailImageBox({ src, alt, icon, stretch = false }: Props) {
   return (
-    <div className="relative flex aspect-[4/3] max-h-[280px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[340px] md:max-h-[420px] 2xl:aspect-auto 2xl:h-full 2xl:max-h-[480px]">
+    <div
+      className={`relative flex aspect-[4/3] max-h-[280px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[340px] md:max-h-[420px] ${
+        stretch ? "2xl:aspect-auto 2xl:h-full 2xl:max-h-[480px]" : "2xl:max-h-[420px]"
+      }`}
+    >
       {src ? (
         <Image
           src={src}
           alt={alt}
           fill
-          className="object-contain object-top"
+          className="object-contain object-center"
           sizes="(min-width: 1024px) 60vw, 100vw"
           priority
         />
