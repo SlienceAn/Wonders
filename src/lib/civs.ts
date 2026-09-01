@@ -400,6 +400,19 @@ export const civs: Civ[] = [
       "哥德的文明圖徽是晚期古代到中世紀早期常見的圓盾，上面的老鷹圖案則參考了東哥德與西哥德文化的鷹形飾針。",
     watermarkTrivia:
       "哥德的浮水印圖案取材自「條板頭盔」（Spangenhelm），此頭盔源自斯基泰、薩爾馬提亞等伊朗語系游牧民族，隨民族大遷徙傳入西歐，至6世紀已成為哥德人、法蘭克人等日耳曼民族最普遍使用的頭盔款式。",
+    uniqueUnitDetails: [{ name: "哥德衛隊", nameEn: "Huskarl", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "無政府狀態", nameEn: "Anarchy", effect: "可在兵營訓練哥德衛隊" },
+      { name: "井噴", nameEn: "Perfusion", effect: "軍營工作速度 +100%" },
+    ],
+    civBonuses: [
+      "可立即研究織布技術",
+      "獵人攜帶量 +15；被獵殺的動物持續時間延長 +20%",
+      "黑暗/封建/城堡/帝王時代步兵費用 -15/20/25/30%",
+      "封建/城堡/帝王時代步兵對建築物攻擊 +1/+2/+3",
+      "帝王時代的人口空間 +10",
+    ],
+    teamBonus: "軍營工作速度 +20%",
   },
   {
     icon: "🏯",
@@ -545,6 +558,25 @@ export const civs: Civ[] = [
       "印度斯坦的文明圖徽是一面圓盾，上面繪有伊斯蘭教中象徵吉祥的「耶路撒冷八角星」，這個圖案衍生自魯卜勒欣符號（同樣出現在薩拉森的圖徽上）。獨有單位古拉姆的盾牌造型也與這個文明圖徽相似。",
     watermarkTrivia:
       "印度斯坦的浮水印圖案取自蒙兀兒帝國旗幟上的「獅與太陽」圖案——一頭雄獅立於旭日之前，象徵蒙兀兒（《阿克巴之書》中稱為「印度斯坦」）的王權，與圖徽所用的耶路撒冷八角星圓盾為不同圖像。",
+    uniqueUnitDetails: [
+      { name: "古拉姆", nameEn: "Ghulam", effect: "步兵" },
+      { name: "帝王駱駝騎兵", nameEn: "Imperial Camel Rider", effect: "騎兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "大幹道",
+        nameEn: "Grand Trunk Road",
+        effect: "所有黃金收入 +10%；市集交易費用降低 10%",
+      },
+      { name: "印度火銃", nameEn: "Shatagni", effect: "火槍兵射程 +2" },
+    ],
+    civBonuses: [
+      "黑暗/封建/城堡/帝王時代村民費用 -8/13/18/23%",
+      "駱駝騎兵攻擊速度 +20%",
+      "火藥部隊 +1 近戰護甲/+1 遠程護甲",
+      "可在帝王時代建造商隊旅館",
+    ],
+    teamBonus: "偵察騎兵系和駱駝單位對建築的攻擊 +2",
   },
   {
     icon: "⛵",
@@ -746,6 +778,29 @@ export const civs: Civ[] = [
       "勃艮第的浮水印圖案取自瓦盧瓦－勃艮第家族的紋章，該家族自1363年至1482年統治勃艮第公國，其後版圖更擴及阿圖瓦、法蘭德斯、盧森堡、埃諾等地。",
     castleReference:
       "勃艮第的城堡是以比利時布拉班特地區的比爾瑟城堡（Beersel Castle）為原型，由戈弗雷・凡・海勒貝克於1300至1310年間建造，作為布魯塞爾的防禦據點，外圍有寬闊護城河與三座巨大塔樓環繞。",
+    uniqueUnitDetails: [
+      { name: "庫斯提勒", nameEn: "Coustillier", effect: "騎兵" },
+      { name: "佛萊明民兵", nameEn: "Flemish Militia", effect: "步兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "勃根地葡萄園",
+        nameEn: "Burgundian Vineyards",
+        effect: "農夫除了生產食物，還會緩慢生產黃金",
+      },
+      {
+        name: "佛萊明革命",
+        nameEn: "Flemish Revolution",
+        effect: "所有現存村民將轉化為佛萊明民兵",
+      },
+    ],
+    civBonuses: [
+      "經濟升級可提早一個時代研發，且食物成本 -40%",
+      "馬廄科技成本 -50%",
+      "城堡時代即可升級重裝騎士",
+      "火藥單位攻擊力 +25%",
+    ],
+    teamBonus: "聖物除了產生黃金，還會產生食物",
   },
   {
     icon: "🛡️",
@@ -962,6 +1017,30 @@ export const civs: Civ[] = [
     watermarkTrivia: "女真的浮水印圖案取材自「鐵浮圖」（金朝重裝甲騎兵）所配戴的頭盔造型。",
     castleReference:
       "女真的城堡推測是以長城居庸關一帶附甕城的關隘城樓為參考原型，居庸關自古即為華北要衝的重要軍事關隘。",
+    uniqueUnitDetails: [
+      { name: "鐵浮屠", nameEn: "Iron Pagoda", effect: "騎兵" },
+      { name: "擲彈兵", nameEn: "Grenadier", effect: "火藥單位" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "強化堡壘",
+        nameEn: "Fortified Bastions",
+        effect: "防禦工事每分鐘恢復 500 點生命值",
+      },
+      {
+        name: "霹靂彈",
+        nameEn: "Thunderclap Bombs",
+        effect: "火箭車、擲彈兵與樓船在被擊敗時會爆炸；投射物會產生額外爆炸",
+      },
+    ],
+    civBonuses: [
+      "狩獵動物與家畜的食物不會腐敗",
+      "封建時代開始，騎乘單位與火矛兵的攻擊速度+25%",
+      "城堡時代就能研發攻城工程師",
+      "攻城與防禦工事的升級木材成本-75%，研究速度+100%",
+      "單位受到的友軍誤傷傷害-50%",
+    ],
+    teamBonus: "火藥單位視野+2",
   },
   {
     icon: "🐪",
@@ -978,6 +1057,25 @@ export const civs: Civ[] = [
     watermarkTrivia: "契丹的浮水印圖案取材自遼代的龍紋冠飾。",
     castleReference:
       "契丹的城堡沿用自遊戲原先「西夏」文明的城堡樣式，是以西夏都城黑水城（哈拉浩特）的城防為參考原型；後因西夏文明的多項元素（含此城堡與投石戰車）被整併進契丹，該文明才更名為契丹。",
+    uniqueUnitDetails: [
+      { name: "遼刀兵", nameEn: "Liao Dao", effect: "步兵" },
+      { name: "機動投石機", nameEn: "Mounted Trebuchet", effect: "攻城騎兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "札甲",
+        nameEn: "Lamellar Armor",
+        effect: "步兵與矛兵將 25% 的近戰傷害反彈給攻擊者",
+      },
+      { name: "斡魯朵騎兵", nameEn: "Ordo Cavalry", effect: "騎兵在戰鬥中會恢復生命值" },
+    ],
+    civBonuses: [
+      "牧場取代農田",
+      "近戰攻擊力升級效果加倍",
+      "矛兵、長槍兵與斥候騎兵系的訓練和升級速度+15%",
+      "城堡時代就能研發重裝馬弓兵，且成本-50%",
+    ],
+    teamBonus: "步兵對遠程士兵的攻擊力+2",
   },
   {
     icon: "🪃",
