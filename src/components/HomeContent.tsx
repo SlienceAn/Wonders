@@ -249,17 +249,19 @@ export default function HomeContent({
           </button>
         </div>
 
-        <Link
-          href="/admin/upload"
-          aria-label="後台管理"
-          title="後台管理"
-          className="mt-auto flex items-center gap-1.5 self-start px-4 text-xs text-brown-soft/60 transition-colors hover:text-brown lg:px-6"
-        >
-          <span aria-hidden className="text-base">
-            ⚙
-          </span>
-          後台管理
-        </Link>
+        {process.env.NODE_ENV === "development" && (
+          <Link
+            href="/admin/upload"
+            aria-label="後台管理"
+            title="後台管理"
+            className="mt-auto flex items-center gap-1.5 self-start px-4 text-xs text-brown-soft/60 transition-colors hover:text-brown lg:px-6"
+          >
+            <span aria-hidden className="text-base">
+              ⚙
+            </span>
+            後台管理
+          </Link>
+        )}
       </aside>
 
       {/* 右側內容：標題／篩選列固定不捲動，只有下方卡片區塊自己捲動 */}
