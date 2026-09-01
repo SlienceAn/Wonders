@@ -195,28 +195,28 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "馬雅的浮水印圖案取自庫庫爾坎（Kukulkan，意為「羽蛇」），是猶加敦馬雅人信奉的中美洲羽蛇神，圖樣原型來自亞斯奇蘭（Yaxchilan）遺址的浮雕。",
     uniqueUnitDetail: {
-      name: "羽飾弓箭手",
+      name: "羽毛箭射手",
       nameEn: "Plumed Archer",
-      effect: "生命值與護甲較高、移動速度較快的步行弓箭手，攻擊力則略低於一般弓箭手。",
+      effect: "步弓兵",
     },
     uniqueTechDetails: [
       {
-        name: "呼爾切標槍兵",
+        name: "胡爾切擲矛兵",
         nameEn: "Hul'che Javelineers",
-        effect: "散兵額外投擲一發標槍，造成穿刺傷害。",
+        effect: "矛兵能發射額外箭矢",
       },
       {
         name: "霍爾坎戰士",
         nameEn: "Holcans",
-        effect: "鷹眼戰士系列額外獲得40點生命值。",
+        effect: "鷹勇士生命值 +40",
       },
     ],
     civBonuses: [
-      "開局多1名村民，但少50食物。",
-      "**資源持續時間**比其他文明多15%。",
-      "**步行弓箭手**（不含散兵）造價隨時代遞減：封建時代-10%、城堡時代-20%、帝王時代-30%。",
+      "開始時村民 +1，但食物 -50",
+      "資源持續時間 +15%",
+      "封建/城堡/帝王時代步弓兵的成本 -10/20/30%",
     ],
-    teamBonus: "**柵欄與石牆**造價減半，隊友一起受惠。",
+    teamBonus: "城牆成本 -50%",
   },
   {
     icon: "🕌",
