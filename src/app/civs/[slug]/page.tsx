@@ -152,60 +152,78 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-// 城堡圖片區固定顯示「遊戲預覽圖／原型建築樣貌」左右並排對照（手機寬度不夠時改上下堆疊）；
-// 原型建築沒有照片可考時，改用跟「現存奇觀樣貌」一致的虛線佔位區塊，不整組隱藏
-function CastleImages({
-  castleImage,
-  castleAlt,
+// 右上角浮動小卡：城堡遊戲圖片的縮小版預覽，跟奇觀歷史頁的「地圖」小卡同一個位置／尺寸
+function CastlePreviewCard({ castleImage, castleAlt }: { castleImage: string | null; castleAlt: string }) {
+  return (
+    <div>
+      <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+        遊戲預覽圖
+      </h2>
+      <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
+        <div className="relative aspect-[4/3]">
+          {castleImage ? (
+            <Image
+              src={castleImage}
+              alt={castleAlt}
+              fill
+              className="object-contain"
+              sizes="(min-width: 1024px) 256px, 45vw"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-4xl">🏰</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 右上角浮動小卡：原型建築真實照片，跟奇觀歷史頁的「現存奇觀樣貌」小卡同一個位置／尺寸／
+// 佔位樣式，沒有照片可考時顯示虛線佔位區塊，不整組隱藏
+function CastlePrototypeCard({
   prototypePhoto,
   prototypeAlt,
 }: {
-  castleImage: string | null;
-  castleAlt: string;
   prototypePhoto: string | null;
   prototypeAlt: string;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div>
-        <p className="mb-1.5 text-center font-serif-tc text-sm font-bold text-brown">遊戲預覽圖</p>
-        <DetailImageBox src={castleImage} alt={castleAlt} icon="🏰" />
-      </div>
-      <div>
-        <p className="mb-1.5 text-center font-serif-tc text-sm font-bold text-brown">原型建築樣貌</p>
-        {prototypePhoto ? (
-          <div className="relative aspect-[4/3] max-h-[280px] overflow-hidden rounded border border-border-gold bg-parchment-panel sm:max-h-[340px] md:max-h-[420px]">
-            <Image
-              src={prototypePhoto}
-              alt={prototypeAlt}
-              fill
-              className="object-cover"
-              sizes="(min-width: 640px) 30vw, 100vw"
-            />
-          </div>
-        ) : (
-          <div className="relative flex aspect-[4/3] max-h-[280px] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center sm:max-h-[340px] md:max-h-[420px]">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-6 w-6 text-brown-soft/50"
-              aria-hidden
-            >
-              <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
-              <circle cx="9" cy="10" r="1.6" />
-              <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
-              <path d="M4 20l16-15" />
-            </svg>
-            <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
-              無原型建築樣貌影像可考
-            </p>
-          </div>
-        )}
-      </div>
+    <div>
+      <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+        原型建築樣貌
+      </h2>
+      {prototypePhoto ? (
+        <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
+          <Image
+            src={prototypePhoto}
+            alt={prototypeAlt}
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 256px, 45vw"
+          />
+        </div>
+      ) : (
+        <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-6 w-6 text-brown-soft/50"
+            aria-hidden
+          >
+            <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+            <circle cx="9" cy="10" r="1.6" />
+            <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
+            <path d="M4 20l16-15" />
+          </svg>
+          <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
+            無原型建築樣貌影像可考
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -477,12 +495,25 @@ export default async function CivDetailPage({
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
       <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
-        <CastleImages
-          castleImage={castleImage}
-          castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
-          prototypePhoto={castlePrototypePhoto}
-          prototypeAlt={`${civ.nameZh} 城堡原型建築`}
-        />
+        <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">城堡</h2>
+        <div className="min-h-0 flex-1 lg:pr-72">
+          <DetailImageBox
+            src={castleImage}
+            alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+            icon="🏰"
+            stretch
+          />
+        </div>
+
+        {/* 遊戲預覽圖／原型建築樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄，
+            版面比照奇觀歷史頁的地圖／現存奇觀樣貌那組 */}
+        <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10 2xl:top-[78px]">
+          <CastlePreviewCard castleImage={castleImage} castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`} />
+          <CastlePrototypeCard
+            prototypePhoto={castlePrototypePhoto}
+            prototypeAlt={`${civ.nameZh} 城堡原型建築`}
+          />
+        </div>
 
         <CastleReferenceCard referenceText={civ.castleReference} />
       </div>
