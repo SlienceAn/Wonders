@@ -68,7 +68,7 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
   return (
     <section>
       {heading && (
-        <p className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+        <p className="mb-2 flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
           <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
           {heading}
         </p>
@@ -97,7 +97,7 @@ function TriviaSection({
             <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-0.5" sizes="36px" />
           </div>
         )}
-        <p className="text-sm leading-relaxed text-brown-soft">{text}</p>
+        <p className="text-base leading-relaxed text-brown-soft">{text}</p>
       </div>
     </InfoSection>
   );
@@ -112,7 +112,7 @@ function DescQuoteSection({ text }: { text: string }) {
       >
         “
       </span>
-      <p className="relative mx-1.5 mb-1 text-sm italic leading-relaxed text-brown">
+      <p className="relative mx-1.5 mb-1 text-base italic leading-relaxed text-brown">
         {text}
       </p>
       <p className="text-right text-xs font-bold text-brown-soft">— 文明簡介</p>
@@ -178,7 +178,7 @@ function UniqueEntryRow({ icon, entry }: { icon: string; entry: UniqueEntry }) {
       >
         {icon}
       </span>
-      <p className="text-sm leading-relaxed text-brown-soft">
+      <p className="text-base leading-relaxed text-brown-soft">
         <span className="font-bold text-gold-dark">{entry.name}</span>
         {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
         ：{entry.effect}
@@ -203,7 +203,7 @@ function UniqueUnitSection({
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-brown-soft">{uniqueUnit}</p>
+        <p className="text-base text-brown-soft">{uniqueUnit}</p>
       )}
     </InfoSection>
   );
@@ -226,7 +226,7 @@ function UniqueTechsSection({
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-brown-soft">{uniqueTechs}</p>
+        <p className="text-base text-brown-soft">{uniqueTechs}</p>
       )}
     </InfoSection>
   );
@@ -238,7 +238,7 @@ function CivBonusesSection({ civBonuses }: { civBonuses?: string[] }) {
     <InfoSection heading="文明加成">
       <ul className="flex flex-col gap-1.5">
         {civBonuses.map((bonus, i) => (
-          <li key={i} className="flex items-baseline gap-2 text-sm leading-relaxed text-brown-soft">
+          <li key={i} className="flex items-baseline gap-2 text-base leading-relaxed text-brown-soft">
             <span aria-hidden className="text-[6px] text-gold-dark">●</span>
             <span>{renderHighlighted(bonus)}</span>
           </li>
@@ -252,7 +252,7 @@ function TeamBonusSection({ teamBonus }: { teamBonus?: string }) {
   if (!teamBonus) return null;
   return (
     <InfoSection heading="團隊加成">
-      <p className="text-sm leading-relaxed text-brown-soft">{renderHighlighted(teamBonus)}</p>
+      <p className="text-base leading-relaxed text-brown-soft">{renderHighlighted(teamBonus)}</p>
     </InfoSection>
   );
 }
