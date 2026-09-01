@@ -12,6 +12,7 @@ import {
   resolveCivRealWonderPhoto,
   resolveCivWatermark,
   slugify,
+  type UniqueEntry,
 } from "@/lib/civs";
 import { getWonderByCivNameZh } from "@/lib/wonders";
 import { getWonderLocation } from "@/lib/wonderLocations";
@@ -127,35 +128,100 @@ function CastlePrototypeCard({
   );
 }
 
-function UniqueTraitsCard({
+// civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
+function renderHighlighted(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((chunk, i) =>
+    chunk.startsWith("**") && chunk.endsWith("**") ? (
+      <strong key={i} className="font-bold text-gold-dark">
+        {chunk.slice(2, -2)}
+      </strong>
+    ) : (
+      <span key={i}>{chunk}</span>
+    ),
+  );
+}
+
+function UniqueEntryRow({ icon, entry }: { icon: string; entry: UniqueEntry }) {
+  return (
+    <li className="flex items-start gap-2">
+      <span
+        aria-hidden
+        className="mt-0.5 flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-parchment-header text-xs"
+      >
+        {icon}
+      </span>
+      <p className="text-sm leading-relaxed text-brown-soft">
+        <span className="font-bold text-gold-dark">{entry.name}</span>
+        <span className="text-brown-soft">（{entry.nameEn}）</span>
+        ：{entry.effect}
+      </p>
+    </li>
+  );
+}
+
+function GameInfoTraitsCard({
   uniqueUnit,
+  uniqueUnitDetail,
   uniqueTechs,
+  uniqueTechDetails,
+  civBonuses,
+  teamBonus,
 }: {
   uniqueUnit: string;
+  uniqueUnitDetail?: UniqueEntry;
   uniqueTechs?: string;
+  uniqueTechDetails?: UniqueEntry[];
+  civBonuses?: string[];
+  teamBonus?: string;
 }) {
   return (
-    <div className="shrink-0 rounded-lg border border-border-gold bg-white p-4">
-      <p className="mb-2.5 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-        <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-        獨特單位／獨特科技
-      </p>
-      <dl className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <dt className="shrink-0 rounded bg-parchment-header px-2 py-0.5 text-xs font-bold text-gold-dark">
-            獨特單位
-          </dt>
-          <dd className="text-sm text-brown-soft">{uniqueUnit}</dd>
-        </div>
-        {uniqueTechs && (
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <dt className="shrink-0 rounded bg-parchment-header px-2 py-0.5 text-xs font-bold text-gold-dark">
-              獨特科技
-            </dt>
-            <dd className="text-sm text-brown-soft">{uniqueTechs}</dd>
-          </div>
+    <div className="flex shrink-0 flex-col gap-3.5 rounded-lg border border-border-gold bg-white p-4">
+      <div>
+        <p className="mb-2 font-serif-tc text-sm font-black text-brown">獨特單位</p>
+        {uniqueUnitDetail ? (
+          <ul className="flex flex-col gap-2">
+            <UniqueEntryRow icon="🏹" entry={uniqueUnitDetail} />
+          </ul>
+        ) : (
+          <p className="text-sm text-brown-soft">{uniqueUnit}</p>
         )}
-      </dl>
+      </div>
+
+      {(uniqueTechDetails || uniqueTechs) && (
+        <div className="border-t border-dashed border-border-gold pt-3.5">
+          <p className="mb-2 font-serif-tc text-sm font-black text-brown">獨特科技</p>
+          {uniqueTechDetails ? (
+            <ul className="flex flex-col gap-2">
+              {uniqueTechDetails.map((tech) => (
+                <UniqueEntryRow key={tech.nameEn} icon="📜" entry={tech} />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-brown-soft">{uniqueTechs}</p>
+          )}
+        </div>
+      )}
+
+      {civBonuses && (
+        <div className="border-t border-dashed border-border-gold pt-3.5">
+          <p className="mb-2 font-serif-tc text-sm font-black text-brown">文明加成</p>
+          <ul className="flex flex-col gap-1.5">
+            {civBonuses.map((bonus, i) => (
+              <li key={i} className="flex items-baseline gap-2 text-sm leading-relaxed text-brown-soft">
+                <span aria-hidden className="text-[6px] text-gold-dark">●</span>
+                <span>{renderHighlighted(bonus)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {teamBonus && (
+        <div className="border-t border-dashed border-border-gold pt-3.5">
+          <p className="mb-2 font-serif-tc text-sm font-black text-brown">團隊加成</p>
+          <p className="text-sm leading-relaxed text-brown-soft">{renderHighlighted(teamBonus)}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -334,7 +400,14 @@ export default async function CivDetailPage({
           />
         )}
 
-        <UniqueTraitsCard uniqueUnit={civ.uniqueUnit} uniqueTechs={civ.uniqueTechs} />
+        <GameInfoTraitsCard
+          uniqueUnit={civ.uniqueUnit}
+          uniqueUnitDetail={civ.uniqueUnitDetail}
+          uniqueTechs={civ.uniqueTechs}
+          uniqueTechDetails={civ.uniqueTechDetails}
+          civBonuses={civ.civBonuses}
+          teamBonus={civ.teamBonus}
+        />
       </div>
     </div>
   );

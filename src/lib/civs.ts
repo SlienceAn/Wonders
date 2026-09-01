@@ -97,6 +97,20 @@ export type Civ = {
   castleReference?: string;
   /** UI 圖示（卡片背景浮水印，ui_icon 資料夾）取材自哪個真實圖案，跟一般文明圖徽（icons 資料夾）是不同的兩張圖，資料尚待逐一查證補齊 */
   watermarkTrivia?: string;
+  /** 遊戲資訊頁的獨特單位詳細卡（圖示＋名稱＋效果說明），沒有這筆資料時退回顯示 uniqueUnit 純文字，資料尚待逐一查證補齊 */
+  uniqueUnitDetail?: UniqueEntry;
+  /** 遊戲資訊頁的獨特科技詳細卡（圖示＋名稱＋效果說明），沒有這筆資料時退回顯示 uniqueTechs 純文字，資料尚待逐一查證補齊 */
+  uniqueTechDetails?: UniqueEntry[];
+  /** 文明加成條列，每則一句話，重點字用 **粗體** 語法標記；沒有資料時遊戲資訊頁不顯示這段，資料尚待逐一查證補齊 */
+  civBonuses?: string[];
+  /** 團隊加成，同樣可用 **粗體** 語法標記重點字；沒有資料時遊戲資訊頁不顯示這段，資料尚待逐一查證補齊 */
+  teamBonus?: string;
+};
+
+export type UniqueEntry = {
+  name: string;
+  nameEn: string;
+  effect: string;
 };
 
 export const civs: Civ[] = [
@@ -180,6 +194,29 @@ export const civs: Civ[] = [
       "馬雅的文明圖徽取材自馬雅文字中的「Men」符號，意思是「老鷹」，是卓爾金曆（滾動式260天曆法）中的一個日名符號。",
     watermarkTrivia:
       "馬雅的浮水印圖案取自庫庫爾坎（Kukulkan，意為「羽蛇」），是猶加敦馬雅人信奉的中美洲羽蛇神，圖樣原型來自亞斯奇蘭（Yaxchilan）遺址的浮雕。",
+    uniqueUnitDetail: {
+      name: "羽飾弓箭手",
+      nameEn: "Plumed Archer",
+      effect: "生命值與護甲較高、移動速度較快的步行弓箭手，攻擊力則略低於一般弓箭手。",
+    },
+    uniqueTechDetails: [
+      {
+        name: "呼爾切標槍兵",
+        nameEn: "Hul'che Javelineers",
+        effect: "散兵額外投擲一發標槍，造成穿刺傷害。",
+      },
+      {
+        name: "霍爾坎戰士",
+        nameEn: "Holcans",
+        effect: "鷹眼戰士系列額外獲得40點生命值。",
+      },
+    ],
+    civBonuses: [
+      "開局多1名村民，但少50食物。",
+      "**步行弓箭手**（不含散兵）造價隨時代遞減：封建時代-10%、城堡時代-20%、帝王時代-30%。",
+      "**柵欄與石牆**造價減半。",
+      "開局**資源存量**比其他文明多20%。",
+    ],
   },
   {
     icon: "🕌",
