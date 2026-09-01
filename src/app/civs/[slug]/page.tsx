@@ -46,7 +46,39 @@ export async function generateMetadata({
   return { title: civ ? `${civ.nameZh} ${civ.nameEn}` : "找不到文明" };
 }
 
-function TriviaCard({
+// 遊戲資訊頁右欄整合成一張卡片，內部用虛線分隔小節（而不是每段各自一張獨立卡片），
+// 讀起來像一份完整的文明介紹；外層再包 ScrollFadeBox 讓桌機固定高度版面下也能捲動看到全部內容
+function InfoSheet({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-0 flex-col 2xl:h-full">
+      <ScrollFadeBox className="2xl:h-full">
+        <div
+          className="flex flex-col rounded-lg border border-border-gold bg-white p-4
+            [&>section]:mb-3.5 [&>section]:border-b [&>section]:border-dashed [&>section]:border-border-gold [&>section]:pb-3.5
+            [&>section:last-child]:mb-0 [&>section:last-child]:border-b-0 [&>section:last-child]:pb-0"
+        >
+          {children}
+        </div>
+      </ScrollFadeBox>
+    </div>
+  );
+}
+
+function InfoSection({ heading, children }: { heading?: string; children: React.ReactNode }) {
+  return (
+    <section>
+      {heading && (
+        <p className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+          <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+          {heading}
+        </p>
+      )}
+      {children}
+    </section>
+  );
+}
+
+function TriviaSection({
   label,
   text,
   thumbSrc,
@@ -58,29 +90,25 @@ function TriviaCard({
   thumbAlt: string;
 }) {
   return (
-    <div className="flex gap-3 rounded-lg border border-border-gold bg-white p-4">
-      {thumbSrc && (
-        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md border border-border-gold bg-parchment-panel">
-          <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-0.5" sizes="44px" />
-        </div>
-      )}
-      <div className="min-w-0">
-        <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-          <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-          {label}
-        </p>
+    <InfoSection heading={label}>
+      <div className="flex gap-3">
+        {thumbSrc && (
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md border border-border-gold bg-parchment-panel">
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-0.5" sizes="36px" />
+          </div>
+        )}
         <p className="text-sm leading-relaxed text-brown-soft">{text}</p>
       </div>
-    </div>
+    </InfoSection>
   );
 }
 
-function DescQuote({ text }: { text: string }) {
+function DescQuoteSection({ text }: { text: string }) {
   return (
-    <div className="relative shrink-0 rounded-lg border border-border-gold bg-white px-5 py-4">
+    <section className="relative">
       <span
         aria-hidden
-        className="absolute left-3 top-0.5 font-serif-tc text-4xl font-black leading-none text-gold-light"
+        className="absolute left-0 top-0 font-serif-tc text-4xl font-black leading-none text-gold-light"
       >
         “
       </span>
@@ -88,7 +116,7 @@ function DescQuote({ text }: { text: string }) {
         {text}
       </p>
       <p className="text-right text-xs font-bold text-brown-soft">— 文明簡介</p>
-    </div>
+    </section>
   );
 }
 
@@ -159,70 +187,65 @@ function UniqueEntryRow({ icon, entry }: { icon: string; entry: UniqueEntry }) {
   );
 }
 
-function GameInfoTraitsCard({
-  uniqueUnit,
-  uniqueUnitDetail,
+function UniqueUnitSection({ uniqueUnit, uniqueUnitDetail }: { uniqueUnit: string; uniqueUnitDetail?: UniqueEntry }) {
+  return (
+    <InfoSection heading="獨特單位">
+      {uniqueUnitDetail ? (
+        <ul className="flex flex-col gap-2">
+          <UniqueEntryRow icon="🏹" entry={uniqueUnitDetail} />
+        </ul>
+      ) : (
+        <p className="text-sm text-brown-soft">{uniqueUnit}</p>
+      )}
+    </InfoSection>
+  );
+}
+
+function UniqueTechsSection({
   uniqueTechs,
   uniqueTechDetails,
-  civBonuses,
-  teamBonus,
 }: {
-  uniqueUnit: string;
-  uniqueUnitDetail?: UniqueEntry;
   uniqueTechs?: string;
   uniqueTechDetails?: UniqueEntry[];
-  civBonuses?: string[];
-  teamBonus?: string;
 }) {
+  if (!uniqueTechs && !uniqueTechDetails) return null;
   return (
-    <div className="flex shrink-0 flex-col gap-3.5 rounded-lg border border-border-gold bg-white p-4">
-      <div>
-        <p className="mb-2 font-serif-tc text-sm font-black text-brown">獨特單位</p>
-        {uniqueUnitDetail ? (
-          <ul className="flex flex-col gap-2">
-            <UniqueEntryRow icon="🏹" entry={uniqueUnitDetail} />
-          </ul>
-        ) : (
-          <p className="text-sm text-brown-soft">{uniqueUnit}</p>
-        )}
-      </div>
-
-      {(uniqueTechDetails || uniqueTechs) && (
-        <div className="border-t border-dashed border-border-gold pt-3.5">
-          <p className="mb-2 font-serif-tc text-sm font-black text-brown">獨特科技</p>
-          {uniqueTechDetails ? (
-            <ul className="flex flex-col gap-2">
-              {uniqueTechDetails.map((tech) => (
-                <UniqueEntryRow key={tech.nameEn} icon="📜" entry={tech} />
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-brown-soft">{uniqueTechs}</p>
-          )}
-        </div>
+    <InfoSection heading="獨特科技">
+      {uniqueTechDetails ? (
+        <ul className="flex flex-col gap-2">
+          {uniqueTechDetails.map((tech) => (
+            <UniqueEntryRow key={tech.nameEn} icon="📜" entry={tech} />
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-brown-soft">{uniqueTechs}</p>
       )}
+    </InfoSection>
+  );
+}
 
-      {civBonuses && (
-        <div className="border-t border-dashed border-border-gold pt-3.5">
-          <p className="mb-2 font-serif-tc text-sm font-black text-brown">文明加成</p>
-          <ul className="flex flex-col gap-1.5">
-            {civBonuses.map((bonus, i) => (
-              <li key={i} className="flex items-baseline gap-2 text-sm leading-relaxed text-brown-soft">
-                <span aria-hidden className="text-[6px] text-gold-dark">●</span>
-                <span>{renderHighlighted(bonus)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+function CivBonusesSection({ civBonuses }: { civBonuses?: string[] }) {
+  if (!civBonuses) return null;
+  return (
+    <InfoSection heading="文明加成">
+      <ul className="flex flex-col gap-1.5">
+        {civBonuses.map((bonus, i) => (
+          <li key={i} className="flex items-baseline gap-2 text-sm leading-relaxed text-brown-soft">
+            <span aria-hidden className="text-[6px] text-gold-dark">●</span>
+            <span>{renderHighlighted(bonus)}</span>
+          </li>
+        ))}
+      </ul>
+    </InfoSection>
+  );
+}
 
-      {teamBonus && (
-        <div className="border-t border-dashed border-border-gold pt-3.5">
-          <p className="mb-2 font-serif-tc text-sm font-black text-brown">團隊加成</p>
-          <p className="text-sm leading-relaxed text-brown-soft">{renderHighlighted(teamBonus)}</p>
-        </div>
-      )}
-    </div>
+function TeamBonusSection({ teamBonus }: { teamBonus?: string }) {
+  if (!teamBonus) return null;
+  return (
+    <InfoSection heading="團隊加成">
+      <p className="text-sm leading-relaxed text-brown-soft">{renderHighlighted(teamBonus)}</p>
+    </InfoSection>
   );
 }
 
@@ -365,7 +388,7 @@ export default async function CivDetailPage({
   );
 
   const infoContent = (
-    <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
+    <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
       <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
         <DetailImageBox
           src={castleImage}
@@ -380,34 +403,32 @@ export default async function CivDetailPage({
         />
       </div>
 
-      <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:border-l 2xl:border-t-0">
-        <DescQuote text={civ.desc} />
+      <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
+        <InfoSheet>
+          <DescQuoteSection text={civ.desc} />
 
-        {civ.iconTrivia && (
-          <TriviaCard
-            label="文明圖徽"
-            text={civ.iconTrivia}
-            thumbSrc={iconSrc}
-            thumbAlt={`${civ.nameZh} 文明圖徽`}
-          />
-        )}
-        {civ.watermarkTrivia && (
-          <TriviaCard
-            label="浮水印圖示"
-            text={civ.watermarkTrivia}
-            thumbSrc={watermarkSrc}
-            thumbAlt={`${civ.nameZh} 浮水印圖示`}
-          />
-        )}
+          {civ.iconTrivia && (
+            <TriviaSection
+              label="文明圖徽"
+              text={civ.iconTrivia}
+              thumbSrc={iconSrc}
+              thumbAlt={`${civ.nameZh} 文明圖徽`}
+            />
+          )}
+          {civ.watermarkTrivia && (
+            <TriviaSection
+              label="浮水印圖示"
+              text={civ.watermarkTrivia}
+              thumbSrc={watermarkSrc}
+              thumbAlt={`${civ.nameZh} 浮水印圖示`}
+            />
+          )}
 
-        <GameInfoTraitsCard
-          uniqueUnit={civ.uniqueUnit}
-          uniqueUnitDetail={civ.uniqueUnitDetail}
-          uniqueTechs={civ.uniqueTechs}
-          uniqueTechDetails={civ.uniqueTechDetails}
-          civBonuses={civ.civBonuses}
-          teamBonus={civ.teamBonus}
-        />
+          <UniqueUnitSection uniqueUnit={civ.uniqueUnit} uniqueUnitDetail={civ.uniqueUnitDetail} />
+          <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
+          <CivBonusesSection civBonuses={civ.civBonuses} />
+          <TeamBonusSection teamBonus={civ.teamBonus} />
+        </InfoSheet>
       </div>
     </div>
   );
