@@ -339,6 +339,18 @@ export const civs: Civ[] = [
       "阿茲特克的浮水印圖案取自阿茲特克太陽石（俗稱「阿茲特克曆法石」）；決定版推出前的版本則是同一件文物的臉部特寫。",
     castleReference:
       "阿茲特克的城堡造型取材自馬雅古城帕連克（Palenque）遺址中的獻祭神廟；帕連克在西班牙文中意為「城塞」，該遺址實際上是一座防禦性宮殿建築群。",
+    uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "擲矛器", nameEn: "Atlatl", effect: "矛兵攻擊 +1，射程 +1" },
+      { name: "榮冠戰爭", nameEn: "Garland Wars", effect: "步兵攻擊 +4" },
+    ],
+    civBonuses: [
+      "開始時黃金 +50",
+      "村民攜帶量 +3",
+      "軍事單位訓練速度 +15%",
+      "每研究一項修道院科技即可讓僧侶生命值 +5",
+    ],
+    teamBonus: "聖物產生黃金 +33%",
   },
   {
     icon: "🛖",
@@ -357,6 +369,22 @@ export const civs: Civ[] = [
     castleReference:
       "馬來的城堡並非取材自傳統城堡，而是以蘇門答臘米南佳保族傳統高腳屋「岡姜屋」（Rumah Gadang）為藍本，額外加上石造地基則是美術上的自由發揮——中世紀馬來人實際上只建造木造或竹造柵欄，並未興建石造城堡。",
     desc: "以滿者伯夷、室利佛逝等東南亞海上王國為原型，升級時代速度加快66%，步兵護甲升級全部免費。獨有單位克里士短劍兵造價低廉、只佔半人口空間，適合大量生產打人海戰術；碼頭可升級為能連射箭矢的港口建築，海軍戰力同樣不容小覷。",
+    uniqueUnitDetails: [{ name: "爪刀勇士", nameEn: "Karambit Warrior", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "海上霸主", nameEn: "Thalassocracy", effect: "碼頭升級為海港" },
+      {
+        name: "強制徵兵",
+        nameEn: "Forced Levy",
+        effect: "民兵系單位的黃金花費由額外的食物花費取代",
+      },
+    ],
+    civBonuses: [
+      "升級至下一個時代的速度 +66%",
+      "免費升級步兵護甲",
+      "矛象伕在城堡/帝王時代時的花費 -25/35%",
+      "漁網花費 -33% 並提供食物 +200%",
+    ],
+    teamBonus: "碼頭視線 +6",
   },
   {
     icon: "🏺",
@@ -373,6 +401,22 @@ export const civs: Civ[] = [
       "薩拉森的文明圖徽取材自伊斯蘭符號「魯卜勒欣」，黑色底色則代表阿拔斯王朝。",
     watermarkTrivia:
       "薩拉森的浮水印圖案是阿拉伯文「太斯米」（Bismillah，意為「奉至仁至慈真主之名」）的書法字樣；決定版推出前，此處描繪的是阿拉伯傳說中的巨獸「貝哈穆特」（Bahamut），即《聖經》巨獸「貝希摩斯」（Behemoth）的阿拉伯版本。",
+    uniqueUnitDetails: [{ name: "阿拉伯奴隸兵", nameEn: "Mameluke", effect: "騎兵" }],
+    uniqueTechDetails: [
+      { name: "狂熱", nameEn: "Bimaristan", effect: "僧侶會自動治療附近多個單位" },
+      {
+        name: "配重",
+        nameEn: "Counterweights",
+        effect: "巨型投石機和輕型投石車系單位攻擊 +15%",
+      },
+    ],
+    civBonuses: [
+      "市集交易費用僅需 5%；市集木材費用 -100",
+      "駱駝單位生命值 +25%",
+      "戰船系單位攻擊速度 +25%",
+      "運輸船生命值 +100%，攜帶量 +20",
+    ],
+    teamBonus: "步弓兵和矛兵單位對建築物的攻擊 +2",
   },
   {
     icon: "🏰",
@@ -612,6 +656,17 @@ export const civs: Civ[] = [
       "蒙古的文明圖徽取材自「索永布」符號，這個符號同樣出現在現今的蒙古國國旗上；蒙古與法蘭克（在《世紀帝國II》中代表法國）是系列作中唯二每一代圖徽都維持一致的文明。",
     watermarkTrivia:
       "蒙古的浮水印圖案取材自「纛」（tug，又稱sulde），是頂端環繞馬尾毛的旗桿，為蒙古帝國及其他草原游牧民族的軍旗，黑纛用於戰時、白纛用於承平時期；在《帝王世紀》版本中，此處圖案原為刻有阿拉伯文書法的印璽。",
+    uniqueUnitDetails: [{ name: "蒙古突騎", nameEn: "Mangudai", effect: "馬騎弓兵" }],
+    uniqueTechDetails: [
+      { name: "游牧", nameEn: "Nomads", effect: "失去居住房舍不會減少人口空間" },
+      { name: "操練", nameEn: "Drill", effect: "攻城器製造所單位移動速度 +50%" },
+    ],
+    civBonuses: [
+      "獵人工作速度 +40%",
+      "騎馬弓兵攻擊速度 +25%",
+      "偵察騎兵系與草原長矛騎兵在城堡/帝王時代生命值 +20/30%",
+    ],
+    teamBonus: "偵察騎兵系單位視野 +2",
   },
   {
     icon: "🐎",
@@ -697,6 +752,30 @@ export const civs: Civ[] = [
       "西班牙的文明圖徽取材自卡斯提亞王國的紋章，代表著萊昂與卡斯提亞兩個王國的結合。",
     watermarkTrivia:
       "西班牙的浮水印圖案取材自「莫里恩盔」（morion helmet），是16世紀西班牙征服者常見的頭盔樣式，同時也是《征服者》資料片的圖示；決定版之前，此處圖案取自萊昂王國紋章上的獅子。",
+    uniqueUnitDetails: [
+      { name: "西班牙征服者", nameEn: "Conquistador", effect: "騎馬火槍手" },
+      { name: "傳教士", effect: "騎馬僧侶" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "異端審判",
+        nameEn: "Inquisition",
+        effect: "僧侶和傳教士招降速度提升；傳教士射程 +1",
+      },
+      {
+        name: "霸權",
+        nameEn: "Supremacy",
+        effect: "村民生命值 +40、攻擊 +6，+2 近戰護甲/遠程護甲",
+      },
+    ],
+    civBonuses: [
+      "建築工工作速度 +30%",
+      "每項科技研究獲得 +20 黃金",
+      "兵工廠升級不需要黃金",
+      "火藥單位攻擊速度 +18%",
+      "火砲戰船對移動目標的命中率更高",
+    ],
+    teamBonus: "貿易單位產生黃金速度 +25%",
   },
   {
     icon: "🦙",
@@ -820,6 +899,17 @@ export const civs: Civ[] = [
       "馬扎爾的文明圖徽繪有「阿爾帕德條紋」，獨有單位馬扎爾驃騎兵的盾牌上也有同樣的條紋圖案。",
     watermarkTrivia:
       "馬扎爾的浮水印圖案取自匈牙利歷代君主的傳家寶冠「聖史蒂芬王冠」，是匈牙利王權正統性的象徵，歷代國王加冕時皆須配戴此冠。",
+    uniqueUnitDetails: [{ name: "馬扎爾驃騎", nameEn: "Magyar Huszar", effect: "騎兵" }],
+    uniqueTechDetails: [
+      {
+        name: "科維尼安軍隊",
+        nameEn: "Corvinian Army",
+        effect: "馬扎爾驃騎黃金費用由額外食物成本取代",
+      },
+      { name: "反曲弓", nameEn: "Recurve Bow", effect: "騎馬弓兵攻擊力 +1、射程 +1" },
+    ],
+    civBonuses: ["村民一擊即可擊敗狼", "偵察騎兵系單位費用 -15%", "近戰攻擊升級免費"],
+    teamBonus: "騎馬弓兵訓練速度 +25%",
   },
   {
     icon: "🐫",
@@ -866,6 +956,25 @@ export const civs: Civ[] = [
     uniqueUnit: "修塔戰士（Shotel Warrior）",
     uniqueTechs: "扭力引擎（Torsion Engines）、皇室繼承人（Royal Heirs）",
     desc: "科技研發速度加快，弓箭手攻擊速度也有提升，獨有單位修塔戰士是攻擊速度極快的步兵。",
+    uniqueUnitDetails: [{ name: "彎刀戰士", nameEn: "Shotel Warrior", effect: "步兵" }],
+    uniqueTechDetails: [
+      {
+        name: "皇族血脈",
+        nameEn: "Royal Heirs",
+        effect: "彎刀戰士和駱駝騎乘單位受到騎乘單位的傷害 -3",
+      },
+      {
+        name: "扭力彈射器",
+        nameEn: "Torsion Engines",
+        effect: "攻城器製造所單位的爆炸半徑提升",
+      },
+    ],
+    civBonuses: [
+      "升級至下一個時代時獲得 +100 黃金和 +100 食物",
+      "步弓兵攻擊速度 +18%",
+      "重裝長槍兵升級免費",
+    ],
+    teamBonus: "哨站視野 +3 且不需要石料",
     iconTrivia:
       "衣索比亞的文明圖徽是一面衣索比亞盾牌，上面裝飾著代表衣索比亞十字（又稱科普特十字）的圖案。",
     watermarkTrivia:
@@ -888,6 +997,17 @@ export const civs: Civ[] = [
       "馬利的文明圖徽同時也是《非洲王國》資料片（馬利正是在此資料片加入遊戲）的整體代表圖示，造型類似迦納、貝南等西非地區傳統的鳥面面具。",
     watermarkTrivia:
       "馬利的浮水印圖案取自《加泰隆尼亞地圖集》中描繪馬利國王曼薩・穆薩手持金塊的畫像；決定版之前，這個位置原本使用的是廷巴克圖手抄本中的一頁占星圖。",
+    uniqueUnitDetails: [{ name: "飛刀女獵手", nameEn: "Gbeto", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "部落領袖", nameEn: "Farimba", effect: "城鎮中心沒有駐軍也會發射箭矢" },
+      { name: "驃悍精神", nameEn: "Tigui", effect: "騎兵攻擊 +5" },
+    ],
+    civBonuses: [
+      "建築木材費用 -15%",
+      "村民存放黃金 +10%",
+      "軍營單位在封建/城堡/帝王時代的遠程護甲 +1/+2/+3",
+    ],
+    teamBonus: "大學工作速度 +80%",
   },
   {
     icon: "⛵",
@@ -904,6 +1024,25 @@ export const civs: Civ[] = [
       "決定版介面畫面用的是葡萄牙獨有戰船卡拉維爾帆船；在此之前，導覽列左右下角原本是西葡地區傳統的藍白瓷磚畫「阿祖雷賀」，中央則是葡萄牙王室傳統紋章——這面HD版的紋章如今就是決定版葡萄牙的文明圖徽。",
     watermarkTrivia:
       "葡萄牙的浮水印圖案就是獨有戰船卡拉維爾帆船，船帆上繪有基督騎士團的十字紋章；決定版之前，導覽列左右下角原本是傳統藍白瓷磚畫「阿祖雷賀」。",
+    uniqueUnitDetails: [
+      { name: "風琴砲", nameEn: "Organ Gun", effect: "攻城火藥單位" },
+      { name: "卡拉維爾帆船", nameEn: "Caravel", effect: "戰艦" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "環球航行",
+        nameEn: "Circumnavigation",
+        effect: "探索全地圖；船隻訓練速度 +33%",
+      },
+      { name: "火繩槍", nameEn: "Arquebus", effect: "火藥單位對移動目標射擊更準確" },
+    ],
+    civBonuses: [
+      "漿果採集者除了食物外，也能產生木材",
+      "所有單位 -20% 黃金成本",
+      "可於帝王時代建造港灣大商站",
+      "船隻在封建/城堡/帝王時代生命值 +10/15/20%",
+    ],
+    teamBonus: "科技研發速度 +25%",
   },
   {
     icon: "🐘",
@@ -952,6 +1091,22 @@ export const civs: Civ[] = [
       "高棉的浮水印圖案描繪的是迦樓羅（Garuda），一種人身鳥首的神話生物，常見於吳哥窟等高棉建築的浮雕之中，象徵力量；這個形象也與現代泰國國徽上的迦樓羅（Phra Khrut Pha）相近。",
     castleReference:
       "高棉的城堡以吳哥窟為藍本，這是蘇利耶跋摩二世於12世紀初興建的吳哥古都代表建築；進入帝王時代後則轉為飾有巨大人面雕像的巴戎寺風格，出自國王闍耶跋摩七世之手。",
+    uniqueUnitDetails: [{ name: "弩砲象", nameEn: "Ballista Elephant", effect: "攻城騎兵" }],
+    uniqueTechDetails: [
+      { name: "象牙劍", nameEn: "Tusk Swords", effect: "矛象伕攻擊 +3" },
+      {
+        name: "雙弩箭",
+        nameEn: "Double Crossbow",
+        effect: "弩砲象和弩砲能同時發射額外箭矢",
+      },
+    ],
+    civBonuses: [
+      "不需要建築即可升級到下一時代或解鎖其他建築",
+      "農夫不需要磨坊/城鎮中心即可存放食物",
+      "村民可以駐守在居住房舍裡",
+      "矛象伕移動速度 +10%",
+    ],
+    teamBonus: "弩砲射程 +1",
   },
   {
     icon: "🏹",
@@ -970,6 +1125,25 @@ export const civs: Civ[] = [
       "越南的浮水印圖案取材自河內還劍湖的金龜（還劍神龜），呼應黎利向金龜神歸還寶劍的傳說；決定版之前的舊版介面圖案其實是黎朝風格的龍，兩側各站一名持劍女子，可能影射徵氏姊妹。",
     castleReference:
       "越南的城堡是以19世紀阮朝於順化興建的順化皇城為藍本；由於順化皇城的興建年代明顯晚於遊戲設定的中世紀，這是遊戲中著名的時代錯置案例之一。",
+    uniqueUnitDetails: [
+      { name: "藤甲弓兵", nameEn: "Rattan Archer", effect: "步弓兵" },
+      { name: "帝王戰矛兵", effect: "矛兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "恰特拉傘", nameEn: "Chatras", effect: "矛象伕生命值 +100" },
+      {
+        name: "紙幣",
+        nameEn: "Paper Money",
+        effect: "伐木工不僅能產生木材，還能緩慢地產生黃金",
+      },
+    ],
+    civBonuses: [
+      "遊戲開始時顯示敵方城鎮中心位置",
+      "經濟升級不須花費木材，且研究速度 +100%",
+      "射箭場單位和火矛兵生命值 +20%",
+      "徵兵技術免費",
+    ],
+    teamBonus: "在帝王時代可升級帝王戰矛兵",
   },
   {
     icon: "🚚",
@@ -1099,6 +1273,23 @@ export const civs: Civ[] = [
       "西西里的浮水印圖案取自巴勒莫諾曼王宮中羅傑二世廳的12世紀馬賽克壁畫，展現西西里王國諾曼宮廷的藝術風格。",
     castleReference:
       "西西里的城堡是以義大利卡塔尼亞的烏爾西諾城堡（Castello Ursino）為原型，由神聖羅馬帝國皇帝腓特烈二世於1239至1250年間興建，後來成為「西西里晚禱」事件中西西里議會的所在地。",
+    uniqueUnitDetails: [{ name: "薩金特衛兵", nameEn: "Serjeant", effect: "步兵" }],
+    uniqueTechDetails: [
+      {
+        name: "第一次十字軍東征",
+        nameEn: "First Crusade",
+        effect: "最多 5 個城鎮中心，每座城鎮中心可生產 5 名薩金特衛兵；更能抵抗招降的單位",
+      },
+      { name: "鎖子甲", nameEn: "Hauberk", effect: "騎士系單位近戰護甲 +1/遠程護甲 +2" },
+    ],
+    civBonuses: [
+      "開始遊戲時 +100 石料",
+      "農場升級提供 +125% 額外食物",
+      "士兵遭受額外傷害 -40%",
+      "可以在黑暗時代建造城樓，取代瞭望塔系建築",
+      "防禦工事建造速度 +50%；城鎮中心建造速度 +100%",
+    ],
+    teamBonus: "運輸船視野 +5，花費 -50%",
   },
   {
     icon: "🏇",
@@ -1181,6 +1372,25 @@ export const civs: Civ[] = [
       "韃靼的文明圖徽取材自金帳汗國的印記「塔姆加」（Tamga）；歷史上金帳汗國與遊戲中韃靼所代表的帖木兒帝國互為敵對，但韃靼人其實同時出現在雙方陣營之中，這個選擇也呼應了這層微妙的歷史關係。",
     watermarkTrivia:
       "韃靼的浮水印圖案取自帖木兒帝國建築古蹟沙伊靜達陵墓群（位於撒馬爾罕）牆面上的幾何鑲嵌圖紋「基利赫」（girih）。嚴格來說這屬於帖木兒帝國而非韃靼（金帳汗國）的建築藝術，遊戲將帖木兒的戰役歸於韃靼文明，其實是歷史上的一項誤植。",
+    uniqueUnitDetails: [
+      { name: "怯薛", nameEn: "Keshik", effect: "突擊騎兵系" },
+      { name: "火焰駱駝", effect: "攻城騎兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "絲護甲",
+        nameEn: "Silk Armor",
+        effect: "偵察騎兵系、草原長矛騎兵、馬騎弓兵近戰護甲 +1、遠程護甲 +1",
+      },
+      { name: "帖木兒攻城術", nameEn: "Timurid Siegecraft", effect: "巨型投石機射程 +2" },
+    ],
+    civBonuses: [
+      "牲畜可持續收集食物 +50%",
+      "居高臨下戰鬥時，單位造成的傷害 +25%",
+      "從城堡時代開始新建造的城鎮中心會產生 2 隻綿羊",
+      "拇指環、安息人戰術免費",
+    ],
+    teamBonus: "馬騎弓兵視野 +2",
   },
   {
     icon: "⚔️",
@@ -1301,6 +1511,29 @@ export const civs: Civ[] = [
     iconTrivia:
       "蜀國的文明圖徽與蜀國戰役中玩家的代表色都是綠色，這也是《真・三國無雙》系列作品中蜀國陣營的慣用代表色。",
     watermarkTrivia: "蜀國的浮水印圖案取材自戰國時期的一件玉雕龍形佩飾。",
+    uniqueUnitDetails: [
+      { name: "白羽衛", effect: "步兵" },
+      { name: "戰車", nameEn: "War Chariot", effect: "攻城武器" },
+      { name: "劉備", effect: "英雄" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "盤蛇陣",
+        nameEn: "Coiled Serpent Array",
+        effect: "長槍兵系和白羽衛在靠攏時獲得額外生命值",
+      },
+      {
+        name: "弩箭匣",
+        nameEn: "Bolt Magazine",
+        effect: "弓兵系、戰車和樓船能發射額外箭矢",
+      },
+    ],
+    civBonuses: [
+      "伐木工除了能生產木材外還能生產食物",
+      "射箭場和兵工廠的射箭單位科技成本 -25%",
+      "攻城武器與攻城戰艦在城堡/帝王時代的移動速度 +10/15%",
+    ],
+    teamBonus: "步弓兵視野 +2",
     castleReference:
       "蜀國的城堡設計參考「塢堡」（塢壁）——一種自漢代延續至魏晉南北朝時期，用來抵禦外族與亂事侵擾的堡壘式莊園建築。",
   },
@@ -1321,6 +1554,21 @@ export const civs: Civ[] = [
       "魏國的浮水印圖案描繪的是中國傳統紋樣中常見的鳳凰圖案，這種圖案常見於中式建築的樑枋彩繪。",
     castleReference:
       "魏國的城堡是以鄴城「銅雀台」的現代重建樣貌為參考原型；銅雀台為曹操於西元210年在鄴城所建，作為賦詩言志、彰顯功業之用。",
+    uniqueUnitDetails: [
+      { name: "虎賁騎", nameEn: "Tiger Cavalry", effect: "騎兵" },
+      { name: "鮮卑劫掠者", effect: "騎馬弓兵" },
+      { name: "曹操", effect: "英雄" },
+    ],
+    uniqueTechDetails: [
+      { name: "屯田制", nameEn: "Tuntian", effect: "士兵被動生產食物" },
+      { name: "明光甲", nameEn: "Ming Guang Armor", effect: "騎兵單位近戰護甲 +4" },
+    ],
+    civBonuses: [
+      "每研發一項經濟升級，便獲得一名免費村民",
+      "在城堡/帝王時代，黑光騎與鮮卑劫掠者 +20/30% 生命值",
+      "牽引投石機和樓船花費 -25%",
+    ],
+    teamBonus: "騎兵對抗攻城武器攻擊 +2",
   },
   {
     icon: "🔥",
@@ -1567,6 +1815,22 @@ export const civs: Civ[] = [
       "達羅毗荼的浮水印圖案描繪的是「舞王」那羅陀羅闍（Nataraja），也就是印度教濕婆神化身為宇宙舞者的形象；這個圖像意象最早見於12世紀朱羅王朝時期的古典文獻記載。",
     castleReference:
       "達羅毗荼的城堡是以海德拉巴的戈爾康達堡（Golconda Fort）為主要參考原型，並融入卡納塔卡地區若干堡壘的元素；此城堡（連同奇觀與漁業加成）是從拆分前的舊版「印度」文明直接繼承而來。",
+    uniqueUnitDetails: [
+      { name: "鞭劍兵", nameEn: "Urumi Swordsman", effect: "步兵" },
+      { name: "樓船", effect: "戰艦" },
+    ],
+    uniqueTechDetails: [
+      { name: "醫療隊", nameEn: "Medical Corps", effect: "大象單位每分鐘恢復 30 點生命值" },
+      { name: "烏茲鋼", nameEn: "Wootz Steel", effect: "步兵和騎兵的攻擊能無視裝甲" },
+    ],
+    civBonuses: [
+      "漁民和漁船攜帶量 +15",
+      "進入下一個時代時獲得 +200 木材",
+      "矛兵和象弓箭手攻擊速度 +25%",
+      "軍營科技費用 -50%",
+      "攻城武器木材費用 -33%",
+    ],
+    teamBonus: "碼頭提供的人口空間 +5",
   },
   {
     icon: "🐫",
@@ -1583,6 +1847,26 @@ export const civs: Civ[] = [
       "瞿折羅的文明圖徽是一面印度盾牌，中央繪有印度教法輪圖案；發售前的版本原本畫的是天城文的「唵」字，這兩個符號在《印度王朝》資料片推出前，都曾是印度斯坦文明圖徽的一部分。這面印度盾牌同樣出現在獨有單位施里瓦姆沙騎兵的裝備上。",
     watermarkTrivia:
       "瞿折羅的浮水印圖示取材自一尊西元9世紀末至10世紀初、瞿折羅－普臘蒂哈拉王朝（Gurjara-Pratihara）時期於坎瑙傑（Kannauj）雕成的濕婆與帕爾瓦蒂（雪山神女）神像，這尊雕像現收藏於美國密蘇里州堪薩斯市的納爾遜－阿特金斯藝術博物館（Nelson-Atkins Museum of Art）。",
+    uniqueUnitDetails: [
+      { name: "輪刃投擲兵", effect: "步兵" },
+      { name: "施里瓦姆沙騎兵", nameEn: "Shrivamsha Rider", effect: "騎兵" },
+      { name: "駱駝斥候", effect: "騎兵" },
+    ],
+    uniqueTechDetails: [
+      { name: "剎帝利", nameEn: "Kshatriyas", effect: "軍事單位 -25% 食物成本" },
+      {
+        name: "邊境防衛",
+        nameEn: "Frontier Guards",
+        effect: "駱駝騎兵與象弓兵近戰防禦 +4",
+      },
+    ],
+    civBonuses: [
+      "開場擁有 2 叢採集灌木叢",
+      "可將牲畜駐紮在磨坊中，被動生產食物",
+      "騎馬單位在封建/城堡/帝王時代的加成傷害 +20/30/40%",
+      "碼頭駐紮容量 +5",
+    ],
+    teamBonus: "駱駝與大象單位訓練速度 +25%",
   },
   {
     icon: "🏛️",
@@ -1597,6 +1881,36 @@ export const civs: Civ[] = [
     desc: "《編年史：希臘之戰》登場的古典時代文明，擁有專屬的投石弩兵作為火藥單位的替代選擇。",
     iconTrivia:
       "雅典的圖徽／紋章是「雅典娜的貓頭鷹」。雅典之名正是源自女神雅典娜，貓頭鷹作為她的象徵，也被雅典人採用來表示對女神的敬奉。",
+    uniqueUnitDetails: [{ name: "將軍", effect: "步兵" }],
+    uniqueTechDetails: [
+      {
+        name: "步兵旅指揮官",
+        nameEn: "Taxiarchs",
+        effect: "將軍為附近的近戰單位提供額外 +1 攻擊，且其光環擴大 33%",
+      },
+      {
+        name: "三列槳戰船",
+        nameEn: "Trierarchies",
+        effect: "槳帆船的充能攻擊造成額外範圍傷害，且充能更快",
+      },
+      {
+        name: "艾芙弗拉",
+        nameEn: "Eisphora",
+        effect: "50% 的重裝步兵黃金成本由額外食物成本取代",
+      },
+      {
+        name: "提洛同盟",
+        nameEn: "Delian League",
+        effect: "港口與船塢使附近的戰船攻擊速度快 15%",
+      },
+    ],
+    civBonuses: [
+      "可在城鎮中心變更經濟、海軍與軍事等政策風格",
+      "變更政策會逐漸變得更昂貴，最高可達 50 黃金",
+      "伐木工會緩慢產生食物",
+      "希臘步兵移動速度快 15%",
+    ],
+    teamBonus: "船塢科技研發速度快 50%",
   },
   {
     icon: "🛡️",
@@ -1657,6 +1971,31 @@ export const civs: Civ[] = [
       "阿契美尼德的圖徽／紋章是波斯版的獅身人面像（或稱拉瑪蘇），這類壁畫與雕塑常見於阿契美尼德藝術與建築之中，尤以帝國的儀式性首都波斯波利斯最具代表性。",
     watermarkTrivia:
       "阿契美尼德的浮水印圖案同樣是瑣羅亞斯德教（祆教）的重要象徵「法拉瓦哈」（Faravahar）——與決定版主線波斯文明的浮水印圖案相同。瑣羅亞斯德教是古伊朗宗教，約興起於西元前15世紀，直到西元7世紀阿拉伯征服波斯後才逐漸式微。",
+    uniqueUnitDetails: [{ name: "不死軍團", effect: "步兵/弓兵" }],
+    uniqueTechDetails: [
+      {
+        name: "波斯持盾步兵",
+        nameEn: "Sparabaras",
+        effect: "不死軍團和長槍兵為附近單位提供 +2/+1 護甲",
+      },
+      {
+        name: "蘆葦箭",
+        nameEn: "Reed Arrows",
+        effect: "弓兵，遠程不死軍團和戰船的射擊速度提升 25%",
+      },
+      { name: "鐮刀戰車", nameEn: "Scythed Chariots", effect: "戰車增加了踐踏半徑" },
+      {
+        name: "薩格理斯斧",
+        nameEn: "Sagaris",
+        effect: "騎兵對單位造成 +2 無法格擋的傷害",
+      },
+    ],
+    civBonuses: [
+      "造船廠工作速度提升 15%",
+      "從公民時代開始，城鎮中心可以單獨升級為總督府",
+      "馬廄的科技研究提升 50%",
+    ],
+    teamBonus: "居住房舍建造速度快 +100%",
   },
   {
     icon: "🐘",
