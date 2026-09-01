@@ -6,6 +6,7 @@ import {
   civs,
   getCivBySlug,
   resolveCivCastle,
+  resolveCivCastlePrototype,
   resolveCivIcon,
   resolveCivImage,
   resolveCivRealWonderPhoto,
@@ -73,11 +74,88 @@ function TriviaCard({
   );
 }
 
-function StatBox({ label, value }: { label: string; value: string }) {
+function DescQuote({ text }: { text: string }) {
   return (
-    <div className="rounded-lg border border-border-gold bg-white px-3 py-2">
-      <p className="text-[11px] font-bold tracking-wide text-brown-soft">{label}</p>
-      <p className="mt-0.5 text-sm font-bold text-brown">{value}</p>
+    <div className="relative shrink-0 rounded-lg border border-border-gold bg-white px-5 py-4">
+      <span
+        aria-hidden
+        className="absolute left-3 top-0.5 font-serif-tc text-4xl font-black leading-none text-gold-light"
+      >
+        “
+      </span>
+      <p className="relative mx-1.5 mb-1 font-serif-tc text-sm italic leading-relaxed text-brown">
+        {text}
+      </p>
+      <p className="text-right text-xs font-bold text-brown-soft">— 文明簡介</p>
+    </div>
+  );
+}
+
+function CastlePrototypeCard({
+  photoSrc,
+  photoAlt,
+  referenceText,
+}: {
+  photoSrc: string | null;
+  photoAlt: string;
+  referenceText?: string;
+}) {
+  if (!photoSrc && !referenceText) return null;
+  return (
+    <div className="shrink-0 overflow-hidden rounded-lg border border-border-gold bg-white">
+      {photoSrc && (
+        <div className="relative aspect-video">
+          <Image
+            src={photoSrc}
+            alt={photoAlt}
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
+        </div>
+      )}
+      {referenceText && (
+        <div className="p-4">
+          <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+            <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+            城堡考究 · 原型建築
+          </p>
+          <p className="text-sm leading-relaxed text-brown-soft">{referenceText}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function UniqueTraitsCard({
+  uniqueUnit,
+  uniqueTechs,
+}: {
+  uniqueUnit: string;
+  uniqueTechs?: string;
+}) {
+  return (
+    <div className="shrink-0 rounded-lg border border-border-gold bg-white p-4">
+      <p className="mb-2.5 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
+        <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+        獨特單位／獨特科技
+      </p>
+      <dl className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <dt className="shrink-0 rounded bg-parchment-header px-2 py-0.5 text-xs font-bold text-gold-dark">
+            獨特單位
+          </dt>
+          <dd className="text-sm text-brown-soft">{uniqueUnit}</dd>
+        </div>
+        {uniqueTechs && (
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <dt className="shrink-0 rounded bg-parchment-header px-2 py-0.5 text-xs font-bold text-gold-dark">
+              獨特科技
+            </dt>
+            <dd className="text-sm text-brown-soft">{uniqueTechs}</dd>
+          </div>
+        )}
+      </dl>
     </div>
   );
 }
@@ -102,6 +180,7 @@ export default async function CivDetailPage({
   const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkSrc = resolveCivWatermark(civ.nameEn);
+  const castlePrototypePhoto = resolveCivCastlePrototype(civ.nameEn);
   const wonder = getWonderByCivNameZh(civ.nameZh);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
@@ -228,28 +307,16 @@ export default async function CivDetailPage({
           icon="🏰"
         />
 
-        {civ.castleReference && (
-          <div className="shrink-0 rounded-lg border border-border-gold bg-white p-4">
-            <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-              <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-              城堡考究 · 原型建築
-            </p>
-            <p className="text-sm leading-relaxed text-brown-soft">{civ.castleReference}</p>
-          </div>
-        )}
-
-        <div className="grid shrink-0 grid-cols-2 gap-3">
-          <StatBox label="文明分類" value={civ.civType} />
-          <StatBox label="獨特單位" value={civ.uniqueUnit} />
-          {civ.uniqueTechs && (
-            <div className="col-span-2">
-              <StatBox label="獨特科技" value={civ.uniqueTechs} />
-            </div>
-          )}
-        </div>
+        <CastlePrototypeCard
+          photoSrc={castlePrototypePhoto}
+          photoAlt={`${civ.nameZh} 城堡原型建築`}
+          referenceText={civ.castleReference}
+        />
       </div>
 
       <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:border-l 2xl:border-t-0">
+        <DescQuote text={civ.desc} />
+
         {civ.iconTrivia && (
           <TriviaCard
             label="文明圖徽"
@@ -266,6 +333,8 @@ export default async function CivDetailPage({
             thumbAlt={`${civ.nameZh} 浮水印圖示`}
           />
         )}
+
+        <UniqueTraitsCard uniqueUnit={civ.uniqueUnit} uniqueTechs={civ.uniqueTechs} />
       </div>
     </div>
   );
