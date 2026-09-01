@@ -117,10 +117,10 @@ function WatermarkSection({
 }) {
   return (
     <InfoSection heading={label}>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5">
         {thumbSrc && (
-          <div className="relative mx-auto h-56 w-full max-w-[320px] shrink-0">
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="320px" />
+          <div className="relative mx-auto h-44 w-full max-w-[300px] shrink-0">
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="300px" />
           </div>
         )}
         <p className="text-base leading-relaxed text-brown-soft">{text}</p>
