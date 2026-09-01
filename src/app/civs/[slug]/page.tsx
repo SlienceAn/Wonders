@@ -91,10 +91,10 @@ function TriviaSection({
 }) {
   return (
     <InfoSection heading={label}>
-      <div className="flex gap-3">
+      <div className="flex gap-3.5">
         {thumbSrc && (
-          <div className="relative h-16 w-16 shrink-0">
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="64px" />
+          <div className="relative h-[104px] w-[104px] shrink-0">
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="104px" />
           </div>
         )}
         <p className="text-base leading-relaxed text-brown-soft">{text}</p>
@@ -433,20 +433,20 @@ export default async function CivDetailPage({
         <InfoSheet>
           <DescQuoteSection text={civ.desc} />
 
-          {civ.iconTrivia && (
-            <TriviaSection
-              label="文明圖徽"
-              text={civ.iconTrivia}
-              thumbSrc={iconSrc}
-              thumbAlt={`${civ.nameZh} 文明圖徽`}
-            />
-          )}
           {civ.watermarkTrivia && (
             <TriviaSection
               label="浮水印圖示"
               text={civ.watermarkTrivia}
               thumbSrc={watermarkSrc}
               thumbAlt={`${civ.nameZh} 浮水印圖示`}
+            />
+          )}
+          {civ.iconTrivia && (
+            <TriviaSection
+              label="文明圖徽"
+              text={civ.iconTrivia}
+              thumbSrc={null}
+              thumbAlt={`${civ.nameZh} 文明圖徽`}
             />
           )}
 
@@ -520,12 +520,12 @@ export default async function CivDetailPage({
                   <FadeImage
                     src={iconSrc}
                     alt={`${civ.nameZh} 文明圖徽`}
-                    width={44}
-                    height={44}
-                    className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
+                    width={56}
+                    height={56}
+                    className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
                   />
                 ) : (
-                  <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
+                  <span className="shrink-0 text-4xl sm:text-5xl">{civ.icon}</span>
                 )}
                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
                   <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
