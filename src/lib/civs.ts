@@ -1704,6 +1704,30 @@ export const civs: Civ[] = [
       "馬普切的浮水印圖案描繪的是庫爾特朗鼓（cultrún），這是馬普切文化中「馬齊」（machi）薩滿在儀式中使用的傳統半球形鼓。",
     castleReference:
       "馬普切的城堡推測是以印加古城薩克塞瓦曼（Sacsayhuamán）的城門為參考原型，這座遺跡也深深影響了南美建築風格組防禦城牆與大學建築的設計。",
+    uniqueUnitDetails: [
+      { name: "科納", nameEn: "Kona", effect: "騎兵" },
+      { name: "擲石繩騎兵", nameEn: "Bolas Rider", effect: "馬弓騎兵" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "突襲",
+        nameEn: "Malon",
+        effect: "擲石繩騎兵、投石手與矛兵造成貫穿傷害",
+      },
+      {
+        name: "布塔爾騎普",
+        nameEn: "Butalmapu",
+        effect: "團隊城堡特殊單位與擲石繩騎兵成本 -15%",
+      },
+    ],
+    civBonuses: [
+      "漿果採集者繳回食物量 +25%",
+      "聚落可訓練長槍兵系與矛兵",
+      "步兵、投石手與矛兵在封建/城堡/帝王時代生命值 +5/10/15",
+      "騎馬單位擊敗軍事單位時產生 +3 金幣",
+      "在地圖上顯現敵方城堡",
+    ],
+    teamBonus: "長槍兵系與矛兵視野 +2",
   },
   {
     icon: "🛕",
