@@ -175,6 +175,18 @@ export const civs: Civ[] = [
     iconTrivia: "日本的文明圖徽取材自「菊紋」，也就是日本皇室的家徽。",
     watermarkTrivia:
       "日本的浮水印圖案分別取自德川、豐臣與織田三大家族的家紋，呈現決定版中日本戰國時代具代表性的大名勢力紋章。",
+    uniqueUnitDetails: [{ name: "日本武士", nameEn: "Samurai", effect: "步兵" }],
+    uniqueTechDetails: [
+      { name: "射箭孔", nameEn: "Yasama", effect: "瞭望箭塔系能發射額外箭矢" },
+      { name: "彈射器", nameEn: "Kataparuto", effect: "巨型投石機攻擊與架設/拆解速度加快" },
+    ],
+    civBonuses: [
+      "磨坊、伐木營地與採礦營地成本 -50%",
+      "封建時代開始步兵攻擊速度 +33%",
+      "馬弓騎兵對遠程士兵 (矛兵除外) 攻擊力 +2",
+      "漁船在黑暗/封建/城堡/帝王時代工作速度 +5/10/15/20%；生命值 +100%",
+    ],
+    teamBonus: "戰船系視野 +4",
   },
   {
     icon: "🏛️",
@@ -193,6 +205,27 @@ export const civs: Civ[] = [
       "決定版中拜占庭的浮水印圖案是雙頭鷹；決定版推出前，此處描繪的則是一尾魚與一位漁夫，這是羅馬帝國時期早期基督徒使用的暗語符號，歷經拜占庭聖像破壞運動後仍流傳下來。",
     castleReference:
       "拜占庭的專屬城堡（2025年4月更新後採用）是以賽普勒斯的坎塔拉城堡（Kantara Castle）為設計原型，這座山頂要塞建於拜占庭統治賽普勒斯時期。",
+    uniqueUnitDetails: [{ name: "拜占庭聖騎兵", nameEn: "Cataphract", effect: "騎兵" }],
+    uniqueTechDetails: [
+      {
+        name: "希臘之火",
+        nameEn: "Greek Fire",
+        effect: "火戰船射程 +1；提升德羅蒙戰艦和火炮塔爆炸半徑",
+      },
+      {
+        name: "後勤",
+        nameEn: "Logistica",
+        effect: "拜占庭聖騎兵對步兵造成踐踏傷害且攻擊力 +6",
+      },
+    ],
+    civBonuses: [
+      "黑暗/封建/城堡/帝王時代建築生命值 +10/20/30/40%",
+      "駱駝騎兵、矛兵和長槍兵系單位費用 -25%",
+      "城鎮瞭望、城鎮巡邏免費",
+      "升級至帝王時代費用 -33%",
+      "火戰船和德羅蒙戰艦攻擊速度 +25%",
+    ],
+    teamBonus: "僧侶治療速度 +100%",
   },
   {
     icon: "🛕",
@@ -320,6 +353,22 @@ export const civs: Civ[] = [
       "斯拉夫的文明圖徽取材自留里克王朝於智者雅羅斯拉夫時代使用的三叉戟徽記，這個符號如今已成為烏克蘭國徽的核心圖案。",
     watermarkTrivia:
       "斯拉夫的浮水印圖案是一頂波雅爾頭盔（亦稱格聶茲多沃／羅斯式淚滴形頭盔）；決定版推出前，此處描繪的是莫斯科大公國所使用的雙頭鷹圖案。",
+    uniqueUnitDetails: [{ name: "貴族鐵騎", nameEn: "Boyar", effect: "騎兵" }],
+    uniqueTechDetails: [
+      {
+        name: "斯拉夫銀礦",
+        nameEn: "Detinets",
+        effect: "城堡和瞭望塔系建築的 40% 石料費用由額外的木材費用取代",
+      },
+      { name: "王家侍從", nameEn: "Druzhina", effect: "步兵會造成踐踏傷害" },
+    ],
+    civBonuses: [
+      "農夫工作速度 +15%",
+      "縱火、軟甲免費",
+      "攻城器製造所單位費用 -15%",
+      "僧侶移動速度 +20%",
+    ],
+    teamBonus: "軍事建築 (城堡除外) 提供人口空間 +5",
   },
   {
     icon: "🏹",
@@ -542,6 +591,26 @@ export const civs: Civ[] = [
       "印加的文明圖徽取材自印加盾牌「瓦爾坎卡」（hualcanca），投石兵、精銳查姆比戰士與瓜查戰士使用的也是同款盾牌。",
     watermarkTrivia:
       "印加的浮水印圖案取自印加神話中的創世神「維拉科查」（Viracocha），祂在安地斯地區的印加信仰中被視為創造天地萬物與人類的至高神祇，與圖徽所用的瓦爾坎卡盾牌是完全不同的圖像。",
+    uniqueUnitDetails: [{ name: "槍隊長", nameEn: "Kamayuk", effect: "步兵" }],
+    uniqueTechDetails: [
+      {
+        name: "安地斯彈弓",
+        nameEn: "Andean Sling",
+        effect: "矛兵與投石手無最小射程；投石手攻擊力 +1",
+      },
+      {
+        name: "織物護盾",
+        nameEn: "Fabric Shields",
+        effect: "槍隊長、投石手與贊皮戰士 +1 近戰護甲/+1 遠程護甲",
+      },
+    ],
+    civBonuses: [
+      "居住房舍與市鎮中心 +5 人口空間",
+      "建築 -15% 石材成本",
+      "軍事單位在黑暗/封建/城堡/帝王時代食物成本 -15/20/25/30%",
+      "從城堡時代開始，村民受兵工廠步兵升級影響",
+    ],
+    teamBonus: "開場獲得一隻免費的羊駝",
   },
   {
     icon: "🐘",
@@ -1000,6 +1069,30 @@ export const civs: Civ[] = [
     watermarkTrivia: "吳國的浮水印圖案取材自東周戰國時期的一件虎形帶鉤（腰帶扣飾）。",
     castleReference:
       "吳國的城堡是以湖北赤壁市於1936年重建的赤壁城為參考原型，該地正是三國赤壁之戰的古戰場所在。",
+    uniqueUnitDetails: [
+      { name: "火弓兵", nameEn: "Fire Archer", effect: "步弓兵" },
+      { name: "劍士", nameEn: "Swordsman", effect: "步兵" },
+      { name: "孫堅", nameEn: "Sun Jian", effect: "英雄" },
+    ],
+    uniqueTechDetails: [
+      {
+        name: "赤壁戰術",
+        nameEn: "Red Cliffs Tactics",
+        effect: "爆破船和火弓兵能對船隻和建築造成火焰傷害",
+      },
+      {
+        name: "虎蹲砲",
+        nameEn: "Sitting Tiger",
+        effect: "牽引投石機和樓船投石機發射額外的射彈",
+      },
+    ],
+    civBonuses: [
+      "軍事生產建築和碼頭提供 +55 食物",
+      "步兵在封建/城堡/帝王時代中每分鐘恢復 10/15/30 生命值",
+      "劍士和黑光騎在帝王時代時攻擊 +2",
+      "航海技術、船塢免費",
+    ],
+    teamBonus: "房屋建造速度 +100%",
   },
   {
     icon: "💣",
