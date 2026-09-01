@@ -116,12 +116,9 @@ export default async function CivDetailPage({
     <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] 2xl:min-h-0 2xl:flex-1">
       <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
         {wonder?.worldWonder && (
-          <p className="flex shrink-0 items-baseline gap-1.5">
-            <span className="font-serif-tc text-xs font-bold text-gold-dark">奇觀</span>
-            <span className="truncate font-serif-tc text-base font-black text-brown sm:text-lg">
-              {wonder.worldWonder}
-            </span>
-          </p>
+          <h2 className="shrink-0 truncate text-center font-serif-tc text-[26px] font-bold text-brown">
+            {wonder.worldWonder}
+          </h2>
         )}
         <div className="min-h-0 flex-1 lg:pr-72">
           <DetailImageBox
