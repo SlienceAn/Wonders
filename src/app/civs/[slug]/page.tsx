@@ -169,12 +169,12 @@ function renderHighlighted(text: string) {
   );
 }
 
-function UniqueEntryRow({ icon, entry }: { icon: string; entry: UniqueEntry }) {
+function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueEntry }) {
   return (
     <li className="flex items-start gap-2">
       <span
         aria-hidden
-        className="mt-0.5 flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-parchment-header text-xs"
+        className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md bg-parchment-header text-xs"
       >
         {icon}
       </span>
@@ -198,8 +198,8 @@ function UniqueUnitSection({
     <InfoSection heading="獨特單位">
       {uniqueUnitDetails ? (
         <ul className="flex flex-col gap-2">
-          {uniqueUnitDetails.map((unit) => (
-            <UniqueEntryRow key={unit.nameEn} icon="🏹" entry={unit} />
+          {uniqueUnitDetails.map((unit, i) => (
+            <UniqueEntryRow key={i} icon="🏹" entry={unit} />
           ))}
         </ul>
       ) : (
@@ -221,8 +221,20 @@ function UniqueTechsSection({
     <InfoSection heading="獨特科技">
       {uniqueTechDetails ? (
         <ul className="flex flex-col gap-2">
-          {uniqueTechDetails.map((tech) => (
-            <UniqueEntryRow key={tech.nameEn} icon="📜" entry={tech} />
+          {uniqueTechDetails.map((tech, i) => (
+            <UniqueEntryRow
+              key={i}
+              icon={
+                <Image
+                  src={i % 2 === 0 ? "/images/UniqueTechCastle-DE.webp" : "/images/UniqueTechImperialDE.webp"}
+                  alt={i % 2 === 0 ? "城堡時代科技" : "帝王時代科技"}
+                  width={24}
+                  height={24}
+                  className="h-full w-full object-contain"
+                />
+              }
+              entry={tech}
+            />
           ))}
         </ul>
       ) : (
