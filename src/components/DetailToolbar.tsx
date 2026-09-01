@@ -47,45 +47,42 @@ function TourIcon({ className }: { className?: string }) {
   );
 }
 
-// 桌機詳細頁標題列右側工具列，依重要性分層：
-// 回首頁是唯一離開瀏覽動線的出口，維持實心按鈕最好認；
-// 標記已到訪是狀態開關、跟團旅遊還沒開放，兩者收成次要的小圖示，用顏色深淺表示狀態、用滑鼠提示文字說明
+// 桌機詳細頁標題列右側工具列：三顆都收成同樣大小的小圖示，用顏色深淺表示狀態、
+// 用滑鼠提示文字說明；回首頁放在最右邊，是離開瀏覽動線的出口，用 title 顯示「回首頁」
 export default function DetailToolbar({ nameEn }: { nameEn: string }) {
   const visited = useIsVisited(nameEn);
 
   return (
-    <div className="flex items-center gap-3.5">
+    <div className="flex items-center gap-1">
+      <button
+        type="button"
+        onClick={() => toggleVisited(nameEn)}
+        aria-pressed={visited}
+        title={visited ? "已標記到訪" : "標記已到訪"}
+        className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+          visited ? "text-gold-dark" : "text-brown-soft/60 hover:text-gold-dark"
+        }`}
+      >
+        <FlagIcon className="h-[18px] w-[18px]" />
+      </button>
+
+      <button
+        type="button"
+        disabled
+        title="跟團旅遊，即將推出"
+        className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full text-brown-soft opacity-40"
+      >
+        <TourIcon className="h-[18px] w-[18px]" />
+        <span className="absolute -right-0.5 -top-0.5 text-[9px] font-bold text-gold-dark">‥</span>
+      </button>
+
       <Link
         href="/"
-        className="flex items-center gap-1.5 rounded-full bg-gold-dark px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brown"
+        title="回首頁"
+        className="flex h-9 w-9 items-center justify-center rounded-full text-brown-soft/60 transition-colors hover:text-gold-dark"
       >
-        <HomeIcon className="h-4 w-4 shrink-0" />
-        回首頁
+        <HomeIcon className="h-[18px] w-[18px]" />
       </Link>
-
-      <div className="flex items-center gap-1 border-l border-border-gold pl-3">
-        <button
-          type="button"
-          onClick={() => toggleVisited(nameEn)}
-          aria-pressed={visited}
-          title={visited ? "已標記到訪" : "標記已到訪"}
-          className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-            visited ? "text-gold-dark" : "text-brown-soft/60 hover:text-gold-dark"
-          }`}
-        >
-          <FlagIcon className="h-[18px] w-[18px]" />
-        </button>
-
-        <button
-          type="button"
-          disabled
-          title="跟團旅遊，即將推出"
-          className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full text-brown-soft opacity-40"
-        >
-          <TourIcon className="h-[18px] w-[18px]" />
-          <span className="absolute -right-0.5 -top-0.5 text-[9px] font-bold text-gold-dark">‥</span>
-        </button>
-      </div>
     </div>
   );
 }
