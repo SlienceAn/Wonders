@@ -324,41 +324,35 @@ export default async function CivDetailPage({
         </NavLink>
         <PageTransition>
 
-          {/* 標題列：文明名稱是主標，旁邊小標籤是文明分類；奇觀名稱改到奇觀歷史頁跟圖片放一起 */}
-          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
-            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-              {iconSrc ? (
-                <FadeImage
-                  src={iconSrc}
-                  alt={`${civ.nameZh} 文明圖徽`}
-                  width={44}
-                  height={44}
-                  className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
-                />
-              ) : (
-                <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
-              )}
-              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
-                  {civ.nameZh}
-                  <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
-                    {civ.nameEn}
-                  </span>
-                </h1>
-                <span className="shrink-0 truncate rounded-full border border-border-gold bg-parchment-header px-2.5 py-1 font-serif-tc text-xs font-bold text-gold-dark">
-                  {civ.civType}
-                </span>
-              </div>
-            </div>
-
-            {/* 手機版已到訪／回首頁／跟團旅遊收進底部固定列；桌機直接排出可見的工具列按鈕，不再藏進漢堡選單 */}
-            <div className="hidden shrink-0 md:block">
-              <DetailToolbar nameEn={civ.nameEn} />
-            </div>
-          </div>
-
           <DetailViewSwitch
             defaultView={wonderArticle || wonder?.worldWonder ? "history" : "info"}
+            headerLeft={
+              <>
+                {iconSrc ? (
+                  <FadeImage
+                    src={iconSrc}
+                    alt={`${civ.nameZh} 文明圖徽`}
+                    width={44}
+                    height={44}
+                    className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
+                  />
+                ) : (
+                  <span className="shrink-0 text-3xl sm:text-4xl">{civ.icon}</span>
+                )}
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
+                    {civ.nameZh}
+                    <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
+                      {civ.nameEn}
+                    </span>
+                  </h1>
+                  <span className="shrink-0 truncate rounded-full border border-border-gold bg-parchment-header px-2.5 py-1 font-serif-tc text-xs font-bold text-gold-dark">
+                    {civ.civType}
+                  </span>
+                </div>
+              </>
+            }
+            headerToolbar={<DetailToolbar nameEn={civ.nameEn} />}
             historyContent={historyContent}
             infoContent={infoContent}
           />

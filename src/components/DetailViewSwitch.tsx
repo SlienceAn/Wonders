@@ -6,12 +6,18 @@ type View = "history" | "info";
 
 // 詳細頁的「奇觀歷史／遊戲資訊」切換：奇觀歷史是奇觀本身的建築史文章，遊戲資訊是文明相關的
 // 遊戲設定資料（城堡、文明圖徽、浮水印圖示等）。兩者內容在伺服器端就先渲染好，這裡只負責切換顯示。
+// 標題列（文明名稱等）跟切換鈕合併成同一個區塊，不再用分隔線隔開；桌機/平板寬度夠時排單行，
+// 手機寬度不夠時切換鈕自然掉到下一行、置中。
 export default function DetailViewSwitch({
   defaultView,
+  headerLeft,
+  headerToolbar,
   historyContent,
   infoContent,
 }: {
   defaultView: View;
+  headerLeft: ReactNode;
+  headerToolbar: ReactNode;
   historyContent: ReactNode;
   infoContent: ReactNode;
 }) {
@@ -19,7 +25,9 @@ export default function DetailViewSwitch({
 
   return (
     <>
-      <div className="flex shrink-0 justify-center border-b border-border-gold bg-white py-3">
+      <div className="flex shrink-0 flex-col items-center gap-y-2.5 border-b border-border-gold px-4 py-3 sm:px-8 sm:py-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-3">
+        <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3 md:w-auto">{headerLeft}</div>
+
         <div className="inline-flex rounded-full border border-border-gold bg-parchment-panel p-1 text-xs sm:text-sm">
           <button
             type="button"
@@ -40,6 +48,8 @@ export default function DetailViewSwitch({
             遊戲資訊
           </button>
         </div>
+
+        <div className="hidden shrink-0 md:flex md:justify-end">{headerToolbar}</div>
       </div>
 
       <div className={view === "history" ? "contents" : "hidden"}>{historyContent}</div>
