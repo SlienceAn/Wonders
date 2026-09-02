@@ -33,7 +33,7 @@ export default function CivCard({
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-5 shadow-sm transition-colors duration-300 ease-out hover:border-gold-dark hover:bg-brown hover:shadow-lg"
     >
       {watermarkSrc && (
-        <div className="absolute right-[-35px] top-3 z-10 flex h-[150px] w-[150px] items-center justify-center opacity-60 transition-opacity duration-300 ease-out group-hover:opacity-30 md:h-[200px] md:w-[200px]">
+        <div className="absolute right-[-35px] top-3 z-10 flex h-[150px] w-[150px] items-center justify-center opacity-30 transition-opacity duration-300 ease-out group-hover:opacity-15 md:h-[200px] md:w-[200px]">
           <div className="relative h-full w-full">
             <Image
               src={watermarkSrc}
@@ -48,17 +48,17 @@ export default function CivCard({
       )}
 
       <div className="relative z-10 flex items-start justify-between gap-2">
-        <div className="relative h-16 w-16 shrink-0">
+        <div className="relative h-20 w-20 shrink-0">
           {iconSrc ? (
             <FadeImage
               src={iconSrc}
               alt={`${nameZh} ${nameEn}`}
               fill
               className="object-contain"
-              sizes="64px"
+              sizes="80px"
             />
           ) : (
-            <span className="text-5xl">{icon}</span>
+            <span className="text-6xl">{icon}</span>
           )}
         </div>
         <span className="mt-1 text-right text-sm text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
