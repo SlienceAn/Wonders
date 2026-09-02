@@ -550,7 +550,7 @@ export default async function CivDetailPage({
 
   return (
     <div className="min-h-screen bg-parchment sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
-      <div className="relative mx-auto w-full md:w-[94%] 2xl:h-full 2xl:w-[95%]">
+      <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[95%]">
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
         <KeyboardCivNav
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
