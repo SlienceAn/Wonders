@@ -406,7 +406,7 @@ export default async function CivDetailPage({
     : civ.region;
 
   const historyContent = (
-    <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] 2xl:min-h-0 2xl:flex-1">
+    <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] 2xl:min-h-0 2xl:flex-1">
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
         {wonder?.worldWonder && (
           <h2 className="shrink-0 truncate text-center font-serif-tc text-[26px] font-bold text-brown">
@@ -513,7 +513,7 @@ export default async function CivDetailPage({
   );
 
   const infoContent = (
-    <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
+    <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
       <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
         <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">城堡</h2>
         <div className="min-h-0 flex-1 lg:pr-72">
