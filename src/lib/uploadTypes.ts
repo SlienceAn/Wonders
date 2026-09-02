@@ -1,7 +1,7 @@
 // 上傳頁面用的圖片類型清單，前後端共用（不含 fs，client component 可安全 import）
 export const UPLOAD_TYPES = [
   { value: "wonder", label: "奇觀照片（遊戲奇觀渲染圖）" },
-  { value: "castle", label: "城堡照片" },
+  { value: "castle", label: "遊戲預覽圖（城堡遊戲圖片）" },
   { value: "castle_prototype", label: "城堡原型建築照片" },
   { value: "icon", label: "文明圖徽" },
   { value: "watermark", label: "浮水印圖示" },
