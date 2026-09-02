@@ -423,7 +423,7 @@ export default async function CivDetailPage({
         </div>
 
         {/* 奇觀所在地／現存奇觀樣貌：固定在大圖下方，手機/平板/桌機都並排兩欄 */}
-        <div className="grid shrink-0 grid-cols-2 gap-3">
+        <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
           <div>
             <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
               {location}

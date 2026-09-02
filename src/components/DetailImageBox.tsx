@@ -13,8 +13,8 @@ type Props = {
 export default function DetailImageBox({ src, alt, icon, stretch = false }: Props) {
   return (
     <div
-      className={`relative flex aspect-[4/3] max-h-[280px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[340px] md:max-h-[420px] ${
-        stretch ? "2xl:aspect-auto 2xl:h-full 2xl:max-h-[480px]" : "2xl:max-h-[420px]"
+      className={`relative flex aspect-[4/3] max-h-[320px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[380px] md:max-h-[460px] ${
+        stretch ? "2xl:aspect-auto 2xl:h-full 2xl:max-h-[560px]" : "2xl:max-h-[460px]"
       }`}
     >
       {src ? (
