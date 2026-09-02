@@ -229,19 +229,6 @@ function CastlePrototypeCard({
   );
 }
 
-function CastleReferenceCard({ referenceText }: { referenceText?: string }) {
-  if (!referenceText) return null;
-  return (
-    <div className="mt-auto shrink-0 rounded-lg border border-border-gold bg-white p-4">
-      <p className="mb-1 flex items-center gap-1.5 font-serif-tc text-sm font-bold text-brown">
-        <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-        城堡考究 · 原型建築
-      </p>
-      <p className="text-sm leading-relaxed text-brown-soft">{referenceText}</p>
-    </div>
-  );
-}
-
 // civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
 function renderHighlighted(text: string) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((chunk, i) =>
@@ -514,9 +501,9 @@ export default async function CivDetailPage({
 
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
-      <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
+      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
         <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">城堡</h2>
-        <div className="min-h-0 flex-1 lg:pr-72">
+        <div className="min-h-0 flex-1">
           <DetailImageBox
             src={castleImage}
             alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
@@ -525,17 +512,14 @@ export default async function CivDetailPage({
           />
         </div>
 
-        {/* 遊戲預覽圖／原型建築樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄，
-            版面比照奇觀歷史頁的地圖／現存奇觀樣貌那組 */}
-        <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10 2xl:top-[78px]">
+        {/* 遊戲預覽圖／原型建築樣貌：固定在大圖下方，版面比照奇觀歷史頁的地圖／現存奇觀樣貌那組 */}
+        <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
           <CastlePreviewCard castleImage={castleImage} castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`} />
           <CastlePrototypeCard
             prototypePhoto={castlePrototypePhoto}
             prototypeAlt={`${civ.nameZh} 城堡原型建築`}
           />
         </div>
-
-        <CastleReferenceCard referenceText={civ.castleReference} />
       </div>
 
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
