@@ -1,6 +1,6 @@
 import type { PreservationStatus } from "@/lib/wonders";
 
-const STATUS_CONFIG: Record<
+export const STATUS_CONFIG: Record<
   PreservationStatus,
   { label: string; filled: number; color: string }
 > = {

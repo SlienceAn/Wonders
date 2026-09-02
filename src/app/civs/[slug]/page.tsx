@@ -23,7 +23,8 @@ import DetailImageBox from "@/components/DetailImageBox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
-import PreservationBadge from "@/components/PreservationBadge";
+import PreservationBadge, { STATUS_CONFIG } from "@/components/PreservationBadge";
+import type { PreservationStatus } from "@/lib/wonders";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
 import NavLink from "@/components/NavLink";
@@ -238,6 +239,59 @@ function CastleReferenceCard({ referenceText }: { referenceText?: string }) {
         城堡考究 · 原型建築
       </p>
       <p className="text-sm leading-relaxed text-brown-soft">{referenceText}</p>
+    </div>
+  );
+}
+
+// 奇觀歷史頁左欄底部的建造年代／現存狀態資訊條：用 mt-auto 頂到容器底部，避免大圖用
+// object-contain 置頂時，右欄文章一長、左欄下方空出一大塊的頭重腳輕感，同時補上原本
+// wonders.ts 裡有資料但畫面完全沒顯示過的建造年代
+function WonderFactStrip({
+  constructionPeriod,
+  preservationStatus,
+}: {
+  constructionPeriod?: string;
+  preservationStatus?: PreservationStatus;
+}) {
+  const hasPeriod = Boolean(constructionPeriod);
+  if (!hasPeriod && !preservationStatus) return null;
+
+  return (
+    <div className="mt-auto flex shrink-0 divide-x divide-dashed divide-border-gold overflow-hidden rounded-lg border border-border-gold bg-white">
+      {hasPeriod && (
+        <div className="flex-1 px-3 py-2.5 text-center">
+          <p className="flex items-center justify-center gap-1 text-[11px] text-brown-soft">
+            <span aria-hidden>🗓</span>建造年代
+          </p>
+          <p className="mt-0.5 text-sm font-bold text-brown">{constructionPeriod}</p>
+        </div>
+      )}
+      {preservationStatus && (
+        <div className="flex-1 px-3 py-2.5 text-center">
+          <p className="flex items-center justify-center gap-1 text-[11px] text-brown-soft">
+            <span aria-hidden>◆</span>現存狀態
+          </p>
+          <p className="mt-0.5 flex items-center justify-center gap-1.5">
+            <span aria-hidden className="flex gap-0.5">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="h-1 w-1.5 rounded-[1px]"
+                  style={{
+                    background:
+                      i < STATUS_CONFIG[preservationStatus].filled
+                        ? STATUS_CONFIG[preservationStatus].color
+                        : "rgba(139,102,53,.22)",
+                  }}
+                />
+              ))}
+            </span>
+            <span className="text-sm font-bold text-brown">
+              {STATUS_CONFIG[preservationStatus].label}
+            </span>
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -474,6 +528,11 @@ export default async function CivDetailPage({
             )}
           </div>
         </div>
+
+        <WonderFactStrip
+          constructionPeriod={wonder?.constructionPeriod}
+          preservationStatus={wonder?.preservationStatus}
+        />
       </div>
 
       <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
