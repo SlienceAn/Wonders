@@ -602,7 +602,7 @@ export default async function CivDetailPage({
         <PageTransition>
 
           <DetailViewSwitch
-            defaultView={wonderArticle || wonder?.worldWonder ? "history" : "info"}
+            defaultView="info"
             headerLeft={
               <>
                 {iconSrc ? (
