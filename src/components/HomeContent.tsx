@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import CivCard from "@/components/CivCard";
 import MonasteryRow from "@/components/MonasteryRow";
 import MonasteryExclusiveCard from "@/components/MonasteryExclusiveCard";
@@ -28,13 +29,28 @@ export type CivWithAssets = {
   watermarkSrc: string | null;
 };
 
-const badgeClip = "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)";
-const plaqueClip = "polygon(3% 0, 97% 0, 100% 50%, 97% 100%, 3% 100%, 0 50%)";
-
 export type FilterState = {
   continent: Continent | "";
   civType: string;
 };
+
+function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.3-4.3" />
+    </svg>
+  );
+}
 
 export default function HomeContent({
   civs,
@@ -43,11 +59,14 @@ export default function HomeContent({
   civs: CivWithAssets[];
   monasteryGroups: MonasteryGroup[];
 }) {
+  const router = useRouter();
   const [view, setView] = useState<View>("civs");
   const [filters, setFilters] = useState<FilterState>({
     continent: "",
     civType: "",
   });
+  const [search, setSearch] = useState("");
+  const [panelOpen, setPanelOpen] = useState(false);
 
   const civTypeOptions = useMemo(
     () =>
@@ -70,11 +89,15 @@ export default function HomeContent({
   );
 
   const filteredCivs = useMemo(() => {
+    const q = search.trim().toLowerCase();
     const result = civs.filter((civ) => {
       if (filters.continent && getCivContinent(civ.region) !== filters.continent) {
         return false;
       }
       if (filters.civType && !getCivTypeTags(civ.civType).includes(filters.civType)) {
+        return false;
+      }
+      if (q && !civ.nameZh.includes(search.trim()) && !civ.nameEn.toLowerCase().includes(q)) {
         return false;
       }
       return true;
@@ -83,314 +106,257 @@ export default function HomeContent({
     return [...result].sort(
       (a, b) => Number(!visited.has(a.nameEn)) - Number(!visited.has(b.nameEn)),
     );
-  }, [civs, filters, visited]);
+  }, [civs, filters, visited, search]);
+
+  const activeFilterCount =
+    (filters.continent ? 1 : 0) + (filters.civType ? 1 : 0) + (search.trim() ? 1 : 0);
+
+  const handleRandomExplore = () => {
+    const pool = filteredCivs.length > 0 ? filteredCivs : civs;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) router.push(`/civs/${slugify(pick.nameEn)}`);
+  };
+
+  const clearFilters = () => {
+    setFilters({ continent: "", civType: "" });
+    setSearch("");
+  };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-parchment md:flex-row">
-      {/* 手機版標題列：篩選已移到右側內容區，右側改成文明／修道院切換 */}
-      <div className="flex h-[50px] items-center justify-between border-b border-border-gold bg-parchment-panel px-4 md:hidden">
-        <span className="flex items-center gap-1.5 text-sm font-bold text-brown">
-          <span aria-hidden>⛩</span> 世界奇觀{" "}
-          <span className="font-normal text-brown-soft">
-            {view === "civs"
-              ? `(${filteredCivs.length}/${civs.length})`
-              : `(${monasteryGroups.length})`}
-          </span>
-        </span>
-
-        <div className="flex gap-0.5 rounded-full border border-border-gold bg-white p-0.5">
-          <button
-            type="button"
-            onClick={() => setView("civs")}
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
-              view === "civs" ? "bg-gold-dark text-white" : "text-brown-soft"
-            }`}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-3 w-3 shrink-0"
+    <div className="flex min-h-screen flex-col bg-parchment">
+      {/* 漸層橫幅＋浮動膠囊導覽列：取代原本的固定側欄，品牌識別／總覽切換／搜尋篩選／
+          已到訪／後台管理全部整合進標題列 */}
+      <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown p-3 sm:p-4">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl bg-white px-4 py-2.5 shadow-lg sm:rounded-full">
+          <Link href="/" className="flex shrink-0 items-center gap-2">
+            <span
               aria-hidden
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-sm text-white shadow-inner"
             >
-              <path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-6h4v6" />
-            </svg>
-            文明
-          </button>
-          <button
-            type="button"
-            onClick={() => setView("monasteries")}
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
-              view === "monasteries" ? "bg-gold-dark text-white" : "text-brown-soft"
-            }`}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-3 w-3 shrink-0"
-              aria-hidden
-            >
-              <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
-              <path d="M6 21V11M18 21V11M4 21h16" />
-            </svg>
-            寺
-          </button>
-        </div>
-      </div>
+              ⛩
+            </span>
+            <span className="font-serif-tc text-base font-black text-brown">世界奇觀</span>
+          </Link>
 
-      {/* 左側側邊欄：桌機版才顯示；md:w-64 (256px) -> lg:w-72 (288px) -> xl:w-80 (320px) 階梯式縮放 */}
-      <aside className="hidden shrink-0 flex-col gap-6 border-b border-border-gold bg-parchment-panel pb-8 md:flex md:h-full md:w-64 md:overflow-y-auto md:border-b-0 md:border-r lg:w-72 xl:w-80">
-        {/* 景點地圖 標籤 */}
-        <div
-          className="mx-6 bg-gold-dark px-[5px] pb-[5px] pt-0 shadow-md lg:mx-8 xl:mx-10"
-          style={{ clipPath: badgeClip }}
-        >
-          <div
-            className="flex flex-col items-center gap-1 bg-white px-4 pb-8 pt-6 text-center text-brown lg:px-6 lg:pb-10 lg:pt-8"
-            style={{ clipPath: badgeClip }}
-          >
-            <p className="font-serif-tc text-xl font-bold leading-tight tracking-wide lg:text-2xl">
-              世界
-            </p>
-            <p className="font-serif-tc text-xl font-bold leading-tight tracking-wide lg:text-2xl">
-              奇觀
-            </p>
-            <p className="mt-1 text-[11px] italic tracking-widest text-brown-soft lg:text-xs">
-              Aesthetic Expedition
-            </p>
-            <p className="text-[11px] tracking-widest text-brown-soft lg:text-xs">
-              美學遠征隊
-            </p>
-            <p className="mt-2 text-3xl font-bold lg:text-4xl">
-              {civs.length}
-              <span className="ml-1 align-top text-sm font-normal lg:text-base">
-                文明
-              </span>
-            </p>
+          {/* 文明總覽／修道院總覽：桌機在標題列同一行 */}
+          <div className="hidden items-center gap-5 md:flex">
+            <button
+              type="button"
+              onClick={() => setView("civs")}
+              className={`text-sm font-bold transition-colors ${
+                view === "civs" ? "text-gold-dark" : "text-brown-soft hover:text-brown"
+              }`}
+            >
+              文明總覽
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("monasteries")}
+              className={`text-sm font-bold transition-colors ${
+                view === "monasteries" ? "text-gold-dark" : "text-brown-soft hover:text-brown"
+              }`}
+            >
+              修道院總覽
+            </button>
+          </div>
+
+          <div className="ml-auto flex items-center gap-2">
+            {view === "civs" && (
+              <IconTooltip label="搜尋與篩選">
+                <button
+                  type="button"
+                  onClick={() => setPanelOpen((v) => !v)}
+                  aria-expanded={panelOpen}
+                  aria-label="搜尋與篩選"
+                  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                    panelOpen
+                      ? "border-gold-dark bg-gold-dark text-white"
+                      : "border-border-gold text-brown-soft hover:border-gold-dark hover:text-brown"
+                  }`}
+                >
+                  <SearchIcon className="h-4 w-4" />
+                  {activeFilterCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brown text-[9px] font-bold text-white">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+              </IconTooltip>
+            )}
+
+            <span className="hidden whitespace-nowrap text-xs font-bold text-brown-soft sm:inline">
+              已到訪 {visited.size}/{civs.length}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleRandomExplore}
+              className="flex shrink-0 items-center gap-1 rounded-full bg-gold-dark px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brown"
+            >
+              <span aria-hidden>🎲</span>
+              <span className="hidden sm:inline">隨機探索</span>
+            </button>
+
+            {process.env.NODE_ENV === "development" && (
+              <IconTooltip label="後台管理">
+                <Link
+                  href="/admin/upload"
+                  aria-label="後台管理"
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-border-gold text-brown-soft/60 transition-colors hover:text-brown md:flex"
+                >
+                  ⚙
+                </Link>
+              </IconTooltip>
+            )}
+          </div>
+
+          {/* 文明總覽／修道院總覽：手機版摺到標題列下方一整排 */}
+          <div className="flex w-full items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => setView("civs")}
+              className={`flex-1 rounded-full py-1.5 text-xs font-bold transition-colors ${
+                view === "civs" ? "bg-gold-dark text-white" : "bg-parchment-panel text-brown-soft"
+              }`}
+            >
+              文明總覽
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("monasteries")}
+              className={`flex-1 rounded-full py-1.5 text-xs font-bold transition-colors ${
+                view === "monasteries"
+                  ? "bg-gold-dark text-white"
+                  : "bg-parchment-panel text-brown-soft"
+              }`}
+            >
+              修道院總覽
+            </button>
           </div>
         </div>
 
-        {/* 分區導覽牌：文明總覽／修道院總覽，切換右側內容區，不換頁 */}
-        <div className="flex flex-col gap-2 px-3 lg:px-4">
-          <button
-            type="button"
-            onClick={() => setView("civs")}
-            className={`flex items-center gap-2 px-3.5 py-2.5 text-left transition-colors ${
-              view === "civs"
-                ? "bg-gold-dark text-white shadow-md"
-                : "border-y border-border-gold bg-white text-brown-soft/70 hover:bg-parchment-panel hover:text-brown"
-            }`}
-            style={{ clipPath: plaqueClip }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4 shrink-0"
-              aria-hidden
-            >
-              <path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-6h4v6" />
-            </svg>
-            <span
-              className={`font-serif-tc text-xs lg:text-sm ${view === "civs" ? "font-bold" : "font-medium"}`}
-            >
-              文明總覽
-            </span>
-            <span
-              className={`ml-auto text-[10px] font-normal tracking-wide ${view === "civs" ? "text-white/80" : "text-brown-soft/50"}`}
-            >
-              {civs.length}
-            </span>
-          </button>
+        {/* 搜尋與篩選展開面板：點標題列的搜尋圖示才出現，收合時不佔版面 */}
+        {panelOpen && view === "civs" && (
+          <div className="mx-auto mt-2 flex w-full max-w-6xl flex-wrap items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-md">
+            <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-border-gold bg-parchment-panel px-3 py-2">
+              <SearchIcon className="h-4 w-4 shrink-0 text-gold-dark" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="搜尋文明名稱、英文名……"
+                className="w-full bg-transparent text-sm text-brown-soft outline-none placeholder:text-brown-soft/60"
+              />
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setView("monasteries")}
-            className={`flex items-center gap-2 px-3.5 py-2.5 text-left transition-colors ${
-              view === "monasteries"
-                ? "bg-gold-dark text-white shadow-md"
-                : "border-y border-border-gold bg-white text-brown-soft/70 hover:bg-parchment-panel hover:text-brown"
-            }`}
-            style={{ clipPath: plaqueClip }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4 shrink-0"
-              aria-hidden
+            <select
+              value={filters.continent}
+              onChange={(e) =>
+                setFilters((f) => ({ ...f, continent: e.target.value as Continent | "" }))
+              }
+              className="rounded-lg border border-border-gold bg-parchment-panel px-2.5 py-2 text-xs text-brown-soft sm:text-sm"
             >
-              <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
-              <path d="M6 21V11M18 21V11M4 21h16" />
-            </svg>
-            <span
-              className={`font-serif-tc text-xs lg:text-sm ${view === "monasteries" ? "font-bold" : "font-medium"}`}
-            >
-              修道院總覽
-            </span>
-            <span
-              className={`ml-auto text-[10px] font-normal tracking-wide ${view === "monasteries" ? "text-white/80" : "text-brown-soft/50"}`}
-            >
-              {monasteryGroups.length}
-            </span>
-          </button>
-        </div>
+              <option value="">地區</option>
+              {CONTINENTS.map((continent) => (
+                <option key={continent} value={continent}>
+                  {continent}
+                </option>
+              ))}
+            </select>
 
-        {process.env.NODE_ENV === "development" && (
-          <Link
-            href="/admin/upload"
-            aria-label="後台管理"
-            title="後台管理"
-            className="mt-auto flex items-center gap-1.5 self-start px-4 text-xs text-brown-soft/60 transition-colors hover:text-brown lg:px-6"
-          >
-            <span aria-hidden className="text-base">
-              ⚙
-            </span>
-            後台管理
-          </Link>
+            <select
+              value={filters.civType}
+              onChange={(e) => setFilters((f) => ({ ...f, civType: e.target.value }))}
+              className="rounded-lg border border-border-gold bg-parchment-panel px-2.5 py-2 text-xs text-brown-soft sm:text-sm"
+            >
+              <option value="">文明分類</option>
+              {civTypeOptions.map((civType) => (
+                <option key={civType} value={civType}>
+                  {civType}
+                </option>
+              ))}
+            </select>
+
+            {activeFilterCount > 0 && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
+                aria-label="清除篩選"
+              >
+                ↺
+              </button>
+            )}
+          </div>
         )}
-      </aside>
+      </div>
 
-      {/* 右側內容：標題／篩選列固定不捲動，只有下方卡片區塊自己捲動 */}
-      <main className="animate-page-in flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="shrink-0 p-4 pb-0 md:p-6 md:pb-0">
-          <header className="border-y-8 border-double border-gold-dark bg-white px-4 py-3 md:px-8 md:py-5">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
-                {view === "civs" ? "文明總覽" : "修道院總覽"}
-              </h1>
-              <p className="text-xs italic tracking-wide text-brown-soft md:text-sm">
-                {view === "civs"
-                  ? "AoE II World Wonders"
-                  : "AoE II Monastery Architecture Sets"}
-              </p>
+      <div className="shrink-0 px-4 pb-2 pt-6 text-center sm:px-8">
+        <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+          {view === "civs" ? "文明總覽" : "修道院總覽"}
+        </h1>
+        <p className="mt-1 text-xs italic tracking-wide text-brown-soft md:text-sm">
+          {view === "civs"
+            ? `AoE II World Wonders · 共 ${filteredCivs.length}/${civs.length} 個文明`
+            : `AoE II Monastery Architecture Sets · 共 ${monasteryGroups.length} 種風格`}
+        </p>
+      </div>
+
+      <main className="flex-1 px-4 pb-12 pt-4 sm:px-6">
+        {view === "civs" ? (
+          filteredCivs.length === 0 ? (
+            <p className="py-16 text-center text-sm text-brown-soft">
+              沒有符合條件的文明
+            </p>
+          ) : (
+            /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
+            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+              {filteredCivs.map((civ, index) => (
+                <CivCard
+                  key={civ.nameEn}
+                  href={`/civs/${slugify(civ.nameEn)}`}
+                  iconSrc={civ.iconSrc}
+                  icon={civ.icon}
+                  nameZh={civ.nameZh}
+                  nameEn={civ.nameEn}
+                  civType={civ.civType}
+                  watermarkSrc={civ.watermarkSrc}
+                  priority={index === 0}
+                />
+              ))}
             </div>
-          </header>
-
-          {view === "civs" && (
-            <div className="flex items-center justify-between gap-3 bg-parchment py-3">
-              <p className="text-xs font-semibold tracking-wide text-brown md:text-sm">
-                已到訪：{visited.size}
-              </p>
-
-              <div className="flex items-center gap-2">
-                <select
-                  value={filters.continent}
-                  onChange={(e) =>
-                    setFilters((f) => ({
-                      ...f,
-                      continent: e.target.value as Continent | "",
-                    }))
-                  }
-                  className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
-                >
-                  <option value="">地區</option>
-                  {CONTINENTS.map((continent) => (
-                    <option key={continent} value={continent}>
-                      {continent}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  value={filters.civType}
-                  onChange={(e) =>
-                    setFilters((f) => ({ ...f, civType: e.target.value }))
-                  }
-                  className="min-w-0 rounded border border-border-gold bg-white px-2 py-1.5 text-xs text-brown-soft lg:text-sm"
-                >
-                  <option value="">文明分類</option>
-                  {civTypeOptions.map((civType) => (
-                    <option key={civType} value={civType}>
-                      {civType}
-                    </option>
-                  ))}
-                </select>
-
-                <IconTooltip label="清除篩選">
-                  <button
-                    type="button"
-                    onClick={() => setFilters({ continent: "", civType: "" })}
-                    aria-label="清除篩選"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
-                  >
-                    ↺
-                  </button>
-                </IconTooltip>
+          )
+        ) : (
+          <div className="mx-auto flex max-w-6xl flex-col gap-10">
+            <section>
+              <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
+                <h2 className="font-serif-tc text-xl font-black text-brown">共用建築風格</h2>
+                <span className="shrink-0 text-xs text-brown-soft">依共用文明數量排序</span>
               </div>
-            </div>
-          )}
-        </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 pt-4 md:p-6 md:pt-4">
-          {view === "civs" ? (
-            filteredCivs.length === 0 ? (
-              <p className="py-16 text-center text-sm text-brown-soft">
-                沒有符合條件的文明
-              </p>
-            ) : (
-              /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-                {filteredCivs.map((civ, index) => (
-                  <CivCard
-                    key={civ.nameEn}
-                    href={`/civs/${slugify(civ.nameEn)}`}
-                    iconSrc={civ.iconSrc}
-                    icon={civ.icon}
-                    nameZh={civ.nameZh}
-                    nameEn={civ.nameEn}
-                    civType={civ.civType}
-                    watermarkSrc={civ.watermarkSrc}
-                    priority={index === 0}
-                  />
+              <div className="flex flex-col gap-3.5">
+                {sharedMonasteryGroups.map((group) => (
+                  <MonasteryRow key={group.id} group={group} />
                 ))}
               </div>
-            )
-          ) : (
-            <div className="flex flex-col gap-10">
+            </section>
+
+            {exclusiveMonasteryGroups.length > 0 && (
               <section>
                 <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
-                  <h2 className="font-serif-tc text-xl font-black text-brown">共用建築風格</h2>
-                  <span className="shrink-0 text-xs text-brown-soft">依共用文明數量排序</span>
+                  <h2 className="font-serif-tc text-xl font-black text-brown">文明限定建築</h2>
+                  <span className="shrink-0 text-xs text-brown-soft">全遊戲僅此一家</span>
                 </div>
-                <div className="flex flex-col gap-3.5">
-                  {sharedMonasteryGroups.map((group) => (
-                    <MonasteryRow key={group.id} group={group} />
-                  ))}
+                <div className="rounded-2xl border border-gold bg-parchment-header p-5">
+                  <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+                    {exclusiveMonasteryGroups.map((group) => (
+                      <MonasteryExclusiveCard key={group.id} group={group} />
+                    ))}
+                  </div>
                 </div>
               </section>
-
-              {exclusiveMonasteryGroups.length > 0 && (
-                <section>
-                  <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
-                    <h2 className="font-serif-tc text-xl font-black text-brown">文明限定建築</h2>
-                    <span className="shrink-0 text-xs text-brown-soft">全遊戲僅此一家</span>
-                  </div>
-                  <div className="rounded-2xl border border-gold bg-parchment-header p-5">
-                    <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
-                      {exclusiveMonasteryGroups.map((group) => (
-                        <MonasteryExclusiveCard key={group.id} group={group} />
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              )}
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </main>
     </div>
   );
