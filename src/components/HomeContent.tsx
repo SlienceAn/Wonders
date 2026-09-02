@@ -126,8 +126,8 @@ export default function HomeContent({
     <div className="flex min-h-screen flex-col bg-parchment">
       {/* 漸層橫幅＋浮動膠囊導覽列：取代原本的固定側欄，品牌識別／總覽切換／搜尋篩選／
           已到訪／後台管理全部整合進標題列 */}
-      <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown p-3 sm:p-4">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl bg-white px-4 py-2.5 shadow-lg sm:rounded-full">
+      <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown px-4 py-3 sm:px-6">
+        <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-white px-4 py-2.5 shadow-lg sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2">
             <span
               aria-hidden
@@ -237,7 +237,7 @@ export default function HomeContent({
 
         {/* 搜尋與篩選展開面板：點標題列的搜尋圖示才出現，收合時不佔版面 */}
         {panelOpen && view === "civs" && (
-          <div className="mx-auto mt-2 flex w-full max-w-6xl flex-wrap items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-md">
+          <div className="mt-2 flex w-full flex-wrap items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-md">
             <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-border-gold bg-parchment-panel px-3 py-2">
               <SearchIcon className="h-4 w-4 shrink-0 text-gold-dark" />
               <input
@@ -310,7 +310,7 @@ export default function HomeContent({
             </p>
           ) : (
             /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
-            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
               {filteredCivs.map((civ, index) => (
                 <CivCard
                   key={civ.nameEn}
@@ -327,7 +327,7 @@ export default function HomeContent({
             </div>
           )
         ) : (
-          <div className="mx-auto flex max-w-6xl flex-col gap-10">
+          <div className="flex flex-col gap-10">
             <section>
               <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
                 <h2 className="font-serif-tc text-xl font-black text-brown">共用建築風格</h2>

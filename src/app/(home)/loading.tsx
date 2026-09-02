@@ -20,8 +20,8 @@ export default function Loading() {
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
       {/* 漸層橫幅＋膠囊導覽列骨架 */}
-      <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown p-3 sm:p-4">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl bg-white px-4 py-2.5 shadow-lg sm:rounded-full">
+      <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown px-4 py-3 sm:px-6">
+        <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-white px-4 py-2.5 shadow-lg sm:px-6">
           <div className="flex shrink-0 items-center gap-2">
             <span
               aria-hidden
@@ -64,7 +64,7 @@ export default function Loading() {
       </div>
 
       <main className="flex-1 px-4 pb-12 pt-4 sm:px-6">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {Array.from({ length: 15 }, (_, i) => (
             <SkeletonCard key={i} />
           ))}
