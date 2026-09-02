@@ -23,8 +23,7 @@ import DetailImageBox from "@/components/DetailImageBox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
-import PreservationBadge, { STATUS_CONFIG } from "@/components/PreservationBadge";
-import type { PreservationStatus } from "@/lib/wonders";
+import PreservationBadge from "@/components/PreservationBadge";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
 import NavLink from "@/components/NavLink";
@@ -243,59 +242,6 @@ function CastleReferenceCard({ referenceText }: { referenceText?: string }) {
   );
 }
 
-// 奇觀歷史頁左欄底部的建造年代／現存狀態資訊條：用 mt-auto 頂到容器底部，避免大圖用
-// object-contain 置頂時，右欄文章一長、左欄下方空出一大塊的頭重腳輕感，同時補上原本
-// wonders.ts 裡有資料但畫面完全沒顯示過的建造年代
-function WonderFactStrip({
-  constructionPeriod,
-  preservationStatus,
-}: {
-  constructionPeriod?: string;
-  preservationStatus?: PreservationStatus;
-}) {
-  const hasPeriod = Boolean(constructionPeriod);
-  if (!hasPeriod && !preservationStatus) return null;
-
-  return (
-    <div className="mt-auto flex shrink-0 divide-x divide-dashed divide-border-gold overflow-hidden rounded-lg border border-border-gold bg-white">
-      {hasPeriod && (
-        <div className="flex-1 px-3 py-2.5 text-center">
-          <p className="flex items-center justify-center gap-1 text-[11px] text-brown-soft">
-            <span aria-hidden>🗓</span>建造年代
-          </p>
-          <p className="mt-0.5 text-sm font-bold text-brown">{constructionPeriod}</p>
-        </div>
-      )}
-      {preservationStatus && (
-        <div className="flex-1 px-3 py-2.5 text-center">
-          <p className="flex items-center justify-center gap-1 text-[11px] text-brown-soft">
-            <span aria-hidden>◆</span>現存狀態
-          </p>
-          <p className="mt-0.5 flex items-center justify-center gap-1.5">
-            <span aria-hidden className="flex gap-0.5">
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={i}
-                  className="h-1 w-1.5 rounded-[1px]"
-                  style={{
-                    background:
-                      i < STATUS_CONFIG[preservationStatus].filled
-                        ? STATUS_CONFIG[preservationStatus].color
-                        : "rgba(139,102,53,.22)",
-                  }}
-                />
-              ))}
-            </span>
-            <span className="text-sm font-bold text-brown">
-              {STATUS_CONFIG[preservationStatus].label}
-            </span>
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 // civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
 function renderHighlighted(text: string) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((chunk, i) =>
@@ -461,13 +407,13 @@ export default async function CivDetailPage({
 
   const historyContent = (
     <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] 2xl:min-h-0 2xl:flex-1">
-      <div className="relative flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
+      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
         {wonder?.worldWonder && (
           <h2 className="shrink-0 truncate text-center font-serif-tc text-[26px] font-bold text-brown">
             {wonder.worldWonder}
           </h2>
         )}
-        <div className="min-h-0 flex-1 lg:pr-72">
+        <div className="min-h-0 flex-1">
           <DetailImageBox
             src={heroImage}
             alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
@@ -476,8 +422,8 @@ export default async function CivDetailPage({
           />
         </div>
 
-        {/* 奇觀所在地／現存奇觀樣貌：手機/平板並排兩欄，桌機浮在圖片右上角、堆疊成單欄 */}
-        <div className="grid grid-cols-2 gap-3 lg:flex lg:w-64 lg:flex-col lg:absolute lg:right-4 lg:top-4 lg:z-10 2xl:top-[78px]">
+        {/* 奇觀所在地／現存奇觀樣貌：固定在大圖下方，手機/平板/桌機都並排兩欄 */}
+        <div className="grid shrink-0 grid-cols-2 gap-3">
           <div>
             <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
               {location}
@@ -528,11 +474,6 @@ export default async function CivDetailPage({
             )}
           </div>
         </div>
-
-        <WonderFactStrip
-          constructionPeriod={wonder?.constructionPeriod}
-          preservationStatus={wonder?.preservationStatus}
-        />
       </div>
 
       <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
