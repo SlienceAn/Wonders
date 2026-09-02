@@ -12,10 +12,9 @@ export default function UploadPage() {
     notFound();
   }
 
-  const civOptions = civs.map((civ) => ({
-    nameZh: civ.nameZh,
-    nameEn: civ.nameEn,
-  }));
+  const civOptions = civs
+    .map((civ) => ({ nameZh: civ.nameZh, nameEn: civ.nameEn }))
+    .sort((a, b) => a.nameEn.localeCompare(b.nameEn));
 
   return (
     <div className="min-h-screen bg-parchment p-6 md:p-10">

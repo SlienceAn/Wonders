@@ -9,6 +9,7 @@ const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
 const TYPE_TO_DIR: Record<UploadType, string> = {
   wonder: CIV_IMAGE_DIR,
   castle: path.join(CIV_IMAGE_DIR, "castle"),
+  castle_prototype: path.join(CIV_IMAGE_DIR, "castle_prototype"),
   icon: path.join(CIV_IMAGE_DIR, "icons"),
   watermark: path.join(CIV_IMAGE_DIR, "ui_icon"),
   real_wonder: path.join(CIV_IMAGE_DIR, "real_wonders"),
