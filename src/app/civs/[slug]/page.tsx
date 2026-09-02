@@ -10,6 +10,7 @@ import {
   resolveCivIcon,
   resolveCivImage,
   resolveCivRealWonderPhoto,
+  resolveCivUniqueUnit,
   resolveCivWatermark,
   slugify,
   type UniqueEntry,
@@ -275,16 +276,34 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
 function UniqueUnitSection({
   uniqueUnit,
   uniqueUnitDetails,
+  iconSrc,
 }: {
   uniqueUnit: string;
   uniqueUnitDetails?: UniqueEntry[];
+  iconSrc: string | null;
 }) {
   return (
     <InfoSection heading="獨特單位">
       {uniqueUnitDetails ? (
         <ul className="flex flex-col gap-2">
           {uniqueUnitDetails.map((unit, i) => (
-            <UniqueEntryRow key={i} icon="🏹" entry={unit} />
+            <UniqueEntryRow
+              key={i}
+              icon={
+                iconSrc ? (
+                  <Image
+                    src={iconSrc}
+                    alt={unit.name}
+                    width={48}
+                    height={48}
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  "🏹"
+                )
+              }
+              entry={unit}
+            />
           ))}
         </ul>
       ) : (
@@ -375,6 +394,7 @@ export default async function CivDetailPage({
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkSrc = resolveCivWatermark(civ.nameEn);
   const castlePrototypePhoto = resolveCivCastlePrototype(civ.nameEn);
+  const uniqueUnitIconSrc = resolveCivUniqueUnit(civ.nameEn);
   const wonder = getWonderByCivNameZh(civ.nameZh);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
@@ -539,7 +559,11 @@ export default async function CivDetailPage({
             />
           )}
 
-          <UniqueUnitSection uniqueUnit={civ.uniqueUnit} uniqueUnitDetails={civ.uniqueUnitDetails} />
+          <UniqueUnitSection
+            uniqueUnit={civ.uniqueUnit}
+            uniqueUnitDetails={civ.uniqueUnitDetails}
+            iconSrc={uniqueUnitIconSrc}
+          />
           <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
           <CivBonusesSection civBonuses={civ.civBonuses} />
           <TeamBonusSection teamBonus={civ.teamBonus} />

@@ -13,6 +13,7 @@ const CIV_CASTLE_DIR = path.join(CIV_IMAGE_DIR, "castle");
 const CIV_WATERMARK_DIR = path.join(CIV_IMAGE_DIR, "ui_icon");
 const CIV_REAL_WONDER_DIR = path.join(CIV_IMAGE_DIR, "real_wonders");
 const CIV_CASTLE_PROTOTYPE_DIR = path.join(CIV_IMAGE_DIR, "castle_prototype");
+const CIV_UNIQUE_UNIT_DIR = path.join(CIV_IMAGE_DIR, "unique_unit");
 const CIV_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png"];
 
 // 奇觀建築照片，只在詳細頁使用
@@ -76,6 +77,17 @@ export function resolveCivCastlePrototype(nameEn: string): string | null {
   for (const ext of CIV_IMAGE_EXTENSIONS) {
     if (fs.existsSync(path.join(CIV_CASTLE_PROTOTYPE_DIR, `${slug}${ext}`))) {
       return `/images/civs/castle_prototype/${slug}${ext}`;
+    }
+  }
+  return null;
+}
+
+// 獨特單位圖示，遊戲資訊頁「獨特單位」小節用，沒有圖片時退回 🏹 表情符號
+export function resolveCivUniqueUnit(nameEn: string): string | null {
+  const slug = slugify(nameEn);
+  for (const ext of CIV_IMAGE_EXTENSIONS) {
+    if (fs.existsSync(path.join(CIV_UNIQUE_UNIT_DIR, `${slug}${ext}`))) {
+      return `/images/civs/unique_unit/${slug}${ext}`;
     }
   }
   return null;

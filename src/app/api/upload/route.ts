@@ -11,6 +11,7 @@ const TYPE_TO_DIR: Record<UploadType, string> = {
   castle: path.join(CIV_IMAGE_DIR, "castle"),
   castle_prototype: path.join(CIV_IMAGE_DIR, "castle_prototype"),
   icon: path.join(CIV_IMAGE_DIR, "icons"),
+  unique_unit: path.join(CIV_IMAGE_DIR, "unique_unit"),
   watermark: path.join(CIV_IMAGE_DIR, "ui_icon"),
   real_wonder: path.join(CIV_IMAGE_DIR, "real_wonders"),
 };

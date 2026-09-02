@@ -4,6 +4,7 @@ export const UPLOAD_TYPES = [
   { value: "castle", label: "遊戲預覽圖（城堡遊戲圖片）" },
   { value: "castle_prototype", label: "城堡原型建築照片" },
   { value: "icon", label: "文明圖徽" },
+  { value: "unique_unit", label: "獨特單位圖示" },
   { value: "watermark", label: "浮水印圖示" },
   { value: "real_wonder", label: "現存奇觀照片" },
 ] as const;
