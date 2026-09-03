@@ -4,11 +4,47 @@ import { useState, type ReactNode } from "react";
 
 type View = "history" | "info";
 
+function CastleTabIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M4 17V9l3-3 3 3v8M10 17V6l3-3 3 3v11" />
+    </svg>
+  );
+}
+
+function ScrollTabIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M4 4h9l3 3v9H4z" />
+      <path d="M8 8h6M8 11h6M8 14h4" />
+    </svg>
+  );
+}
+
 // 詳細頁的「奇觀歷史／遊戲資訊」切換：奇觀歷史是奇觀本身的建築史文章，遊戲資訊是文明相關的
 // 遊戲設定資料（城堡、文明圖徽、浮水印圖示等）。兩者內容在伺服器端就先渲染好，這裡只負責切換顯示。
 // 標題列（文明名稱等）跟切換鈕合併成同一個區塊，不再用分隔線隔開；只分左右兩欄，右欄把切換鈕
 // 跟工具列（回首頁／已到訪／跟團）合成一組靠右對齊；桌機/平板寬度夠時排單行，手機寬度不夠時
-// 右邊這組（工具列本來就 md 以上才顯示）自然掉到下一行、置中。
+// 右邊這組（工具列本來就 md 以上才顯示）自然掉到下一行、置中。切換鈕加小圖示，跟旁邊工具列
+// 的圖示語彙一致；順序改成遊戲資訊在左、奇觀歷史在右。
 export default function DetailViewSwitch({
   defaultView,
   headerLeft,
@@ -33,21 +69,23 @@ export default function DetailViewSwitch({
           <div className="inline-flex rounded-full border border-border-gold bg-parchment-panel p-1 text-xs sm:text-sm">
             <button
               type="button"
-              onClick={() => setView("history")}
-              className={`rounded-full px-4 py-1.5 font-serif-tc font-bold transition-colors ${
-                view === "history" ? "bg-gold-dark text-white" : "text-brown-soft"
-              }`}
-            >
-              奇觀歷史
-            </button>
-            <button
-              type="button"
               onClick={() => setView("info")}
-              className={`rounded-full px-4 py-1.5 font-serif-tc font-bold transition-colors ${
+              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 font-serif-tc font-bold transition-colors ${
                 view === "info" ? "bg-gold-dark text-white" : "text-brown-soft"
               }`}
             >
+              <CastleTabIcon className="h-[13px] w-[13px]" />
               遊戲資訊
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("history")}
+              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 font-serif-tc font-bold transition-colors ${
+                view === "history" ? "bg-gold-dark text-white" : "text-brown-soft"
+              }`}
+            >
+              <ScrollTabIcon className="h-[13px] w-[13px]" />
+              奇觀歷史
             </button>
           </div>
 
