@@ -31,6 +31,7 @@ import DetailToolbar from "@/components/DetailToolbar";
 import PagerMiddleActions from "@/components/PagerMiddleActions";
 import PageTransition from "@/components/PageTransition";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
+import SwipeCivNav from "@/components/SwipeCivNav";
 import { articleMarkdownComponents } from "@/components/articleMarkdownComponents";
 
 export function generateStaticParams() {
@@ -561,6 +562,11 @@ export default async function CivDetailPage({
       <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
         <KeyboardCivNav
+          prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
+          nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
+        />
+        {/* 手機／平板：左右滑動切換上一個／下一個文明 */}
+        <SwipeCivNav
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
           nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
         />

@@ -16,6 +16,7 @@ export default function KeyboardCivNav({ prevHref, nextHref }: Props) {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.body.dataset.lightboxOpen === "true") return;
 
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
