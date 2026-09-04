@@ -47,8 +47,11 @@ function TourIcon({ className }: { className?: string }) {
   );
 }
 
-// 桌機詳細頁標題列右側工具列：三顆都收成同樣大小的小圖示，用顏色深淺表示狀態、
-// 用滑鼠提示文字說明；回首頁放在最右邊，是離開瀏覽動線的出口，用 title 顯示「回首頁」
+// 桌機詳細頁標題列右側工具列：跟旁邊的檢視切換鈕合併在同一個膠囊容器裡（見
+// DetailViewSwitch），圖示旁加常駐文字（不再只靠滑鼠 hover 的原生 title 提示），
+// 呼應「符合真實世界」「一致性與標準」——文字沿用手機版底部列同一套用語。
+// 跟團功能尚未上線，用低透明度＋文字標籤表示「即將推出」（預防錯誤：讓使用者知道
+// 不是壞掉）；回首頁是離開瀏覽動線的唯一出口，用實色邊框稍微加強視覺份量（視覺層次）。
 export default function DetailToolbar({ nameEn }: { nameEn: string }) {
   const visited = useIsVisited(nameEn);
 
@@ -59,29 +62,31 @@ export default function DetailToolbar({ nameEn }: { nameEn: string }) {
         onClick={() => toggleVisited(nameEn)}
         aria-pressed={visited}
         title={visited ? "已標記到訪" : "標記已到訪"}
-        className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-          visited ? "text-gold-dark" : "text-brown-soft/60 hover:text-gold-dark"
+        className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-serif-tc text-xs font-bold transition-colors sm:text-sm ${
+          visited ? "bg-gold-dark text-white" : "text-brown-soft hover:text-gold-dark"
         }`}
       >
-        <FlagIcon className="h-[18px] w-[18px]" />
+        <FlagIcon className="h-[13px] w-[13px]" />
+        已到訪
       </button>
 
       <button
         type="button"
         disabled
         title="跟團旅遊，即將推出"
-        className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full text-brown-soft opacity-40"
+        className="flex cursor-not-allowed items-center gap-1.5 rounded-full px-3 py-1.5 font-serif-tc text-xs font-bold text-brown-soft opacity-40 sm:text-sm"
       >
-        <TourIcon className="h-[18px] w-[18px]" />
-        <span className="absolute -right-0.5 -top-0.5 text-[9px] font-bold text-gold-dark">‥</span>
+        <TourIcon className="h-[13px] w-[13px]" />
+        跟團
       </button>
 
       <Link
         href="/"
         title="回首頁"
-        className="flex h-9 w-9 items-center justify-center rounded-full text-brown-soft/60 transition-colors hover:text-gold-dark"
+        className="flex items-center gap-1.5 rounded-full border border-border-gold bg-white px-3 py-1.5 font-serif-tc text-xs font-bold text-brown transition-colors hover:border-gold-dark hover:text-gold-dark sm:text-sm"
       >
-        <HomeIcon className="h-[18px] w-[18px]" />
+        <HomeIcon className="h-[13px] w-[13px]" />
+        回首頁
       </Link>
     </div>
   );
