@@ -70,13 +70,27 @@ body {
 }
 
 .prose-wonder h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
   margin-top: 2em;
   margin-bottom: 0.6em;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 900;
   color: var(--brown);
   font-family: var(--font-noto-sans-tc);
   text-align: left;
+}
+
+/* 跟遊戲資訊頁 InfoSection 小標題同一套視覺語言：左側一道金褐色短豎條 */
+.prose-wonder h3::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--gold-dark);
+  flex-shrink: 0;
 }
 
 .prose-wonder h2 + h3 {
