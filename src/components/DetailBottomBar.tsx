@@ -127,6 +127,15 @@ export default function DetailBottomBar({
         <span className="text-[11px] font-bold text-brown-soft">隨機探索</span>
       </button>
 
+      <Link
+        href="/"
+        aria-label="回首頁"
+        className="flex w-1/5 flex-col items-center justify-center gap-1.5 py-3.5 text-gold-dark transition-colors hover:bg-white/40"
+      >
+        <HomeIcon className="h-5 w-5" />
+        <span className="text-[11px] font-bold text-brown-soft">首頁</span>
+      </Link>
+
       <button
         type="button"
         onClick={handleGoToMonasteries}
@@ -136,15 +145,6 @@ export default function DetailBottomBar({
         <MonasteryIcon className="h-5 w-5" />
         <span className="text-[11px] font-bold text-brown-soft">修道院</span>
       </button>
-
-      <Link
-        href="/"
-        aria-label="回首頁"
-        className="flex w-1/5 flex-col items-center justify-center gap-1.5 py-3.5 text-gold-dark transition-colors hover:bg-white/40"
-      >
-        <HomeIcon className="h-5 w-5" />
-        <span className="text-[11px] font-bold text-brown-soft">首頁</span>
-      </Link>
 
       <button
         type="button"
