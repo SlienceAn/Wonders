@@ -503,7 +503,14 @@ export default async function CivDetailPage({
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
-        <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">城堡</h2>
+        <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">
+          城堡
+          {civ.castlePrototypeName && (
+            <span className="ml-1.5 text-base font-bold text-gold-dark">
+              （{civ.castlePrototypeName}）
+            </span>
+          )}
+        </h2>
         <div className="min-h-0 flex-1">
           <DetailImageBox
             src={castleImage}
@@ -526,6 +533,15 @@ export default async function CivDetailPage({
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
         <InfoSheet>
           <DescQuoteSection text={civ.desc} />
+
+          {civ.castleReference && (
+            <TriviaSection
+              label="原型建築"
+              text={civ.castleReference}
+              thumbSrc={castlePrototypePhoto}
+              thumbAlt={`${civ.nameZh} 城堡原型建築`}
+            />
+          )}
 
           {civ.watermarkTrivia && (
             <WatermarkSection

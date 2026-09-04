@@ -107,6 +107,9 @@ export type Civ = {
   iconTrivia?: string;
   /** 城堡建築考究：這個文明所屬建築風格的城堡真實參考原型，資料尚待逐一查證補齊 */
   castleReference?: string;
+  /** 城堡原型建築的短名稱（中／英），遊戲資訊頁「城堡」標題括號裡顯示用；只有能對應到單一具名建築
+   * 或明確建築類型時才填寫，取材自多處建築拼組、或考據文字本身就說明「並非單一古蹟」的文明留空即可 */
+  castlePrototypeName?: string;
   /** UI 圖示（卡片背景浮水印，ui_icon 資料夾）取材自哪個真實圖案，跟一般文明圖徽（icons 資料夾）是不同的兩張圖，資料尚待逐一查證補齊 */
   watermarkTrivia?: string;
   /** 遊戲資訊頁的獨特單位詳細卡（圖示＋名稱＋效果說明），陣列是因為部分文明有兩個獨特單位（如中國的連弩兵、龍舟），沒有這筆資料時退回顯示 uniqueUnit 純文字，資料尚待逐一查證補齊 */
@@ -230,6 +233,7 @@ export const civs: Civ[] = [
       "決定版中拜占庭的浮水印圖案是雙頭鷹；決定版推出前，此處描繪的則是一尾魚與一位漁夫，這是羅馬帝國時期早期基督徒使用的暗語符號，歷經拜占庭聖像破壞運動後仍流傳下來。",
     castleReference:
       "拜占庭的專屬城堡（2025年4月更新後採用）是以賽普勒斯的坎塔拉城堡（Kantara Castle）為設計原型，這座山頂要塞建於拜占庭統治賽普勒斯時期。",
+    castlePrototypeName: "坎塔拉城堡 Kantara Castle",
     uniqueUnitDetails: [{ name: "拜占庭聖騎兵", nameEn: "Cataphract", effect: "騎兵" }],
     uniqueTechDetails: [
       {
@@ -310,6 +314,7 @@ export const civs: Civ[] = [
       "波斯的浮水印圖案取自瑣羅亞斯德教（祆教）重要象徵「法拉瓦哈」（Faravahar）；決定版推出前，此處則是一塊刻有波斯詩句的六角磚飾，樣式類似土耳其科尼亞希爾恰勒經學院（Sırçalı Medrese）所見的磚雕。",
     castleReference:
       "波斯的城堡是以伊朗巴姆古城（Arg-e Bam）的城門建築為靈感，不過遊戲中改用石材建造並簡化了造型，巴姆古城原建築其實是以土坯磚砌成。",
+    castlePrototypeName: "巴姆古城城門 Arg-e Bam",
     uniqueUnitDetails: [
       { name: "戰象", nameEn: "War Elephant", effect: "騎兵" },
       { name: "薩瓦爾", effect: "騎兵" },
@@ -351,6 +356,7 @@ export const civs: Civ[] = [
       "阿茲特克的浮水印圖案取自阿茲特克太陽石（俗稱「阿茲特克曆法石」）；決定版推出前的版本則是同一件文物的臉部特寫。",
     castleReference:
       "阿茲特克的城堡造型取材自馬雅古城帕連克（Palenque）遺址中的獻祭神廟；帕連克在西班牙文中意為「城塞」，該遺址實際上是一座防禦性宮殿建築群。",
+    castlePrototypeName: "帕連克獻祭神廟 Palenque",
     uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵" }],
     uniqueTechDetails: [
       { name: "擲矛器", nameEn: "Atlatl", effect: "矛兵攻擊 +1，射程 +1" },
@@ -380,6 +386,7 @@ export const civs: Civ[] = [
       "馬來的浮水印圖案（置於導覽列中央）取材自婆羅浮屠（Borobudur）浮雕中的帆船圖像；決定版推出前，導覽列左下角另有取自「滿者伯夷太陽」（Surya Majapahit）圖騰的日徽圖案。",
     castleReference:
       "馬來的城堡並非取材自傳統城堡，而是以蘇門答臘米南佳保族傳統高腳屋「岡姜屋」（Rumah Gadang）為藍本，額外加上石造地基則是美術上的自由發揮——中世紀馬來人實際上只建造木造或竹造柵欄，並未興建石造城堡。",
+    castlePrototypeName: "岡姜屋 Rumah Gadang",
     desc: "以滿者伯夷、室利佛逝等東南亞海上王國為原型，升級時代速度加快66%，步兵護甲升級全部免費。獨有單位克里士短劍兵造價低廉、只佔半人口空間，適合大量生產打人海戰術；碼頭可升級為能連射箭矢的港口建築，海軍戰力同樣不容小覷。",
     uniqueUnitDetails: [{ name: "爪刀勇士", nameEn: "Karambit Warrior", effect: "步兵" }],
     uniqueTechDetails: [
@@ -479,6 +486,7 @@ export const civs: Civ[] = [
       "決定版中不列顛的浮水印圖案取材自蘭開斯特紅玫瑰（Red Rose of Lancaster），這是14世紀蘭開斯特王室採用的紋章徽記，日後也成為玫瑰戰爭中蘭開斯特陣營的代表符號。",
     castleReference:
       "不列顛的城堡是以英格蘭薩塞克斯郡建於14世紀末的博迪亞姆城堡（Bodiam Castle）為原型，這座護城河環繞的城堡是英式中世紀城堡的經典代表。",
+    castlePrototypeName: "博迪亞姆城堡 Bodiam Castle",
     uniqueUnitDetails: [{ name: "長弓兵", nameEn: "Longbowman", effect: "步弓兵" }],
     uniqueTechDetails: [
       {
@@ -729,6 +737,7 @@ export const civs: Civ[] = [
       "朝鮮的浮水印圖案取材自韓國民間畫（Minhwa）中的「鵲虎圖」題材，描繪老虎與喜鵲相對的構圖，是朝鮮王朝時期常見、帶有辟邪祈福意涵的民俗畫風格。",
     castleReference:
       "朝鮮的城堡是以建於18世紀末、朝鮮正祖時期的水原華城為原型；由於水原華城真正建成的年代其實晚於遊戲設定的中世紀，這項設計也被認為是刻意的時代錯置。",
+    castlePrototypeName: "水原華城",
     uniqueUnitDetails: [
       { name: "馬戰車", effect: "馬弓騎兵" },
       { name: "龜甲船", effect: "戰艦" },
@@ -993,6 +1002,7 @@ export const civs: Civ[] = [
       "衣索比亞的浮水印圖案取自大英博物館館藏的一枚阿克蘇姆王國錢幣，鑄造者為4世紀國王埃扎那，他也是率先將基督教定為阿克蘇姆國教的君主。",
     castleReference:
       "衣索比亞的城堡是以衣索比亞貢德爾的法西爾蓋比城堡群（Fasil Ghebbi）為原型，由17世紀的法西利德斯皇帝下令興建，是貢德爾王朝的皇城核心；由於實際建造年代晚於遊戲設定時代，同樣屬於時代錯置的設計。",
+    castlePrototypeName: "法西爾蓋比城堡群 Fasil Ghebbi",
   },
   {
     icon: "🗡️",
@@ -1103,6 +1113,7 @@ export const civs: Civ[] = [
       "高棉的浮水印圖案描繪的是迦樓羅（Garuda），一種人身鳥首的神話生物，常見於吳哥窟等高棉建築的浮雕之中，象徵力量；這個形象也與現代泰國國徽上的迦樓羅（Phra Khrut Pha）相近。",
     castleReference:
       "高棉的城堡以吳哥窟為藍本，這是蘇利耶跋摩二世於12世紀初興建的吳哥古都代表建築；進入帝王時代後則轉為飾有巨大人面雕像的巴戎寺風格，出自國王闍耶跋摩七世之手。",
+    castlePrototypeName: "吳哥窟 Angkor Wat",
     uniqueUnitDetails: [{ name: "弩砲象", nameEn: "Ballista Elephant", effect: "攻城騎兵" }],
     uniqueTechDetails: [
       { name: "象牙劍", nameEn: "Tusk Swords", effect: "矛象伕攻擊 +3" },
@@ -1137,6 +1148,7 @@ export const civs: Civ[] = [
       "越南的浮水印圖案取材自河內還劍湖的金龜（還劍神龜），呼應黎利向金龜神歸還寶劍的傳說；決定版之前的舊版介面圖案其實是黎朝風格的龍，兩側各站一名持劍女子，可能影射徵氏姊妹。",
     castleReference:
       "越南的城堡是以19世紀阮朝於順化興建的順化皇城為藍本；由於順化皇城的興建年代明顯晚於遊戲設定的中世紀，這是遊戲中著名的時代錯置案例之一。",
+    castlePrototypeName: "順化皇城",
     uniqueUnitDetails: [
       { name: "藤甲弓兵", nameEn: "Rattan Archer", effect: "步弓兵" },
       { name: "帝王戰矛兵", effect: "矛兵" },
@@ -1244,6 +1256,7 @@ export const civs: Civ[] = [
       "勃艮第的浮水印圖案取自瓦盧瓦－勃艮第家族的紋章，該家族自1363年至1482年統治勃艮第公國，其後版圖更擴及阿圖瓦、法蘭德斯、盧森堡、埃諾等地。",
     castleReference:
       "勃艮第的城堡是以比利時布拉班特地區的比爾瑟城堡（Beersel Castle）為原型，由戈弗雷・凡・海勒貝克於1300至1310年間建造，作為布魯塞爾的防禦據點，外圍有寬闊護城河與三座巨大塔樓環繞。",
+    castlePrototypeName: "比爾瑟城堡 Beersel Castle",
     uniqueUnitDetails: [
       { name: "庫斯提勒", nameEn: "Coustillier", effect: "騎兵" },
       { name: "佛萊明民兵", nameEn: "Flemish Militia", effect: "步兵" },
@@ -1285,6 +1298,7 @@ export const civs: Civ[] = [
       "西西里的浮水印圖案取自巴勒莫諾曼王宮中羅傑二世廳的12世紀馬賽克壁畫，展現西西里王國諾曼宮廷的藝術風格。",
     castleReference:
       "西西里的城堡是以義大利卡塔尼亞的烏爾西諾城堡（Castello Ursino）為原型，由神聖羅馬帝國皇帝腓特烈二世於1239至1250年間興建，後來成為「西西里晚禱」事件中西西里議會的所在地。",
+    castlePrototypeName: "烏爾西諾城堡 Castello Ursino",
     uniqueUnitDetails: [{ name: "薩金特衛兵", nameEn: "Serjeant", effect: "步兵" }],
     uniqueTechDetails: [
       {
@@ -1421,6 +1435,7 @@ export const civs: Civ[] = [
       "保加利亞的浮水印圖案是「普利斯卡玫瑰花飾」，普利斯卡是保加利亞第一帝國最初的首都，這個圖案同時也被用作伊瓦伊洛戰役的圖示。",
     castleReference:
       "保加利亞的專屬城堡（2025年4月更新後採用）是以保加利亞維丁市的巴巴維達城堡（Baba Vida）為設計原型，這是保加利亞現存最完整的中世紀要塞。",
+    castlePrototypeName: "巴巴維達城堡 Baba Vida",
     uniqueUnitDetails: [{ name: "保加利亞騎兵", nameEn: "Konnik", effect: "騎兵" }],
     uniqueTechDetails: [
       { name: "馬鐙", nameEn: "Stirrups", effect: "騎兵攻擊速度 +33%" },
@@ -1450,6 +1465,7 @@ export const civs: Civ[] = [
     watermarkTrivia: "亞美尼亞的浮水印圖案是「太陽十字」（Arevakhach），一個歷史悠久的亞美尼亞民族與文化象徵符號。",
     castleReference:
       "亞美尼亞的城堡是以西里西亞亞美尼亞王國的雷翁城堡（土耳其語稱Yılankale，意為「蛇堡」）為原型，該城堡位於今土耳其境內，是亞美尼亞王國在西里西亞時期保存最完整的要塞之一。",
+    castlePrototypeName: "雷翁城堡 Yılankale",
     uniqueUnitDetails: [
       { name: "複合弓箭手", nameEn: "Composite Bowman", effect: "弓兵" },
       { name: "戰鬥祭司", nameEn: "Warrior Priest", effect: "步兵" },
@@ -1492,6 +1508,7 @@ export const civs: Civ[] = [
       "喬治亞的浮水印圖案描繪聖瑪馬斯騎獅的場景，典故出自他的聖徒傳說；現存最早的圖像參考見於喬治亞格拉提修道院一幅14至15世紀的聖瑪馬斯騎獅圓形畫作。",
     castleReference:
       "喬治亞的城堡是以喬治亞南部的阿哈爾齊赫城堡（Akhaltsikhe Castle，亦稱Rabati）為原型，這座中世紀要塞最早可追溯至9世紀。",
+    castlePrototypeName: "阿哈爾齊赫城堡 Akhaltsikhe Castle",
     uniqueUnitDetails: [{ name: "莫納斯帕騎兵", nameEn: "Monaspa", effect: "騎兵" }],
     uniqueTechDetails: [
       {
@@ -1548,6 +1565,7 @@ export const civs: Civ[] = [
     teamBonus: "步弓兵視野 +2",
     castleReference:
       "蜀國的城堡設計參考「塢堡」（塢壁）——一種自漢代延續至魏晉南北朝時期，用來抵禦外族與亂事侵擾的堡壘式莊園建築。",
+    castlePrototypeName: "塢堡",
   },
   {
     icon: "🐯",
@@ -1566,6 +1584,7 @@ export const civs: Civ[] = [
       "魏國的浮水印圖案描繪的是中國傳統紋樣中常見的鳳凰圖案，這種圖案常見於中式建築的樑枋彩繪。",
     castleReference:
       "魏國的城堡是以鄴城「銅雀台」的現代重建樣貌為參考原型；銅雀台為曹操於西元210年在鄴城所建，作為賦詩言志、彰顯功業之用。",
+    castlePrototypeName: "銅雀台",
     uniqueUnitDetails: [
       { name: "虎賁騎", nameEn: "Tiger Cavalry", effect: "騎兵" },
       { name: "鮮卑劫掠者", effect: "騎馬弓兵" },
@@ -1598,6 +1617,7 @@ export const civs: Civ[] = [
     watermarkTrivia: "吳國的浮水印圖案取材自東周戰國時期的一件虎形帶鉤（腰帶扣飾）。",
     castleReference:
       "吳國的城堡是以湖北赤壁市於1936年重建的赤壁城為參考原型，該地正是三國赤壁之戰的古戰場所在。",
+    castlePrototypeName: "赤壁城",
     uniqueUnitDetails: [
       { name: "火弓兵", nameEn: "Fire Archer", effect: "步弓兵" },
       { name: "劍士", nameEn: "Swordsman", effect: "步兵" },
@@ -1639,6 +1659,7 @@ export const civs: Civ[] = [
     watermarkTrivia: "女真的浮水印圖案取材自「鐵浮圖」（金朝重裝甲騎兵）所配戴的頭盔造型。",
     castleReference:
       "女真的城堡推測是以長城居庸關一帶附甕城的關隘城樓為參考原型，居庸關自古即為華北要衝的重要軍事關隘。",
+    castlePrototypeName: "居庸關",
     uniqueUnitDetails: [
       { name: "鐵浮屠", nameEn: "Iron Pagoda", effect: "騎兵" },
       { name: "擲彈兵", nameEn: "Grenadier", effect: "火藥單位" },
@@ -1679,6 +1700,7 @@ export const civs: Civ[] = [
     watermarkTrivia: "契丹的浮水印圖案取材自遼代的龍紋冠飾。",
     castleReference:
       "契丹的城堡沿用自遊戲原先「西夏」文明的城堡樣式，是以西夏都城黑水城（哈拉浩特）的城防為參考原型；後因西夏文明的多項元素（含此城堡與投石戰車）被整併進契丹，該文明才更名為契丹。",
+    castlePrototypeName: "黑水城（哈拉浩特）",
     uniqueUnitDetails: [
       { name: "遼刀兵", nameEn: "Liao Dao", effect: "步兵" },
       { name: "機動投石機", nameEn: "Mounted Trebuchet", effect: "攻城騎兵" },
@@ -1716,6 +1738,7 @@ export const civs: Civ[] = [
       "馬普切的浮水印圖案描繪的是庫爾特朗鼓（cultrún），這是馬普切文化中「馬齊」（machi）薩滿在儀式中使用的傳統半球形鼓。",
     castleReference:
       "馬普切的城堡推測是以印加古城薩克塞瓦曼（Sacsayhuamán）的城門為參考原型，這座遺跡也深深影響了南美建築風格組防禦城牆與大學建築的設計。",
+    castlePrototypeName: "薩克塞瓦曼 Sacsayhuamán",
     uniqueUnitDetails: [
       { name: "科納", nameEn: "Kona", effect: "騎兵" },
       { name: "擲石繩騎兵", nameEn: "Bolas Rider", effect: "馬弓騎兵" },
@@ -1756,6 +1779,7 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "穆伊斯卡的浮水印圖案描繪的是一件穆伊斯卡文化的黃金鳥形吊飾，呼應該文化以精湛金工聞名、並衍生出「黃金國」（El Dorado）傳說的歷史背景。",
     castleReference: "穆伊斯卡的城堡是以傳統穆伊斯卡人的博伊奧（bohío）茅屋為參考原型設計而成。",
+    castlePrototypeName: "博伊奧 Bohío",
     uniqueUnitDetails: [
       { name: "格查戰士", nameEn: "Guecha Warrior", effect: "矛兵" },
       { name: "神廟衛兵", nameEn: "Temple Guard", effect: "步兵" },
@@ -1820,6 +1844,7 @@ export const civs: Civ[] = [
     watermarkTrivia: "孟加拉的浮水印圖案是一頭大象，大象是佛教中常見的象徵圖騰之一。",
     castleReference:
       "孟加拉的城堡是以達卡的拉爾巴格堡（Lalbagh Fort）為參考原型，由蒙兀兒王子阿扎姆沙於1678年起建，仿照紅堡與法泰赫普爾西克里等蒙兀兒名堡建成的縮小版堡壘；此城堡樣式原屬舊版「印度」文明，在文明拆分後劃入孟加拉獨有。",
+    castlePrototypeName: "拉爾巴格堡 Lalbagh Fort",
     uniqueUnitDetails: [{ name: "戰車", nameEn: "Ratha", effect: "騎馬弓兵" }],
     uniqueTechDetails: [
       { name: "派", nameEn: "Paiks", effect: "戰車與大象單位攻擊速度 +20%" },
@@ -1851,6 +1876,7 @@ export const civs: Civ[] = [
       "達羅毗荼的浮水印圖案描繪的是「舞王」那羅陀羅闍（Nataraja），也就是印度教濕婆神化身為宇宙舞者的形象；這個圖像意象最早見於12世紀朱羅王朝時期的古典文獻記載。",
     castleReference:
       "達羅毗荼的城堡是以海德拉巴的戈爾康達堡（Golconda Fort）為主要參考原型，並融入卡納塔卡地區若干堡壘的元素；此城堡（連同奇觀與漁業加成）是從拆分前的舊版「印度」文明直接繼承而來。",
+    castlePrototypeName: "戈爾康達堡 Golconda Fort",
     uniqueUnitDetails: [
       { name: "鞭劍兵", nameEn: "Urumi Swordsman", effect: "步兵" },
       { name: "樓船", effect: "戰艦" },
@@ -2064,6 +2090,7 @@ export const civs: Civ[] = [
       "羅馬的浮水印圖案取材自西元1世紀羅馬帝國首位皇帝奧古斯都的全身大理石雕像。",
     castleReference:
       "羅馬的城堡造型參考自羅馬帝國邊境常見的「軍團要塞」（Castra）雙門樓設計，以城牆將兩座門樓相連，一側為圓塔、另一側為方塔；此類要塞遍布帝國各邊疆行省，如不列顛尼亞哈德良長城沿線、西班牙、日耳曼尼亞等地，並非重現單一特定城堡。",
+    castlePrototypeName: "軍團要塞 Castra",
     uniqueUnitDetails: [
       { name: "百夫長", effect: "騎兵" },
       { name: "軍團兵", effect: "步兵" },
