@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CivCard from "@/components/CivCard";
@@ -66,6 +66,21 @@ export default function HomeContent({
   });
   const [search, setSearch] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
+
+  // 文明詳細頁的底部列可以直接跳來「修道院總覽」（DetailBottomBar），跳轉前會在
+  // sessionStorage 留一個一次性旗標；用 effect 讀取而不是初始值，避免 SSR／客戶端
+  // 首次渲染結果不一致（一次性消費 sessionStorage 旗標沒有更輕量的替代寫法）
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("homeInitialView") === "monasteries") {
+        sessionStorage.removeItem("homeInitialView");
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- 掛載後一次性讀取 sessionStorage 旗標決定初始檢視，無法在渲染期間安全讀取瀏覽器儲存
+        setView("monasteries");
+      }
+    } catch {
+      // sessionStorage 不可用（如無痕模式）——維持預設的文明總覽
+    }
+  }, []);
 
   const civTypeOptions = useMemo(
     () =>

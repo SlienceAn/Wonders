@@ -29,7 +29,7 @@ import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
 import NavLink from "@/components/NavLink";
 import DetailToolbar from "@/components/DetailToolbar";
-import PagerMiddleActions from "@/components/PagerMiddleActions";
+import DetailBottomBar from "@/components/DetailBottomBar";
 import PageTransition from "@/components/PageTransition";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
 import SwipeCivNav from "@/components/SwipeCivNav";
@@ -418,6 +418,7 @@ export default async function CivDetailPage({
   const currentIndex = civs.findIndex((c) => slugify(c.nameEn) === slug);
   const prevCiv = civs[(currentIndex - 1 + civs.length) % civs.length];
   const nextCiv = civs[(currentIndex + 1) % civs.length];
+  const civNames = civs.map((c) => c.nameEn);
 
   const heroImage = resolveCivImage(civ.nameEn);
   const castleImage = resolveCivCastle(civ.nameEn);
@@ -658,14 +659,16 @@ export default async function CivDetailPage({
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
           nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
         />
-        {/* 上/下一個文明：卡片外側翻頁箭頭，僅桌機顯示 */}
+        {/* 上/下一個文明：卡片外側翻頁箭頭。桌機是實際導覽入口；手機版縮小、降低透明度，
+            改當作左右滑動（SwipeCivNav）的可發現性提示，同時仍可點按，非手勢操作的使用者
+            也能靠它換頁（一致性與標準：手機、桌機共用同一個 NavLink 元件與圖示語彙） */}
         <NavLink
           direction="prev"
           href={`/civs/${slugify(prevCiv.nameEn)}`}
           replace
           aria-label="上一個文明"
           title={`上一個文明：${prevCiv.nameZh}`}
-          className="absolute -left-5 top-1/2 z-10 hidden h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:flex"
+          className="fixed left-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark opacity-70 shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:absolute md:-left-5 md:z-10 md:h-[46px] md:w-[46px] md:opacity-100"
         >
           <svg
             viewBox="0 0 20 20"
@@ -674,7 +677,7 @@ export default async function CivDetailPage({
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-[18px] w-[18px]"
+            className="h-3.5 w-3.5 md:h-[18px] md:w-[18px]"
             aria-hidden
           >
             <path d="M12.5 4 7 10l5.5 6" />
@@ -686,7 +689,7 @@ export default async function CivDetailPage({
           replace
           aria-label="下一個文明"
           title={`下一個文明：${nextCiv.nameZh}`}
-          className="absolute -right-5 top-1/2 z-10 hidden h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:flex"
+          className="fixed right-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark opacity-70 shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:absolute md:-right-5 md:z-10 md:h-[46px] md:w-[46px] md:opacity-100"
         >
           <svg
             viewBox="0 0 20 20"
@@ -695,7 +698,7 @@ export default async function CivDetailPage({
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-[18px] w-[18px]"
+            className="h-3.5 w-3.5 md:h-[18px] md:w-[18px]"
             aria-hidden
           >
             <path d="M7.5 4 13 10l-5.5 6" />
@@ -741,57 +744,12 @@ export default async function CivDetailPage({
           <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
         </PageTransition>
 
-        {/* 手機版文明切換固定列：貼在螢幕底部，不管捲到哪一段都能切換，跟桌機版兩側浮動箭頭邏輯一致；
-            中間加回首頁（方案 B：兩側縮成純箭頭＋文明名稱，回首頁那格放大最好按，因為是唯一離開瀏覽動線的出口）。
-            刻意放在 PageTransition 外層，避免受它的進場位移動畫影響 fixed 定位 */}
+        {/* 手機版底部固定列：貼在螢幕底部，不管捲到哪一段都能操作。原本左右兩格的
+            「上一個／下一個文明」已經跟內容區的左右滑動重複，拿掉後改用畫面邊緣的箭頭
+            （見上方 NavLink）當提示，5 個功能圖示平分寬度。刻意放在 PageTransition
+            外層，避免受它的進場位移動畫影響 fixed 定位 */}
         <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-parchment-header shadow-[0_-4px_14px_rgba(74,53,32,0.15)] md:hidden">
-          <NavLink
-            direction="prev"
-            href={`/civs/${slugify(prevCiv.nameEn)}`}
-            replace
-            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-3.5 transition-colors hover:bg-white/40"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5 shrink-0 text-gold-dark"
-              aria-hidden
-            >
-              <path d="M12.5 4 7 10l5.5 6" />
-            </svg>
-            <span className="w-full truncate text-center font-serif-tc text-[11px] font-bold text-brown">
-              {prevCiv.nameZh}
-            </span>
-          </NavLink>
-
-          <PagerMiddleActions nameEn={civ.nameEn} />
-
-          <NavLink
-            direction="next"
-            href={`/civs/${slugify(nextCiv.nameEn)}`}
-            replace
-            className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-3.5 transition-colors hover:bg-white/40"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5 shrink-0 text-gold-dark"
-              aria-hidden
-            >
-              <path d="M7.5 4 13 10l-5.5 6" />
-            </svg>
-            <span className="w-full truncate text-center font-serif-tc text-[11px] font-bold text-brown">
-              {nextCiv.nameZh}
-            </span>
-          </NavLink>
+          <DetailBottomBar nameEn={civ.nameEn} civNames={civNames} />
         </div>
       </div>
     </div>
