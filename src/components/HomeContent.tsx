@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CivCard from "@/components/CivCard";
 import MonasteryRow from "@/components/MonasteryRow";
-import MonasteryExclusiveCard from "@/components/MonasteryExclusiveCard";
 import {
   CONTINENTS,
   getCivContinent,
@@ -328,14 +327,21 @@ export default function HomeContent({
           )
         ) : (
           <div className="flex flex-col gap-10">
+            {/* 修道院總覽改成清單：共用風格／限定風格套用同一個列表容器＋同一套列樣式
+                （MonasteryRow），列與列之間只用分隔線區分，不再是兩套版面邏輯（一致性與
+                標準）；桌機寬螢幕用雙欄流式排列（CSS columns）取代單欄長列表，縮短版面
+                高度，但讀起來仍是「一份清單依序往下讀」，不是排成棋盤格的卡片
+                （米勒定律／設計美觀與極簡）。 */}
             <section>
               <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-border-gold pb-2.5">
                 <h2 className="font-serif-tc text-xl font-black text-brown">共用建築風格</h2>
                 <span className="shrink-0 text-xs text-brown-soft">依共用文明數量排序</span>
               </div>
-              <div className="flex flex-col gap-3.5">
+              <div className="rounded-2xl border border-border-gold bg-white px-5 lg:columns-2 lg:gap-x-9">
                 {sharedMonasteryGroups.map((group) => (
-                  <MonasteryRow key={group.id} group={group} />
+                  <div key={group.id} className="break-inside-avoid">
+                    <MonasteryRow group={group} />
+                  </div>
                 ))}
               </div>
             </section>
@@ -346,12 +352,12 @@ export default function HomeContent({
                   <h2 className="font-serif-tc text-xl font-black text-brown">文明限定建築</h2>
                   <span className="shrink-0 text-xs text-brown-soft">全遊戲僅此一家</span>
                 </div>
-                <div className="rounded-2xl border border-gold bg-parchment-header p-5">
-                  <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
-                    {exclusiveMonasteryGroups.map((group) => (
-                      <MonasteryExclusiveCard key={group.id} group={group} />
-                    ))}
-                  </div>
+                <div className="rounded-2xl border border-border-gold bg-white px-5 lg:columns-2 lg:gap-x-9">
+                  {exclusiveMonasteryGroups.map((group) => (
+                    <div key={group.id} className="break-inside-avoid">
+                      <MonasteryRow group={group} />
+                    </div>
+                  ))}
                 </div>
               </section>
             )}
