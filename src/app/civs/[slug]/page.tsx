@@ -132,6 +132,31 @@ function WatermarkSection({
   );
 }
 
+// 文明對應的真實歷史帝國／王朝：單一原型時清單只有一行，多個原型（如孟加拉橫跨四個朝代）
+// 依時間先後列成小清單，下面接一段整合說明講清楚彼此的關係，而不是逐條分別寫說明
+function HistoricalBasisSection({
+  entries,
+  note,
+}: {
+  entries: { nameZh: string; nameEn: string; period: string }[];
+  note: string;
+}) {
+  return (
+    <InfoSection heading="文明原型">
+      <div className="mb-2 flex flex-col gap-1">
+        {entries.map((entry) => (
+          <div key={entry.nameZh} className="flex flex-wrap items-baseline gap-x-2 text-sm">
+            <span className="font-serif-tc font-black text-brown">{entry.nameZh}</span>
+            <span className="font-mono text-xs text-gold-dark">{entry.nameEn}</span>
+            <span className="text-xs text-brown-soft">· {entry.period}</span>
+          </div>
+        ))}
+      </div>
+      <p className="text-base leading-relaxed text-brown-soft">{note}</p>
+    </InfoSection>
+  );
+}
+
 function DescQuoteSection({ text }: { text: string }) {
   return (
     <section>
@@ -576,6 +601,10 @@ export default async function CivDetailPage({
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
         <InfoSheet>
           <DescQuoteSection text={civ.desc} />
+
+          {civ.historicalBasis && civ.historicalBasisNote && (
+            <HistoricalBasisSection entries={civ.historicalBasis} note={civ.historicalBasisNote} />
+          )}
 
           {civ.castleReference && (
             <TriviaSection
