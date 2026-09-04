@@ -713,15 +713,12 @@ export default async function CivDetailPage({
                     alt={`${civ.nameZh} 文明圖徽`}
                     width={56}
                     height={56}
-                    className="h-11 w-11 shrink-0 rounded-full border-2 border-gold-dark object-contain shadow-[0_0_0_3px_var(--parchment-header)] sm:h-14 sm:w-14"
+                    className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
                   />
                 ) : (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-gold-dark text-4xl shadow-[0_0_0_3px_var(--parchment-header)] sm:h-14 sm:w-14 sm:text-5xl">
-                    {civ.icon}
-                  </span>
+                  <span className="shrink-0 text-4xl sm:text-5xl">{civ.icon}</span>
                 )}
-                {/* 名稱是主標題，文明類型降成名稱下方的小型輔助文字（不再是搶眼的圓角標籤），
-                    兩者主次分明；圖徽加上描邊與外環當視覺錨點，同時放大可辨識／可點擊範圍 */}
+                {/* 名稱是主標題，文明類型降成名稱下方的小型輔助文字（不再是搶眼的圓角標籤），兩者主次分明 */}
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
                     {civ.nameZh}
