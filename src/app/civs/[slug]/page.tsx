@@ -20,6 +20,7 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
+import Lightbox from "@/components/Lightbox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
@@ -164,13 +165,22 @@ function CastlePreviewCard({ castleImage, castleAlt }: { castleImage: string | n
       <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
         <div className="relative aspect-[4/3]">
           {castleImage ? (
-            <Image
-              src={castleImage}
-              alt={castleAlt}
-              fill
-              className="object-contain"
-              sizes="(min-width: 1024px) 256px, 45vw"
-            />
+            <Lightbox
+              alt={`${castleAlt}遊戲預覽圖`}
+              triggerClassName="relative block h-full w-full"
+              full={
+                <Image src={castleImage} alt={castleAlt} fill className="object-contain" sizes="100vw" />
+              }
+              fullMaxWidthClassName="max-w-2xl"
+            >
+              <Image
+                src={castleImage}
+                alt={castleAlt}
+                fill
+                className="object-contain"
+                sizes="(min-width: 1024px) 256px, 45vw"
+              />
+            </Lightbox>
           ) : (
             <div className="flex h-full items-center justify-center text-4xl">🏰</div>
           )}
@@ -195,7 +205,14 @@ function CastlePrototypeCard({
         原型建築樣貌
       </h2>
       {prototypePhoto ? (
-        <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
+        <Lightbox
+          alt={prototypeAlt}
+          triggerClassName="relative block aspect-[4/3] w-full overflow-hidden rounded border border-border-gold bg-parchment-panel"
+          full={
+            <Image src={prototypePhoto} alt={prototypeAlt} fill className="object-contain" sizes="100vw" />
+          }
+          fullMaxWidthClassName="max-w-2xl"
+        >
           <Image
             src={prototypePhoto}
             alt={prototypeAlt}
@@ -203,7 +220,7 @@ function CastlePrototypeCard({
             className="object-cover"
             sizes="(min-width: 1024px) 256px, 45vw"
           />
-        </div>
+        </Lightbox>
       ) : (
         <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
           <svg
@@ -416,7 +433,18 @@ export default async function CivDetailPage({
             <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
               {location}
             </h2>
-            <WonderMap coordinates={wonderLocation} />
+            <Lightbox
+              alt={`${location} 位置地圖`}
+              triggerClassName="block w-full"
+              full={
+                <div className="mx-auto w-full max-w-xl">
+                  <WonderMap coordinates={wonderLocation} />
+                </div>
+              }
+              fullMaxWidthClassName="max-w-xl"
+            >
+              <WonderMap coordinates={wonderLocation} />
+            </Lightbox>
           </div>
           <div>
             <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
@@ -424,13 +452,28 @@ export default async function CivDetailPage({
             </h2>
             {realWonderPhoto ? (
               <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
-                <FadeImage
-                  src={realWonderPhoto}
+                <Lightbox
                   alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 256px, 45vw"
-                />
+                  triggerClassName="relative block h-full w-full"
+                  full={
+                    <Image
+                      src={realWonderPhoto}
+                      alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                      fill
+                      className="object-contain"
+                      sizes="100vw"
+                    />
+                  }
+                  fullMaxWidthClassName="max-w-2xl"
+                >
+                  <FadeImage
+                    src={realWonderPhoto}
+                    alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 1024px) 256px, 45vw"
+                  />
+                </Lightbox>
                 {wonder?.preservationStatus && (
                   <PreservationBadge status={wonder.preservationStatus} />
                 )}
