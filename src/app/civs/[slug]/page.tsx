@@ -581,15 +581,6 @@ export default async function CivDetailPage({
             <HistoricalBasisSection entries={civ.historicalBasis} note={civ.historicalBasisNote} />
           )}
 
-          {civ.castleReference && (
-            <TriviaSection
-              label="原型建築"
-              text={civ.castleReference}
-              thumbSrc={null}
-              thumbAlt={`${civ.nameZh} 城堡原型建築`}
-            />
-          )}
-
           {civ.watermarkTrivia && (
             <WatermarkSection
               label="浮水印圖示"
