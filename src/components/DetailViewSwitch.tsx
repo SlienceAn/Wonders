@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import PageTransition from "@/components/PageTransition";
 
 type View = "history" | "info";
 
@@ -46,6 +47,10 @@ function ScrollTabIcon({ className }: { className?: string }) {
 // 心理學的「共同區域」原則：讀起來是一組操作，而不是兩個各自浮動、互不相干的元件；
 // 桌機/平板寬度夠時排單行，手機寬度不夠時（工具列本來就 md 以上才顯示）自然掉到下一行、置中。
 // 切換鈕加小圖示，跟旁邊工具列的圖示語彙一致；順序改成遊戲資訊在左、奇觀歷史在右。
+// 標題列（含切換鈕）用 sticky 貼在視窗頂端：手機版內容常常一長串要往下滑，貼齊頂端後不用
+// 滑回最上面才能切換分頁，操作跟捲到哪裡無關，隨時一伸手就能切（系統狀態可見性／費茲定律）。
+// 只把 PageTransition（進場滑動動畫，靠 overflow-hidden 裁切）包在內容區，不含標題列，
+// 因為 overflow-hidden 的祖先元素會讓內部的 sticky 完全失效。
 export default function DetailViewSwitch({
   defaultView,
   headerLeft,
@@ -63,7 +68,7 @@ export default function DetailViewSwitch({
 
   return (
     <>
-      <div className="flex shrink-0 flex-col items-center gap-y-2.5 border-b border-border-gold px-4 py-3 sm:px-8 sm:py-4 md:flex-row md:flex-wrap md:justify-between md:gap-3">
+      <div className="sticky top-0 z-20 flex shrink-0 flex-col items-center gap-y-2.5 border-b border-border-gold bg-white px-4 py-3 sm:px-8 sm:py-4 md:flex-row md:flex-wrap md:justify-between md:gap-3">
         <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3 md:w-auto">{headerLeft}</div>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -97,8 +102,10 @@ export default function DetailViewSwitch({
         </div>
       </div>
 
-      <div className={view === "history" ? "contents" : "hidden"}>{historyContent}</div>
-      <div className={view === "info" ? "contents" : "hidden"}>{infoContent}</div>
+      <PageTransition>
+        <div className={view === "history" ? "contents" : "hidden"}>{historyContent}</div>
+        <div className={view === "info" ? "contents" : "hidden"}>{infoContent}</div>
+      </PageTransition>
     </>
   );
 }

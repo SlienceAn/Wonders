@@ -30,7 +30,6 @@ import ArticleAccordion from "@/components/ArticleAccordion";
 import NavLink from "@/components/NavLink";
 import DetailToolbar from "@/components/DetailToolbar";
 import DetailBottomBar from "@/components/DetailBottomBar";
-import PageTransition from "@/components/PageTransition";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
 import SwipeCivNav from "@/components/SwipeCivNav";
 import { articleMarkdownComponents } from "@/components/articleMarkdownComponents";
@@ -704,8 +703,10 @@ export default async function CivDetailPage({
             <path d="M7.5 4 13 10l-5.5 6" />
           </svg>
         </NavLink>
-        <PageTransition>
-
+        {/* 卡片外框（邊框／白底／陰影）從 PageTransition 移到這裡：PageTransition 內部的
+            overflow-hidden 只用來裁切內容區的進場滑動動畫，不能再包住標題列，否則標題列
+            的 sticky 定位會失效（sticky 的捲動基準是最近一個有 overflow 設定的祖先元素） */}
+        <div className="relative flex flex-col border border-border-gold bg-white shadow-sm xl:h-full">
           <DetailViewSwitch
             defaultView="info"
             headerLeft={
@@ -739,15 +740,15 @@ export default async function CivDetailPage({
             historyContent={historyContent}
             infoContent={infoContent}
           />
+        </div>
 
-          {/* 手機版底部留白：避開下方固定翻頁列的高度，避免遮住最後內容 */}
-          <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
-        </PageTransition>
+        {/* 手機版底部留白：避開下方固定翻頁列的高度，避免遮住最後內容 */}
+        <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
 
         {/* 手機版底部固定列：貼在螢幕底部，不管捲到哪一段都能操作。原本左右兩格的
             「上一個／下一個文明」已經跟內容區的左右滑動重複，拿掉後改用畫面邊緣的箭頭
-            （見上方 NavLink）當提示，5 個功能圖示平分寬度。刻意放在 PageTransition
-            外層，避免受它的進場位移動畫影響 fixed 定位 */}
+            （見上方 NavLink）當提示，5 個功能圖示平分寬度。刻意放在卡片外層，
+            避免受內容區的進場位移動畫影響 fixed 定位 */}
         <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-parchment-header shadow-[0_-4px_14px_rgba(74,53,32,0.15)] md:hidden">
           <DetailBottomBar nameEn={civ.nameEn} civNames={civNames} />
         </div>

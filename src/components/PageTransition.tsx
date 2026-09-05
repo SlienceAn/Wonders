@@ -30,7 +30,7 @@ export default function PageTransition({
   return (
     <div
       ref={ref}
-      className="animate-page-in relative flex flex-col overflow-hidden border border-border-gold bg-white shadow-sm xl:h-full"
+      className="animate-page-in relative flex min-h-0 flex-1 flex-col overflow-hidden"
     >
       {children}
     </div>
