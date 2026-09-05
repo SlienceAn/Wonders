@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
 import type { Continent } from "@/lib/civMeta";
+import { readCivOverrides } from "@/lib/civOverrides";
 
 export { slugify, CONTINENTS, getCivContinent };
 export type { Continent };
@@ -2440,5 +2441,8 @@ export const civs: Civ[] = [
 ];
 
 export function getCivBySlug(slug: string): Civ | undefined {
-  return civs.find((c) => slugify(c.nameEn) === slug);
+  const civ = civs.find((c) => slugify(c.nameEn) === slug);
+  if (!civ) return undefined;
+  const descOverride = readCivOverrides()[civ.nameEn]?.desc;
+  return descOverride ? { ...civ, desc: descOverride } : civ;
 }
