@@ -613,7 +613,7 @@ export default async function CivDetailPage({
             <TriviaSection
               label="原型建築"
               text={civ.castleReference}
-              thumbSrc={castlePrototypePhoto}
+              thumbSrc={null}
               thumbAlt={`${civ.nameZh} 城堡原型建築`}
             />
           )}
