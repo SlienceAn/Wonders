@@ -80,31 +80,6 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
   );
 }
 
-function TriviaSection({
-  label,
-  text,
-  thumbSrc,
-  thumbAlt,
-}: {
-  label: string;
-  text: string;
-  thumbSrc: string | null;
-  thumbAlt: string;
-}) {
-  return (
-    <InfoSection heading={label}>
-      <div className="flex gap-3.5">
-        {thumbSrc && (
-          <div className="relative h-[104px] w-[104px] shrink-0">
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="104px" />
-          </div>
-        )}
-        <p className="text-base leading-relaxed text-brown-soft">{text}</p>
-      </div>
-    </InfoSection>
-  );
-}
-
 // 圖片在上、文字在下：圖片大小不受文字行數限制，能放到最大
 function WatermarkSection({
   label,
@@ -590,10 +565,10 @@ export default async function CivDetailPage({
             />
           )}
           {civ.iconTrivia && (
-            <TriviaSection
+            <WatermarkSection
               label="文明圖徽"
               text={civ.iconTrivia}
-              thumbSrc={null}
+              thumbSrc={iconSrc}
               thumbAlt={`${civ.nameZh} 文明圖徽`}
             />
           )}
