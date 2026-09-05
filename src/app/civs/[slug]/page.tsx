@@ -203,7 +203,7 @@ function CastlePreviewCard({ previewImage, castleAlt }: { previewImage: string |
                 src={previewImage}
                 alt={castleAlt}
                 fill
-                className="object-contain"
+                className="object-cover"
                 sizes="(min-width: 1024px) 256px, 45vw"
               />
             </Lightbox>
