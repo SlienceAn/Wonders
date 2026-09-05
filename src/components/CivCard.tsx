@@ -32,7 +32,7 @@ export default function CivCard({
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-3 shadow-sm transition-colors duration-300 ease-out hover:border-gold-dark hover:bg-brown hover:shadow-lg sm:p-5"
     >
       {watermarkSrc && (
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.14] transition-opacity duration-300 ease-out group-hover:opacity-[0.08] sm:inset-y-auto sm:left-auto sm:right-[-35px] sm:top-3 sm:flex sm:h-[150px] sm:w-[150px] sm:items-center sm:justify-center sm:opacity-30 md:h-[200px] md:w-[200px]">
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.28] transition-opacity duration-300 ease-out group-hover:opacity-[0.16] sm:inset-y-auto sm:left-auto sm:right-[-35px] sm:top-3 sm:flex sm:h-[150px] sm:w-[150px] sm:items-center sm:justify-center sm:opacity-30 md:h-[200px] md:w-[200px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- 浮水印依原始比例縮放，寬度隨圖片自然延伸，用 plain img 才能撐開寬度，不像 next/image fill 需要固定容器比例 */}
           <img src={watermarkSrc} alt="" className="h-24 w-auto object-contain sm:h-full sm:w-full" />
         </div>
