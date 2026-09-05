@@ -9,7 +9,6 @@ import {
   resolveCivCastlePrototype,
   resolveCivIcon,
   resolveCivImage,
-  resolveCivOfficialPreview,
   resolveCivRealWonderPhoto,
   resolveCivUniqueUnit,
   resolveCivWatermark,
@@ -180,95 +179,71 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-// 右上角浮動小卡：官方遊戲預覽畫面，跟城堡渲染圖（DetailImageBox 那張）是不同來源的圖，
-// 跟奇觀歷史頁的「地圖」小卡同一個位置／尺寸
-function CastlePreviewCard({ previewImage, castleAlt }: { previewImage: string | null; castleAlt: string }) {
-  return (
-    <div>
-      <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-        遊戲預覽圖
-      </h2>
-      <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
-        <div className="relative aspect-[4/3]">
-          {previewImage ? (
-            <Lightbox
-              alt={`${castleAlt}遊戲預覽圖`}
-              triggerClassName="relative block h-full w-full"
-              full={
-                <Image src={previewImage} alt={castleAlt} fill className="object-contain" sizes="100vw" />
-              }
-              fullMaxWidthClassName="max-w-2xl"
-            >
-              <Image
-                src={previewImage}
-                alt={castleAlt}
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 256px, 45vw"
-              />
-            </Lightbox>
-          ) : (
-            <div className="flex h-full items-center justify-center text-4xl">🏰</div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// 右上角浮動小卡：原型建築真實照片，跟奇觀歷史頁的「現存奇觀樣貌」小卡同一個位置／尺寸／
-// 佔位樣式，沒有照片可考時顯示虛線佔位區塊，不整組隱藏
-function CastlePrototypeCard({
-  prototypePhoto,
-  prototypeAlt,
+// 城堡下方滿寬區塊：原型建築真實照片＋名稱＋說明文字，取代原本並排的「遊戲預覽圖」與
+// 「原型建築樣貌」兩張小卡。手機版圖片在上維持全寬不裁切，桌機／平板改成左右並排
+// （不是桌機版縮小塞進手機，是針對窄螢幕重新設計的排版）；沒有照片可考時顯示佔位圖示，
+// 不整塊隱藏，文字也一律誠實呈現「尚待考證」，不會誤導成「考據已完成」。
+function CastlePrototypeBlock({
+  photo,
+  name,
+  reference,
+  alt,
 }: {
-  prototypePhoto: string | null;
-  prototypeAlt: string;
+  photo: string | null;
+  name?: string;
+  reference?: string;
+  alt: string;
 }) {
   return (
-    <div>
-      <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
-        原型建築樣貌
-      </h2>
-      {prototypePhoto ? (
-        <Lightbox
-          alt={prototypeAlt}
-          triggerClassName="relative block aspect-[4/3] w-full overflow-hidden rounded border border-border-gold bg-parchment-panel"
-          full={
-            <Image src={prototypePhoto} alt={prototypeAlt} fill className="object-contain" sizes="100vw" />
-          }
-          fullMaxWidthClassName="max-w-2xl"
-        >
-          <Image
-            src={prototypePhoto}
-            alt={prototypeAlt}
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 256px, 45vw"
-          />
-        </Lightbox>
-      ) : (
-        <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-6 w-6 text-brown-soft/50"
-            aria-hidden
+    <div className="flex w-full shrink-0 flex-col overflow-hidden rounded-lg border border-border-gold bg-parchment-panel sm:flex-row">
+      <div className="relative aspect-[16/9] w-full shrink-0 sm:aspect-[4/3] sm:w-[32%]">
+        {photo ? (
+          <Lightbox
+            alt={alt}
+            triggerClassName="relative block h-full w-full"
+            full={<Image src={photo} alt={alt} fill className="object-contain" sizes="100vw" />}
+            fullMaxWidthClassName="max-w-2xl"
           >
-            <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
-            <circle cx="9" cy="10" r="1.6" />
-            <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
-            <path d="M4 20l16-15" />
-          </svg>
-          <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
-            無原型建築樣貌影像可考
-          </p>
-        </div>
-      )}
+            <Image
+              src={photo}
+              alt={alt}
+              fill
+              className="object-cover"
+              sizes="(min-width: 640px) 200px, 100vw"
+            />
+          </Lightbox>
+        ) : (
+          <div className="flex h-full items-center justify-center bg-parchment-panel">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-7 w-7 text-brown-soft/50"
+              aria-hidden
+            >
+              <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
+              <path d="M4 20l16-15" />
+            </svg>
+          </div>
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-3 sm:p-4">
+        <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-serif-tc text-sm font-bold text-brown sm:text-base">
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+            <span aria-hidden className="inline-block h-3 w-[3px] shrink-0 rounded-sm bg-gold-dark" />
+            原型建築
+          </span>
+          {name && <span className="min-w-0 font-normal text-gold-dark">· {name}</span>}
+        </p>
+        <p className="text-[13px] leading-relaxed text-brown-soft sm:text-sm">
+          {reference ?? "原型建築資料尚待考證。"}
+        </p>
+      </div>
     </div>
   );
 }
@@ -423,7 +398,6 @@ export default async function CivDetailPage({
 
   const heroImage = resolveCivImage(civ.nameEn);
   const castleImage = resolveCivCastle(civ.nameEn);
-  const officialPreviewImage = resolveCivOfficialPreview(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkSrc = resolveCivWatermark(civ.nameEn);
   const castlePrototypePhoto = resolveCivCastlePrototype(civ.nameEn);
@@ -591,14 +565,12 @@ export default async function CivDetailPage({
           />
         </div>
 
-        {/* 遊戲預覽圖／原型建築樣貌：固定在大圖下方，版面比照奇觀歷史頁的地圖／現存奇觀樣貌那組 */}
-        <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
-          <CastlePreviewCard previewImage={officialPreviewImage} castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`} />
-          <CastlePrototypeCard
-            prototypePhoto={castlePrototypePhoto}
-            prototypeAlt={`${civ.nameZh} 城堡原型建築`}
-          />
-        </div>
+        <CastlePrototypeBlock
+          photo={castlePrototypePhoto}
+          name={civ.castlePrototypeName}
+          reference={civ.castleReference}
+          alt={`${civ.nameZh} 城堡原型建築`}
+        />
       </div>
 
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
