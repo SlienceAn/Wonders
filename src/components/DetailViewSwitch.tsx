@@ -68,35 +68,69 @@ export default function DetailViewSwitch({
 
   return (
     <>
-      <div className="sticky top-0 z-20 flex shrink-0 flex-col items-center gap-y-2.5 border-b border-border-gold bg-white px-4 py-3 sm:px-8 sm:py-4 md:flex-row md:flex-wrap md:justify-between md:gap-3">
-        <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3 md:w-auto">{headerLeft}</div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <div className="inline-flex items-center rounded-full border border-border-gold bg-parchment-panel p-1 text-xs sm:text-sm">
+      <div className="sticky top-0 z-20 border-b border-border-gold bg-white">
+        {/* 手機版：名稱／類型跟切換鈕同一行，切換鈕改成純圖示（不顯示文字標籤）貼右側，不再像
+            桌機版那樣另起一行——手機寬度放不下「圖示＋文字」的版本，所以是另外設計的排版，
+            不是桌機版縮小塞進去。圖示沿用桌機版切換鈕同一組造型，選中狀態配色邏輯也一致。 */}
+        <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-2">{headerLeft}</div>
+          <div className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border-gold bg-parchment-panel p-1">
             <button
               type="button"
               onClick={() => setView("info")}
-              className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
+              aria-label="遊戲資訊"
+              aria-pressed={view === "info"}
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-100 active:scale-95 ${
                 view === "info" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
-              <CastleTabIcon className="h-[13px] w-[13px]" />
-              遊戲資訊
+              <CastleTabIcon className="h-[18px] w-[18px]" />
             </button>
             <button
               type="button"
               onClick={() => setView("history")}
-              className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
+              aria-label="奇觀歷史"
+              aria-pressed={view === "history"}
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-100 active:scale-95 ${
                 view === "history" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
-              <ScrollTabIcon className="h-[13px] w-[13px]" />
-              奇觀歷史
+              <ScrollTabIcon className="h-[18px] w-[18px]" />
             </button>
+          </div>
+        </div>
 
-            <div className="hidden shrink-0 items-center md:flex">
-              <div className="mx-1.5 h-5 w-px shrink-0 bg-border-gold" aria-hidden />
-              {headerToolbar}
+        {/* 平板／桌機：維持原本「圖示＋文字」的切換鈕，寬度夠放得下 */}
+        <div className="hidden items-center justify-between gap-3 px-8 py-4 sm:flex sm:flex-wrap">
+          <div className="flex min-w-0 items-center gap-3">{headerLeft}</div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center rounded-full border border-border-gold bg-parchment-panel p-1 text-xs sm:text-sm">
+              <button
+                type="button"
+                onClick={() => setView("info")}
+                className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
+                  view === "info" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
+                }`}
+              >
+                <CastleTabIcon className="h-[13px] w-[13px]" />
+                遊戲資訊
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("history")}
+                className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
+                  view === "history" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
+                }`}
+              >
+                <ScrollTabIcon className="h-[13px] w-[13px]" />
+                奇觀歷史
+              </button>
+
+              <div className="hidden shrink-0 items-center md:flex">
+                <div className="mx-1.5 h-5 w-px shrink-0 bg-border-gold" aria-hidden />
+                {headerToolbar}
+              </div>
             </div>
           </div>
         </div>
