@@ -10,6 +10,7 @@ export type { Continent };
 const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
 const CIV_ICON_DIR = path.join(CIV_IMAGE_DIR, "icons");
 const CIV_CASTLE_DIR = path.join(CIV_IMAGE_DIR, "castle");
+const CIV_OFFICIAL_PREVIEW_DIR = path.join(CIV_IMAGE_DIR, "official_preview");
 const CIV_WATERMARK_DIR = path.join(CIV_IMAGE_DIR, "ui_icon");
 const CIV_REAL_WONDER_DIR = path.join(CIV_IMAGE_DIR, "real_wonders");
 const CIV_CASTLE_PROTOTYPE_DIR = path.join(CIV_IMAGE_DIR, "castle_prototype");
@@ -44,6 +45,17 @@ export function resolveCivCastle(nameEn: string): string | null {
   for (const ext of CIV_IMAGE_EXTENSIONS) {
     if (fs.existsSync(path.join(CIV_CASTLE_DIR, `${slug}${ext}`))) {
       return `/images/civs/castle/${slug}${ext}`;
+    }
+  }
+  return null;
+}
+
+// 官方遊戲預覽畫面，跟城堡渲染圖（resolveCivCastle）是兩份不同的圖，資料尚待逐一補齊
+export function resolveCivOfficialPreview(nameEn: string): string | null {
+  const slug = slugify(nameEn);
+  for (const ext of CIV_IMAGE_EXTENSIONS) {
+    if (fs.existsSync(path.join(CIV_OFFICIAL_PREVIEW_DIR, `${slug}${ext}`))) {
+      return `/images/civs/official_preview/${slug}${ext}`;
     }
   }
   return null;

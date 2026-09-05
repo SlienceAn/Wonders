@@ -9,6 +9,7 @@ import {
   resolveCivCastlePrototype,
   resolveCivIcon,
   resolveCivImage,
+  resolveCivOfficialPreview,
   resolveCivRealWonderPhoto,
   resolveCivUniqueUnit,
   resolveCivWatermark,
@@ -179,8 +180,9 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-// 右上角浮動小卡：城堡遊戲圖片的縮小版預覽，跟奇觀歷史頁的「地圖」小卡同一個位置／尺寸
-function CastlePreviewCard({ castleImage, castleAlt }: { castleImage: string | null; castleAlt: string }) {
+// 右上角浮動小卡：官方遊戲預覽畫面，跟城堡渲染圖（DetailImageBox 那張）是不同來源的圖，
+// 跟奇觀歷史頁的「地圖」小卡同一個位置／尺寸
+function CastlePreviewCard({ previewImage, castleAlt }: { previewImage: string | null; castleAlt: string }) {
   return (
     <div>
       <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
@@ -188,17 +190,17 @@ function CastlePreviewCard({ castleImage, castleAlt }: { castleImage: string | n
       </h2>
       <div className="overflow-hidden rounded border border-border-gold bg-parchment-panel">
         <div className="relative aspect-[4/3]">
-          {castleImage ? (
+          {previewImage ? (
             <Lightbox
               alt={`${castleAlt}遊戲預覽圖`}
               triggerClassName="relative block h-full w-full"
               full={
-                <Image src={castleImage} alt={castleAlt} fill className="object-contain" sizes="100vw" />
+                <Image src={previewImage} alt={castleAlt} fill className="object-contain" sizes="100vw" />
               }
               fullMaxWidthClassName="max-w-2xl"
             >
               <Image
-                src={castleImage}
+                src={previewImage}
                 alt={castleAlt}
                 fill
                 className="object-contain"
@@ -421,6 +423,7 @@ export default async function CivDetailPage({
 
   const heroImage = resolveCivImage(civ.nameEn);
   const castleImage = resolveCivCastle(civ.nameEn);
+  const officialPreviewImage = resolveCivOfficialPreview(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkSrc = resolveCivWatermark(civ.nameEn);
   const castlePrototypePhoto = resolveCivCastlePrototype(civ.nameEn);
@@ -590,7 +593,7 @@ export default async function CivDetailPage({
 
         {/* 遊戲預覽圖／原型建築樣貌：固定在大圖下方，版面比照奇觀歷史頁的地圖／現存奇觀樣貌那組 */}
         <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
-          <CastlePreviewCard castleImage={castleImage} castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`} />
+          <CastlePreviewCard previewImage={officialPreviewImage} castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`} />
           <CastlePrototypeCard
             prototypePhoto={castlePrototypePhoto}
             prototypeAlt={`${civ.nameZh} 城堡原型建築`}
