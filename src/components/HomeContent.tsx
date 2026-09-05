@@ -182,10 +182,10 @@ export default function HomeContent({
                   onClick={() => setPanelOpen((v) => !v)}
                   aria-expanded={panelOpen}
                   aria-label="搜尋與篩選"
-                  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                  className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-100 active:scale-95 ${
                     panelOpen
-                      ? "border-gold-dark bg-gold-dark text-white"
-                      : "border-border-gold text-brown-soft hover:border-gold-dark hover:text-brown"
+                      ? "border-gold-dark bg-gold-dark text-white active:opacity-80"
+                      : "border-border-gold text-brown-soft hover:border-gold-dark hover:text-brown active:bg-parchment-panel"
                   }`}
                 >
                   <SearchIcon className="h-4 w-4" />
@@ -205,7 +205,7 @@ export default function HomeContent({
             <button
               type="button"
               onClick={handleRandomExplore}
-              className="flex shrink-0 items-center gap-1 rounded-full bg-gold-dark px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brown"
+              className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-gold-dark px-3.5 text-xs font-bold text-white shadow-sm transition-colors duration-100 hover:bg-brown active:scale-95 active:opacity-80"
             >
               <span aria-hidden>🎲</span>
               <span className="hidden sm:inline">隨機探索</span>
@@ -229,8 +229,8 @@ export default function HomeContent({
             <button
               type="button"
               onClick={() => setView("civs")}
-              className={`flex-1 rounded-full py-1.5 text-xs font-bold transition-colors ${
-                view === "civs" ? "bg-gold-dark text-white" : "bg-parchment-panel text-brown-soft"
+              className={`min-h-11 flex-1 rounded-full text-xs font-bold transition-colors duration-100 active:scale-[0.98] ${
+                view === "civs" ? "bg-gold-dark text-white active:opacity-80" : "bg-parchment-panel text-brown-soft active:bg-border-gold/40"
               }`}
             >
               文明總覽
@@ -238,10 +238,10 @@ export default function HomeContent({
             <button
               type="button"
               onClick={() => setView("monasteries")}
-              className={`flex-1 rounded-full py-1.5 text-xs font-bold transition-colors ${
+              className={`min-h-11 flex-1 rounded-full text-xs font-bold transition-colors duration-100 active:scale-[0.98] ${
                 view === "monasteries"
-                  ? "bg-gold-dark text-white"
-                  : "bg-parchment-panel text-brown-soft"
+                  ? "bg-gold-dark text-white active:opacity-80"
+                  : "bg-parchment-panel text-brown-soft active:bg-border-gold/40"
               }`}
             >
               修道院總覽
@@ -295,7 +295,7 @@ export default function HomeContent({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-white transition-colors hover:bg-brown"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-white transition-colors duration-100 hover:bg-brown active:scale-95 active:opacity-80"
                 aria-label="清除篩選"
               >
                 ↺

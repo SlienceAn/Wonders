@@ -76,8 +76,8 @@ export default function DetailViewSwitch({
             <button
               type="button"
               onClick={() => setView("info")}
-              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 font-serif-tc font-bold transition-colors ${
-                view === "info" ? "bg-gold-dark text-white" : "text-brown-soft"
+              className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
+                view === "info" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
               <CastleTabIcon className="h-[13px] w-[13px]" />
@@ -86,8 +86,8 @@ export default function DetailViewSwitch({
             <button
               type="button"
               onClick={() => setView("history")}
-              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 font-serif-tc font-bold transition-colors ${
-                view === "history" ? "bg-gold-dark text-white" : "text-brown-soft"
+              className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
+                view === "history" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
               <ScrollTabIcon className="h-[13px] w-[13px]" />

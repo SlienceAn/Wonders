@@ -76,20 +76,15 @@ export default function Loading() {
         {/* 手機版底部留白：避開下方固定翻頁列的高度 */}
         <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
 
-        {/* 手機版底部固定翻頁列骨架 */}
+        {/* 手機版底部固定翻頁列骨架：跟 DetailBottomBar 一樣是 5 個等寬按鈕，形狀要對得上，
+            不然資料到位的瞬間骨架會跳成完全不同的排版 */}
         <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-parchment-header shadow-[0_-4px_14px_rgba(74,53,32,0.15)] md:hidden">
-          <div className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-3.5">
-            <div className="skeleton-shimmer h-5 w-5 rounded" />
-            <div className="skeleton-shimmer h-2.5 w-10 rounded" />
-          </div>
-          <div className="flex flex-1 items-center justify-center gap-3">
-            <div className="skeleton-shimmer h-9 w-9 rounded-full" />
-            <div className="skeleton-shimmer h-9 w-9 rounded-full" />
-          </div>
-          <div className="flex w-[20%] shrink-0 flex-col items-center justify-center gap-1.5 px-1 py-3.5">
-            <div className="skeleton-shimmer h-5 w-5 rounded" />
-            <div className="skeleton-shimmer h-2.5 w-10 rounded" />
-          </div>
+          {Array.from({ length: 5 }, (_, i) => (
+            <div key={i} className="flex w-1/5 flex-col items-center justify-center gap-1.5 py-3.5">
+              <div className="skeleton-shimmer h-5 w-5 rounded" />
+              <div className="skeleton-shimmer h-2.5 w-8 rounded" />
+            </div>
+          ))}
         </div>
       </div>
     </div>

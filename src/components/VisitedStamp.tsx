@@ -46,10 +46,10 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
           onClick={handleClick}
           aria-pressed={visited}
           aria-label={label}
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow-md transition-all duration-300 ease-out ${
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow-md transition-all duration-300 ease-out active:scale-90 active:duration-75 ${
             visited
-              ? "border-gold-dark bg-gold-dark text-white"
-              : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown"
+              ? "border-gold-dark bg-gold-dark text-white active:opacity-80"
+              : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-brown active:bg-parchment-panel"
           }`}
         >
           <FlagIcon className="h-4 w-4" />
@@ -66,7 +66,7 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
       onClick={handleClick}
       aria-pressed={visited}
       aria-label={label}
-      className="absolute bottom-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out"
+      className="absolute bottom-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out active:scale-90 active:opacity-80 active:duration-75"
     >
       <FlagIcon className="h-3.5 w-3.5" />
     </button>

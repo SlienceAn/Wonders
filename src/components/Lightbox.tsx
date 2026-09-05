@@ -86,7 +86,7 @@ export default function Lightbox({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`放大檢視：${alt}`}
-        className={`group cursor-zoom-in appearance-none p-0 ${triggerClassName}`}
+        className={`group cursor-zoom-in appearance-none p-0 transition-transform duration-100 active:scale-[0.97] ${triggerClassName}`}
       >
         {children}
         <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-border-gold bg-white/85 text-brown-soft opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -106,7 +106,7 @@ export default function Lightbox({
             type="button"
             onClick={() => setOpen(false)}
             aria-label="關閉放大檢視"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-colors duration-100 hover:bg-white/20 active:scale-90 active:bg-white/30 sm:right-6 sm:top-6"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
