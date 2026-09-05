@@ -16,7 +16,6 @@ export default function Loading() {
         {/* 標題列 */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <div className="skeleton-shimmer h-9 w-9 shrink-0 rounded-lg sm:h-11 sm:w-11" />
             <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
               <div className="skeleton-shimmer h-5 w-32 rounded sm:h-6 sm:w-40" />
               <div className="skeleton-shimmer h-6 w-16 rounded-full" />

@@ -651,31 +651,18 @@ export default async function CivDetailPage({
           <DetailViewSwitch
             defaultView="info"
             headerLeft={
-              <>
-                {iconSrc ? (
-                  <FadeImage
-                    src={iconSrc}
-                    alt={`${civ.nameZh} 文明圖徽`}
-                    width={56}
-                    height={56}
-                    className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
-                  />
-                ) : (
-                  <span className="shrink-0 text-4xl sm:text-5xl">{civ.icon}</span>
-                )}
-                {/* 名稱是主標題，文明類型降成名稱下方的小型輔助文字（不再是搶眼的圓角標籤），兩者主次分明 */}
-                <div className="flex min-w-0 flex-col gap-0.5">
-                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
-                    {civ.nameZh}
-                    <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
-                      {civ.nameEn}
-                    </span>
-                  </h1>
-                  <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
-                    {civ.civType}
+              // 圖徽圖片已經移到右欄「文明圖徽」小節顯示，標題列不再重複放一次
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
+                  {civ.nameZh}
+                  <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
+                    {civ.nameEn}
                   </span>
-                </div>
-              </>
+                </h1>
+                <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
+                  {civ.civType}
+                </span>
+              </div>
             }
             headerToolbar={<DetailToolbar nameEn={civ.nameEn} />}
             historyContent={historyContent}
