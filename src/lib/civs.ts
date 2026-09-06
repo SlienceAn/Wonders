@@ -326,6 +326,9 @@ export const civs: Civ[] = [
       "馬雅的文明圖徽取材自馬雅文字中的「Men」符號，意思是「老鷹」，是卓爾金曆（滾動式260天曆法）中的一個日名符號。",
     watermarkTrivia:
       "馬雅的浮水印圖案取自庫庫爾坎（Kukulkan，意為「羽蛇」），是猶加敦馬雅人信奉的中美洲羽蛇神，圖樣原型來自亞斯奇蘭（Yaxchilan）遺址的浮雕。",
+    castleReference:
+      "馬雅的專屬城堡是一座泛中美洲式的階梯金字塔，牆面浮雕鬆散取材自馬雅普克式（Puuc）風格，並帶有玉飾殘件與源自大神廟（Templo Mayor）重建樣貌的屋脊冠飾（almenas）；頂部入口的形制則近似烏斯馬爾（Uxmal）的魔法師金字塔。",
+    castlePrototypeNames: ["中美洲金字塔 Mesoamerican Pyramid"],
     uniqueUnitDetails: [
       {
         name: "羽毛箭射手",
@@ -537,6 +540,12 @@ export const civs: Civ[] = [
       "斯拉夫的文明圖徽取材自留里克王朝於智者雅羅斯拉夫時代使用的三叉戟徽記，這個符號如今已成為烏克蘭國徽的核心圖案。",
     watermarkTrivia:
       "斯拉夫的浮水印圖案是一頂波雅爾頭盔（亦稱格聶茲多沃／羅斯式淚滴形頭盔）；決定版推出前，此處描繪的是莫斯科大公國所使用的雙頭鷹圖案。",
+    castleReference:
+      "斯拉夫的專屬城堡結合了兩座磚造要塞的特徵：俄羅斯的下諾夫哥羅德克里姆林（Nizhny Novgorod Kremlin，16世紀初完工的環形城塞），以及波蘭的馬爾堡城堡（Malbork Castle，條頓騎士團總部，是全世界面積最大的磚造城堡）。",
+    castlePrototypeNames: [
+      "下諾夫哥羅德克里姆林 Nizhny Novgorod Kremlin",
+      "馬爾堡城堡 Malbork Castle",
+    ],
     uniqueUnitDetails: [{ name: "貴族鐵騎", nameEn: "Boyar", effect: "騎兵" }],
     uniqueTechDetails: [
       {
@@ -652,6 +661,13 @@ export const civs: Civ[] = [
       "哥德的文明圖徽是晚期古代到中世紀早期常見的圓盾，上面的老鷹圖案則參考了東哥德與西哥德文化的鷹形飾針。",
     watermarkTrivia:
       "哥德的浮水印圖案取材自「條板頭盔」（Spangenhelm），此頭盔源自斯基泰、薩爾馬提亞等伊朗語系游牧民族，隨民族大遷徙傳入西歐，至6世紀已成為哥德人、法蘭克人等日耳曼民族最普遍使用的頭盔款式。",
+    castleReference:
+      "哥德的專屬城堡以西哥德建築為本，結合三座伊比利半島建築的元素：巴紐斯德塞拉托的聖若翰洗者教堂（建於7世紀，是西班牙現存最古老的教堂之一）、奧維耶多的納蘭科聖瑪利亞教堂，以及瓦倫西亞的普拉德納達爾宮殿遺址。入口另近似克里米亞哥德人所建的曼古普要塞（Mangup）。",
+    castlePrototypeNames: [
+      "聖若翰洗者教堂 Church of San Juan Bautista",
+      "納蘭科聖瑪利亞教堂 Santa María del Naranco",
+      "普拉德納達爾宮殿 Pla de Nadal",
+    ],
     uniqueUnitDetails: [{ name: "哥德衛隊", nameEn: "Huskarl", effect: "步兵" }],
     uniqueTechDetails: [
       { name: "無政府狀態", nameEn: "Anarchy", effect: "可在兵營訓練哥德衛隊" },
@@ -762,6 +778,9 @@ export const civs: Civ[] = [
     iconTrivia: "維京的文明圖徽取材自「渡鴉旗」。",
     watermarkTrivia:
       "維京的浮水印圖案取材自「維格維希爾」（Vegvísir），這是源自冰島赫爾德手抄本的北歐魔法羅盤符文，相傳能助持有者在惡劣天候中辨明方向；決定版之前，此處圖案類似希臘神話中的海神特里頓（Triton）。",
+    castleReference:
+      "維京的專屬城堡以瑞典布胡斯要塞（Bohus Fortress）的塔樓為主體——該要塞實際興建於維京時代結束之後；屋頂、雕花山牆與各式木雕裝飾則廣泛取材自斯堪地那維亞的木板教堂與長屋，例如丹麥萊爾（Lejre）的重建王廳。",
+    castlePrototypeNames: ["布胡斯要塞 Bohus Fortress"],
     uniqueUnitDetails: [
       { name: "狂戰士", nameEn: "Berserk", effect: "步兵" },
       { name: "大艇", nameEn: "Longboat", effect: "戰艦" },
@@ -806,6 +825,8 @@ export const civs: Civ[] = [
       "蒙古的文明圖徽取材自「索永布」符號，這個符號同樣出現在現今的蒙古國國旗上；蒙古與法蘭克（在《世紀帝國II》中代表法國）是系列作中唯二每一代圖徽都維持一致的文明。",
     watermarkTrivia:
       "蒙古的浮水印圖案取材自「纛」（tug，又稱sulde），是頂端環繞馬尾毛的旗桿，為蒙古帝國及其他草原游牧民族的軍旗，黑纛用於戰時、白纛用於承平時期；在《帝王世紀》版本中，此處圖案原為刻有阿拉伯文書法的印璽。",
+    castleReference:
+      "蒙古的專屬城堡取材自蒙古帝國的都城宮殿，但確切原型尚無定論——可能是窩闊台於1235年營建的哈拉和林（Karakorum），也可能是元朝大都（汗八里）的宮殿。兩者相隔約一個世代、建築風格差異不小，因此此處不指定單一原型。",
     uniqueUnitDetails: [{ name: "蒙古突騎", nameEn: "Mangudai", effect: "馬騎弓兵" }],
     uniqueTechDetails: [
       { name: "游牧", nameEn: "Nomads", effect: "失去居住房舍不會減少人口空間" },
@@ -838,6 +859,8 @@ export const civs: Civ[] = [
       "匈奴的文明圖徽其實沒有確切的歷史依據，因為匈奴人幾乎完全從歷史中消失，沒有留下任何文化痕跡可供參考。",
     watermarkTrivia:
       "匈奴的浮水印圖案很可能描繪的是匈牙利傳說中的神鳥「圖魯爾」（Turul）；有說法認為馬扎爾人（匈牙利人的祖先）是匈奴人的後裔，根據《匈人與匈牙利人的事蹟》（Gesta Hunnorum et Hungarorum）記載，阿提拉的盾牌上也裝飾著圖魯爾的圖案。",
+    castleReference:
+      "匈奴的專屬城堡沒有對應的真實古蹟，而是一組概念設計：在羅馬石造要塞的殘構上加蓋羅馬軍營式的木造工事，屋頂鋪設日耳曼常見的茅草，頂端再冠上取自蒙古包的圓形結構，呼應匈人佔用並改造羅馬邊防遺構的歷史形象。",
     uniqueUnitDetails: [{ name: "答剌罕騎兵", nameEn: "Tarkan", effect: "騎兵" }],
     uniqueTechDetails: [
       { name: "掠奪者", nameEn: "Marauders", effect: "可以在馬廄訓練答剌罕騎兵" },
@@ -966,6 +989,9 @@ export const civs: Civ[] = [
       "印加的文明圖徽取材自印加盾牌「瓦爾坎卡」（hualcanca），投石兵、精銳查姆比戰士與瓜查戰士使用的也是同款盾牌。",
     watermarkTrivia:
       "印加的浮水印圖案取自印加神話中的創世神「維拉科查」（Viracocha），祂在安地斯地區的印加信仰中被視為創造天地萬物與人類的至高神祇，與圖徽所用的瓦爾坎卡盾牌是完全不同的圖像。",
+    castleReference:
+      "印加的專屬城堡以太陽神殿為主體，並結合馬丘比丘的因蒂瓦塔納（Intihuatana）日晷祭壇，以及喬克基勞（Choquequirao）遺址的白石駱馬鑲嵌。",
+    castlePrototypeNames: ["太陽神殿 Temple of the Sun"],
     uniqueUnitDetails: [{ name: "槍隊長", nameEn: "Kamayuk", effect: "步兵" }],
     uniqueTechDetails: [
       {
@@ -1007,6 +1033,8 @@ export const civs: Civ[] = [
       "印度斯坦的文明圖徽是一面圓盾，上面繪有伊斯蘭教中象徵吉祥的「耶路撒冷八角星」，這個圖案衍生自魯卜勒欣符號（同樣出現在薩拉森的圖徽上）。獨有單位古拉姆的盾牌造型也與這個文明圖徽相似。",
     watermarkTrivia:
       "印度斯坦的浮水印圖案取自蒙兀兒帝國旗幟上的「獅與太陽」圖案——一頭雄獅立於旭日之前，象徵蒙兀兒（《阿克巴之書》中稱為「印度斯坦」）的王權，與圖徽所用的耶路撒冷八角星圓盾為不同圖像。",
+    castleReference:
+      "印度斯坦的專屬城堡混合了德里數座城堡的元素，維基並未指明是哪幾座，也沒有指定單一原型。",
     uniqueUnitDetails: [
       { name: "古拉姆", nameEn: "Ghulam", effect: "步兵" },
       { name: "帝王駱駝騎兵", nameEn: "Imperial Camel Rider", effect: "騎兵" },
@@ -1091,6 +1119,12 @@ export const civs: Civ[] = [
       "馬扎爾的文明圖徽繪有「阿爾帕德條紋」，獨有單位馬扎爾驃騎兵的盾牌上也有同樣的條紋圖案。",
     watermarkTrivia:
       "馬扎爾的浮水印圖案取自匈牙利歷代君主的傳家寶冠「聖史蒂芬王冠」，是匈牙利王權正統性的象徵，歷代國王加冕時皆須配戴此冠。",
+    castleReference:
+      "馬扎爾的專屬城堡與匈牙利的沃伊達奇城堡（Vajdahunyad Castle）及沙爾瓦爾城堡（Sárvár）皆有相似之處，兩者都是匈牙利具代表性的城堡建築。",
+    castlePrototypeNames: [
+      "沃伊達奇城堡 Vajdahunyad Castle",
+      "沙爾瓦爾城堡 Sárvár",
+    ],
     uniqueUnitDetails: [{ name: "馬扎爾驃騎", nameEn: "Magyar Huszar", effect: "騎兵" }],
     uniqueTechDetails: [
       {
@@ -1209,6 +1243,8 @@ export const civs: Civ[] = [
       "馬利的文明圖徽同時也是《非洲王國》資料片（馬利正是在此資料片加入遊戲）的整體代表圖示，造型類似迦納、貝南等西非地區傳統的鳥面面具。",
     watermarkTrivia:
       "馬利的浮水印圖案取自《加泰隆尼亞地圖集》中描繪馬利國王曼薩・穆薩手持金塊的畫像；決定版之前，這個位置原本使用的是廷巴克圖手抄本中的一頁占星圖。",
+    castleReference:
+      "馬利的專屬城堡近似北非的穆拉比特泥造建築，例如馬拉喀什的庫巴（Koubba）與摩洛哥的艾本哈杜（Aït Benhaddou）土堡群；同時帶有蘇丹－薩赫勒式清真寺的特徵，例如廷巴克圖的津加里貝爾清真寺（Djinguereber Mosque）。這些都是風格範例而非特定原型。",
     uniqueUnitDetails: [{ name: "飛刀女獵手", nameEn: "Gbeto", effect: "步兵" }],
     uniqueTechDetails: [
       { name: "部落領袖", nameEn: "Farimba", effect: "城鎮中心沒有駐軍也會發射箭矢" },
@@ -1241,6 +1277,12 @@ export const civs: Civ[] = [
       "決定版介面畫面用的是葡萄牙獨有戰船卡拉維爾帆船；在此之前，導覽列左右下角原本是西葡地區傳統的藍白瓷磚畫「阿祖雷賀」，中央則是葡萄牙王室傳統紋章——這面HD版的紋章如今就是決定版葡萄牙的文明圖徽。",
     watermarkTrivia:
       "葡萄牙的浮水印圖案就是獨有戰船卡拉維爾帆船，船帆上繪有基督騎士團的十字紋章；決定版之前，導覽列左右下角原本是傳統藍白瓷磚畫「阿祖雷賀」。",
+    castleReference:
+      "葡萄牙的專屬城堡是兩座城堡的混合體：聖瑪利亞達費拉城堡（Castle of Santa Maria da Feira）以多座尖頂角塔構成的獨特輪廓聞名，布拉干薩城堡（Castle of Bragança）則是葡萄牙東北部保存完整的中世紀城牆聚落。",
+    castlePrototypeNames: [
+      "聖瑪利亞達費拉城堡 Castle of Santa Maria da Feira",
+      "布拉干薩城堡 Castle of Bragança",
+    ],
     uniqueUnitDetails: [
       { name: "風琴砲", nameEn: "Organ Gun", effect: "攻城火藥單位" },
       { name: "卡拉維爾帆船", nameEn: "Caravel", effect: "戰艦" },
@@ -1574,6 +1616,8 @@ export const civs: Civ[] = [
       "庫曼的文明圖徽被認為取材自欽察－庫曼武士配戴的面具，不過這個現代普遍的聯想其實缺乏紮實的歷史根據；類似造型的面具在薩珊、塞琉古、古典時期、晚期羅馬、15世紀波斯騎兵乃至蒙古人之間也都能見到蹤跡。遊戲中精銳草原長槍兵配戴的面具造型也與此相似。",
     watermarkTrivia:
       "庫曼的浮水印圖案取材自庫曼人的石人像（kurgan stelae），這類石雕人像常豎立於歐亞草原上的古代墓塚旁，是欽察草原游牧民族常見的喪葬紀念物。",
+    castleReference:
+      "庫曼的專屬城堡沒有對應的真實古蹟：一座中亞式城堡，頂部加建奧斯特羅格（Ostrog）式的斯拉夫木柵工事，呈現草原民族築城與斯拉夫傳統疊合的樣貌。",
     uniqueUnitDetails: [{ name: "欽察", nameEn: "Kipchak", effect: "馬騎弓兵" }],
     uniqueTechDetails: [
       {
@@ -2338,6 +2382,8 @@ export const civs: Civ[] = [
       "同樣隨《Chronicles: Battle for Greece》加入，對應古典希臘時期的斯巴達（拉刻代蒙）城邦，是遊戲中純粹的步兵文明——設計理念類似哥德人：步兵有大量加成，但非步兵部隊普遍偏弱、防禦薄弱，且完全沒有石牆。獨有單位「波勒馬克（Polemarch）」是強力重步兵，可免費在特定時代誕生、提升週遭軍事單位攻速，且免疫策反、能緩慢回血，直接呼應斯巴達重裝步兵方陣（Hoplite）的傳奇戰力。",
     iconTrivia:
       "斯巴達的圖徽／紋章是一面繪有希臘字母「Λ」（Lambda）的希臘式圓盾，許多真實的斯巴達盾牌上都有這個記號，代表著這座城邦的古希臘名稱「拉刻代蒙」。",
+    castleReference:
+      "斯巴達的堡壘並非取材自真實古蹟，其懸挑角樓與整體配置鬆散參考自開源即時戰略遊戲《0 A.D.》中的馬其頓要塞模型。編年史系列文明的城堡在遊戲中另稱為「堡壘」（Fort）。",
   },
   {
     icon: "🏺",
@@ -2405,6 +2451,9 @@ export const civs: Civ[] = [
       "阿契美尼德的圖徽／紋章是波斯版的獅身人面像（或稱拉瑪蘇），這類壁畫與雕塑常見於阿契美尼德藝術與建築之中，尤以帝國的儀式性首都波斯波利斯最具代表性。",
     watermarkTrivia:
       "阿契美尼德的浮水印圖案同樣是瑣羅亞斯德教（祆教）的重要象徵「法拉瓦哈」（Faravahar）——與決定版主線波斯文明的浮水印圖案相同。瑣羅亞斯德教是古伊朗宗教，約興起於西元前15世紀，直到西元7世紀阿拉伯征服波斯後才逐漸式微。",
+    castleReference:
+      "阿契美尼德的堡壘是波斯波利斯（Persepolis）多座建築的合成，而非特定單棟。四塔輪廓近似萬國門（Gate of All Nations）的重建想像圖，入口採阿契美尼德建築常見的折軸式動線，門面浮雕則取自大流士覲見廳（Apadana）東階梯的波斯與米底衛兵，以及其上的法拉瓦哈（Faravahar）神徽。",
+    castlePrototypeNames: ["波斯波利斯 Persepolis"],
     uniqueUnitDetails: [{ name: "不死軍團", effect: "步兵/弓兵" }],
     uniqueTechDetails: [
       {
@@ -2449,6 +2498,8 @@ export const civs: Civ[] = [
       "隨《Chronicles: Alexander the Great》加入，是遊戲系列首度描繪的古印度文明。文明以旁遮普地區的古國「波羅斯（Pauravas）」為核心原型，該國由波羅斯王（King Porus）領導、與亞歷山大大帝在西元前 326 年的希達斯皮斯河會戰交鋒而聞名，並旁及亞歷山大東征途中遭遇的其他北印度古代民族。波魯人被視為今日巴基斯坦與印度旁遮普人的祖先之一。遊戲主打大象與弓箭手，獨有單位「帕蒂約達長弓兵（Pattiyodha Longbowman）」近距離攻擊會增傷，「薩納赫亞戰象（Sannāhya）」則是抗策反、抗加成傷害但佔兩個人口的重裝戰象。",
     iconTrivia:
       "波魯的文明圖徽／紋章疑似是一枚刻有大象圖案的銅幣，這類設計在歷史上的印度錢幣中相當常見。",
+    castleReference:
+      "波魯的堡壘同樣不是取材自真實古蹟，而是參考開源即時戰略遊戲《0 A.D.》裡的孔雀王朝要塞模型；該模型本身再往上溯，出自建築史家 Percy Brown 依桑吉（Sanchi）浮雕所繪的拘尸那揭羅（Kusinagara）城牆重建想像圖。",
   },
   {
     icon: "🏛️",
