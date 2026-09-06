@@ -2163,8 +2163,7 @@ export const civs: Civ[] = [
     iconTrivia: "孟加拉的文明圖徽是孟加拉萬字紋的一種變體圖案。",
     watermarkTrivia: "孟加拉的浮水印圖案是一頭大象，大象是佛教中常見的象徵圖騰之一。",
     castleReference:
-      "孟加拉的城堡是以達卡的拉爾巴格堡（Lalbagh Fort）為參考原型，由蒙兀兒王子阿扎姆沙於1678年起建，仿照紅堡與法泰赫普爾西克里等蒙兀兒名堡建成的縮小版堡壘；此城堡樣式原屬舊版「印度」文明，在文明拆分後劃入孟加拉獨有。",
-    castlePrototypeName: "拉爾巴格堡 Lalbagh Fort",
+      "孟加拉的專屬城堡並非單一古蹟，而是印度西孟加拉邦兩處磚造建築的組合：下層的拱形城門與圓形磚砌角柱取自毗濕奴普爾的舊堡門（Old Fort Gate, Bishnupur，17世紀），上層的穹頂與磚雕裝飾則取自高爾的洛坦清真寺（Lottan Masjid, Gaur，15至16世紀）。舊版「印度」文明的城堡（戈爾康達堡）在文明拆分後由達羅毗荼人沿用，孟加拉另有這款專屬設計。",
     uniqueUnitDetails: [{ name: "戰車", nameEn: "Ratha", effect: "騎馬弓兵" }],
     uniqueTechDetails: [
       { name: "派", nameEn: "Paiks", effect: "戰車與大象單位攻擊速度 +20%" },
