@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import CivCard from "@/components/CivCard";
 import MonasteryCard from "@/components/MonasteryCard";
@@ -14,6 +15,7 @@ import {
 } from "@/lib/civMeta";
 import { useVisitedSet } from "@/lib/visited";
 import IconTooltip from "@/components/IconTooltip";
+import VisitedProgress from "@/components/VisitedProgress";
 import type { MonasteryGroup } from "@/lib/monasteries";
 
 type View = "civs" | "monasteries";
@@ -47,6 +49,62 @@ function SearchIcon({ className }: { className?: string }) {
     >
       <circle cx="11" cy="11" r="7" />
       <path d="M21 21l-4.3-4.3" />
+    </svg>
+  );
+}
+
+function DiceIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <rect x="3" y="3" width="14" height="14" rx="3.2" />
+      <circle cx="7.2" cy="7.2" r="1.05" fill="currentColor" stroke="none" />
+      <circle cx="12.8" cy="7.2" r="1.05" fill="currentColor" stroke="none" />
+      <circle cx="12.8" cy="12.8" r="1.05" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function CivTabIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M4 17V9l3-3 3 3v8M10 17V6l3-3 3 3v11" />
+    </svg>
+  );
+}
+
+function MonasteryTabIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M10 2.5 6 6h8l-4-3.5Z" />
+      <path d="M6 6v9M14 6v9M4 15h12" />
+      <path d="M8.5 15v-4a1.5 1.5 0 0 1 3 0v4" />
     </svg>
   );
 }
@@ -138,43 +196,71 @@ export default function HomeContent({
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
-      {/* 漸層橫幅＋浮動膠囊導覽列：取代原本的固定側欄，品牌識別／總覽切換／搜尋篩選／
-          已到訪／後台管理全部整合進標題列 */}
+      {/* 漸層橫幅＋浮動膠囊導覽列：品牌識別／總覽切換／到訪進度／搜尋篩選／隨機探索
+          整合在同一列。列內依性質分成三段，中間用分隔線隔開：品牌｜導覽 ⋯ 進度｜工具。
+          主導覽改用 segmented control（跟文明詳細頁的「遊戲資訊／奇觀歷史」同一個元件語彙）：
+          先前桌機是靠顏色分辨的純文字（實測只有 20px 高，低於專案自訂的 44×44 規則），
+          手機卻是另起一行的填色膠囊——同一組導覽兩套語彙。統一之後手機也不必再多佔一行，
+          標題列從 116px 降回單行。 */}
       <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown px-4 py-3 sm:px-6">
-        <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-white px-4 py-2.5 shadow-lg sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2">
-            <span
-              aria-hidden
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-sm text-white shadow-inner"
-            >
-              ⛩
+        <div className="flex w-full flex-wrap items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-lg sm:gap-3 sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="回首頁">
+            <Image
+              src="/icons/icon_192.png"
+              alt=""
+              width={34}
+              height={34}
+              className="h-[34px] w-[34px] shrink-0 rounded-lg"
+            />
+            <span className="hidden font-serif-tc text-base font-black text-brown sm:inline">
+              世界奇觀
             </span>
-            <span className="font-serif-tc text-base font-black text-brown">世界奇觀</span>
           </Link>
 
-          {/* 文明總覽／修道院總覽：桌機在標題列同一行 */}
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden h-6 w-px shrink-0 bg-border-gold sm:block" aria-hidden />
+
+          {/* 手機用 flex-1 撐滿剩餘寬度，桌機收回自然寬度讓右側靠右 */}
+          <div
+            role="tablist"
+            className="flex min-w-[120px] flex-1 items-center rounded-full border border-border-gold bg-parchment-panel p-[3px] md:flex-none"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={view === "civs"}
               onClick={() => setView("civs")}
-              className={`text-sm font-bold transition-colors ${
-                view === "civs" ? "text-gold-dark" : "text-brown-soft hover:text-brown"
+              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 min-h-11 rounded-full px-2.5 font-serif-tc text-xs font-bold transition-colors duration-100 active:scale-95 md:flex-none md:px-4 md:text-sm ${
+                view === "civs"
+                  ? "bg-gold-dark text-white active:opacity-80"
+                  : "text-brown-soft hover:text-brown active:bg-white/60"
               }`}
             >
-              文明總覽
+              <CivTabIcon className="hidden h-[13px] w-[13px] shrink-0 sm:block" />
+              <span className="truncate sm:hidden">文明</span>
+              <span className="hidden truncate sm:inline">文明總覽</span>
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={view === "monasteries"}
               onClick={() => setView("monasteries")}
-              className={`text-sm font-bold transition-colors ${
-                view === "monasteries" ? "text-gold-dark" : "text-brown-soft hover:text-brown"
+              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 min-h-11 rounded-full px-2.5 font-serif-tc text-xs font-bold transition-colors duration-100 active:scale-95 md:flex-none md:px-4 md:text-sm ${
+                view === "monasteries"
+                  ? "bg-gold-dark text-white active:opacity-80"
+                  : "text-brown-soft hover:text-brown active:bg-white/60"
               }`}
             >
-              修道院總覽
+              <MonasteryTabIcon className="hidden h-[13px] w-[13px] shrink-0 sm:block" />
+              <span className="truncate sm:hidden">修道院</span>
+              <span className="hidden truncate sm:inline">修道院總覽</span>
             </button>
           </div>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <VisitedProgress visited={visited.size} total={civs.length} />
+
+            <div className="hidden h-6 w-px shrink-0 bg-border-gold sm:block" aria-hidden />
+
             {view === "civs" && (
               <IconTooltip label="搜尋與篩選">
                 <button
@@ -198,16 +284,13 @@ export default function HomeContent({
               </IconTooltip>
             )}
 
-            <span className="hidden whitespace-nowrap text-xs font-bold text-brown-soft sm:inline">
-              已到訪 {visited.size}/{civs.length}
-            </span>
-
             <button
               type="button"
               onClick={handleRandomExplore}
-              className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-gold-dark px-3.5 text-xs font-bold text-white shadow-sm transition-colors duration-100 hover:bg-brown active:scale-95 active:opacity-80"
+              aria-label="隨機探索"
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold-dark px-3 text-xs font-bold text-white shadow-sm transition-colors duration-100 hover:bg-brown active:scale-95 active:opacity-80 sm:px-3.5"
             >
-              <span aria-hidden>🎲</span>
+              <DiceIcon className="h-[15px] w-[15px] shrink-0" />
               <span className="hidden sm:inline">隨機探索</span>
             </button>
 
@@ -216,36 +299,12 @@ export default function HomeContent({
                 <Link
                   href="/admin/upload"
                   aria-label="後台管理"
-                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-border-gold text-brown-soft/60 transition-colors hover:text-brown md:flex"
+                  className="hidden h-11 w-11 items-center justify-center rounded-full border border-border-gold text-brown-soft/60 transition-colors hover:border-gold-dark hover:text-brown md:flex"
                 >
                   ⚙
                 </Link>
               </IconTooltip>
             )}
-          </div>
-
-          {/* 文明總覽／修道院總覽：手機版摺到標題列下方一整排 */}
-          <div className="flex w-full items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={() => setView("civs")}
-              className={`min-h-11 flex-1 rounded-full text-xs font-bold transition-colors duration-100 active:scale-[0.98] ${
-                view === "civs" ? "bg-gold-dark text-white active:opacity-80" : "bg-parchment-panel text-brown-soft active:bg-border-gold/40"
-              }`}
-            >
-              文明總覽
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("monasteries")}
-              className={`min-h-11 flex-1 rounded-full text-xs font-bold transition-colors duration-100 active:scale-[0.98] ${
-                view === "monasteries"
-                  ? "bg-gold-dark text-white active:opacity-80"
-                  : "bg-parchment-panel text-brown-soft active:bg-border-gold/40"
-              }`}
-            >
-              修道院總覽
-            </button>
           </div>
         </div>
 
