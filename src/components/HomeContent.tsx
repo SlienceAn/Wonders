@@ -400,7 +400,15 @@ export default function HomeContent({
             </div>
           )
         ) : (
-          <div className="flex flex-col gap-10">
+          /* 內容欄寬三段設限，全部是為了把每行字數壓在舒適區（30–40 字，詳細頁是 30）：
+             改成橫式卡之後寬度是拿去放文字的，不設限的話 1920px 螢幕一行會排到 56 個字。
+             lg 以下卡片還是直式（圖在上），文字佔滿整張卡，所以上限壓到 680px；
+             lg 起卡片轉成橫式，380px 給圖位、其餘給文字，放寬到 1040px；
+             （用 max-lg: 而不是 lg:，因為自訂的 3xl 斷點在 CSS 裡排在 lg 之前，
+             lg:max-w 會把 3xl:max-w 蓋掉，詳見 globals.css 的說明）
+             3xl（1880px）以上才開兩欄——橫式卡要 380px 圖位加至少 30 字的文字欄，換算下來
+             單張不能低於約 900px，太早分欄反而把文字欄擠成一行二十個字。 */
+          <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-10 max-lg:max-w-[680px] 3xl:max-w-[2000px]">
             {/* 修道院總覽：共用風格／限定風格套用同一套卡片（MonasteryCard），只靠徽章
                 文字分辨差異，不是兩套版面邏輯（一致性與標準）。
                 容器原本用 CSS 多欄（lg:columns-2），但多欄只能貪婪地把項目往第一欄塞、
@@ -412,7 +420,7 @@ export default function HomeContent({
                 <h2 className="font-serif-tc text-xl font-black text-brown">共用建築風格</h2>
                 <span className="shrink-0 text-xs text-brown-soft">依共用文明數量排序</span>
               </div>
-              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 3xl:grid-cols-2">
                 {sharedMonasteryGroups.map((group) => (
                   <MonasteryCard key={group.id} group={group} />
                 ))}
@@ -425,7 +433,7 @@ export default function HomeContent({
                   <h2 className="font-serif-tc text-xl font-black text-brown">文明限定建築</h2>
                   <span className="shrink-0 text-xs text-brown-soft">全遊戲僅此一家</span>
                 </div>
-                <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 3xl:grid-cols-2">
                   {exclusiveMonasteryGroups.map((group) => (
                     <MonasteryCard key={group.id} group={group} />
                   ))}

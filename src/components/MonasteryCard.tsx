@@ -67,16 +67,17 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
   }, [measure]);
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border-gold bg-white p-3.5">
+    <div className="flex flex-col gap-3 rounded-xl border border-border-gold bg-white p-3.5 lg:flex-row lg:gap-4">
       {/* 遊戲模型跟實景照原本是被一條 1px 金線硬接在一起的，看起來很硬：去背的等距模型浮在
           留白裡，旁邊卻是滿版到邊的寫實照片，兩種視覺語言中間只隔一條線。改成兩塊各自獨立的
           圓角圖、中間留 14px 白——沒有接縫就沒有接縫問題，而且照片一格都不用犧牲。
 
-          高度改由外層容器鎖成 8:3，不再靠兩格 4:3 去湊：中間有了 14px 間距之後，
-          「兩格各半」的高度會比整條 8:3 矮約 5px，鎖在外層才能讓有照片和沒照片的風格
-          維持一模一樣的圖位高度（17 個風格目前多數還沒有照片）。 */}
+          圖位高度改成固定 200px，不再用寬高比：比例定高的話卡片一寬圖位就跟著長高，
+          但模型不會跟著變大——1920px 螢幕上量到圖位 337px、模型只佔得住中間 337px，
+          62% 是空的。固定高度之後卡片寬度再也不會把圖位撐高，有照片和沒照片的風格
+          也天然同高。 */}
       <div
-        className={`grid aspect-[8/3] gap-3.5 ${
+        className={`grid h-[190px] shrink-0 gap-3.5 lg:h-[200px] lg:w-[380px] lg:self-start ${
           group.realImageSrc ? "grid-cols-2" : "grid-cols-1"
         }`}
       >
@@ -120,106 +121,110 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <h3 className="font-serif-tc text-lg font-black text-brown">{group.styleName}</h3>
-        {isExclusive ? (
-          <span className="rounded-full bg-brown px-2.5 py-0.5 font-serif-tc text-xs font-bold tracking-wide text-white">
-            文明限定
-          </span>
-        ) : (
-          <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
-            {group.civs.length} 文明共用
-          </span>
-        )}
-      </div>
-
-      {(group.description || group.realBuilding) && (
-        <>
-          {/* 設計考據與現實建築科普放同一個裁切容器，共用一顆「展開全文」，
-              不會出現兩顆各自展開的按鈕 */}
-          {/* 裁切用 max-height 而不是 line-clamp：line-clamp 會把元素改成 -webkit-box，
-              跟這裡的 flex 直排衝突，兩段文字會疊在一起。
-              130px＝五行內文（16px 字、26px 行高），字級從 12.5px 拉到跟詳細頁一樣的 16px
-              之後，原本的 84px 只剩三行且會攔腰切在字中間，所以一起重算 */}
-          <div
-            ref={textRef}
-            className={`relative flex flex-col gap-2 ${
-              expanded ? "" : "max-h-[130px] overflow-hidden"
-            }`}
-          >
-            {group.description && (
-              <p className="font-sans-tc text-base leading-relaxed text-brown-soft">{group.description}</p>
-            )}
-            {group.realBuilding && (
-              <div className="flex flex-col gap-1">
-                <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
-                  <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-                  {group.realBuilding.name}
-                </p>
-                <p className="font-sans-tc text-base leading-relaxed text-brown-soft">
-                  {group.realBuilding.note}
-                </p>
-              </div>
-            )}
-            {/* 裁切線不會剛好落在行與行之間，補一段白色漸層讓最後那行淡出，
-                不然會看到一條被切一半的字 */}
-            {clipped && !expanded && (
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent"
-              />
-            )}
-          </div>
-          {clipped && (
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              aria-expanded={expanded}
-              className="-mt-1 self-start font-serif-tc text-sm font-bold text-gold-dark underline decoration-border-gold underline-offset-4 transition-colors hover:decoration-gold-dark"
-            >
-              {expanded ? "收合" : "展開全文"}
-            </button>
+      {/* 右欄：標題、說明、共用文明。lg 以下這一欄就直接接在圖位下面，回到直式卡片——
+          寬度不夠時硬排橫式，文字欄會窄到一行只剩二十個字 */}
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-serif-tc text-lg font-black text-brown">{group.styleName}</h3>
+          {isExclusive ? (
+            <span className="rounded-full bg-brown px-2.5 py-0.5 font-serif-tc text-xs font-bold tracking-wide text-white">
+              文明限定
+            </span>
+          ) : (
+            <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
+              {group.civs.length} 文明共用
+            </span>
           )}
-        </>
-      )}
+        </div>
 
-      {/* mt-auto 讓文明區貼齊卡片底部，同一列兩張卡的文明清單起始線因此對齊 */}
-      <div className="mt-auto flex flex-col gap-1.5 pt-0.5">
-        <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
-          <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
-          {isExclusive ? "專屬文明" : "共用文明"}
-        </p>
-        {group.civs.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            {group.civs.map((civ) => (
-              <Link
-                key={civ.nameEn}
-                href={`/civs/${slugify(civ.nameEn)}`}
-                title={`${civ.nameZh} ${civ.nameEn}`}
-                className="flex items-center gap-1.5 rounded-full border border-border-gold bg-parchment-panel py-1 pl-1 pr-3 font-serif-tc text-sm text-brown transition-colors hover:border-gold-dark hover:text-gold-dark"
+        {(group.description || group.realBuilding) && (
+          <>
+            {/* 設計考據與現實建築科普放同一個裁切容器，共用一顆「展開全文」，
+                不會出現兩顆各自展開的按鈕 */}
+            {/* 裁切用 max-height 而不是 line-clamp：line-clamp 會把元素改成 -webkit-box，
+                跟這裡的 flex 直排衝突，兩段文字會疊在一起。
+                130px＝五行內文（16px 字、26px 行高），字級從 12.5px 拉到跟詳細頁一樣的 16px
+                之後，原本的 84px 只剩三行且會攔腰切在字中間，所以一起重算 */}
+            <div
+              ref={textRef}
+              className={`relative flex flex-col gap-2 ${
+                expanded ? "" : "max-h-[130px] overflow-hidden"
+              }`}
+            >
+              {group.description && (
+                <p className="font-sans-tc text-base leading-relaxed text-brown-soft">{group.description}</p>
+              )}
+              {group.realBuilding && (
+                <div className="flex flex-col gap-1">
+                  <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                    <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+                    {group.realBuilding.name}
+                  </p>
+                  <p className="font-sans-tc text-base leading-relaxed text-brown-soft">
+                    {group.realBuilding.note}
+                  </p>
+                </div>
+              )}
+              {/* 裁切線不會剛好落在行與行之間，補一段白色漸層讓最後那行淡出，
+                  不然會看到一條被切一半的字 */}
+              {clipped && !expanded && (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent"
+                />
+              )}
+            </div>
+            {clipped && (
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-expanded={expanded}
+                className="-mt-1 self-start font-serif-tc text-sm font-bold text-gold-dark underline decoration-border-gold underline-offset-4 transition-colors hover:decoration-gold-dark"
               >
-                <span className="relative block h-5 w-5 shrink-0 overflow-hidden rounded-full bg-parchment-header">
-                  {civ.iconSrc ? (
-                    <Image
-                      src={civ.iconSrc}
-                      alt=""
-                      width={20}
-                      height={20}
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center text-[9px] font-bold text-brown-soft">
-                      {civ.nameEn.slice(0, 1)}
-                    </span>
-                  )}
-                </span>
-                {civ.nameZh}
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <p className="font-sans-tc text-sm text-brown-soft">所屬文明尚未整理</p>
+                {expanded ? "收合" : "展開全文"}
+              </button>
+            )}
+          </>
         )}
+
+        {/* mt-auto 讓文明區貼齊卡片底部，同一列兩張卡的文明清單起始線因此對齊 */}
+        <div className="mt-auto flex flex-col gap-1.5 pt-0.5">
+          <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+            <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+            {isExclusive ? "專屬文明" : "共用文明"}
+          </p>
+          {group.civs.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {group.civs.map((civ) => (
+                <Link
+                  key={civ.nameEn}
+                  href={`/civs/${slugify(civ.nameEn)}`}
+                  title={`${civ.nameZh} ${civ.nameEn}`}
+                  className="flex items-center gap-1.5 rounded-full border border-border-gold bg-parchment-panel py-1 pl-1 pr-3 font-serif-tc text-sm text-brown transition-colors hover:border-gold-dark hover:text-gold-dark"
+                >
+                  <span className="relative block h-5 w-5 shrink-0 overflow-hidden rounded-full bg-parchment-header">
+                    {civ.iconSrc ? (
+                      <Image
+                        src={civ.iconSrc}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center text-[9px] font-bold text-brown-soft">
+                        {civ.nameEn.slice(0, 1)}
+                      </span>
+                    )}
+                  </span>
+                  {civ.nameZh}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="font-sans-tc text-sm text-brown-soft">所屬文明尚未整理</p>
+          )}
+        </div>
       </div>
     </div>
   );

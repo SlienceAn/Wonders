@@ -16,6 +16,14 @@
   --ink: #33302b;
 }
 
+/* 修道院總覽的橫式卡片要到約 1880px 才排得下兩欄，補一個具名斷點。
+   注意 Tailwind 會把自訂斷點的 @media 排在預設斷點之前（實測 min-width:1880px 的區塊
+   出現在 lg 的 64rem 之前），所以同一個屬性不要同時用 lg: 和 3xl: 去蓋——3xl 會被 lg
+   蓋掉。要分三段的話用 max-lg:（max-width 查詢）跟 3xl: 搭，兩者永遠不會同時成立。 */
+@theme {
+  --breakpoint-3xl: 1880px;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
