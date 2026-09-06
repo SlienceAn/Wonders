@@ -1325,7 +1325,13 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "緬甸的浮水印圖案取自緬甸蒲甘的佛塔群景象，11至13世紀全盛時期蒲甘曾建有逾萬座佛塔、寺廟與僧院，如今仍留存約2,200座，與圖徽所用的綠孔雀是不同圖像。",
     castleReference:
-      "緬甸的城堡並非以單一古蹟為原型，而是拼組多處緬甸歷史建築而成：雉堞取材自因瓦古城外牆或曼德勒王宮城牆，主體造型近似永加巴寺或敏貢佛塔，塔頂參考欣畢梅白塔，瞭望塔則取材自難民塔。",
+      "緬甸的專屬城堡並非以單一古蹟為原型，而是拼組多處緬甸歷史建築而成：頂部的鐘形佛塔取自敏貢的欣比梅白塔（Hsinbyume Pagoda），左側高塔取自因瓦古城的南明瞭望塔（Nanmyin Tower），基座磚牆取自同在敏貢的敏貢佛塔（Mingun Pahtodawgyi）巨大磚體，中段的平台與階梯則取自敏拉要塞（Minhla Fortress）。城牆雉堞另參考了因瓦古城外牆、曼德勒王宮城牆與溫加巴寺。",
+    castlePrototypeNames: [
+      "欣比梅白塔 Hsinbyume Pagoda",
+      "南明瞭望塔 Nanmyin Tower",
+      "敏貢佛塔 Mingun Pahtodawgyi",
+      "敏拉要塞 Minhla Fortress",
+    ],
     uniqueUnitDetails: [{ name: "飛鏢騎兵", nameEn: "Arambai", effect: "遠程騎兵單位" }],
     uniqueTechDetails: [
       { name: "曼尼普爾騎兵", nameEn: "Manipur Cavalry", effect: "騎兵對抗遠程士兵時攻擊 +4" },
