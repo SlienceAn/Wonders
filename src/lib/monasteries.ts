@@ -13,7 +13,10 @@ export type MonasteryGroup = {
   id: string;
   styleName: string;
   description: string | null;
+  /** 遊戲內的修道院模型去背圖 */
   imageSrc: string | null;
+  /** 對應的現實建築照片，與遊戲模型並排對照；尚未補齊的風格為 null */
+  realImageSrc: string | null;
   /** 共用此修道院模組的文明，資料尚待整理時留空 */
   civs: MonasteryCiv[];
 };
@@ -25,6 +28,27 @@ const MONASTERY_DIR = path.join(
   "civs",
   "monastery",
 );
+
+// 現實建築對照片：檔名沿用修道院模型圖的 key（中國、哥德、拜占庭⋯⋯），
+// 放進資料夾就會自動出現在對照圖位，不需要改版面
+const MONASTERY_REAL_DIR = path.join(
+  process.cwd(),
+  "public",
+  "images",
+  "civs",
+  "monastery_real",
+);
+
+const REAL_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+
+function resolveRealImage(key: string): string | null {
+  for (const ext of REAL_IMAGE_EXTENSIONS) {
+    if (fs.existsSync(path.join(MONASTERY_REAL_DIR, `${key}${ext}`))) {
+      return `/images/civs/monastery_real/${key}${ext}`;
+    }
+  }
+  return null;
+}
 
 function labelFromFilename(filename: string): string {
   const withoutExt = filename.replace(/\.[^.]+$/, "");
@@ -125,6 +149,7 @@ export function getMonasteryGroups(): MonasteryGroup[] {
       styleName: STYLE_DISPLAY_NAMES[key] ?? key,
       description: STYLE_DESCRIPTIONS[key] ?? null,
       imageSrc: `/images/civs/monastery/${filename}`,
+      realImageSrc: resolveRealImage(key),
       civs: resolveGroupCivs(CIV_GROUPS[key] ?? []),
     };
   });
