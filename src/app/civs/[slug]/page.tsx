@@ -160,12 +160,12 @@ function DescQuoteSection({ text }: { text: string }) {
 // 不整塊隱藏，文字也一律誠實呈現「尚待考證」，不會誤導成「考據已完成」。
 function CastlePrototypeBlock({
   photo,
-  name,
+  names,
   reference,
   alt,
 }: {
   photo: string | null;
-  name?: string;
+  names: string[];
   reference?: string;
   alt: string;
 }) {
@@ -213,8 +213,25 @@ function CastlePrototypeBlock({
             <span aria-hidden className="inline-block h-3 w-[3px] shrink-0 rounded-sm bg-gold-dark" />
             原型建築
           </span>
-          {name && <span className="min-w-0 font-normal text-gold-dark">· {name}</span>}
+          {names.length === 1 && (
+            <span className="min-w-0 font-normal text-gold-dark">· {names[0]}</span>
+          )}
         </p>
+        {names.length > 1 && (
+          <ul className="flex flex-col gap-0.5">
+            {names.map((name) => (
+              <li
+                key={name}
+                className="flex gap-1.5 font-serif-tc text-sm text-gold-dark sm:text-[15px]"
+              >
+                <span aria-hidden className="shrink-0 text-gold">
+                  ·
+                </span>
+                <span className="min-w-0">{name}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="text-[13px] leading-relaxed text-brown-soft sm:text-sm">
           {reference ?? "原型建築資料尚待考證。"}
         </p>
@@ -376,6 +393,12 @@ export default async function CivDetailPage({
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkSrc = resolveCivWatermark(civ.nameEn);
   const castlePrototypePhoto = resolveCivCastlePrototype(civ.nameEn);
+  const castlePrototypeNames = civ.castlePrototypeNames ?? [];
+  // 標題括號要維持固定長度，多筆時只報數量，完整名單交給下方「原型建築」區塊
+  const castlePrototypeLabel =
+    castlePrototypeNames.length > 1
+      ? `${castlePrototypeNames.length} 處建築`
+      : (castlePrototypeNames[0] ?? null);
   const uniqueUnitIconSrc = resolveCivUniqueUnit(civ.nameEn);
   const wonder = getWonderByCivNameZh(civ.nameZh);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
@@ -525,9 +548,9 @@ export default async function CivDetailPage({
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
         <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">
           城堡
-          {civ.castlePrototypeName && (
+          {castlePrototypeLabel && (
             <span className="ml-1.5 text-base font-bold text-gold-dark">
-              （{civ.castlePrototypeName}）
+              （{castlePrototypeLabel}）
             </span>
           )}
         </h2>
@@ -542,7 +565,7 @@ export default async function CivDetailPage({
 
         <CastlePrototypeBlock
           photo={castlePrototypePhoto}
-          name={civ.castlePrototypeName}
+          names={castlePrototypeNames}
           reference={civ.castleReference}
           alt={`${civ.nameZh} 城堡原型建築`}
         />
