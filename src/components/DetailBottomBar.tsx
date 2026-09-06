@@ -89,13 +89,10 @@ export default function DetailBottomBar({
     if (pick) router.push(`/civs/${slugify(pick)}`);
   };
 
+  // 修道院從首頁的一個分頁變成獨立頁面之後，這裡直接送去隨機一篇，不再靠
+  // sessionStorage 旗標回首頁再切分頁
   const handleGoToMonasteries = () => {
-    try {
-      sessionStorage.setItem("homeInitialView", "monasteries");
-    } catch {
-      // sessionStorage 不可用（如無痕模式）——首頁會照預設落在文明總覽
-    }
-    router.push("/");
+    router.push("/monasteries/random");
   };
 
   return (

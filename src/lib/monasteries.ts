@@ -6,6 +6,8 @@ import { civs, resolveCivIcon } from "@/lib/civs";
 export type MonasteryCiv = {
   nameEn: string;
   nameZh: string;
+  /** 文章頁的文明列會一起顯示分類（騎兵文明、弓兵文明⋯⋯），總覽的膠囊用不到 */
+  civType: string;
   iconSrc: string | null;
 };
 
@@ -18,6 +20,8 @@ export type MonasteryRealBuilding = {
 
 export type MonasteryGroup = {
   id: string;
+  /** 文章頁的網址片段，例如 east-asian → /monasteries/east-asian */
+  slug: string;
   styleName: string;
   description: string | null;
   /** 對應的現實原型建築；尚未整理的風格為 null */
@@ -107,6 +111,29 @@ const STYLE_DISPLAY_NAMES: Record<string, string> = {
   韃靼: "韃靼建築",
 };
 
+// 文章頁的網址片段。手寫而不是從中文名轉：中文轉出來的 slug 不是一串 unicode escape
+// 就是要另外裝套件，而且風格名之後若微調（「東亞建築」改成「東亞風格」）網址就會跟著變，
+// 舊連結全部失效。寫死一份對照表，名稱怎麼改網址都不動。
+const STYLE_SLUGS: Record<string, string> = {
+  中國: "east-asian",
+  保加利亞: "east-european",
+  哥德: "west-european",
+  契丹: "steppe",
+  印度: "indian",
+  印加: "south-american",
+  斯巴達: "hellenic",
+  拜占庭: "byzantine",
+  波斯人: "middle-eastern",
+  緬甸人: "southeast-asian",
+  義大利人: "south-european",
+  亞美尼亞: "caucasian",
+  瑪雅: "mesoamerican",
+  瑪利人: "malian",
+  衣索比亞: "ethiopian",
+  阿氣美妮德: "achaemenid",
+  韃靼: "tatar",
+};
+
 // 建築風格的真實考據，翻譯整理自 AoE II Wiki「Monastery」條目，
 // key 對應代表圖片檔名（與 CIV_GROUPS、STYLE_DISPLAY_NAMES 相同）
 const STYLE_DESCRIPTIONS: Record<string, string> = {
@@ -145,6 +172,7 @@ function resolveGroupCivs(nameEnList: string[]): MonasteryCiv[] {
   return nameEnList.map((nameEn) => ({
     nameEn,
     nameZh: civsByNameEn.get(nameEn)?.nameZh ?? nameEn,
+    civType: civsByNameEn.get(nameEn)?.civType ?? "",
     iconSrc: resolveCivIcon(nameEn),
   }));
 }
@@ -165,6 +193,7 @@ export function getMonasteryGroups(): MonasteryGroup[] {
     const key = labelFromFilename(filename);
     return {
       id: `group-${i + 1}`,
+      slug: STYLE_SLUGS[key] ?? key,
       styleName: STYLE_DISPLAY_NAMES[key] ?? key,
       description: STYLE_DESCRIPTIONS[key] ?? null,
       imageSrc: `/images/civs/monastery/${filename}`,
@@ -176,4 +205,26 @@ export function getMonasteryGroups(): MonasteryGroup[] {
 
   // 依共用文明數量由多到少排序，讓總覽頁能直接依此份量呈現
   return groups.sort((a, b) => b.civs.length - a.civs.length);
+}
+
+/** 文章頁用：依總覽的排序找出某一篇，順便給出前後篇與它在序列中的位置 */
+export function getMonasteryArticle(slug: string): {
+  group: MonasteryGroup;
+  index: number;
+  total: number;
+  prev: MonasteryGroup;
+  next: MonasteryGroup;
+} | null {
+  const groups = getMonasteryGroups();
+  const index = groups.findIndex((group) => group.slug === slug);
+  if (index < 0) return null;
+  // 前後篇環狀相接：17 篇是一個封閉的集合，走到最後一篇還能繼續翻回第一篇，
+  // 不會有「這裡沒有下一篇了」的死路
+  return {
+    group: groups[index],
+    index,
+    total: groups.length,
+    prev: groups[(index - 1 + groups.length) % groups.length],
+    next: groups[(index + 1) % groups.length],
+  };
 }

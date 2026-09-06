@@ -1,5 +1,4 @@
 import { civs, resolveCivIcon, resolveCivWatermark } from "@/lib/civs";
-import { getMonasteryGroups } from "@/lib/monasteries";
 import HomeContent from "@/components/HomeContent";
 
 export default function Home() {
@@ -13,7 +12,5 @@ export default function Home() {
     watermarkSrc: resolveCivWatermark(civ.nameEn),
   }));
 
-  const monasteryGroups = getMonasteryGroups();
-
-  return <HomeContent civs={civsWithAssets} monasteryGroups={monasteryGroups} />;
+  return <HomeContent civs={civsWithAssets} />;
 }
