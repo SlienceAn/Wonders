@@ -15,16 +15,21 @@ export default function Loading() {
       <div className="relative mx-auto w-full md:w-[94%] 2xl:h-full 2xl:w-[95%]">
         {/* 標題列 */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border-gold px-4 py-4 sm:px-8 sm:py-5">
+          {/* 左群組：回首頁＋分隔線＋文明名稱（形狀對齊 DetailHomeLink 與標題） */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="hidden shrink-0 items-center gap-3 md:flex">
+              <div className="skeleton-shimmer h-11 w-[104px] rounded-full" />
+              <div className="h-[26px] w-px shrink-0 bg-border-gold" aria-hidden />
+            </div>
             <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
               <div className="skeleton-shimmer h-5 w-32 rounded sm:h-6 sm:w-40" />
               <div className="skeleton-shimmer h-6 w-16 rounded-full" />
             </div>
           </div>
-          <div className="hidden shrink-0 items-center gap-2 md:flex">
-            <div className="skeleton-shimmer h-8 w-20 rounded-full" />
-            <div className="skeleton-shimmer h-8 w-8 rounded-full" />
-            <div className="skeleton-shimmer h-8 w-8 rounded-full" />
+          {/* 右群組：已到訪狀態鈕＋分頁膠囊，兩個各自獨立的物件 */}
+          <div className="hidden shrink-0 items-center gap-2.5 md:flex">
+            <div className="skeleton-shimmer h-11 w-[122px] rounded-full" />
+            <div className="skeleton-shimmer h-[52px] w-[228px] rounded-full" />
           </div>
         </div>
 
