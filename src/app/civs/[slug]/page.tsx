@@ -20,6 +20,7 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
+import CastlePrototypeBlock from "@/components/CastlePrototypeBlock";
 import Lightbox from "@/components/Lightbox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
@@ -155,91 +156,6 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-// 城堡下方滿寬區塊：原型建築真實照片＋名稱＋說明文字，取代原本並排的「遊戲預覽圖」與
-// 「原型建築樣貌」兩張小卡。手機版圖片在上維持全寬不裁切，桌機／平板改成左右並排
-// （不是桌機版縮小塞進手機，是針對窄螢幕重新設計的排版）；沒有照片可考時顯示佔位圖示，
-// 不整塊隱藏，文字也一律誠實呈現「尚待考證」，不會誤導成「考據已完成」。
-function CastlePrototypeBlock({
-  photo,
-  names,
-  reference,
-  alt,
-}: {
-  photo: string | null;
-  names: string[];
-  reference?: string;
-  alt: string;
-}) {
-  return (
-    <div className="flex w-full shrink-0 flex-col overflow-hidden rounded-lg border border-border-gold bg-parchment-panel sm:flex-row">
-      <div className="relative aspect-[16/9] w-full shrink-0 sm:aspect-[4/3] sm:w-[32%]">
-        {photo ? (
-          <Lightbox
-            alt={alt}
-            triggerClassName="relative block h-full w-full"
-            full={<Image src={photo} alt={alt} fill className="object-contain" sizes="100vw" />}
-            fullMaxWidthClassName="max-w-2xl"
-          >
-            <Image
-              src={photo}
-              alt={alt}
-              fill
-              className="object-cover"
-              sizes="(min-width: 640px) 200px, 100vw"
-            />
-          </Lightbox>
-        ) : (
-          <div className="flex h-full items-center justify-center bg-parchment-panel">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-7 w-7 text-brown-soft/50"
-              aria-hidden
-            >
-              <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
-              <circle cx="9" cy="10" r="1.6" />
-              <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
-              <path d="M4 20l16-15" />
-            </svg>
-          </div>
-        )}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-3 sm:p-4">
-        <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-serif-tc text-sm font-bold text-brown sm:text-base">
-          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-            <span aria-hidden className="inline-block h-3 w-[3px] shrink-0 rounded-sm bg-gold-dark" />
-            原型建築
-          </span>
-          {names.length === 1 && (
-            <span className="min-w-0 font-normal text-gold-dark">· {names[0]}</span>
-          )}
-        </p>
-        {names.length > 1 && (
-          <ul className="flex flex-col gap-0.5">
-            {names.map((name) => (
-              <li
-                key={name}
-                className="flex gap-1.5 font-serif-tc text-sm text-gold-dark sm:text-[15px]"
-              >
-                <span aria-hidden className="shrink-0 text-gold">
-                  ·
-                </span>
-                <span className="min-w-0">{name}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="text-[13px] leading-relaxed text-brown-soft sm:text-sm">
-          {reference ?? "原型建築資料尚待考證。"}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 // civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
 function renderHighlighted(text: string) {
