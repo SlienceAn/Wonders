@@ -529,7 +529,7 @@ export const civs: Civ[] = [
     uniqueUnitDetails: [{ name: "貴族鐵騎", nameEn: "Boyar", effect: "騎兵" }],
     uniqueTechDetails: [
       {
-        name: "斯拉夫銀礦",
+        name: "羅斯堡壘",
         nameEn: "Detinets",
         effect: "城堡和瞭望塔系建築的 40% 石料費用由額外的木材費用取代",
       },
@@ -1392,7 +1392,7 @@ export const civs: Civ[] = [
     civBonuses: [
       "採礦營地科技免費",
       "兵工廠和大學木材花費 -100",
-      "矛兵系單位能造成 +25% 的加成傷害",
+      "長槍兵系單位能造成 +25% 的加成傷害",
       "宗教狂熱和神聖思想會影響村民",
       "城堡時代就能擁有化學並訓練火槍兵",
     ],
