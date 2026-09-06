@@ -42,10 +42,13 @@ function ScrollTabIcon({ className }: { className?: string }) {
 
 // 詳細頁的「奇觀歷史／遊戲資訊」切換：奇觀歷史是奇觀本身的建築史文章，遊戲資訊是文明相關的
 // 遊戲設定資料（城堡、文明圖徽、浮水印圖示等）。兩者內容在伺服器端就先渲染好，這裡只負責切換顯示。
-// 標題列（文明名稱等）跟切換鈕合併成同一個區塊，不再用分隔線隔開；只分左右兩欄，右欄把切換鈕
-// 跟工具列（回首頁／已到訪／跟團）合成「同一個」膠囊容器——中間用一道細直線分隔，格式塔
-// 心理學的「共同區域」原則：讀起來是一組操作，而不是兩個各自浮動、互不相干的元件；
-// 桌機/平板寬度夠時排單行，手機寬度不夠時（工具列本來就 md 以上才顯示）自然掉到下一行、置中。
+// 標題列按「操作的性質」分成三處，不再把全部塞進同一個膠囊：最左是回首頁（離開這一頁的
+// 出口），中間是文明名稱，最右是已到訪（資料狀態）與分頁切換（互斥二選一）。先前的版本引用
+// 格式塔的「共同區域」原則把它們合成一個膠囊，但共同區域的前提是這些東西真的屬於同一組——
+// 分頁是 radio、已到訪是 toggle、回首頁是導航連結，行為模型完全不同，一道 1px 細線扛不起
+// 這個分界；更嚴重的是「選中的分頁」與「已到訪開啟」都用實心金底白字，同一列出現兩顆一模
+// 一樣的金色膠囊卻代表不同意思。拆開後各自用不同的填充層級表達自己的狀態。
+// 桌機/平板寬度夠時排單行，寬度不夠時右群組整組掉到下一行、置中。
 // 切換鈕加小圖示，跟旁邊工具列的圖示語彙一致；順序改成遊戲資訊在左、奇觀歷史在右。
 // 標題列（含切換鈕）用 sticky 貼在視窗頂端：手機版內容常常一長串要往下滑，貼齊頂端後不用
 // 滑回最上面才能切換分頁，操作跟捲到哪裡無關，隨時一伸手就能切（系統狀態可見性／費茲定律）。
@@ -53,13 +56,17 @@ function ScrollTabIcon({ className }: { className?: string }) {
 // 因為 overflow-hidden 的祖先元素會讓內部的 sticky 完全失效。
 export default function DetailViewSwitch({
   defaultView,
+  headerBack,
   headerLeft,
   headerToolbar,
   historyContent,
   infoContent,
 }: {
   defaultView: View;
+  /** 最左側的返回動線（回首頁），md 以上才顯示；以下由底部固定列承接 */
+  headerBack: ReactNode;
   headerLeft: ReactNode;
+  /** 右側的「已到訪」狀態鈕，md 以上才顯示 */
   headerToolbar: ReactNode;
   historyContent: ReactNode;
   infoContent: ReactNode;
@@ -100,14 +107,30 @@ export default function DetailViewSwitch({
           </div>
         </div>
 
-        {/* 平板／桌機：維持原本「圖示＋文字」的切換鈕，寬度夠放得下 */}
+        {/* 平板／桌機：維持原本「圖示＋文字」的切換鈕，寬度夠放得下。
+            左群組是「離開這一頁」＋「你在看哪個文明」，右群組是「標記到訪」＋「看哪一段內容」。 */}
         <div className="hidden items-center justify-between gap-3 px-8 py-4 sm:flex sm:flex-wrap">
-          <div className="flex min-w-0 items-center gap-3">{headerLeft}</div>
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="hidden shrink-0 items-center gap-3 md:flex">
+              {headerBack}
+              <div className="h-[26px] w-px shrink-0 bg-border-gold" aria-hidden />
+            </div>
+            {headerLeft}
+          </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex items-center rounded-full border border-border-gold bg-parchment-panel p-1 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {/* 已到訪：獨立一顆狀態鈕，不放進分頁膠囊裡——它是資料狀態，不是目前位置 */}
+            <div className="hidden md:block">{headerToolbar}</div>
+
+            {/* 分頁：互斥二選一，維持 segmented control */}
+            <div
+              role="tablist"
+              className="inline-flex items-center rounded-full border border-border-gold bg-parchment-panel p-1 text-xs sm:text-sm"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={view === "info"}
                 onClick={() => setView("info")}
                 className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
                   view === "info" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
@@ -118,6 +141,8 @@ export default function DetailViewSwitch({
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={view === "history"}
                 onClick={() => setView("history")}
                 className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-serif-tc font-bold transition-colors duration-100 active:scale-95 ${
                   view === "history" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
@@ -126,11 +151,6 @@ export default function DetailViewSwitch({
                 <ScrollTabIcon className="h-[13px] w-[13px]" />
                 奇觀歷史
               </button>
-
-              <div className="hidden shrink-0 items-center md:flex">
-                <div className="mx-1.5 h-5 w-px shrink-0 bg-border-gold" aria-hidden />
-                {headerToolbar}
-              </div>
             </div>
           </div>
         </div>

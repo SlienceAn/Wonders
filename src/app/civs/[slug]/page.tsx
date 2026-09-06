@@ -28,7 +28,9 @@ import PreservationBadge from "@/components/PreservationBadge";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import ArticleAccordion from "@/components/ArticleAccordion";
 import NavLink from "@/components/NavLink";
-import DetailToolbar from "@/components/DetailToolbar";
+import DetailVisitedToggle from "@/components/DetailVisitedToggle";
+import DetailHomeLink from "@/components/DetailHomeLink";
+import TourInfoPlaceholder from "@/components/TourInfoPlaceholder";
 import DetailBottomBar from "@/components/DetailBottomBar";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
 import SwipeCivNav from "@/components/SwipeCivNav";
@@ -604,6 +606,7 @@ export default async function CivDetailPage({
           <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
           <CivBonusesSection civBonuses={civ.civBonuses} />
           <TeamBonusSection teamBonus={civ.teamBonus} />
+          <TourInfoPlaceholder />
         </InfoSheet>
       </div>
     </div>
@@ -687,7 +690,8 @@ export default async function CivDetailPage({
                 </span>
               </div>
             }
-            headerToolbar={<DetailToolbar nameEn={civ.nameEn} />}
+            headerBack={<DetailHomeLink />}
+            headerToolbar={<DetailVisitedToggle nameEn={civ.nameEn} />}
             historyContent={historyContent}
             infoContent={infoContent}
           />
