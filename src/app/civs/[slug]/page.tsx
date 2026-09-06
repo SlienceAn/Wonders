@@ -119,15 +119,20 @@ function HistoricalBasisSection({
 }) {
   return (
     <InfoSection heading="文明原型">
-      <div className="mb-2 flex flex-col gap-1">
+      {/* 用 ul/li 加項目符號，跟同一頁的「文明加成」同一組樣式：這裡本來就是條列，
+          先前只靠換行分隔，多筆時（孟加拉橫跨四個朝代）看起來像一整段被折行的文字 */}
+      <ul className="mb-2 flex flex-col gap-1">
         {entries.map((entry) => (
-          <div key={entry.nameZh} className="flex flex-wrap items-baseline gap-x-2 text-sm">
-            <span className="font-serif-tc font-black text-brown">{entry.nameZh}</span>
-            <span className="font-mono text-xs text-gold-dark">{entry.nameEn}</span>
-            <span className="text-xs text-brown-soft">· {entry.period}</span>
-          </div>
+          <li key={entry.nameZh} className="flex items-baseline gap-2 text-sm">
+            <span aria-hidden className="text-[6px] text-gold-dark">●</span>
+            <span className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-serif-tc font-black text-brown">{entry.nameZh}</span>
+              <span className="font-mono text-xs text-gold-dark">{entry.nameEn}</span>
+              <span className="text-xs text-brown-soft">· {entry.period}</span>
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
       <p className="text-base leading-relaxed text-brown-soft">{note}</p>
     </InfoSection>
   );
