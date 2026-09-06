@@ -27,7 +27,7 @@ function FallbackIcon({ className }: { className?: string }) {
 
 function PaneCaption({ children }: { children: React.ReactNode }) {
   return (
-    <span className="absolute left-1.5 top-1.5 z-10 rounded bg-parchment-panel/90 px-1.5 py-px text-[9.5px] font-bold tracking-wide text-brown-soft">
+    <span className="absolute left-2 top-2 z-10 rounded bg-parchment-panel/90 px-2 py-0.5 font-serif-tc text-xs font-bold tracking-wide text-brown-soft">
       {children}
     </span>
   );
@@ -113,13 +113,13 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="font-serif-tc text-base font-black text-brown">{group.styleName}</h3>
+        <h3 className="font-serif-tc text-lg font-black text-brown">{group.styleName}</h3>
         {isExclusive ? (
-          <span className="rounded-full bg-brown px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-white">
+          <span className="rounded-full bg-brown px-2.5 py-0.5 font-serif-tc text-xs font-bold tracking-wide text-white">
             文明限定
           </span>
         ) : (
-          <span className="rounded-full bg-gold-dark px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+          <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
             {group.civs.length} 文明共用
           </span>
         )}
@@ -130,26 +130,36 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
           {/* 設計考據與現實建築科普放同一個裁切容器，共用一顆「展開全文」，
               不會出現兩顆各自展開的按鈕 */}
           {/* 裁切用 max-height 而不是 line-clamp：line-clamp 會把元素改成 -webkit-box，
-              跟這裡的 flex 直排衝突，兩段文字會疊在一起 */}
+              跟這裡的 flex 直排衝突，兩段文字會疊在一起。
+              130px＝五行內文（16px 字、26px 行高），字級從 12.5px 拉到跟詳細頁一樣的 16px
+              之後，原本的 84px 只剩三行且會攔腰切在字中間，所以一起重算 */}
           <div
             ref={textRef}
             className={`relative flex flex-col gap-2 ${
-              expanded ? "" : "max-h-[84px] overflow-hidden"
+              expanded ? "" : "max-h-[130px] overflow-hidden"
             }`}
           >
             {group.description && (
-              <p className="text-[12.5px] leading-relaxed text-brown-soft">{group.description}</p>
+              <p className="font-sans-tc text-base leading-relaxed text-brown-soft">{group.description}</p>
             )}
             {group.realBuilding && (
               <div className="flex flex-col gap-1">
-                <p className="flex items-center gap-1.5 font-serif-tc text-xs font-bold text-brown">
-                  <span aria-hidden className="inline-block h-[11px] w-[3px] rounded-sm bg-gold-dark" />
+                <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                  <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
                   {group.realBuilding.name}
                 </p>
-                <p className="text-[12.5px] leading-relaxed text-brown-soft">
+                <p className="font-sans-tc text-base leading-relaxed text-brown-soft">
                   {group.realBuilding.note}
                 </p>
               </div>
+            )}
+            {/* 裁切線不會剛好落在行與行之間，補一段白色漸層讓最後那行淡出，
+                不然會看到一條被切一半的字 */}
+            {clipped && !expanded && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent"
+              />
             )}
           </div>
           {clipped && (
@@ -157,7 +167,7 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
               type="button"
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
-              className="-mt-1 self-start font-serif-tc text-[11.5px] font-bold text-gold-dark underline decoration-border-gold underline-offset-4 transition-colors hover:decoration-gold-dark"
+              className="-mt-1 self-start font-serif-tc text-sm font-bold text-gold-dark underline decoration-border-gold underline-offset-4 transition-colors hover:decoration-gold-dark"
             >
               {expanded ? "收合" : "展開全文"}
             </button>
@@ -167,8 +177,8 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
 
       {/* mt-auto 讓文明區貼齊卡片底部，同一列兩張卡的文明清單起始線因此對齊 */}
       <div className="mt-auto flex flex-col gap-1.5 pt-0.5">
-        <p className="flex items-center gap-1.5 font-serif-tc text-xs font-bold text-brown">
-          <span aria-hidden className="inline-block h-[11px] w-[3px] rounded-sm bg-gold-dark" />
+        <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+          <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
           {isExclusive ? "專屬文明" : "共用文明"}
         </p>
         {group.civs.length > 0 ? (
@@ -178,19 +188,19 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
                 key={civ.nameEn}
                 href={`/civs/${slugify(civ.nameEn)}`}
                 title={`${civ.nameZh} ${civ.nameEn}`}
-                className="flex items-center gap-1.5 rounded-full border border-border-gold bg-parchment-panel py-0.5 pl-0.5 pr-2.5 text-[11.5px] text-brown transition-colors hover:border-gold-dark hover:text-gold-dark"
+                className="flex items-center gap-1.5 rounded-full border border-border-gold bg-parchment-panel py-1 pl-1 pr-3 font-serif-tc text-sm text-brown transition-colors hover:border-gold-dark hover:text-gold-dark"
               >
-                <span className="relative block h-[18px] w-[18px] shrink-0 overflow-hidden rounded-full bg-parchment-header">
+                <span className="relative block h-5 w-5 shrink-0 overflow-hidden rounded-full bg-parchment-header">
                   {civ.iconSrc ? (
                     <Image
                       src={civ.iconSrc}
                       alt=""
-                      width={18}
-                      height={18}
+                      width={20}
+                      height={20}
                       className="h-full w-full object-contain"
                     />
                   ) : (
-                    <span className="flex h-full w-full items-center justify-center text-[8px] font-bold text-brown-soft">
+                    <span className="flex h-full w-full items-center justify-center text-[9px] font-bold text-brown-soft">
                       {civ.nameEn.slice(0, 1)}
                     </span>
                   )}
@@ -200,7 +210,7 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
             ))}
           </div>
         ) : (
-          <p className="text-[11.5px] text-brown-soft">所屬文明尚未整理</p>
+          <p className="font-sans-tc text-sm text-brown-soft">所屬文明尚未整理</p>
         )}
       </div>
     </div>
