@@ -9,10 +9,19 @@ export type MonasteryCiv = {
   iconSrc: string | null;
 };
 
+export type MonasteryRealBuilding = {
+  /** 現實建築的名稱（中／英），也用來當對照圖位的圖說 */
+  name: string;
+  /** 這座建築本身的科普，接在修道院設計考據之後 */
+  note: string;
+};
+
 export type MonasteryGroup = {
   id: string;
   styleName: string;
   description: string | null;
+  /** 對應的現實原型建築；尚未整理的風格為 null */
+  realBuilding: MonasteryRealBuilding | null;
   /** 遊戲內的修道院模型去背圖 */
   imageSrc: string | null;
   /** 對應的現實建築照片，與遊戲模型並排對照；尚未補齊的風格為 null */
@@ -120,6 +129,16 @@ const STYLE_DESCRIPTIONS: Record<string, string> = {
   韃靼: "清真寺造型：入口近似赫拉特大清真寺與撒馬爾罕比比哈努姆清真寺等帖木兒式建築，宣禮塔則近似布哈拉的卡揚宣禮塔（Po-i-Kalyan）。",
 };
 
+// 各風格對應的現實原型建築：名稱用在對照圖位的圖說，說明則是這座建築本身的科普
+// （跟 STYLE_DESCRIPTIONS 分開——那一欄講的是遊戲模型怎麼取材，這一欄講的是建築本身）。
+// key 對應代表圖片檔名，與 CIV_GROUPS、STYLE_DISPLAY_NAMES 相同。
+const REAL_BUILDINGS: Record<string, MonasteryRealBuilding> = {
+  印度: {
+    name: "科納拉克太陽神廟 Konark Sun Temple",
+    note: "位於印度奧里薩邦（Odisha）海濱的科納拉克，由東恆伽王朝的納羅辛哈提婆一世於13世紀中葉興建，供奉太陽神蘇利耶。整座神廟被設計成蘇利耶的戰車：基座兩側嵌有24個直徑近三公尺的巨型石輪，前方由七匹石馬牽引，輪上的輻條與輪緣刻度還能當日晷判讀時辰。主殿的高塔早已崩塌，如今矗立的是前方的集會堂（jagamohana）；因外牆石材呈深色、又長年是航海者辨位的地標，歐洲水手稱它為「黑塔」（Black Pagoda）。1984年列入UNESCO世界文化遺產。",
+  },
+};
+
 const civsByNameEn = new Map(civs.map((civ) => [civ.nameEn, civ]));
 
 function resolveGroupCivs(nameEnList: string[]): MonasteryCiv[] {
@@ -150,6 +169,7 @@ export function getMonasteryGroups(): MonasteryGroup[] {
       description: STYLE_DESCRIPTIONS[key] ?? null,
       imageSrc: `/images/civs/monastery/${filename}`,
       realImageSrc: resolveRealImage(key),
+      realBuilding: REAL_BUILDINGS[key] ?? null,
       civs: resolveGroupCivs(CIV_GROUPS[key] ?? []),
     };
   });
