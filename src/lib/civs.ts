@@ -1532,12 +1532,12 @@ export const civs: Civ[] = [
       "勃艮第的城堡是以比利時布拉班特地區的比爾瑟城堡（Beersel Castle）為原型，由戈弗雷・凡・海勒貝克於1300至1310年間建造，作為布魯塞爾的防禦據點，外圍有寬闊護城河與三座巨大塔樓環繞。",
     castlePrototypeNames: ["比爾瑟城堡 Beersel Castle"],
     uniqueUnitDetails: [
-      { name: "庫斯提勒", nameEn: "Coustillier", effect: "騎兵" },
+      { name: "馬上輕裝兵", nameEn: "Coustillier", effect: "騎兵" },
       { name: "佛萊明民兵", nameEn: "Flemish Militia", effect: "步兵" },
     ],
     uniqueTechDetails: [
       {
-        name: "勃根地葡萄園",
+        name: "勃艮第葡萄園",
         nameEn: "Burgundian Vineyards",
         effect: "農夫除了生產食物，還會緩慢生產黃金",
       },
