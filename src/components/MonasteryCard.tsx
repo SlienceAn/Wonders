@@ -68,19 +68,21 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-border-gold bg-white p-3.5">
-      {/* 現實建築照片還沒補的風格不留空格：模型獨佔整條圖位，比例改成 8:3——正好等於
-          對照版兩格（各 4:3、各佔一半）的高度，所以照片補進來時卡片高度不會跳動。
-          17 個風格目前都還沒有照片，硬留一個半版的空框會讓整頁看起來像沒做完。 */}
+      {/* 遊戲模型跟實景照原本是被一條 1px 金線硬接在一起的，看起來很硬：去背的等距模型浮在
+          留白裡，旁邊卻是滿版到邊的寫實照片，兩種視覺語言中間只隔一條線。改成兩塊各自獨立的
+          圓角圖、中間留 14px 白——沒有接縫就沒有接縫問題，而且照片一格都不用犧牲。
+
+          高度改由外層容器鎖成 8:3，不再靠兩格 4:3 去湊：中間有了 14px 間距之後，
+          「兩格各半」的高度會比整條 8:3 矮約 5px，鎖在外層才能讓有照片和沒照片的風格
+          維持一模一樣的圖位高度（17 個風格目前多數還沒有照片）。 */}
       <div
-        className={`grid gap-px overflow-hidden rounded-lg border border-border-gold bg-border-gold ${
+        className={`grid aspect-[8/3] gap-3.5 ${
           group.realImageSrc ? "grid-cols-2" : "grid-cols-1"
         }`}
       >
-        <div
-          className={`relative bg-parchment-panel ${
-            group.realImageSrc ? "aspect-[4/3]" : "aspect-[8/3]"
-          }`}
-        >
+        {/* 模型格不填底色：去背圖本來就該直接浮在卡片的白底上，墊一層米色反而多出一個
+            方框，跟旁邊滿版的照片一起看更像兩塊拼上去的東西 */}
+        <div className="relative overflow-hidden rounded-lg border border-border-gold">
           {group.realImageSrc && <PaneCaption>遊戲模型</PaneCaption>}
           {group.imageSrc ? (
             <FadeImage
@@ -98,15 +100,21 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
         </div>
 
         {group.realImageSrc && (
-          <div className="relative aspect-[4/3] bg-parchment-panel">
+          <div className="relative overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
             {/* 知道建築名稱時圖說就直接寫名稱，比泛稱「現實建築」有用 */}
             <PaneCaption>{group.realBuilding?.name.split(" ")[0] ?? "現實建築"}</PaneCaption>
             <FadeImage
               src={group.realImageSrc}
               alt={group.realBuilding?.name ?? `${group.styleName}的現實原型建築`}
               fill
-              className="object-cover"
+              className="object-cover brightness-[1.02] contrast-[.96] saturate-[.78]"
               sizes="(min-width: 1280px) 220px, 45vw"
+            />
+            {/* 羊皮紙暖色罩：實景照的色溫（這張是夕陽橘紫）跟遊戲模型的冷灰石色差一整級，
+                降飽和再罩一層站上的 parchment-header multiply，兩張圖才像同一個世界的東西 */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-parchment-header opacity-[.22] mix-blend-multiply"
             />
           </div>
         )}
