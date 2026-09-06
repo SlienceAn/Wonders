@@ -486,6 +486,9 @@ export const civs: Civ[] = [
       "薩拉森的文明圖徽取材自伊斯蘭符號「魯卜勒欣」，黑色底色則代表阿拔斯王朝。",
     watermarkTrivia:
       "薩拉森的浮水印圖案是阿拉伯文「太斯米」（Bismillah，意為「奉至仁至慈真主之名」）的書法字樣；決定版推出前，此處描繪的是阿拉伯傳說中的巨獸「貝哈穆特」（Bahamut），即《聖經》巨獸「貝希摩斯」（Behemoth）的阿拉伯版本。",
+    castleReference:
+      "薩拉森人的專屬城堡是以阿拔斯王朝首都巴格達的「圓城」（Round City of Baghdad，約西元800年前後樣貌）為原型重建而成，該城由阿拔斯哈里發曼蘇爾於762至766年間下令興建，是中世紀伊斯蘭世界最具代表性的都城規劃之一。",
+    castlePrototypeName: "巴格達圓城 Round City of Baghdad",
     uniqueUnitDetails: [{ name: "阿拉伯奴隸兵", nameEn: "Mameluke", effect: "騎兵" }],
     uniqueTechDetails: [
       { name: "狂熱", nameEn: "Bimaristan", effect: "僧侶會自動治療附近多個單位" },
@@ -1021,6 +1024,9 @@ export const civs: Civ[] = [
       "義大利的文明圖徽取材自「聖喬治十字」，米蘭、熱那亞等多座義大利城市都曾使用這面十字，不過在這些城市的傳統中，它其實是用來紀念聖安波羅修，而非聖喬治。",
     watermarkTrivia:
       "義大利的浮水印圖案取自「比斯奇歐內」（Biscione，吞人巨蛇紋章），是米蘭維斯孔蒂家族流傳已久的城市象徵；決定版之前，這個位置原本使用的是熱那亞共和國的紋章。",
+    castleReference:
+      "義大利人的專屬城堡是以義大利帕爾馬省朗吉拉諾附近的托雷基亞拉城堡（Torrechiara Castle）為原型，由皮耶·馬利亞二世·羅西於1448至1460年間興建，以四座矩形角塔搭配雙層雉堞城牆為特徵。",
+    castlePrototypeName: "托雷基亞拉城堡 Torrechiara Castle",
     uniqueUnitDetails: [
       { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵" },
       { name: "傭兵", effect: "步兵" },
@@ -1368,6 +1374,9 @@ export const civs: Civ[] = [
       "波希米亞的文明圖徽結合了純紅底的波希米亞王室紋章，以及紅黑配色的塔博爾城旗幟——塔博爾正是由激進的胡斯派（塔博爾派）建立並定都之地，旗上除了白獅圖案外還加入了胡斯派的聖杯符號。這面純紅色紋章在遊戲中也繪於波希米亞城堡建築的正門上方。",
     watermarkTrivia:
       "卡片背景的浮水印圖案則取自布拉格天文鐘（Prague Astronomical Clock，捷克語稱 Orloj），這座天文鐘於1410年完工，是全世界現存第三古老的天文鐘，也是目前仍在運作中歷史最悠久的天文鐘。",
+    castleReference:
+      "波希米亞人的專屬城堡是以捷克的卡爾什特茵城堡（Karlštejn）為原型，該城堡由神聖羅馬帝國皇帝暨波希米亞國王查理四世於1348年下令興建，是波希米亞王國最具代表性的哥德式城堡之一。",
+    castlePrototypeName: "卡爾什特茵城堡 Karlštejn",
     uniqueUnitDetails: [
       { name: "胡斯派馬車", nameEn: "Hussite Wagon", effect: "攻城火藥單位" },
       { name: "榴彈砲", effect: "攻城火藥單位" },
@@ -1408,6 +1417,9 @@ export const civs: Civ[] = [
     iconTrivia: "波蘭的文明圖徽取材自14世紀波蘭王國的紋章。",
     watermarkTrivia:
       "波蘭的浮水印圖案結合了齊夏格盔（zischägge，翼騎兵所戴的頭盔樣式）與兩把納齊亞克戰斧（獨有單位歐布赫使用的武器），呈現近代波蘭軍事裝備的意象。",
+    castleReference:
+      "波蘭的城堡是以波蘭南部本津市的本津城堡（Będzin Castle）為原型，始建於13世紀，由卡齊米日三世大帝於1348年完工，曾是波蘭王國、後來波蘭立陶宛聯邦的重要邊防要塞。",
+    castlePrototypeName: "本津城堡 Będzin Castle",
     uniqueUnitDetails: [
       { name: "奧布奇戰錘兵", nameEn: "Obuch", effect: "步兵" },
       { name: "波蘭翼騎兵", effect: "騎兵" },
@@ -2197,6 +2209,9 @@ export const civs: Civ[] = [
       "瞿折羅的文明圖徽是一面印度盾牌，中央繪有印度教法輪圖案；發售前的版本原本畫的是天城文的「唵」字，這兩個符號在《印度王朝》資料片推出前，都曾是印度斯坦文明圖徽的一部分。這面印度盾牌同樣出現在獨有單位施里瓦姆沙騎兵的裝備上。",
     watermarkTrivia:
       "瞿折羅的浮水印圖示取材自一尊西元9世紀末至10世紀初、瞿折羅－普臘蒂哈拉王朝（Gurjara-Pratihara）時期於坎瑙傑（Kannauj）雕成的濕婆與帕爾瓦蒂（雪山神女）神像，這尊雕像現收藏於美國密蘇里州堪薩斯市的納爾遜－阿特金斯藝術博物館（Nelson-Atkins Museum of Art）。",
+    castleReference:
+      "瞿折羅人的城堡是以印度中央邦瓜廖爾市的瓜廖爾堡（Gwalior Fort）為原型，最早可追溯至西元6世紀，歷經匈納人、瞿折羅－普拉蒂哈拉王朝等多個王朝統治，素有「印度直布羅陀」之稱，是印度中北部最具代表性的山頂要塞之一。",
+    castlePrototypeName: "瓜廖爾堡 Gwalior Fort",
     uniqueUnitDetails: [
       { name: "輪刃投擲兵", effect: "步兵" },
       { name: "施里瓦姆沙騎兵", nameEn: "Shrivamsha Rider", effect: "騎兵" },
@@ -2236,6 +2251,9 @@ export const civs: Civ[] = [
       "隨《Chronicles: Battle for Greece》加入，對應古典希臘時期的雅典城邦。遊戲主打步兵與海軍，可在城鎮中心切換「經濟／海軍／軍事」三種政策風格；獨有單位「將軍（Strategos）」能為週遭單位提供攻擊加成。文明圖徽與象徵是雅典娜的貓頭鷹（Owl of Athena）——古典雅典最具代表性的城邦符號，常見於雅典銀幣（Tetradrachm）之上。",
     iconTrivia:
       "雅典的圖徽／紋章是「雅典娜的貓頭鷹」。雅典之名正是源自女神雅典娜，貓頭鷹作為她的象徵，也被雅典人採用來表示對女神的敬奉。",
+    castleReference:
+      "雅典人的專屬堡壘是以雅典衛城聖域為原型，牆內並置入一尊縮小版的「前衛雅典娜」青銅巨像——原像由雕刻家菲迪亞斯打造，約於西元前456年立於衛城山門與帕德嫩神殿之間，是雅典最著名的地標之一。",
+    castlePrototypeName: "雅典衛城堡壘 Acropolis Fort",
     uniqueUnitDetails: [{ name: "將軍", effect: "步兵" }],
     uniqueTechDetails: [
       {
@@ -2325,6 +2343,9 @@ export const civs: Civ[] = [
       "隨《Chronicles: Alexander the Great》加入，代表古希臘以北、巴爾幹半島東南部的古代色雷斯部族群，文化上融合多支古代印歐民族的元素——建築風格帶有希臘化色彩，遊戲語音則參考弗里吉亞語（Phrygian，已滅絕的古代語言）的學術構擬成果、由專門的語言學者協助重建。與馬其頓人同為遊戲中最早取得「帕提亞戰術（Parthian Tactics）」與騎射手（但無法升級為重騎射手）的兩個文明之一。",
     iconTrivia:
       "色雷斯的文明圖徽是一面「佩爾特」盾牌，這也是目前《編年史》系列中唯一一個圖徽不是圓形的文明。",
+    castleReference:
+      "色雷斯人的專屬堡壘參考了學術論文對奧德里賽王國都城塞夫托波利斯（今已沒入保加利亞科普林卡水庫）城防工事的復原考證，並融入斯韋什塔里王陵入口的浮雕圖案，牆面上的佩爾特盾造型更呼應色雷斯獨有兵種「隆菲亞戰士」的盾牌。",
+    castlePrototypeName: "塞夫托波利斯堡壘 Seuthopolis Fort",
   },
   {
     icon: "🐎",
