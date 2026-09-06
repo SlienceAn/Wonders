@@ -280,8 +280,8 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "決定版中拜占庭的浮水印圖案是雙頭鷹；決定版推出前，此處描繪的則是一尾魚與一位漁夫，這是羅馬帝國時期早期基督徒使用的暗語符號，歷經拜占庭聖像破壞運動後仍流傳下來。",
     castleReference:
-      "拜占庭的專屬城堡（2025年4月更新後採用）是以賽普勒斯的坎塔拉城堡（Kantara Castle）為設計原型，這座山頂要塞建於拜占庭統治賽普勒斯時期。",
-    castlePrototypeName: "坎塔拉城堡 Kantara Castle",
+      "拜占庭的專屬城堡是以君士坦丁堡的狄奧多西城牆（Theodosian Walls）城防形制為原型。這道陸牆始建於狄奧多西二世在位的5世紀初，由護城河、外牆與內牆構成三重防線，是中世紀歐洲最堅固的城防工事，直到1453年才被鄂圖曼的火砲攻破。",
+    castlePrototypeName: "狄奧多西城牆 Theodosian Walls",
     uniqueUnitDetails: [{ name: "拜占庭聖騎兵", nameEn: "Cataphract", effect: "騎兵" }],
     uniqueTechDetails: [
       {
@@ -419,8 +419,8 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "阿茲特克的浮水印圖案取自阿茲特克太陽石（俗稱「阿茲特克曆法石」）；決定版推出前的版本則是同一件文物的臉部特寫。",
     castleReference:
-      "阿茲特克的城堡造型取材自馬雅古城帕連克（Palenque）遺址中的獻祭神廟；帕連克在西班牙文中意為「城塞」，該遺址實際上是一座防禦性宮殿建築群。",
-    castlePrototypeName: "帕連克獻祭神廟 Palenque",
+      "阿茲特克的專屬城堡是一座泛中美洲式的階梯金字塔，頂部神廟的屋頂形制近似馬雅古城帕連克（Palenque）的神廟，牆面帶有馬雅普克式（Puuc）的格紋浮雕，屋脊冠飾取自大神廟（Templo Mayor）的重建樣貌，入口兩側則立有源自奇琴伊察的羽蛇神（Kukulcán）石柱。",
+    castlePrototypeName: "中美洲金字塔 Mesoamerican Pyramid",
     uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵" }],
     uniqueTechDetails: [
       { name: "擲矛器", nameEn: "Atlatl", effect: "矛兵攻擊 +1，射程 +1" },
@@ -496,8 +496,8 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "薩拉森的浮水印圖案是阿拉伯文「太斯米」（Bismillah，意為「奉至仁至慈真主之名」）的書法字樣；決定版推出前，此處描繪的是阿拉伯傳說中的巨獸「貝哈穆特」（Bahamut），即《聖經》巨獸「貝希摩斯」（Behemoth）的阿拉伯版本。",
     castleReference:
-      "薩拉森人的專屬城堡是以阿拔斯王朝首都巴格達的「圓城」（Round City of Baghdad，約西元800年前後樣貌）為原型重建而成，該城由阿拔斯哈里發曼蘇爾於762至766年間下令興建，是中世紀伊斯蘭世界最具代表性的都城規劃之一。",
-    castlePrototypeName: "巴格達圓城 Round City of Baghdad",
+      "薩拉森的專屬城堡一般認為以薩拉丁興建的開羅城堡（Cairo Citadel）為主體，城垛採摩爾式樣（近似馬拉喀什的穆拉比特庫巴），整體配置則與義大利那不勒斯的新堡（Castel Nuovo）相仿。",
+    castlePrototypeName: "開羅城堡 Cairo Citadel",
     uniqueUnitDetails: [{ name: "阿拉伯奴隸兵", nameEn: "Mameluke", effect: "騎兵" }],
     uniqueTechDetails: [
       { name: "狂熱", nameEn: "Bimaristan", effect: "僧侶會自動治療附近多個單位" },
@@ -1046,8 +1046,8 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "義大利的浮水印圖案取自「比斯奇歐內」（Biscione，吞人巨蛇紋章），是米蘭維斯孔蒂家族流傳已久的城市象徵；決定版之前，這個位置原本使用的是熱那亞共和國的紋章。",
     castleReference:
-      "義大利人的專屬城堡是以義大利帕爾馬省朗吉拉諾附近的托雷基亞拉城堡（Torrechiara Castle）為原型，由皮耶·馬利亞二世·羅西於1448至1460年間興建，以四座矩形角塔搭配雙層雉堞城牆為特徵。",
-    castlePrototypeName: "托雷基亞拉城堡 Torrechiara Castle",
+      "義大利的專屬城堡是以奧斯塔谷的費尼斯城堡（Fénis Castle）為原型，這座由沙隆家族於14世紀擴建的城堡以雙重同心城牆與密集的塔樓群著稱。決定版之前，HD版的「地中海」共用城堡則是以帕爾馬省的托雷基亞拉城堡（Torrechiara Castle）為藍本。",
+    castlePrototypeName: "費尼斯城堡 Fénis Castle",
     uniqueUnitDetails: [
       { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵" },
       { name: "傭兵", effect: "步兵" },
@@ -1316,8 +1316,8 @@ export const civs: Civ[] = [
     watermarkTrivia:
       "高棉的浮水印圖案描繪的是迦樓羅（Garuda），一種人身鳥首的神話生物，常見於吳哥窟等高棉建築的浮雕之中，象徵力量；這個形象也與現代泰國國徽上的迦樓羅（Phra Khrut Pha）相近。",
     castleReference:
-      "高棉的城堡以吳哥窟為藍本，這是蘇利耶跋摩二世於12世紀初興建的吳哥古都代表建築；進入帝王時代後則轉為飾有巨大人面雕像的巴戎寺風格，出自國王闍耶跋摩七世之手。",
-    castlePrototypeName: "吳哥窟 Angkor Wat",
+      "高棉的專屬城堡是以吳哥城（Angkor Thom）內的空中宮殿（Phimeanakas）為原型，這座階梯式的須彌山式神廟是高棉王宮的核心建築。其所屬的東南亞建築風格則另以吳哥窟式為城堡時代主調，帝王時代轉為飾有巨大人面塔的巴戎寺風格。",
+    castlePrototypeName: "空中宮殿 Phimeanakas",
     uniqueUnitDetails: [{ name: "弩砲象", nameEn: "Ballista Elephant", effect: "攻城騎兵" }],
     uniqueTechDetails: [
       { name: "象牙劍", nameEn: "Tusk Swords", effect: "矛象伕攻擊 +3" },
@@ -2282,7 +2282,7 @@ export const civs: Civ[] = [
     iconTrivia:
       "雅典的圖徽／紋章是「雅典娜的貓頭鷹」。雅典之名正是源自女神雅典娜，貓頭鷹作為她的象徵，也被雅典人採用來表示對女神的敬奉。",
     castleReference:
-      "雅典人的專屬堡壘是以雅典衛城聖域為原型，牆內並置入一尊縮小版的「前衛雅典娜」青銅巨像——原像由雕刻家菲迪亞斯打造，約於西元前456年立於衛城山門與帕德嫩神殿之間，是雅典最著名的地標之一。",
+      "雅典人的專屬堡壘是以雅典衛城聖域為原型，牆內並置入一尊縮小版的「前衛雅典娜」青銅巨像——原像由雕刻家菲迪亞斯打造，約於西元前456年立於衛城山門與帕德嫩神殿之間，是雅典最著名的地標之一。堡壘中央的建築則採用羅馬式中庭天井（compluvium）的形制；自update 158041起雅典人擁有專屬的堡壘模型，在此之前與斯巴達人共用同一款。",
     castlePrototypeName: "雅典衛城堡壘 Acropolis Fort",
     uniqueUnitDetails: [{ name: "將軍", effect: "步兵" }],
     uniqueTechDetails: [
