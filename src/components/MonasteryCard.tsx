@@ -99,10 +99,11 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
 
         {group.realImageSrc && (
           <div className="relative aspect-[4/3] bg-parchment-panel">
-            <PaneCaption>現實建築</PaneCaption>
+            {/* 知道建築名稱時圖說就直接寫名稱，比泛稱「現實建築」有用 */}
+            <PaneCaption>{group.realBuilding?.name.split(" ")[0] ?? "現實建築"}</PaneCaption>
             <FadeImage
               src={group.realImageSrc}
-              alt={`${group.styleName}的現實原型建築`}
+              alt={group.realBuilding?.name ?? `${group.styleName}的現實原型建築`}
               fill
               className="object-cover"
               sizes="(min-width: 1280px) 220px, 45vw"
@@ -124,13 +125,32 @@ export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
         )}
       </div>
 
-      {group.description && (
+      {(group.description || group.realBuilding) && (
         <>
+          {/* 設計考據與現實建築科普放同一個裁切容器，共用一顆「展開全文」，
+              不會出現兩顆各自展開的按鈕 */}
+          {/* 裁切用 max-height 而不是 line-clamp：line-clamp 會把元素改成 -webkit-box，
+              跟這裡的 flex 直排衝突，兩段文字會疊在一起 */}
           <div
             ref={textRef}
-            className={`relative ${expanded ? "" : "line-clamp-4 overflow-hidden"}`}
+            className={`relative flex flex-col gap-2 ${
+              expanded ? "" : "max-h-[84px] overflow-hidden"
+            }`}
           >
-            <p className="text-[12.5px] leading-relaxed text-brown-soft">{group.description}</p>
+            {group.description && (
+              <p className="text-[12.5px] leading-relaxed text-brown-soft">{group.description}</p>
+            )}
+            {group.realBuilding && (
+              <div className="flex flex-col gap-1">
+                <p className="flex items-center gap-1.5 font-serif-tc text-xs font-bold text-brown">
+                  <span aria-hidden className="inline-block h-[11px] w-[3px] rounded-sm bg-gold-dark" />
+                  {group.realBuilding.name}
+                </p>
+                <p className="text-[12.5px] leading-relaxed text-brown-soft">
+                  {group.realBuilding.note}
+                </p>
+              </div>
+            )}
           </div>
           {clipped && (
             <button
