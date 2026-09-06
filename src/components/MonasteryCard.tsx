@@ -1,0 +1,188 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import type { MonasteryGroup } from "@/lib/monasteries";
+import { slugify } from "@/lib/civMeta";
+import FadeImage from "@/components/FadeImage";
+
+function FallbackIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.3}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M12 3v4M9 7h6l2 4H7l2-4Z" />
+      <path d="M6 21V11M18 21V11M4 21h16" />
+    </svg>
+  );
+}
+
+function PaneCaption({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="absolute left-1.5 top-1.5 z-10 rounded bg-parchment-panel/90 px-1.5 py-px text-[9.5px] font-bold tracking-wide text-brown-soft">
+      {children}
+    </span>
+  );
+}
+
+// 修道院總覽的一張風格卡。原本是 58px 縮圖＋文字的清單列，排在 CSS 多欄容器裡：
+// 多欄只能貪婪地把項目往第一欄塞、無法回頭平衡，實測 1600px 下左欄 762px、右欄 678px，
+// 差了 84px，而且說明加長後落差會等比放大。改成卡片放進真 grid，同一列自動等高。
+//
+// 卡片頂部是圖位：有現實建築照片時左右並排成「遊戲↔現實」對照，沒有時模型獨佔整條
+// （比例換算過，兩種狀態的高度一樣）。照片放進 public/images/civs/monastery_real/
+// 就直接生效，不需要再改版面。
+//
+// 共用文明改成帶名稱的膠囊並全部列出：先前疊圖顯示且超過 6 個就收成「+2」，但這一頁
+// 要回答的正是「哪些文明共用這個風格」，藏起來等於答不了自己的問題。
+export default function MonasteryCard({ group }: { group: MonasteryGroup }) {
+  const isExclusive = group.civs.length <= 1;
+  const textRef = useRef<HTMLDivElement>(null);
+  const [clipped, setClipped] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  const measure = useCallback(() => {
+    const el = textRef.current;
+    if (!el || expanded) return;
+    setClipped(el.scrollHeight - el.clientHeight > 1);
+  }, [expanded]);
+
+  // 用 ResizeObserver 而不是掛載時量一次：中文網頁字型載入前後行高不同，只量一次會
+  // 拿到字型載入前的版面（跟 CastlePrototypeBlock 踩過的是同一個坑）
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [measure]);
+
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-border-gold bg-white p-3.5">
+      {/* 現實建築照片還沒補的風格不留空格：模型獨佔整條圖位，比例改成 8:3——正好等於
+          對照版兩格（各 4:3、各佔一半）的高度，所以照片補進來時卡片高度不會跳動。
+          17 個風格目前都還沒有照片，硬留一個半版的空框會讓整頁看起來像沒做完。 */}
+      <div
+        className={`grid gap-px overflow-hidden rounded-lg border border-border-gold bg-border-gold ${
+          group.realImageSrc ? "grid-cols-2" : "grid-cols-1"
+        }`}
+      >
+        <div
+          className={`relative bg-parchment-panel ${
+            group.realImageSrc ? "aspect-[4/3]" : "aspect-[8/3]"
+          }`}
+        >
+          {group.realImageSrc && <PaneCaption>遊戲模型</PaneCaption>}
+          {group.imageSrc ? (
+            <FadeImage
+              src={group.imageSrc}
+              alt={`${group.styleName}修道院模型`}
+              fill
+              className="object-contain p-2"
+              sizes="(min-width: 1280px) 440px, 90vw"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <FallbackIcon className="h-8 w-8 text-gold-dark opacity-80" />
+            </div>
+          )}
+        </div>
+
+        {group.realImageSrc && (
+          <div className="relative aspect-[4/3] bg-parchment-panel">
+            <PaneCaption>現實建築</PaneCaption>
+            <FadeImage
+              src={group.realImageSrc}
+              alt={`${group.styleName}的現實原型建築`}
+              fill
+              className="object-cover"
+              sizes="(min-width: 1280px) 220px, 45vw"
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-serif-tc text-base font-black text-brown">{group.styleName}</h3>
+        {isExclusive ? (
+          <span className="rounded-full bg-brown px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-white">
+            文明限定
+          </span>
+        ) : (
+          <span className="rounded-full bg-gold-dark px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+            {group.civs.length} 文明共用
+          </span>
+        )}
+      </div>
+
+      {group.description && (
+        <>
+          <div
+            ref={textRef}
+            className={`relative ${expanded ? "" : "line-clamp-4 overflow-hidden"}`}
+          >
+            <p className="text-[12.5px] leading-relaxed text-brown-soft">{group.description}</p>
+          </div>
+          {clipped && (
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+              className="-mt-1 self-start font-serif-tc text-[11.5px] font-bold text-gold-dark underline decoration-border-gold underline-offset-4 transition-colors hover:decoration-gold-dark"
+            >
+              {expanded ? "收合" : "展開全文"}
+            </button>
+          )}
+        </>
+      )}
+
+      {/* mt-auto 讓文明區貼齊卡片底部，同一列兩張卡的文明清單起始線因此對齊 */}
+      <div className="mt-auto flex flex-col gap-1.5 pt-0.5">
+        <p className="flex items-center gap-1.5 font-serif-tc text-xs font-bold text-brown">
+          <span aria-hidden className="inline-block h-[11px] w-[3px] rounded-sm bg-gold-dark" />
+          {isExclusive ? "專屬文明" : "共用文明"}
+        </p>
+        {group.civs.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5">
+            {group.civs.map((civ) => (
+              <Link
+                key={civ.nameEn}
+                href={`/civs/${slugify(civ.nameEn)}`}
+                title={`${civ.nameZh} ${civ.nameEn}`}
+                className="flex items-center gap-1.5 rounded-full border border-border-gold bg-parchment-panel py-0.5 pl-0.5 pr-2.5 text-[11.5px] text-brown transition-colors hover:border-gold-dark hover:text-gold-dark"
+              >
+                <span className="relative block h-[18px] w-[18px] shrink-0 overflow-hidden rounded-full bg-parchment-header">
+                  {civ.iconSrc ? (
+                    <Image
+                      src={civ.iconSrc}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center text-[8px] font-bold text-brown-soft">
+                      {civ.nameEn.slice(0, 1)}
+                    </span>
+                  )}
+                </span>
+                {civ.nameZh}
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <p className="text-[11.5px] text-brown-soft">所屬文明尚未整理</p>
+        )}
+      </div>
+    </div>
+  );
+}
