@@ -335,7 +335,8 @@ export default async function CivDetailPage({
             {wonder.worldWonder}
           </h2>
         )}
-        <div className="min-h-0 flex-1">
+        {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
+        <div className="flex min-h-0 flex-1 items-center justify-center">
           <DetailImageBox
             src={heroImage}
             alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
@@ -471,7 +472,8 @@ export default async function CivDetailPage({
             </span>
           )}
         </h2>
-        <div className="min-h-0 flex-1">
+        {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
+        <div className="flex min-h-0 flex-1 items-center justify-center">
           <DetailImageBox
             src={castleImage}
             alt={`${civ.nameZh} ${civ.nameEn} 城堡`}

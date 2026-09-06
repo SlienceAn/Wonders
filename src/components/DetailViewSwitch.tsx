@@ -78,15 +78,21 @@ export default function DetailViewSwitch({
       <div className="sticky top-0 z-20 border-b border-border-gold bg-white">
         {/* 手機版：名稱／類型跟切換鈕同一行，切換鈕改成純圖示（不顯示文字標籤）貼右側，不再像
             桌機版那樣另起一行——手機寬度放不下「圖示＋文字」的版本，所以是另外設計的排版，
-            不是桌機版縮小塞進去。圖示沿用桌機版切換鈕同一組造型，選中狀態配色邏輯也一致。 */}
+            不是桌機版縮小塞進去。圖示沿用桌機版切換鈕同一組造型，選中狀態配色邏輯也一致。
+            role="tablist"／role="tab"／aria-selected 跟桌機版一致：這兩顆是互斥選項而不是
+            兩顆獨立的開關，先前手機版用 aria-pressed，輔助技術會讀成兩個獨立的切換鈕。 */}
         <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:hidden">
           <div className="flex min-w-0 flex-1 items-center gap-2">{headerLeft}</div>
-          <div className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border-gold bg-parchment-panel p-1">
+          <div
+            role="tablist"
+            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border-gold bg-parchment-panel p-1"
+          >
             <button
               type="button"
+              role="tab"
               onClick={() => setView("info")}
               aria-label="遊戲資訊"
-              aria-pressed={view === "info"}
+              aria-selected={view === "info"}
               className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-100 active:scale-95 ${
                 view === "info" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
@@ -95,9 +101,10 @@ export default function DetailViewSwitch({
             </button>
             <button
               type="button"
+              role="tab"
               onClick={() => setView("history")}
               aria-label="奇觀歷史"
-              aria-pressed={view === "history"}
+              aria-selected={view === "history"}
               className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-100 active:scale-95 ${
                 view === "history" ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
