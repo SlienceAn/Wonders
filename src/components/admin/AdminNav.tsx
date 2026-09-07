@@ -38,7 +38,7 @@ export default function AdminNav() {
   const civsActive = pathname === "/admin" || pathname?.startsWith("/admin/civs");
 
   return (
-    <nav className="flex w-[216px] shrink-0 flex-col bg-[#26201a] p-3 text-[#e8e1d2]">
+    <nav className="sticky top-0 flex h-screen w-[216px] shrink-0 flex-col overflow-y-auto bg-[#26201a] p-3 text-[#e8e1d2]">
       <div className="mb-3.5 flex items-center gap-2.5 border-b border-white/10 px-2 pb-4">
         <WonderIcon className="h-5 w-5 shrink-0 text-[#d9bd86]" />
         <div>
