@@ -84,15 +84,22 @@ export function resolveCivRealWonderPhoto(nameEn: string): string | null {
   return null;
 }
 
-// 城堡考究的真實原型建築照片，遊戲資訊頁跟 castleReference 文字配對顯示，資料尚待逐一補齊
-export function resolveCivCastlePrototype(nameEn: string): string | null {
+// 城堡考究的真實原型建築照片，順序對應 castlePrototypeNames：
+// 第 n 張找 <slug>-n.<ext>；第一張另外接受沒有序號的 <slug>.<ext>（33 張既有照片都是這個命名，
+// 不用改名）。找不到的位置回傳 null，讓版面能在同一個位置放佔位框，而不是整個往前擠。
+export function resolveCivCastlePrototypes(nameEn: string, count: number): (string | null)[] {
   const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_CASTLE_PROTOTYPE_DIR, `${slug}${ext}`))) {
-      return `/images/civs/castle_prototype/${slug}${ext}`;
+  const find = (base: string): string | null => {
+    for (const ext of CIV_IMAGE_EXTENSIONS) {
+      if (fs.existsSync(path.join(CIV_CASTLE_PROTOTYPE_DIR, `${base}${ext}`))) {
+        return `/images/civs/castle_prototype/${base}${ext}`;
+      }
     }
-  }
-  return null;
+    return null;
+  };
+  return Array.from({ length: Math.max(count, 1) }, (_, i) =>
+    find(`${slug}-${i + 1}`) ?? (i === 0 ? find(slug) : null),
+  ).slice(0, count);
 }
 
 // 獨特單位圖示，遊戲資訊頁「獨特單位」小節用，沒有圖片時退回 🏹 表情符號
@@ -125,6 +132,8 @@ export type Civ = {
    * 多筆時顯示「N 處建築」以維持標題長度；下方「原型建築」區塊則逐列列出全部。取材來源本身並非
    * 特定建築時（泛型造型、或取自他作的模型）留空即可 */
   castlePrototypeNames?: string[];
+  /** 城堡考據的出處連結（AoE II Wiki 的 Castle → Design 表），選填；有填才在考究頁尾顯示「來源」 */
+  castleSource?: string;
   /** 文明對應的真實歷史帝國／王朝，遊戲資訊頁「文明原型」小節用；單一文明可能對應多個政權（如孟加拉、緬甸），
    * 依時間先後排列 */
   historicalBasis?: { nameZh: string; nameEn: string; period: string }[];

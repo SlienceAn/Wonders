@@ -6,7 +6,7 @@ import {
   civs,
   getCivBySlug,
   resolveCivCastle,
-  resolveCivCastlePrototype,
+  resolveCivCastlePrototypes,
   resolveCivIcon,
   resolveCivImage,
   resolveCivRealWonderPhoto,
@@ -20,7 +20,8 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
-import CastlePrototypeBlock from "@/components/CastlePrototypeBlock";
+import CastleEntryRow from "@/components/CastleEntryRow";
+import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
@@ -314,8 +315,14 @@ export default async function CivDetailPage({
   const castleImage = resolveCivCastle(civ.nameEn);
   const iconSrc = resolveCivIcon(civ.nameEn);
   const watermarkSrc = resolveCivWatermark(civ.nameEn);
-  const castlePrototypePhoto = resolveCivCastlePrototype(civ.nameEn);
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
+  const castlePrototypePhotos = resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length);
+  const castlePrototypes = castlePrototypeNames.map((name, i) => ({
+    name,
+    src: castlePrototypePhotos[i] ?? null,
+  }));
+  // 遊戲資訊分頁的入口列只放考據第一句，整段在城堡考究分頁
+  const castleSummary = civ.castleReference ? `${civ.castleReference.split("。")[0]}。` : null;
   // 標題括號要維持固定長度，多筆時只報數量，完整名單交給下方「原型建築」區塊
   const castlePrototypeLabel =
     castlePrototypeNames.length > 1
@@ -466,6 +473,17 @@ export default async function CivDetailPage({
     </div>
   );
 
+  const castleContent = (
+    <CastleResearch
+      civZh={civ.nameZh}
+      civEn={civ.nameEn}
+      modelSrc={castleImage}
+      prototypes={castlePrototypes}
+      reference={civ.castleReference ?? null}
+      source={civ.castleSource ?? null}
+    />
+  );
+
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
@@ -487,11 +505,10 @@ export default async function CivDetailPage({
           />
         </div>
 
-        <CastlePrototypeBlock
-          photo={castlePrototypePhoto}
-          names={castlePrototypeNames}
-          reference={civ.castleReference}
-          alt={`${civ.nameZh} 城堡原型建築`}
+        <CastleEntryRow
+          thumb={castlePrototypePhotos[0] ?? castleImage}
+          label={castlePrototypeLabel}
+          summary={castleSummary}
         />
       </div>
 
@@ -617,6 +634,7 @@ export default async function CivDetailPage({
             headerToolbar={<DetailVisitedToggle nameEn={civ.nameEn} />}
             historyContent={historyContent}
             infoContent={infoContent}
+            castleContent={castleContent}
           />
         </div>
 
