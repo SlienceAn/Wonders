@@ -6,7 +6,7 @@ import { REGIONS } from "@/lib/civMeta";
 import { CIV_OVERRIDE_KEYS, type CivOverrideKey } from "@/lib/overrideKeys";
 import { WONDER_OVERRIDE_KEYS, type WonderOverrideKey } from "@/lib/overrideKeys";
 import type { CivFormValues, WonderFormValues } from "@/lib/civFormValues";
-import { Field, FieldCard, LockedCard, textInputClass, textareaClass } from "@/components/admin/FormPrimitives";
+import { Field, FieldCard, textInputClass, textareaClass } from "@/components/admin/FormPrimitives";
 import { StringListField, EntryListField } from "@/components/admin/ListFields";
 import InlineImageUpload from "@/components/admin/InlineImageUpload";
 
@@ -55,8 +55,6 @@ export default function CivEditor({
   wonderInitial,
   wonderOverriddenKeysInit,
   images,
-  lockedCastleReference,
-  lockedWonderArticle,
 }: {
   nameZh: string;
   nameEn: string;
@@ -75,8 +73,6 @@ export default function CivEditor({
     wonderRender: string | null;
     realWonder: string | null;
   };
-  lockedCastleReference: string | null;
-  lockedWonderArticle: { exists: boolean; snippet: string | null };
 }) {
   const router = useRouter();
   const [values, setValues] = useState<CivFormValues>(initial);
@@ -403,7 +399,7 @@ export default function CivEditor({
           </div>
         </FieldCard>
 
-        <FieldCard id="castle" title="城堡" hint="原型建築名稱、來源連結、照片可編；長篇考據見下方鎖定卡片">
+        <FieldCard id="castle" title="城堡" hint="原型建築名稱、來源連結、照片可在此編輯">
           <p className="mb-1.5 text-[11.5px] font-bold text-[#75705f]">原型建築名稱</p>
           <EntryListField
             value={protoRows}
@@ -451,18 +447,9 @@ export default function CivEditor({
               />
             ))}
           </div>
-
-          <div className="mt-3.5">
-            <LockedCard
-              title="城堡考究長文"
-              note="這段考據需要查證史料、搭配文繞圖排版與來源連結，不適合放進通用文字框編輯。要修改請直接編輯原始檔，或等專門的文章編輯器。"
-              snippet={lockedCastleReference ? lockedCastleReference.slice(0, 70) + (lockedCastleReference.length > 70 ? "……" : "") : null}
-              pathParts={["src/lib/civs.ts", "castleReference", `（${nameEn}）`]}
-            />
-          </div>
         </FieldCard>
 
-        <FieldCard id="wonder" title="奇觀地點" hint="wonders.ts 的結構化資料；長篇文章見下方唯讀分區">
+        <FieldCard id="wonder" title="奇觀地點" hint="奇觀地點的結構化資料（名稱、年代、現況等）">
           <div className="grid grid-cols-2 gap-3.5">
             <Field
               label="奇觀名稱"
@@ -547,19 +534,6 @@ export default function CivEditor({
               label="現存樣貌照片"
               currentSrc={images.realWonder}
               pathHint={`real_wonders/${nameEn.toLowerCase()}.*`}
-            />
-          </div>
-
-          <div className="mt-3.5">
-            <LockedCard
-              title="奇觀歷史文章"
-              note={
-                lockedWonderArticle.exists
-                  ? "這篇文章有章節結構、文繞圖與來源引用，不適合放進通用文字框編輯。要修改請直接編輯原始檔。"
-                  : "這個文明還沒有奇觀歷史文章。新增請直接建立原始檔，暫不支援在後台建立長文。"
-              }
-              snippet={lockedWonderArticle.snippet}
-              pathParts={["content/wonders/", `${nameEn.toLowerCase()}.md`, ""]}
             />
           </div>
         </FieldCard>

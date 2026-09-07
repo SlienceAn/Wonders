@@ -15,25 +15,12 @@ import {
 import { overriddenKeysFor } from "@/lib/civOverrides";
 import { getWonderByCivNameZh } from "@/lib/wonders";
 import { applyWonderOverride, overriddenWonderKeysFor } from "@/lib/wonderOverrides";
-import { getWonderArticle } from "@/lib/wonderArticle";
 import { normalizeCivFormValues, normalizeWonderFormValues } from "@/lib/civFormValues";
 import CivEditor from "@/components/admin/CivEditor";
 
 export const metadata = {
   robots: { index: false, follow: false },
 };
-
-// 文章開頭通常是「# 標題」「## 一、基本資料」這類標題行，鎖定卡片要的是一段能讀的
-// 預覽文字，不是標題——跳過井號開頭的行，取第一段真正的內文。
-function firstProseSnippet(markdown: string, maxLen = 90): string {
-  const line = markdown
-    .split("\n")
-    .map((l) => l.trim())
-    .find((l) => l && !l.startsWith("#") && l !== "---");
-  if (!line) return "";
-  const plain = line.replace(/\*\*/g, "").replace(/`/g, "");
-  return plain.length > maxLen ? `${plain.slice(0, maxLen)}……` : plain;
-}
 
 export default async function AdminCivEditPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -46,8 +33,6 @@ export default async function AdminCivEditPage({ params }: { params: Promise<{ s
 
   const prototypeCount = civ.castlePrototypeNames?.length ?? 0;
   const prototypePhotos = resolveCivCastlePrototypes(civ.nameEn, prototypeCount);
-
-  const article = getWonderArticle(civ.nameEn);
 
   const index = civs.findIndex((c) => c.nameEn === civ.nameEn);
 
@@ -92,11 +77,6 @@ export default async function AdminCivEditPage({ params }: { params: Promise<{ s
           prototypes: prototypePhotos,
           wonderRender: resolveCivImage(civ.nameEn),
           realWonder: resolveCivRealWonderPhoto(civ.nameEn),
-        }}
-        lockedCastleReference={civ.castleReference ?? null}
-        lockedWonderArticle={{
-          exists: article !== null,
-          snippet: article ? firstProseSnippet(article) : null,
         }}
       />
     </div>

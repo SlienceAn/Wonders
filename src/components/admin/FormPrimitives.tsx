@@ -1,14 +1,5 @@
 "use client";
 
-function LockIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} className={className} aria-hidden>
-      <rect x="4.5" y="9" width="11" height="8" rx="1.5" />
-      <path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" />
-    </svg>
-  );
-}
-
 export function FieldCard({
   id,
   title,
@@ -72,42 +63,3 @@ export function Field({
 export const textInputClass =
   "w-full rounded-lg border border-[#dcd6c8] bg-white px-2.5 py-2 text-[13px] text-[#332c1f]";
 export const textareaClass = `${textInputClass} resize-y leading-relaxed`;
-
-// 城堡考究長文、奇觀歷史文章都不開放編輯——不是隱藏，是顯示但鎖定：說明為什麼、
-// 第一段預覽、原始檔路徑，讓人知道要改去哪裡改，而不是以為後台漏做了這塊。
-export function LockedCard({
-  title,
-  note,
-  snippet,
-  pathParts,
-}: {
-  title: string;
-  note: string;
-  snippet: string | null;
-  pathParts: [string, string, string];
-}) {
-  return (
-    <div className="rounded-xl border border-dashed border-[#c9c1a8] bg-[#f1efe7] p-4">
-      <div className="mb-1.5 flex items-center gap-2">
-        <LockIcon className="h-[15px] w-[15px] shrink-0 text-[#8a8370]" />
-        <b className="text-[13.5px] font-black text-[#5c5645]">{title}</b>
-        <span className="ml-auto rounded-full bg-[#e6e0cd] px-2 py-0.5 text-[10.5px] font-bold text-[#8a8370]">
-          唯讀
-        </span>
-      </div>
-      <p className="mb-2.5 text-xs leading-relaxed text-[#6b6552]">{note}</p>
-      {snippet && (
-        <div className="mb-2.5 rounded-lg border border-[#e6e0cd] bg-white px-3 py-2 text-[12.5px] leading-relaxed text-[#7a745f]">
-          「{snippet}」
-        </div>
-      )}
-      <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#8a836c]">
-        📄
-        <code className="rounded border border-[#e6e0cd] bg-white px-1.5 py-0.5">{pathParts[0]}</code>
-        →
-        <code className="rounded border border-[#e6e0cd] bg-white px-1.5 py-0.5">{pathParts[1]}</code>
-        <span>{pathParts[2]}</span>
-      </div>
-    </div>
-  );
-}
