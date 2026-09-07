@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/auth";
 import { civs } from "@/lib/civs";
 import {
   WONDER_OVERRIDE_KEYS,
@@ -14,9 +15,10 @@ function isOverrideKey(key: string): key is WonderOverrideKey {
 const VALID_STATUS = new Set(["intact", "partial", "gone"]);
 
 export async function POST(request: Request) {
-  // 僅限本機開發模式使用，正式建置／部署一律回 404
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  // src/proxy.ts 已經攔過一次，這裡是第二層真檢查——proxy 不是唯一防線。
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "未登入" }, { status: 401 });
   }
 
   const body = await request.json().catch(() => null);

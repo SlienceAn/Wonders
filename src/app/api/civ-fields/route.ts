@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/auth";
 import { civs } from "@/lib/civs";
 import {
   CIV_OVERRIDE_KEYS,
@@ -12,9 +13,11 @@ function isOverrideKey(key: string): key is CivOverrideKey {
 }
 
 export async function POST(request: Request) {
-  // 僅限本機開發模式使用，正式建置／部署一律回 404
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  // src/proxy.ts 已經攔過一次，這裡是第二層真檢查（見 admin/(dashboard)/layout.tsx
+  // 同樣的說明）——proxy 不是唯一防線。
+  const session = await auth();
+  if (!session) {
+    return NextResponse.json({ error: "未登入" }, { status: 401 });
   }
 
   const body = await request.json().catch(() => null);
@@ -32,8 +35,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "資料格式錯誤" }, { status: 400 });
   }
 
-  // 只接受白名單裡的欄位——不是為了防惡意輸入（這條路只在本機開發模式開放），
-  // 而是防手誤：呼叫端如果傳了一個沒對應到表單的鍵名，直接丟掉比默默存進覆寫檔更安全。
+  // 只接受白名單裡的欄位：一方面防手誤（呼叫端傳了一個沒對應到表單的鍵名，直接丟掉
+  // 比默默存進覆寫檔更安全），一方面也是防惡意輸入的最後一道——上面雖然已經驗證過
+  // 登入身分，這裡仍然只放行白名單欄位。
   const safePatch: CivOverrideFields = {};
   for (const [key, value] of Object.entries(patch)) {
     if (isOverrideKey(key)) (safePatch as Record<string, unknown>)[key] = value;
