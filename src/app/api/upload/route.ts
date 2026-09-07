@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import sharp from "sharp";
 import { civs, slugify } from "@/lib/civs";
 import { UPLOAD_EXTENSIONS, UPLOAD_TYPES, type UploadType } from "@/lib/uploadTypes";
 
@@ -66,9 +67,11 @@ export async function POST(request: Request) {
     }
   }
 
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const targetPath = path.join(targetDir, `${base}${ext}`);
-  fs.writeFileSync(targetPath, buffer);
+  // 不管上傳的原始格式是什麼，一律轉成 .webp 存檔（檔案更小、載入更快）
+  const inputBuffer = Buffer.from(await file.arrayBuffer());
+  const webpBuffer = await sharp(inputBuffer).webp({ quality: 82 }).toBuffer();
+  const targetPath = path.join(targetDir, `${base}.webp`);
+  fs.writeFileSync(targetPath, webpBuffer);
 
   const publicPath = targetPath
     .replace(path.join(process.cwd(), "public"), "")
