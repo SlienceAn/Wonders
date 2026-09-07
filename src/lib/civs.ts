@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
 import type { Continent } from "@/lib/civMeta";
-import { readCivOverrides } from "@/lib/civOverrides";
+import { applyCivOverrides } from "@/lib/civOverrides";
 
 export { slugify, CONTINENTS, getCivContinent };
 export type { Continent };
@@ -158,7 +158,9 @@ export type UniqueEntry = {
   effect: string;
 };
 
-export const civs: Civ[] = [
+// 原始資料——後台編輯過的欄位一律不動這份，只疊在讀取端（見下面 export const civs）。
+// getRawCivByNameEn 給後台用來算「這個欄位跟原始值比起來改過了嗎」。
+const CIVS_DATA: Civ[] = [
   {
     icon: "🏰",
     nameZh: "法蘭克人",
@@ -2565,9 +2567,17 @@ export const civs: Civ[] = [
   },
 ];
 
+// 對外的 civs：每一筆在模組載入時就套用過 data/civOverrides.json 的覆寫，全站不管
+// 從哪裡讀 civs（首頁列表、詳細頁、修道院的文明分組……）都自動拿到後台改過的值，
+// 不用每個呼叫端各自記得去疊一次。
+export const civs: Civ[] = CIVS_DATA.map(applyCivOverrides);
+
 export function getCivBySlug(slug: string): Civ | undefined {
-  const civ = civs.find((c) => slugify(c.nameEn) === slug);
-  if (!civ) return undefined;
-  const descOverride = readCivOverrides()[civ.nameEn]?.desc;
-  return descOverride ? { ...civ, desc: descOverride } : civ;
+  return civs.find((c) => slugify(c.nameEn) === slug);
+}
+
+// 後台編輯頁用：拿覆寫前的原始值來跟表單目前的值比較，判斷某個欄位是不是被改過、
+// 「重設為原始值」要重設回什麼。
+export function getRawCivByNameEn(nameEn: string): Civ | undefined {
+  return CIVS_DATA.find((c) => c.nameEn === nameEn);
 }

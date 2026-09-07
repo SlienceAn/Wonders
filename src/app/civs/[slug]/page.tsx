@@ -16,6 +16,7 @@ import {
   type UniqueEntry,
 } from "@/lib/civs";
 import { getWonderByCivNameZh } from "@/lib/wonders";
+import { applyWonderOverride } from "@/lib/wonderOverrides";
 import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
@@ -329,7 +330,7 @@ export default async function CivDetailPage({
       ? `${castlePrototypeNames.length} 處建築`
       : (castlePrototypeNames[0] ?? null);
   const uniqueUnitIconSrc = resolveCivUniqueUnit(civ.nameEn);
-  const wonder = getWonderByCivNameZh(civ.nameZh);
+  const wonder = applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
   const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
