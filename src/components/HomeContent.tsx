@@ -249,7 +249,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             {process.env.NODE_ENV === "development" && (
               <IconTooltip label="後台管理">
                 <Link
-                  href="/admin/upload"
+                  href="/admin"
                   aria-label="後台管理"
                   className="hidden h-11 w-11 items-center justify-center rounded-full border border-border-gold text-brown-soft/60 transition-colors hover:border-gold-dark hover:text-brown md:flex"
                 >

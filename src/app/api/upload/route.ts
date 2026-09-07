@@ -29,6 +29,7 @@ export async function POST(request: Request) {
   const nameEn = formData.get("nameEn");
   const type = formData.get("type");
   const file = formData.get("file");
+  const slotRaw = formData.get("slot");
 
   if (typeof nameEn !== "string" || !civs.some((c) => c.nameEn === nameEn)) {
     return NextResponse.json({ error: "無效的文明" }, { status: 400 });
@@ -48,21 +49,25 @@ export async function POST(request: Request) {
     );
   }
 
+  // 城堡原型建築可能不只一處，第 n 處對應 <slug>-n；其他圖片類型一個文明只有一張，
+  // 沿用原本沒有序號的檔名。slot 只在 castle_prototype 有意義，其他類型忽略它。
+  const slot = typeof slotRaw === "string" ? Number(slotRaw) : null;
   const targetDir = TYPE_TO_DIR[type as UploadType];
   const slug = slugify(nameEn);
+  const base = type === "castle_prototype" && slot ? `${slug}-${slot}` : slug;
 
   fs.mkdirSync(targetDir, { recursive: true });
 
-  // 清掉同 slug 其他副檔名的舊檔，避免解析優先權較高的舊圖蓋掉新上傳的圖
+  // 清掉同一個 base 名稱下其他副檔名的舊檔，避免解析優先權較高的舊圖蓋掉新上傳的圖
   for (const otherExt of UPLOAD_EXTENSIONS) {
-    const otherPath = path.join(targetDir, `${slug}${otherExt}`);
+    const otherPath = path.join(targetDir, `${base}${otherExt}`);
     if (fs.existsSync(otherPath)) {
       fs.unlinkSync(otherPath);
     }
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const targetPath = path.join(targetDir, `${slug}${ext}`);
+  const targetPath = path.join(targetDir, `${base}${ext}`);
   fs.writeFileSync(targetPath, buffer);
 
   const publicPath = targetPath

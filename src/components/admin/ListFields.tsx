@@ -1,0 +1,185 @@
+"use client";
+
+function TrashIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} className={className} aria-hidden>
+      <path d="M5 6h10M8 6V4.5h4V6M6 6l.6 9.5A1 1 0 0 0 7.6 16.5h4.8a1 1 0 0 0 1-.95L14 6" />
+    </svg>
+  );
+}
+function UpIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.9} className={className} aria-hidden>
+      <path d="m5 12 5-5 5 5" />
+    </svg>
+  );
+}
+function DownIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.9} className={className} aria-hidden>
+      <path d="m5 8 5 5 5-5" />
+    </svg>
+  );
+}
+function PlusIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} className={className} aria-hidden>
+      <path d="M10 4v12M4 10h12" />
+    </svg>
+  );
+}
+
+function move<T>(list: T[], from: number, to: number): T[] {
+  if (to < 0 || to >= list.length) return list;
+  const next = list.slice();
+  const [item] = next.splice(from, 1);
+  next.splice(to, 0, item);
+  return next;
+}
+
+function RowChrome({
+  index,
+  count,
+  onMove,
+  onRemove,
+  children,
+}: {
+  index: number;
+  count: number;
+  onMove: (to: number) => void;
+  onRemove: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-2 rounded-lg border border-[#dcd6c8] bg-[#fafaf6] p-2">
+      <div className="flex shrink-0 flex-col pt-0.5">
+        <button
+          type="button"
+          onClick={() => onMove(index - 1)}
+          disabled={index === 0}
+          aria-label="上移"
+          className="flex h-4 w-4 items-center justify-center text-[#8c8168] disabled:opacity-25"
+        >
+          <UpIcon className="h-3 w-3" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onMove(index + 1)}
+          disabled={index === count - 1}
+          aria-label="下移"
+          className="flex h-4 w-4 items-center justify-center text-[#8c8168] disabled:opacity-25"
+        >
+          <DownIcon className="h-3 w-3" />
+        </button>
+      </div>
+      <div className="min-w-0 flex-1">{children}</div>
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label="刪除這一列"
+        className="shrink-0 pt-1.5 text-[#b3453d]"
+      >
+        <TrashIcon className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
+// 一列一個字串的清單欄位，例如文明加成——每則是一句話，不用拆欄位。
+export function StringListField({
+  value,
+  onChange,
+  addLabel,
+  placeholder,
+}: {
+  value: string[];
+  onChange: (next: string[]) => void;
+  addLabel: string;
+  placeholder?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      {value.map((item, i) => (
+        <RowChrome
+          key={i}
+          index={i}
+          count={value.length}
+          onMove={(to) => onChange(move(value, i, to))}
+          onRemove={() => onChange(value.filter((_, j) => j !== i))}
+        >
+          <input
+            type="text"
+            value={item}
+            placeholder={placeholder}
+            onChange={(e) => onChange(value.map((v, j) => (j === i ? e.target.value : v)))}
+            className="w-full rounded-md border border-[#dcd6c8] bg-white px-2.5 py-1.5 text-[12.5px]"
+          />
+        </RowChrome>
+      ))}
+      <button
+        type="button"
+        onClick={() => onChange([...value, ""])}
+        className="flex items-center gap-1.5 self-start text-xs font-bold text-[#8b6635]"
+      >
+        <PlusIcon className="h-3.5 w-3.5" />
+        {addLabel}
+      </button>
+    </div>
+  );
+}
+
+export type EntryColumn = { key: string; placeholder: string };
+
+// 每列多個欄位的清單，例如獨有單位（名稱／英文／效果）、文明原型（名稱／英文／年代）。
+// 用 Record<string,string> 而不是各自寫死型別，是因為這幾種資料形狀不同、但編輯行為
+// 完全一樣——共用一個元件，呼叫端在存檔前再轉成各自真正的型別。
+export function EntryListField({
+  value,
+  columns,
+  onChange,
+  addLabel,
+}: {
+  value: Record<string, string>[];
+  columns: EntryColumn[];
+  onChange: (next: Record<string, string>[]) => void;
+  addLabel: string;
+}) {
+  const emptyRow = () => Object.fromEntries(columns.map((c) => [c.key, ""]));
+
+  return (
+    <div className="flex flex-col gap-2">
+      {value.map((row, i) => (
+        <RowChrome
+          key={i}
+          index={i}
+          count={value.length}
+          onMove={(to) => onChange(move(value, i, to))}
+          onRemove={() => onChange(value.filter((_, j) => j !== i))}
+        >
+          <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${columns.length}, 1fr)` }}>
+            {columns.map((col) => (
+              <input
+                key={col.key}
+                type="text"
+                value={row[col.key] ?? ""}
+                placeholder={col.placeholder}
+                onChange={(e) =>
+                  onChange(value.map((r, j) => (j === i ? { ...r, [col.key]: e.target.value } : r)))
+                }
+                className="w-full min-w-0 rounded-md border border-[#dcd6c8] bg-white px-2.5 py-1.5 text-[12.5px]"
+              />
+            ))}
+          </div>
+        </RowChrome>
+      ))}
+      <button
+        type="button"
+        onClick={() => onChange([...value, emptyRow()])}
+        className="flex items-center gap-1.5 self-start text-xs font-bold text-[#8b6635]"
+      >
+        <PlusIcon className="h-3.5 w-3.5" />
+        {addLabel}
+      </button>
+    </div>
+  );
+}

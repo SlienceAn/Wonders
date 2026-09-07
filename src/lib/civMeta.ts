@@ -36,6 +36,13 @@ export function getCivContinent(region: string): Continent | undefined {
   return REGION_TO_CONTINENT[region];
 }
 
+// 後台的地區欄位要用下拉選單而不是自由輸入：這個字串同時是「地區分類」的顯示文字，
+// 也是洲別篩選（getCivContinent）的查表 key，打錯字不會報錯，只會讓那個文明從所有
+// 洲別篩選裡靜靜消失。選單直接列出這份查表本身收錄的地區，永遠不會選到查不到的值。
+export const REGIONS = Object.keys(REGION_TO_CONTINENT).sort((a, b) =>
+  a.localeCompare(b, "zh-Hant"),
+);
+
 // 文明分類原始字串是複合詞（如「大象與海軍文明」），拆成單一標籤
 // （大象、海軍），篩選時符合其中一項即算符合條件。
 const CIV_TYPE_TAG_ALIASES: Record<string, string> = {
