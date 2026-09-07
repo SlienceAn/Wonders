@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut } from "next-auth/react";
 
 function PersonIcon({ className }: { className?: string }) {
   return (
@@ -33,7 +34,7 @@ function WonderIcon({ className }: { className?: string }) {
 // 「城堡考究文章」「奇觀歷史文章」是長文，不開放在後台編輯（見 CastleResearch／
 // content/wonders/*.md），列在這裡是為了誠實告知「這裡管得到什麼、管不到什麼」，
 // 不是隱藏不提——不然使用者只會覺得後台缺東西，不知道是刻意不做。
-export default function AdminNav() {
+export default function AdminNav({ userEmail }: { userEmail: string | null }) {
   const pathname = usePathname();
   const civsActive = pathname === "/admin" || pathname?.startsWith("/admin/civs");
 
@@ -43,7 +44,7 @@ export default function AdminNav() {
         <WonderIcon className="h-5 w-5 shrink-0 text-[#d9bd86]" />
         <div>
           <b className="block text-sm font-black leading-tight">世界奇觀 後台</b>
-          <span className="text-[10.5px] font-bold tracking-wide text-[#a89a7d]">ADMIN · DEV ONLY</span>
+          <span className="text-[10.5px] font-bold tracking-wide text-[#a89a7d]">ADMIN</span>
         </div>
       </div>
 
@@ -68,9 +69,17 @@ export default function AdminNav() {
         奇觀歷史文章
       </span>
 
-      <div className="mt-auto rounded-lg border border-[#c6963c]/30 bg-[#c6963c]/[.14] p-2.5">
-        <b className="block text-[11.5px] font-bold text-[#e0b968]">⚠ 僅限本機開發</b>
-        <span className="text-[11px] leading-relaxed text-[#b7ac8e]">正式站 /admin 一律 404</span>
+      <div className="mt-auto rounded-lg border border-white/10 bg-white/5 p-2.5">
+        <span className="block truncate text-[11px] font-bold text-[#cdc3a9]" title={userEmail ?? undefined}>
+          {userEmail ?? "已登入"}
+        </span>
+        <button
+          type="button"
+          onClick={() => signOut({ redirectTo: "/admin/signin" })}
+          className="mt-1.5 text-[11px] font-bold text-[#d9bd86] hover:underline"
+        >
+          登出
+        </button>
       </div>
     </nav>
   );
