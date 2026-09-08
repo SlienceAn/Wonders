@@ -64,21 +64,34 @@ export async function POST(request: Request) {
   // 不管上傳的原始格式是什麼，一律轉成 .webp 存檔（檔案更小、載入更快）。Blob 上同一個
   // pathname 直接覆寫（allowOverwrite），不用像本機檔案系統時代那樣手動清掉舊副檔名的檔案——
   // 反正 Blob 現在只會有 .webp 這一種副檔名。
-  const inputBuffer = Buffer.from(await file.arrayBuffer());
-  const webpBuffer = await sharp(inputBuffer).webp({ quality: 82 }).toBuffer();
-  const pathname = `${prefix}/${base}.webp`;
+  //
+  // 這段包 try/catch 是因為之前真的線上炸過一次裸 500（Blob store 因為免費額度用完被
+  // Vercel 停權），前端只看得到「上傳失敗」、沒有任何實際原因，得改去翻 Vercel 的
+  // Function Logs 才找得到真正的錯誤訊息。這裡把例外訊息一起回傳，下次同類問題能直接
+  // 從前端看到，不用再繞去後台查 log。
+  try {
+    const inputBuffer = Buffer.from(await file.arrayBuffer());
+    const webpBuffer = await sharp(inputBuffer).webp({ quality: 82 }).toBuffer();
+    const pathname = `${prefix}/${base}.webp`;
 
-  const blob = await put(pathname, webpBuffer, {
-    access: "public",
-    contentType: "image/webp",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-  });
+    const blob = await put(pathname, webpBuffer, {
+      access: "public",
+      contentType: "image/webp",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
 
-  // 讓 civs.ts 的 resolver（透過 getBlobImageIndex 的快取）立刻看到這張新圖，不用等
-  // 60 秒的 revalidate 視窗。用 { expire: 0 } 立即失效，不用 Next 16 建議的 "max"
-  // （那個是 stale-while-revalidate，上傳完馬上重新整理還是會先看到舊圖）。
-  revalidateTag("civ-images", { expire: 0 });
+    // 讓 civs.ts 的 resolver（透過 getBlobImageIndex 的快取）立刻看到這張新圖，不用等
+    // 被動的定時過期（見 blobImages.ts 的說明，現在改成不主動過期）。用 { expire: 0 }
+    // 立即失效，不用 Next 16 建議的 "max"（那個是 stale-while-revalidate，上傳完馬上
+    // 重新整理還是會先看到舊圖）。
+    revalidateTag("civ-images", { expire: 0 });
 
-  return NextResponse.json({ ok: true, path: blob.url });
+    return NextResponse.json({ ok: true, path: blob.url });
+  } catch (err) {
+    return NextResponse.json(
+      { error: `上傳失敗：${err instanceof Error ? err.message : String(err)}` },
+      { status: 500 },
+    );
+  }
 }

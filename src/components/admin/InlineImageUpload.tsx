@@ -34,6 +34,7 @@ export default function InlineImageUpload({
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "uploading" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -49,9 +50,13 @@ export default function InlineImageUpload({
 
     try {
       const res = await fetch("/api/upload", { method: "POST", body: formData });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error ?? `上傳失敗（HTTP ${res.status}）`);
+      }
       setStatus("idle");
-    } catch {
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "上傳失敗，請重試");
       setStatus("error");
     } finally {
       e.target.value = "";
@@ -70,7 +75,11 @@ export default function InlineImageUpload({
         <b className="block truncate text-[12.5px] font-bold">{label}</b>
         <span className="block truncate font-mono text-[11px] text-[#75705f]">{pathHint}</span>
         {status === "uploading" && <span className="text-[11px] font-bold text-[#a5701f]">上傳中…</span>}
-        {status === "error" && <span className="text-[11px] font-bold text-[#b3453d]">上傳失敗，請重試</span>}
+        {status === "error" && (
+          <span className="block truncate text-[11px] font-bold text-[#b3453d]" title={errorMessage ?? undefined}>
+            {errorMessage}
+          </span>
+        )}
       </div>
       <button
         type="button"

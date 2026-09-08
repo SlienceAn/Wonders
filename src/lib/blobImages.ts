@@ -8,7 +8,16 @@ const PREFIX = "civs/";
 //
 // 回傳 { pathname: url } 的純物件，不是 Map——unstable_cache 的回傳值要能序列化成 JSON
 // 存進 Next 的 Data Cache，Map 做不到。tag "civ-images" 讓 /api/upload 存檔成功後可以用
-// revalidateTag 立刻讓新圖生效，不用等 revalidate 的 60 秒視窗。
+// revalidateTag 立刻讓新圖生效。
+//
+// 刻意不設 revalidate（等同 revalidate: false，官方文件寫的是「不主動過期，一直快取到
+// 明確呼叫 revalidateTag／revalidatePath 為止」）——這份索引唯一會變的時機就是後台上傳
+// 圖片，而那個情境已經用 revalidateTag(..., { expire: 0 }) 立即讓快取失效了，被動的
+// 定時過期完全是多餘的安全網，卻會讓每次瀏覽都可能重新觸發 list()。Vercel Blob 的
+// list() 算「進階操作」，免費方案的額度不高，之前設 60 秒時曾經在短時間內把額度用完、
+// 整個 store 被 Vercel 停權（要嘛等下個月額度重置，要嘛升級付費方案才能解除，這是
+// Vercel 帳號層級的鎖，程式碼改不動）。改成只在真的有新圖時才失效，平常瀏覽不會再
+// 額外消耗這個額度。
 //
 // 網址後面刻意帶上 ?v=<etag>：upload/route.ts 用 allowOverwrite 覆寫圖片時，pathname／URL
 // 本身不會變（沿用同一個 slug 檔名），但 Vercel Blob 預設把每個網址在 CDN／瀏覽器端快取
@@ -28,5 +37,5 @@ export const getBlobImageIndex = unstable_cache(
     return index;
   },
   ["civ-image-index"],
-  { tags: ["civ-images"], revalidate: 60 },
+  { tags: ["civ-images"] },
 );
