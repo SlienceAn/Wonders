@@ -13,12 +13,17 @@ const nextConfig: NextConfig = {
   // next/image 預設只放行同網域的圖，外部網域一定要白名單起來，不然會直接 400。
   // Blob 網址固定是 <store-id>.public.blob.vercel-storage.com，*.只吃一段子網域，
   // 跟 store-id 的形狀對得上。
+  //
+  // 這裡刻意不設 search（官方文件建議的寫法是 search: "?v=固定值" 做精確比對，但
+  // blobImages.ts 接在網址後面的 ?v=<etag> 是每張圖各自不同、內容一變就變的動態值，
+  // 沒辦法預先寫死比對——這是圖片快取失效機制（見 blobImages.ts 的說明）必要的代價，
+  // 不放行查詢字串的話，覆寫圖片後永遠看不到新版本。hostname 本來就已經鎖定我們自己
+  // 這個 Blob store 的網域，不會因為放行查詢字串就多出額外風險。
   images: {
     remotePatterns: [
       {
         protocol: "https",
         hostname: "*.public.blob.vercel-storage.com",
-        search: "",
       },
     ],
   },
