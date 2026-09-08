@@ -34,6 +34,9 @@ export default async function AdminCivEditPage({ params }: { params: Promise<{ s
   const prototypeCount = civ.castlePrototypeNames?.length ?? 0;
   const prototypePhotos = resolveCivCastlePrototypes(civ.nameEn, prototypeCount);
 
+  const uniqueUnitCount = civ.uniqueUnitDetails?.length ?? 0;
+  const uniqueUnitPhotos = resolveCivUniqueUnit(civ.nameEn, uniqueUnitCount);
+
   const index = civs.findIndex((c) => c.nameEn === civ.nameEn);
 
   return (
@@ -73,7 +76,7 @@ export default async function AdminCivEditPage({ params }: { params: Promise<{ s
           icon: resolveCivIcon(civ.nameEn),
           watermark: resolveCivWatermark(civ.nameEn),
           castle: resolveCivCastle(civ.nameEn),
-          uniqueUnit: resolveCivUniqueUnit(civ.nameEn),
+          uniqueUnit: uniqueUnitPhotos,
           prototypes: prototypePhotos,
           wonderRender: resolveCivImage(civ.nameEn),
           realWonder: resolveCivRealWonderPhoto(civ.nameEn),

@@ -198,35 +198,38 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
 function UniqueUnitSection({
   uniqueUnit,
   uniqueUnitDetails,
-  iconSrc,
+  iconSrcs,
 }: {
   uniqueUnit: string;
   uniqueUnitDetails?: UniqueEntry[];
-  iconSrc: string | null;
+  iconSrcs: (string | null)[];
 }) {
   return (
     <InfoSection heading="獨特單位">
       {uniqueUnitDetails ? (
         <ul className="flex flex-col gap-2">
-          {uniqueUnitDetails.map((unit, i) => (
-            <UniqueEntryRow
-              key={i}
-              icon={
-                iconSrc ? (
-                  <Image
-                    src={iconSrc}
-                    alt={unit.name}
-                    width={48}
-                    height={48}
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  "🏹"
-                )
-              }
-              entry={unit}
-            />
-          ))}
+          {uniqueUnitDetails.map((unit, i) => {
+            const iconSrc = iconSrcs[i] ?? null;
+            return (
+              <UniqueEntryRow
+                key={i}
+                icon={
+                  iconSrc ? (
+                    <Image
+                      src={iconSrc}
+                      alt={unit.name}
+                      width={48}
+                      height={48}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    "🏹"
+                  )
+                }
+                entry={unit}
+              />
+            );
+          })}
         </ul>
       ) : (
         <p className="text-base text-brown-soft">{uniqueUnit}</p>
@@ -329,7 +332,7 @@ export default async function CivDetailPage({
     castlePrototypeNames.length > 1
       ? `${castlePrototypeNames.length} 處建築`
       : (castlePrototypeNames[0] ?? null);
-  const uniqueUnitIconSrc = resolveCivUniqueUnit(civ.nameEn);
+  const uniqueUnitIconSrcs = resolveCivUniqueUnit(civ.nameEn, civ.uniqueUnitDetails?.length ?? 1);
   const wonder = applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
@@ -541,7 +544,7 @@ export default async function CivDetailPage({
           <UniqueUnitSection
             uniqueUnit={civ.uniqueUnit}
             uniqueUnitDetails={civ.uniqueUnitDetails}
-            iconSrc={uniqueUnitIconSrc}
+            iconSrcs={uniqueUnitIconSrcs}
           />
           <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
           <CivBonusesSection civBonuses={civ.civBonuses} />

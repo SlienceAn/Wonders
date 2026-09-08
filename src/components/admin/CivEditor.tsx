@@ -7,7 +7,7 @@ import { CIV_OVERRIDE_KEYS, type CivOverrideKey } from "@/lib/overrideKeys";
 import { WONDER_OVERRIDE_KEYS, type WonderOverrideKey } from "@/lib/overrideKeys";
 import type { CivFormValues, WonderFormValues } from "@/lib/civFormValues";
 import { Field, FieldCard, textInputClass, textareaClass } from "@/components/admin/FormPrimitives";
-import { StringListField, EntryListField } from "@/components/admin/ListFields";
+import { StringListField, EntryListField, UniqueUnitListField } from "@/components/admin/ListFields";
 import InlineImageUpload from "@/components/admin/InlineImageUpload";
 
 // ── 城堡原型建築的名稱是存成單一字串「中文 English」（跟站上 castlePrototypeNames
@@ -68,7 +68,7 @@ export default function CivEditor({
     icon: string | null;
     watermark: string | null;
     castle: string | null;
-    uniqueUnit: string | null;
+    uniqueUnit: (string | null)[];
     prototypes: (string | null)[];
     wonderRender: string | null;
     realWonder: string | null;
@@ -328,15 +328,14 @@ export default function CivEditor({
             </Field>
           </div>
 
-          <p className="mb-1.5 text-[11.5px] font-bold text-[#75705f]">獨有單位詳細卡</p>
-          <EntryListField
+          <p className="mb-1.5 text-[11.5px] font-bold text-[#75705f]">
+            獨有單位詳細卡——有兩個獨有單位的文明（如中國、維京）各自上傳自己的圖
+          </p>
+          <UniqueUnitListField
             value={values.uniqueUnitDetails}
-            columns={[
-              { key: "name", placeholder: "中文名稱" },
-              { key: "nameEn", placeholder: "英文名稱（沒把握留空）" },
-              { key: "effect", placeholder: "效果說明" },
-            ]}
-            onChange={(rows) => set("uniqueUnitDetails", rows as CivFormValues["uniqueUnitDetails"])}
+            images={images.uniqueUnit}
+            nameEn={nameEn}
+            onChange={(rows) => set("uniqueUnitDetails", rows)}
             addLabel="新增單位"
           />
 
@@ -351,16 +350,6 @@ export default function CivEditor({
             onChange={(rows) => set("uniqueTechDetails", rows as CivFormValues["uniqueTechDetails"])}
             addLabel="新增科技"
           />
-
-          <div className="mt-4">
-            <InlineImageUpload
-              nameEn={nameEn}
-              type="unique_unit"
-              label="獨有單位圖示"
-              currentSrc={images.uniqueUnit}
-              pathHint={`unique_unit/${nameEn.toLowerCase()}.*`}
-            />
-          </div>
         </FieldCard>
 
         <FieldCard id="bonus" title="文明加成／團隊加成" hint="每則一句話，重點字可用 **粗體** 語法標記">

@@ -102,15 +102,22 @@ export function resolveCivCastlePrototypes(nameEn: string, count: number): (stri
   ).slice(0, count);
 }
 
-// 獨特單位圖示，遊戲資訊頁「獨特單位」小節用，沒有圖片時退回 🏹 表情符號
-export function resolveCivUniqueUnit(nameEn: string): string | null {
+// 獨特單位圖示，遊戲資訊頁「獨特單位」小節用，沒有圖片時退回 🏹 表情符號。部分文明有
+// 兩個獨有單位（見 uniqueUnitDetails），各自一張圖：第 n 個單位找 <slug>-n.<ext>；
+// 第一個單位另外接受沒有序號的 <slug>.<ext>（既有圖檔都是這個命名，不用改名）。
+export function resolveCivUniqueUnit(nameEn: string, count: number): (string | null)[] {
   const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_UNIQUE_UNIT_DIR, `${slug}${ext}`))) {
-      return `/images/civs/unique_unit/${slug}${ext}`;
+  const find = (base: string): string | null => {
+    for (const ext of CIV_IMAGE_EXTENSIONS) {
+      if (fs.existsSync(path.join(CIV_UNIQUE_UNIT_DIR, `${base}${ext}`))) {
+        return `/images/civs/unique_unit/${base}${ext}`;
+      }
     }
-  }
-  return null;
+    return null;
+  };
+  return Array.from({ length: Math.max(count, 1) }, (_, i) =>
+    find(`${slug}-${i + 1}`) ?? (i === 0 ? find(slug) : null),
+  ).slice(0, count);
 }
 
 export type Civ = {
