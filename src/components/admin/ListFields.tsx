@@ -1,5 +1,8 @@
 "use client";
 
+import InlineImageUpload from "@/components/admin/InlineImageUpload";
+import type { UniqueEntry } from "@/lib/civs";
+
 function TrashIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} className={className} aria-hidden>
@@ -37,7 +40,7 @@ function move<T>(list: T[], from: number, to: number): T[] {
   return next;
 }
 
-function RowChrome({
+export function RowChrome({
   index,
   count,
   onMove,
@@ -169,6 +172,84 @@ export function EntryListField({
                 className="w-full min-w-0 rounded-md border border-[#dcd6c8] bg-white px-2.5 py-1.5 text-[12.5px]"
               />
             ))}
+          </div>
+        </RowChrome>
+      ))}
+      <button
+        type="button"
+        onClick={() => onChange([...value, emptyRow()])}
+        className="flex items-center gap-1.5 self-start text-xs font-bold text-[#8b6635]"
+      >
+        <PlusIcon className="h-3.5 w-3.5" />
+        {addLabel}
+      </button>
+    </div>
+  );
+}
+
+// 獨有單位清單：跟 EntryListField 一樣逐列編輯文字，但每一列多帶一張自己的圖片上傳格——
+// 一個文明可能有兩個獨有單位（例如中國的連弩兵、龍舟），各自要有各自的照片，不是整個
+// 文明共用一張。slot 對應 api/upload 對 unique_unit 類型的檔名規則（第 n 個單位存成
+// <slug>-n.<ext>），跟 castle_prototype 的多張照片是同一套做法。
+export function UniqueUnitListField({
+  value,
+  images,
+  nameEn,
+  onChange,
+  addLabel,
+}: {
+  value: UniqueEntry[];
+  images: (string | null)[];
+  nameEn: string;
+  onChange: (next: UniqueEntry[]) => void;
+  addLabel: string;
+}) {
+  const emptyRow = (): UniqueEntry => ({ name: "", nameEn: "", effect: "" });
+
+  return (
+    <div className="flex flex-col gap-2">
+      {value.map((row, i) => (
+        <RowChrome
+          key={i}
+          index={i}
+          count={value.length}
+          onMove={(to) => onChange(move(value, i, to))}
+          onRemove={() => onChange(value.filter((_, j) => j !== i))}
+        >
+          <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-3 gap-1.5">
+              <input
+                type="text"
+                value={row.name}
+                placeholder="中文名稱"
+                onChange={(e) => onChange(value.map((r, j) => (j === i ? { ...r, name: e.target.value } : r)))}
+                className="w-full min-w-0 rounded-md border border-[#dcd6c8] bg-white px-2.5 py-1.5 text-[12.5px]"
+              />
+              <input
+                type="text"
+                value={row.nameEn ?? ""}
+                placeholder="英文名稱（沒把握留空）"
+                onChange={(e) =>
+                  onChange(value.map((r, j) => (j === i ? { ...r, nameEn: e.target.value } : r)))
+                }
+                className="w-full min-w-0 rounded-md border border-[#dcd6c8] bg-white px-2.5 py-1.5 text-[12.5px]"
+              />
+              <input
+                type="text"
+                value={row.effect}
+                placeholder="效果說明"
+                onChange={(e) => onChange(value.map((r, j) => (j === i ? { ...r, effect: e.target.value } : r)))}
+                className="w-full min-w-0 rounded-md border border-[#dcd6c8] bg-white px-2.5 py-1.5 text-[12.5px]"
+              />
+            </div>
+            <InlineImageUpload
+              nameEn={nameEn}
+              type="unique_unit"
+              slot={i + 1}
+              label={`單位 ${i + 1} 圖示${row.name ? `　${row.name}` : ""}`}
+              currentSrc={images[i] ?? null}
+              pathHint={`unique_unit/${nameEn.toLowerCase()}-${i + 1}.*`}
+            />
           </div>
         </RowChrome>
       ))}

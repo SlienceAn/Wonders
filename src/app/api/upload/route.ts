@@ -52,12 +52,13 @@ export async function POST(request: Request) {
     );
   }
 
-  // 城堡原型建築可能不只一處，第 n 處對應 <slug>-n；其他圖片類型一個文明只有一張，
-  // 沿用原本沒有序號的檔名。slot 只在 castle_prototype 有意義，其他類型忽略它。
+  // 城堡原型建築、獨有單位都可能不只一個，第 n 個對應 <slug>-n；其他圖片類型一個
+  // 文明只有一張，沿用原本沒有序號的檔名。slot 只在這兩種類型有意義，其他類型忽略它。
   const slot = typeof slotRaw === "string" ? Number(slotRaw) : null;
   const targetDir = TYPE_TO_DIR[type as UploadType];
   const slug = slugify(nameEn);
-  const base = type === "castle_prototype" && slot ? `${slug}-${slot}` : slug;
+  const usesSlot = type === "castle_prototype" || type === "unique_unit";
+  const base = usesSlot && slot ? `${slug}-${slot}` : slug;
 
   fs.mkdirSync(targetDir, { recursive: true });
 
