@@ -1,120 +1,70 @@
-import fs from "node:fs";
-import path from "node:path";
-
 import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
 import type { Continent } from "@/lib/civMeta";
 import { applyCivOverrides } from "@/lib/civOverrides";
+import { getBlobImageIndex } from "@/lib/blobImages";
 
 export { slugify, CONTINENTS, getCivContinent };
 export type { Continent };
 
-const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
-const CIV_ICON_DIR = path.join(CIV_IMAGE_DIR, "icons");
-const CIV_CASTLE_DIR = path.join(CIV_IMAGE_DIR, "castle");
-const CIV_OFFICIAL_PREVIEW_DIR = path.join(CIV_IMAGE_DIR, "official_preview");
-const CIV_WATERMARK_DIR = path.join(CIV_IMAGE_DIR, "ui_icon");
-const CIV_REAL_WONDER_DIR = path.join(CIV_IMAGE_DIR, "real_wonders");
-const CIV_CASTLE_PROTOTYPE_DIR = path.join(CIV_IMAGE_DIR, "castle_prototype");
-const CIV_UNIQUE_UNIT_DIR = path.join(CIV_IMAGE_DIR, "unique_unit");
-const CIV_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png"];
+// 圖片都存在 Vercel Blob（見 blobImages.ts），路徑規則固定是 civs/<分類>/<slug>.webp。
+// 上傳一律轉存 .webp（見 api/upload/route.ts），這裡不用再像本機檔案系統時代那樣逐一
+// 嘗試 .jpg/.jpeg/.png 這些舊副檔名。
 
 // 奇觀建築照片，只在詳細頁使用
-export function resolveCivImage(nameEn: string): string | null {
-  const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_IMAGE_DIR, `${slug}${ext}`))) {
-      return `/images/civs/${slug}${ext}`;
-    }
-  }
-  return null;
+export async function resolveCivImage(nameEn: string): Promise<string | null> {
+  const index = await getBlobImageIndex();
+  return index[`civs/${slugify(nameEn)}.webp`] ?? null;
 }
 
 // 文明圖示，首頁卡片用
-export function resolveCivIcon(nameEn: string): string | null {
-  const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_ICON_DIR, `${slug}${ext}`))) {
-      return `/images/civs/icons/${slug}${ext}`;
-    }
-  }
-  return null;
+export async function resolveCivIcon(nameEn: string): Promise<string | null> {
+  const index = await getBlobImageIndex();
+  return index[`civs/icons/${slugify(nameEn)}.webp`] ?? null;
 }
 
 // 城堡建築照片，詳細頁的奇觀／城堡切換用
-export function resolveCivCastle(nameEn: string): string | null {
-  const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_CASTLE_DIR, `${slug}${ext}`))) {
-      return `/images/civs/castle/${slug}${ext}`;
-    }
-  }
-  return null;
+export async function resolveCivCastle(nameEn: string): Promise<string | null> {
+  const index = await getBlobImageIndex();
+  return index[`civs/castle/${slugify(nameEn)}.webp`] ?? null;
 }
 
 // 官方遊戲預覽畫面，跟城堡渲染圖（resolveCivCastle）是兩份不同的圖，資料尚待逐一補齊
-export function resolveCivOfficialPreview(nameEn: string): string | null {
-  const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_OFFICIAL_PREVIEW_DIR, `${slug}${ext}`))) {
-      return `/images/civs/official_preview/${slug}${ext}`;
-    }
-  }
-  return null;
+export async function resolveCivOfficialPreview(nameEn: string): Promise<string | null> {
+  const index = await getBlobImageIndex();
+  return index[`civs/official_preview/${slugify(nameEn)}.webp`] ?? null;
 }
 
 // 文明浮水印圖示，詳細頁背景用
-export function resolveCivWatermark(nameEn: string): string | null {
-  const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_WATERMARK_DIR, `${slug}${ext}`))) {
-      return `/images/civs/ui_icon/${slug}${ext}`;
-    }
-  }
-  return null;
+export async function resolveCivWatermark(nameEn: string): Promise<string | null> {
+  const index = await getBlobImageIndex();
+  return index[`civs/ui_icon/${slugify(nameEn)}.webp`] ?? null;
 }
 
 // 現存奇觀的實際照片，詳細頁地圖旁使用
-export function resolveCivRealWonderPhoto(nameEn: string): string | null {
-  const slug = slugify(nameEn);
-  for (const ext of CIV_IMAGE_EXTENSIONS) {
-    if (fs.existsSync(path.join(CIV_REAL_WONDER_DIR, `${slug}${ext}`))) {
-      return `/images/civs/real_wonders/${slug}${ext}`;
-    }
-  }
-  return null;
+export async function resolveCivRealWonderPhoto(nameEn: string): Promise<string | null> {
+  const index = await getBlobImageIndex();
+  return index[`civs/real_wonders/${slugify(nameEn)}.webp`] ?? null;
 }
 
 // 城堡考究的真實原型建築照片，順序對應 castlePrototypeNames：
-// 第 n 張找 <slug>-n.<ext>；第一張另外接受沒有序號的 <slug>.<ext>（33 張既有照片都是這個命名，
+// 第 n 張找 <slug>-n.webp；第一張另外接受沒有序號的 <slug>.webp（既有照片沿用這個命名，
 // 不用改名）。找不到的位置回傳 null，讓版面能在同一個位置放佔位框，而不是整個往前擠。
-export function resolveCivCastlePrototypes(nameEn: string, count: number): (string | null)[] {
+export async function resolveCivCastlePrototypes(nameEn: string, count: number): Promise<(string | null)[]> {
+  const index = await getBlobImageIndex();
   const slug = slugify(nameEn);
-  const find = (base: string): string | null => {
-    for (const ext of CIV_IMAGE_EXTENSIONS) {
-      if (fs.existsSync(path.join(CIV_CASTLE_PROTOTYPE_DIR, `${base}${ext}`))) {
-        return `/images/civs/castle_prototype/${base}${ext}`;
-      }
-    }
-    return null;
-  };
+  const find = (base: string): string | null => index[`civs/castle_prototype/${base}.webp`] ?? null;
   return Array.from({ length: Math.max(count, 1) }, (_, i) =>
     find(`${slug}-${i + 1}`) ?? (i === 0 ? find(slug) : null),
   ).slice(0, count);
 }
 
 // 獨特單位圖示，遊戲資訊頁「獨特單位」小節用，沒有圖片時退回 🏹 表情符號。部分文明有
-// 兩個獨有單位（見 uniqueUnitDetails），各自一張圖：第 n 個單位找 <slug>-n.<ext>；
-// 第一個單位另外接受沒有序號的 <slug>.<ext>（既有圖檔都是這個命名，不用改名）。
-export function resolveCivUniqueUnit(nameEn: string, count: number): (string | null)[] {
+// 兩個獨有單位（見 uniqueUnitDetails），各自一張圖：第 n 個單位找 <slug>-n.webp；
+// 第一個單位另外接受沒有序號的 <slug>.webp（既有圖檔都是這個命名，不用改名）。
+export async function resolveCivUniqueUnit(nameEn: string, count: number): Promise<(string | null)[]> {
+  const index = await getBlobImageIndex();
   const slug = slugify(nameEn);
-  const find = (base: string): string | null => {
-    for (const ext of CIV_IMAGE_EXTENSIONS) {
-      if (fs.existsSync(path.join(CIV_UNIQUE_UNIT_DIR, `${base}${ext}`))) {
-        return `/images/civs/unique_unit/${base}${ext}`;
-      }
-    }
-    return null;
-  };
+  const find = (base: string): string | null => index[`civs/unique_unit/${base}.webp`] ?? null;
   return Array.from({ length: Math.max(count, 1) }, (_, i) =>
     find(`${slug}-${i + 1}`) ?? (i === 0 ? find(slug) : null),
   ).slice(0, count);

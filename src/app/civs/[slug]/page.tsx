@@ -315,12 +315,19 @@ export default async function CivDetailPage({
   const nextCiv = civs[(currentIndex + 1) % civs.length];
   const civNames = civs.map((c) => c.nameEn);
 
-  const heroImage = resolveCivImage(civ.nameEn);
-  const castleImage = resolveCivCastle(civ.nameEn);
-  const iconSrc = resolveCivIcon(civ.nameEn);
-  const watermarkSrc = resolveCivWatermark(civ.nameEn);
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
-  const castlePrototypePhotos = resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length);
+
+  const [heroImage, castleImage, iconSrc, watermarkSrc, castlePrototypePhotos, uniqueUnitIconSrcs, realWonderPhoto] =
+    await Promise.all([
+      resolveCivImage(civ.nameEn),
+      resolveCivCastle(civ.nameEn),
+      resolveCivIcon(civ.nameEn),
+      resolveCivWatermark(civ.nameEn),
+      resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length),
+      resolveCivUniqueUnit(civ.nameEn, civ.uniqueUnitDetails?.length ?? 1),
+      resolveCivRealWonderPhoto(civ.nameEn),
+    ]);
+
   const castlePrototypes = castlePrototypeNames.map((name, i) => ({
     name,
     src: castlePrototypePhotos[i] ?? null,
@@ -332,11 +339,9 @@ export default async function CivDetailPage({
     castlePrototypeNames.length > 1
       ? `${castlePrototypeNames.length} 處建築`
       : (castlePrototypeNames[0] ?? null);
-  const uniqueUnitIconSrcs = resolveCivUniqueUnit(civ.nameEn, civ.uniqueUnitDetails?.length ?? 1);
   const wonder = applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
-  const realWonderPhoto = resolveCivRealWonderPhoto(civ.nameEn);
   const articleSections = wonderArticle ? splitArticleSections(wonderArticle) : null;
   // 所屬地區改顯示奇觀實際所在的現代國家／城市，沒有奇觀資料時退回文明的地區分類
   const location = wonder

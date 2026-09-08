@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: "世紀帝國 II 的 17 種修道院建築風格，依共用文明數排序。",
 };
 
-export default function MonasteryIndexPage() {
-  const groups = getMonasteryGroups();
+export default async function MonasteryIndexPage() {
+  const groups = await getMonasteryGroups();
   const shared = groups.filter((group) => group.civs.length > 1);
   const exclusive = groups.filter((group) => group.civs.length <= 1);
 
