@@ -52,9 +52,19 @@ export async function POST(request: Request) {
   // 同一顆存檔鈕會一起打這裡跟 /api/civ-fields；只改了文明資料的那次存檔，這裡收到
   // 的 patch／clear 是空的，不寫檔——不然光是編輯文明資料就會順便生出一份空的
   // wonderOverrides.json。
-  if (Object.keys(safePatch).length > 0 || safeClear.length > 0) {
-    writeWonderOverrides(nameEn, safePatch, safeClear);
+  //
+  // 這裡包 try/catch 是因為 writeWonderOverrides 目前還是寫本機檔案系統（見
+  // wonderOverrides.ts），Vercel 正式環境的檔案系統是唯讀的，寫入很可能直接丟例外——
+  // 跟 /api/upload 之前線上炸過的裸 500 是同一種病，先讓錯誤訊息看得到。
+  try {
+    if (Object.keys(safePatch).length > 0 || safeClear.length > 0) {
+      writeWonderOverrides(nameEn, safePatch, safeClear);
+    }
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return NextResponse.json(
+      { error: `儲存失敗：${err instanceof Error ? err.message : String(err)}` },
+      { status: 500 },
+    );
   }
-
-  return NextResponse.json({ ok: true });
 }

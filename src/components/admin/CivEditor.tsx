@@ -82,6 +82,7 @@ export default function CivEditor({
     new Set(wonderOverriddenKeysInit),
   );
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   // 「跟原始值（civs.ts／wonders.ts）比起來改過了嗎」跟「跟上次存檔比起來有沒有還沒
   // 存的變更」是兩個不同的問題——存檔按鈕該不該亮，看的是後者。這兩份 saved snapshot
   // 一開始等於 initial／wonderInitial，每次存檔成功就往前推進一次，不然存檔後只要這個
@@ -145,7 +146,13 @@ export default function CivEditor({
           body: JSON.stringify({ nameEn, patch: wonderPatch, clear: wonderClear }),
         }),
       ]);
-      if (!r1.ok || !r2.ok) throw new Error();
+      if (!r1.ok || !r2.ok) {
+        const [b1, b2] = await Promise.all([
+          r1.ok ? null : r1.json().catch(() => null),
+          r2.ok ? null : r2.json().catch(() => null),
+        ]);
+        throw new Error(b1?.error ?? b2?.error ?? `儲存失敗（HTTP ${r1.status}／${r2.status}）`);
+      }
 
       setOverriddenKeys((prev) => {
         const next = new Set(prev);
@@ -163,7 +170,8 @@ export default function CivEditor({
       setSavedWonderValues(wonderValues);
       setStatus("saved");
       router.refresh();
-    } catch {
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "儲存失敗，請重試");
       setStatus("error");
     }
   };
@@ -531,7 +539,7 @@ export default function CivEditor({
           <span className="mr-auto text-xs text-[#75705f]">
             {status === "saving" && "儲存中…"}
             {status === "saved" && !hasChanges && <b className="text-[#3f8a5c]">已儲存</b>}
-            {status === "error" && <b className="text-[#b3453d]">儲存失敗，請確認開發伺服器是否還在執行</b>}
+            {status === "error" && <b className="text-[#b3453d]">{errorMessage}</b>}
             {status === "idle" && (hasChanges ? "有未儲存的變更" : "尚未變更")}
           </span>
           <button

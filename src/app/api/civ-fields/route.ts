@@ -47,9 +47,19 @@ export async function POST(request: Request) {
   // 兩個分區（文明資料／奇觀地點）共用同一顆存檔鈕，一次存檔會同時打這裡跟
   // /api/wonder-fields；沒改的那一半傳來的 patch／clear 都是空的，不寫檔——不然
   // 光是編輯奇觀地點就會順便在磁碟上生出一份空的 civOverrides.json 異動。
-  if (Object.keys(safePatch).length > 0 || safeClear.length > 0) {
-    writeCivOverrides(nameEn, safePatch, safeClear);
+  //
+  // 這裡包 try/catch 是因為 writeCivOverrides 目前還是寫本機檔案系統（見
+  // civOverrides.ts），Vercel 正式環境的檔案系統是唯讀的，寫入很可能直接丟例外——
+  // 跟 /api/upload 之前線上炸過的裸 500 是同一種病，先讓錯誤訊息看得到。
+  try {
+    if (Object.keys(safePatch).length > 0 || safeClear.length > 0) {
+      writeCivOverrides(nameEn, safePatch, safeClear);
+    }
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return NextResponse.json(
+      { error: `儲存失敗：${err instanceof Error ? err.message : String(err)}` },
+      { status: 500 },
+    );
   }
-
-  return NextResponse.json({ ok: true });
 }

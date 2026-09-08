@@ -23,6 +23,5 @@ export const config = {
     "/api/upload",
     "/api/civ-fields",
     "/api/wonder-fields",
-    "/api/admin-migrate-images",
   ],
 };
