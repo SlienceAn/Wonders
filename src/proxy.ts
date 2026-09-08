@@ -18,5 +18,11 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/upload", "/api/civ-fields", "/api/wonder-fields"],
+  matcher: [
+    "/admin/:path*",
+    "/api/upload",
+    "/api/civ-fields",
+    "/api/wonder-fields",
+    "/api/admin-migrate-images",
+  ],
 };
