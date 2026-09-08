@@ -6,8 +6,9 @@ import MonasteryTopBar from "@/components/MonasteryTopBar";
 import { getMonasteryArticle, getMonasteryGroups } from "@/lib/monasteries";
 import { slugify } from "@/lib/civMeta";
 
-export function generateStaticParams() {
-  return getMonasteryGroups().map((group) => ({ slug: group.slug }));
+export async function generateStaticParams() {
+  const groups = await getMonasteryGroups();
+  return groups.map((group) => ({ slug: group.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +16,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const article = getMonasteryArticle((await params).slug);
+  const article = await getMonasteryArticle((await params).slug);
   if (!article) return {};
   return {
     title: `${article.group.styleName} · 修道院建築風格`,
@@ -41,9 +42,10 @@ export default async function MonasteryArticlePage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const article = getMonasteryArticle((await params).slug);
+  const article = await getMonasteryArticle((await params).slug);
   if (!article) notFound();
   const { group, index, total, prev, next } = article;
+  const allGroups = await getMonasteryGroups();
   const counter = `建築風格 ${String(index + 1).padStart(2, "0")} / ${total}`;
 
   return (
@@ -225,7 +227,7 @@ export default async function MonasteryArticlePage({
           </p>
           {/* 橫向縮圖列：不用回索引頁也能直接跳到任何一篇，目前這一篇highlight */}
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-            {getMonasteryGroups().map((item) => {
+            {allGroups.map((item) => {
               const current = item.slug === group.slug;
               return (
                 <Link

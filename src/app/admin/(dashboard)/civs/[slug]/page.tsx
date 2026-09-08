@@ -32,10 +32,18 @@ export default async function AdminCivEditPage({ params }: { params: Promise<{ s
   const wonder = applyWonderOverride(civ.nameEn, rawWonder);
 
   const prototypeCount = civ.castlePrototypeNames?.length ?? 0;
-  const prototypePhotos = resolveCivCastlePrototypes(civ.nameEn, prototypeCount);
-
   const uniqueUnitCount = civ.uniqueUnitDetails?.length ?? 0;
-  const uniqueUnitPhotos = resolveCivUniqueUnit(civ.nameEn, uniqueUnitCount);
+
+  const [prototypePhotos, uniqueUnitPhotos, icon, watermark, castle, wonderRender, realWonder] =
+    await Promise.all([
+      resolveCivCastlePrototypes(civ.nameEn, prototypeCount),
+      resolveCivUniqueUnit(civ.nameEn, uniqueUnitCount),
+      resolveCivIcon(civ.nameEn),
+      resolveCivWatermark(civ.nameEn),
+      resolveCivCastle(civ.nameEn),
+      resolveCivImage(civ.nameEn),
+      resolveCivRealWonderPhoto(civ.nameEn),
+    ]);
 
   const index = civs.findIndex((c) => c.nameEn === civ.nameEn);
 
@@ -73,13 +81,13 @@ export default async function AdminCivEditPage({ params }: { params: Promise<{ s
         wonderInitial={normalizeWonderFormValues(wonder)}
         wonderOverriddenKeysInit={overriddenWonderKeysFor(civ.nameEn)}
         images={{
-          icon: resolveCivIcon(civ.nameEn),
-          watermark: resolveCivWatermark(civ.nameEn),
-          castle: resolveCivCastle(civ.nameEn),
+          icon,
+          watermark,
+          castle,
           uniqueUnit: uniqueUnitPhotos,
           prototypes: prototypePhotos,
-          wonderRender: resolveCivImage(civ.nameEn),
-          realWonder: resolveCivRealWonderPhoto(civ.nameEn),
+          wonderRender,
+          realWonder,
         }}
       />
     </div>

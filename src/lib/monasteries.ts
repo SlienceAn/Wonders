@@ -168,17 +168,19 @@ const REAL_BUILDINGS: Record<string, MonasteryRealBuilding> = {
 
 const civsByNameEn = new Map(civs.map((civ) => [civ.nameEn, civ]));
 
-function resolveGroupCivs(nameEnList: string[]): MonasteryCiv[] {
-  return nameEnList.map((nameEn) => ({
-    nameEn,
-    nameZh: civsByNameEn.get(nameEn)?.nameZh ?? nameEn,
-    civType: civsByNameEn.get(nameEn)?.civType ?? "",
-    iconSrc: resolveCivIcon(nameEn),
-  }));
+async function resolveGroupCivs(nameEnList: string[]): Promise<MonasteryCiv[]> {
+  return Promise.all(
+    nameEnList.map(async (nameEn) => ({
+      nameEn,
+      nameZh: civsByNameEn.get(nameEn)?.nameZh ?? nameEn,
+      civType: civsByNameEn.get(nameEn)?.civType ?? "",
+      iconSrc: await resolveCivIcon(nameEn),
+    })),
+  );
 }
 
 // 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
-export function getMonasteryGroups(): MonasteryGroup[] {
+export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
   let filenames: string[] = [];
   try {
     filenames = fs
@@ -189,33 +191,35 @@ export function getMonasteryGroups(): MonasteryGroup[] {
     return [];
   }
 
-  const groups = filenames.map((filename, i) => {
-    const key = labelFromFilename(filename);
-    return {
-      id: `group-${i + 1}`,
-      slug: STYLE_SLUGS[key] ?? key,
-      styleName: STYLE_DISPLAY_NAMES[key] ?? key,
-      description: STYLE_DESCRIPTIONS[key] ?? null,
-      imageSrc: `/images/civs/monastery/${filename}`,
-      realImageSrc: resolveRealImage(key),
-      realBuilding: REAL_BUILDINGS[key] ?? null,
-      civs: resolveGroupCivs(CIV_GROUPS[key] ?? []),
-    };
-  });
+  const groups = await Promise.all(
+    filenames.map(async (filename, i) => {
+      const key = labelFromFilename(filename);
+      return {
+        id: `group-${i + 1}`,
+        slug: STYLE_SLUGS[key] ?? key,
+        styleName: STYLE_DISPLAY_NAMES[key] ?? key,
+        description: STYLE_DESCRIPTIONS[key] ?? null,
+        imageSrc: `/images/civs/monastery/${filename}`,
+        realImageSrc: resolveRealImage(key),
+        realBuilding: REAL_BUILDINGS[key] ?? null,
+        civs: await resolveGroupCivs(CIV_GROUPS[key] ?? []),
+      };
+    }),
+  );
 
   // 依共用文明數量由多到少排序，讓總覽頁能直接依此份量呈現
   return groups.sort((a, b) => b.civs.length - a.civs.length);
 }
 
 /** 文章頁用：依總覽的排序找出某一篇，順便給出前後篇與它在序列中的位置 */
-export function getMonasteryArticle(slug: string): {
+export async function getMonasteryArticle(slug: string): Promise<{
   group: MonasteryGroup;
   index: number;
   total: number;
   prev: MonasteryGroup;
   next: MonasteryGroup;
-} | null {
-  const groups = getMonasteryGroups();
+} | null> {
+  const groups = await getMonasteryGroups();
   const index = groups.findIndex((group) => group.slug === slug);
   if (index < 0) return null;
   // 前後篇環狀相接：17 篇是一個封閉的集合，走到最後一篇還能繼續翻回第一篇，

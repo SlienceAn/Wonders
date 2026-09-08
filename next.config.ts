@@ -9,6 +9,19 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  // 圖片改存 Vercel Blob 後，civs.ts 的 resolver 回傳的是 Blob 給的完整網址（外部網域），
+  // next/image 預設只放行同網域的圖，外部網域一定要白名單起來，不然會直接 400。
+  // Blob 網址固定是 <store-id>.public.blob.vercel-storage.com，*.只吃一段子網域，
+  // 跟 store-id 的形狀對得上。
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+        search: "",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

@@ -7,23 +7,28 @@ import { overriddenKeysFor } from "@/lib/civOverrides";
 import { overriddenWonderKeysFor } from "@/lib/wonderOverrides";
 import CivListTable, { type CivListRow } from "@/components/admin/CivListTable";
 
-export default function AdminCivListPage() {
-  const rows: CivListRow[] = civs.map((civ) => {
-    const names = civ.castlePrototypeNames ?? [];
-    const photos = resolveCivCastlePrototypes(civ.nameEn, names.length);
-    const overriddenCount =
-      overriddenKeysFor(civ.nameEn).length + overriddenWonderKeysFor(civ.nameEn).length;
+export default async function AdminCivListPage() {
+  const rows: CivListRow[] = await Promise.all(
+    civs.map(async (civ) => {
+      const names = civ.castlePrototypeNames ?? [];
+      const [photos, iconSrc] = await Promise.all([
+        resolveCivCastlePrototypes(civ.nameEn, names.length),
+        resolveCivIcon(civ.nameEn),
+      ]);
+      const overriddenCount =
+        overriddenKeysFor(civ.nameEn).length + overriddenWonderKeysFor(civ.nameEn).length;
 
-    return {
-      nameZh: civ.nameZh,
-      nameEn: civ.nameEn,
-      civType: civ.civType,
-      iconSrc: resolveCivIcon(civ.nameEn),
-      overriddenCount,
-      missingCastlePhoto: names.length > 0 && photos.some((p) => !p),
-      missingUniqueDetails: !civ.uniqueUnitDetails || civ.uniqueUnitDetails.length === 0,
-    };
-  });
+      return {
+        nameZh: civ.nameZh,
+        nameEn: civ.nameEn,
+        civType: civ.civType,
+        iconSrc,
+        overriddenCount,
+        missingCastlePhoto: names.length > 0 && photos.some((p) => !p),
+        missingUniqueDetails: !civ.uniqueUnitDetails || civ.uniqueUnitDetails.length === 0,
+      };
+    }),
+  );
 
   return (
     <div>

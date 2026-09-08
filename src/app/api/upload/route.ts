@@ -1,22 +1,23 @@
-import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
+import { put } from "@vercel/blob";
 import sharp from "sharp";
 import { auth } from "@/auth";
 import { civs, slugify } from "@/lib/civs";
 import { UPLOAD_EXTENSIONS, UPLOAD_TYPES, type UploadType } from "@/lib/uploadTypes";
 
-const CIV_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
-
-const TYPE_TO_DIR: Record<UploadType, string> = {
-  wonder: CIV_IMAGE_DIR,
-  castle: path.join(CIV_IMAGE_DIR, "castle"),
-  official_preview: path.join(CIV_IMAGE_DIR, "official_preview"),
-  castle_prototype: path.join(CIV_IMAGE_DIR, "castle_prototype"),
-  icon: path.join(CIV_IMAGE_DIR, "icons"),
-  unique_unit: path.join(CIV_IMAGE_DIR, "unique_unit"),
-  watermark: path.join(CIV_IMAGE_DIR, "ui_icon"),
-  real_wonder: path.join(CIV_IMAGE_DIR, "real_wonders"),
+// Blob pathname 前綴，跟 civs.ts 的 resolver／blobImages.ts 的 "civs/" 前綴對應；
+// wonder 類型沒有子資料夾，直接放在 civs/ 底下（跟本機檔案系統時代的結構一致）。
+const TYPE_TO_PREFIX: Record<UploadType, string> = {
+  wonder: "civs",
+  castle: "civs/castle",
+  official_preview: "civs/official_preview",
+  castle_prototype: "civs/castle_prototype",
+  icon: "civs/icons",
+  unique_unit: "civs/unique_unit",
+  watermark: "civs/ui_icon",
+  real_wonder: "civs/real_wonders",
 };
 
 const VALID_TYPES = new Set(UPLOAD_TYPES.map((t) => t.value));
@@ -55,31 +56,29 @@ export async function POST(request: Request) {
   // 城堡原型建築、獨有單位都可能不只一個，第 n 個對應 <slug>-n；其他圖片類型一個
   // 文明只有一張，沿用原本沒有序號的檔名。slot 只在這兩種類型有意義，其他類型忽略它。
   const slot = typeof slotRaw === "string" ? Number(slotRaw) : null;
-  const targetDir = TYPE_TO_DIR[type as UploadType];
+  const prefix = TYPE_TO_PREFIX[type as UploadType];
   const slug = slugify(nameEn);
   const usesSlot = type === "castle_prototype" || type === "unique_unit";
   const base = usesSlot && slot ? `${slug}-${slot}` : slug;
 
-  fs.mkdirSync(targetDir, { recursive: true });
-
-  // 清掉同一個 base 名稱下其他副檔名的舊檔，避免解析優先權較高的舊圖蓋掉新上傳的圖
-  for (const otherExt of UPLOAD_EXTENSIONS) {
-    const otherPath = path.join(targetDir, `${base}${otherExt}`);
-    if (fs.existsSync(otherPath)) {
-      fs.unlinkSync(otherPath);
-    }
-  }
-
-  // 不管上傳的原始格式是什麼，一律轉成 .webp 存檔（檔案更小、載入更快）
+  // 不管上傳的原始格式是什麼，一律轉成 .webp 存檔（檔案更小、載入更快）。Blob 上同一個
+  // pathname 直接覆寫（allowOverwrite），不用像本機檔案系統時代那樣手動清掉舊副檔名的檔案——
+  // 反正 Blob 現在只會有 .webp 這一種副檔名。
   const inputBuffer = Buffer.from(await file.arrayBuffer());
   const webpBuffer = await sharp(inputBuffer).webp({ quality: 82 }).toBuffer();
-  const targetPath = path.join(targetDir, `${base}.webp`);
-  fs.writeFileSync(targetPath, webpBuffer);
+  const pathname = `${prefix}/${base}.webp`;
 
-  const publicPath = targetPath
-    .replace(path.join(process.cwd(), "public"), "")
-    .split(path.sep)
-    .join("/");
+  const blob = await put(pathname, webpBuffer, {
+    access: "public",
+    contentType: "image/webp",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+  });
 
-  return NextResponse.json({ ok: true, path: publicPath });
+  // 讓 civs.ts 的 resolver（透過 getBlobImageIndex 的快取）立刻看到這張新圖，不用等
+  // 60 秒的 revalidate 視窗。用 { expire: 0 } 立即失效，不用 Next 16 建議的 "max"
+  // （那個是 stale-while-revalidate，上傳完馬上重新整理還是會先看到舊圖）。
+  revalidateTag("civ-images", { expire: 0 });
+
+  return NextResponse.json({ ok: true, path: blob.url });
 }
