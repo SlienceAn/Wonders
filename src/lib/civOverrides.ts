@@ -20,18 +20,28 @@ type CivOverrides = Record<string, CivOverrideFields>;
 // JSON 存逐欄位的覆寫值，讀取文明資料時再疊上去（見 applyCivOverrides），不動 civs.ts 本身。
 // 這是刻意選的權宜作法：跟現有機制同一個模式，日後若真的要換成資料庫，讀取介面不用變，
 // 只是把「疊 JSON」換成「疊資料庫查詢結果」。
+// applyCivOverrides 在 getCivs() 裡對 59 筆文明各跑一次，overriddenKeysFor 每個後台
+// 頁面也會逐筆呼叫——如果每次都重新讀檔＋parse，一次頁面渲染／建置就會把同一個檔案
+// 讀個幾十到幾百遍。這裡用一個模組層級變數記住上次讀到的結果，同一個 server 執行個體
+// 存活期間只讀一次；writeCivOverrides 寫入成功後直接把新內容塞進這個變數，下一次讀取
+// 不用重新從磁碟讀回來。
+let cache: CivOverrides | null = null;
+
 export function readCivOverrides(): CivOverrides {
+  if (cache) return cache;
   try {
     const raw = fs.readFileSync(OVERRIDES_PATH, "utf-8");
-    return JSON.parse(raw) as CivOverrides;
+    cache = JSON.parse(raw) as CivOverrides;
   } catch {
-    return {};
+    cache = {};
   }
+  return cache;
 }
 
 function writeAll(overrides: CivOverrides): void {
   fs.mkdirSync(path.dirname(OVERRIDES_PATH), { recursive: true });
   fs.writeFileSync(OVERRIDES_PATH, `${JSON.stringify(overrides, null, 2)}\n`);
+  cache = overrides;
 }
 
 // patch 裡的欄位＝設成這個值；clear 裡的欄位＝從覆寫檔整條移除，讓那個欄位重新讀回

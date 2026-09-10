@@ -20,18 +20,26 @@ type WonderOverrides = Record<string, WonderOverrideFields>;
 // 覆寫檔的 key 是文明的 nameEn（跟 civOverrides.json 一致），不是 wonders.ts 自己的
 // nameZh —— wonders.ts 的 nameZh 是「日本」這種簡稱而非固定格式，用文明的 nameEn
 // 當外部索引鍵才不會跟 wonders.ts 內部的比對邏輯耦合在一起。
+// 跟 civOverrides.ts 一樣的道理：文明詳細頁、後台列表頁都會逐筆呼叫
+// applyWonderOverride／overriddenWonderKeysFor，不快取的話同一次渲染會把這個檔案
+// 讀個幾十遍。用模組層級變數記住上次讀到的結果，寫入成功後直接更新這個變數。
+let cache: WonderOverrides | null = null;
+
 export function readWonderOverrides(): WonderOverrides {
+  if (cache) return cache;
   try {
     const raw = fs.readFileSync(OVERRIDES_PATH, "utf-8");
-    return JSON.parse(raw) as WonderOverrides;
+    cache = JSON.parse(raw) as WonderOverrides;
   } catch {
-    return {};
+    cache = {};
   }
+  return cache;
 }
 
 function writeAll(overrides: WonderOverrides): void {
   fs.mkdirSync(path.dirname(OVERRIDES_PATH), { recursive: true });
   fs.writeFileSync(OVERRIDES_PATH, `${JSON.stringify(overrides, null, 2)}\n`);
+  cache = overrides;
 }
 
 export function writeWonderOverrides(
