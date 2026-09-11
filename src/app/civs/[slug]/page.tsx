@@ -352,9 +352,15 @@ export default async function CivDetailPage({
     <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] 2xl:min-h-0 2xl:flex-1">
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
         {wonder?.worldWonder && (
-          <h2 className="shrink-0 truncate text-center font-serif-tc text-[26px] font-bold text-brown">
-            {wonder.worldWonder}
-          </h2>
+          <div className="shrink-0">
+            {/* 桌機（2xl+）套用修道院文章頁的做法：標題上方加一行小標籤。手機／平板不變 */}
+            <p className="mb-1.5 hidden text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
+              奇觀原型 · WONDER
+            </p>
+            <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown">
+              {wonder.worldWonder}
+            </h2>
+          </div>
         )}
         {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
         <div className="flex min-h-0 flex-1 items-center justify-center">
@@ -369,7 +375,12 @@ export default async function CivDetailPage({
         {/* 奇觀所在地／現存奇觀樣貌：固定在大圖下方，手機/平板/桌機都並排兩欄 */}
         <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
           <div>
-            <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+            {/* 桌機（2xl+）：跟奇觀歷史右欄的小標題同一套「金色短豎條」語彙，手機／平板維持置中純文字 */}
+            <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
+              <span aria-hidden className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark" />
+              <span className="truncate">{location}</span>
+            </h2>
+            <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
               {location}
             </h2>
             <Lightbox
@@ -386,7 +397,11 @@ export default async function CivDetailPage({
             </Lightbox>
           </div>
           <div>
-            <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+            <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
+              <span aria-hidden className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark" />
+              現存奇觀樣貌
+            </h2>
+            <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
               現存奇觀樣貌
             </h2>
             {realWonderPhoto ? (
@@ -418,29 +433,42 @@ export default async function CivDetailPage({
                 )}
               </div>
             ) : (
-              <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-6 w-6 text-brown-soft/50"
-                  aria-hidden
-                >
-                  <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
-                  <circle cx="9" cy="10" r="1.6" />
-                  <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
-                  <path d="M4 20l16-15" />
-                </svg>
-                <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
-                  無現存樣貌影像可考
-                </p>
-                {wonder?.preservationStatus && (
-                  <PreservationBadge status={wonder.preservationStatus} onParchment />
-                )}
-              </div>
+              <>
+                {/* 手機／平板（<2xl）：維持原本的簡短佔位框 */}
+                <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center 2xl:hidden">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-6 w-6 text-brown-soft/50"
+                    aria-hidden
+                  >
+                    <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+                    <circle cx="9" cy="10" r="1.6" />
+                    <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
+                    <path d="M4 20l16-15" />
+                  </svg>
+                  <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
+                    無現存樣貌影像可考
+                  </p>
+                  {wonder?.preservationStatus && (
+                    <PreservationBadge status={wonder.preservationStatus} onParchment />
+                  )}
+                </div>
+                {/* 桌機（2xl+）：跟修道院文章頁「還沒整理」同一套做法，明講缺什麼，不是單純留白 */}
+                <div className="relative hidden rounded-xl border border-dashed border-border-gold bg-parchment-panel px-4 py-3.5 2xl:block">
+                  <p className="mb-1 font-serif-tc text-[13px] font-bold text-brown">還沒整理</p>
+                  <p className="font-sans-tc text-[12.5px] leading-relaxed text-brown-soft">
+                    這座奇觀的現存實景照片還在整理中，補齊之後會換成實景照。
+                  </p>
+                  {wonder?.preservationStatus && (
+                    <PreservationBadge status={wonder.preservationStatus} onParchment />
+                  )}
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -449,9 +477,12 @@ export default async function CivDetailPage({
       <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
         <div className="flex min-h-0 flex-col 2xl:flex-[5]">
           {!wonderArticle && (
-            <h2 className="mb-2 shrink-0 font-serif-tc text-lg font-bold text-brown">
-              文明特色
-            </h2>
+            <div className="mb-2 shrink-0">
+              <p className="mb-1.5 hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
+                奇觀歷史 · HISTORY
+              </p>
+              <h2 className="font-serif-tc text-lg font-bold text-brown">文明特色</h2>
+            </div>
           )}
           {articleSections ? (
             <>
