@@ -20,9 +20,6 @@ export default function CastleEntryRow({ names }: { names: string[] }) {
         <p className="flex items-center gap-1.5 font-serif-tc text-[15px] font-bold text-brown">
           <span aria-hidden className="inline-block h-3 w-[3px] shrink-0 rounded-sm bg-gold-dark" />
           原型建築
-          <span className="rounded-full bg-gold-dark px-2.5 py-0.5 text-[11px] font-bold text-white">
-            {count === 0 ? "無特定原型建築" : `原型 ${count} 處`}
-          </span>
         </p>
         {count > 0 && (
           <ul className="flex flex-col gap-0.5">

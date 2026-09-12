@@ -84,34 +84,31 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
   );
 }
 
-// 圖片浮在一側、文字順著流過去——跟同一頁「城堡考究」段落原型照片同一套文繞圖做法，
-// 只是圖縮小很多：這裡的考據大多只有一兩句話（中位數約 70 字），192px 高的圖片會空在
-// 文字下面一大截；改成 112px 見方，大部分文字至少能繞滿前兩三行，短句留的空隙也小很多。
-// 手機版面窄，繞不開，圖片退回堆疊在文字上方。float 決定桌機浮向哪一側，紋章／圖徽
-// 兩節交錯左右浮動，增加一點節奏感，不會兩節都靠同一邊。
+// 圖片浮在左側、文字順著流過去——跟同一頁「城堡考究」段落原型照片同一套文繞圖做法。
+// 紋章原始圖檔是 450×280 的橫幅比例，圖徽是 104×104 正方形；框沿用各自的原始比例
+// （shape="wide"／"square"），不會被硬塞進另一種形狀的框裡擠成一小塊。這裡的考據
+// 大多只有一兩句話（中位數約 70 字），圖不能開太大，否則文字繞不了幾行就見底。
+// 手機版面窄，繞不開，圖片退回堆疊在文字上方置中。
 function WatermarkSection({
   label,
   text,
   thumbSrc,
   thumbAlt,
-  float = "right",
+  thumbShape = "wide",
 }: {
   label: string;
   text: string;
   thumbSrc: string | null;
   thumbAlt: string;
-  float?: "left" | "right";
+  thumbShape?: "wide" | "square";
 }) {
+  const boxClass = thumbShape === "wide" ? "h-[150px] w-[240px]" : "h-[150px] w-[150px]";
   return (
     <InfoSection heading={label}>
       <div className="overflow-hidden">
         {thumbSrc && (
-          <div
-            className={`relative mx-auto mb-3 h-28 w-28 shrink-0 sm:mx-0 sm:mb-1 ${
-              float === "right" ? "sm:float-right sm:ml-5" : "sm:float-left sm:mr-5"
-            }`}
-          >
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="112px" />
+          <div className={`relative mx-auto mb-3 ${boxClass} shrink-0 sm:mx-0 sm:float-left sm:mb-1 sm:mr-5`}>
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="240px" />
           </div>
         )}
         <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
@@ -570,7 +567,7 @@ export default async function CivDetailPage({
               text={civ.watermarkTrivia}
               thumbSrc={watermarkSrc}
               thumbAlt={`${civ.nameZh} 文明紋章`}
-              float="right"
+              thumbShape="wide"
             />
           )}
           {civ.iconTrivia && (
@@ -579,7 +576,7 @@ export default async function CivDetailPage({
               text={civ.iconTrivia}
               thumbSrc={iconSrc}
               thumbAlt={`${civ.nameZh} 文明圖徽`}
-              float="left"
+              thumbShape="square"
             />
           )}
 
