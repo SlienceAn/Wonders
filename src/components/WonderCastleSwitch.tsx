@@ -39,13 +39,10 @@ export default function WonderCastleSwitch({
 
   return (
     <>
-      <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">
-        {mode === "wonder" ? "奇觀" : "城堡"}
-        {label && <span className="ml-1.5 text-base font-bold text-gold-dark">（{label}）</span>}
-      </h2>
-
-      <div className="flex shrink-0 justify-center">
-        <div role="tablist" className="inline-flex items-center rounded-full border border-border-gold bg-parchment-panel p-1">
+      {/* 開關固定在左上角、跟標題同一列；右邊留一個等寬的空白欄位平衡，
+          標題才會是整列的正中央，不會因為左邊多了開關而偏移 */}
+      <div className="grid shrink-0 grid-cols-[50px_1fr_50px] items-center gap-2">
+        <div role="tablist" className="flex flex-col items-center gap-0.5 rounded-2xl border border-border-gold bg-parchment-panel p-[3px]">
           {(["wonder", "castle"] as const).map((key) => (
             <button
               key={key}
@@ -53,7 +50,7 @@ export default function WonderCastleSwitch({
               role="tab"
               aria-selected={mode === key}
               onClick={() => setMode(key)}
-              className={`flex min-h-9 items-center rounded-full px-4 font-serif-tc text-[13px] font-bold transition-colors duration-100 active:scale-95 ${
+              className={`flex h-8 w-11 items-center justify-center rounded-[10px] font-serif-tc text-xs font-bold transition-colors duration-100 active:scale-95 ${
                 mode === key ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
@@ -61,6 +58,13 @@ export default function WonderCastleSwitch({
             </button>
           ))}
         </div>
+
+        <h2 className="text-center font-serif-tc text-[26px] font-bold text-brown">
+          {mode === "wonder" ? "奇觀" : "城堡"}
+          {label && <span className="ml-1.5 text-base font-bold text-gold-dark">（{label}）</span>}
+        </h2>
+
+        <div aria-hidden />
       </div>
 
       {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
