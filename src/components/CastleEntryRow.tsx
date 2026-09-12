@@ -1,37 +1,42 @@
 "use client";
 
-import Image from "next/image";
 import { useDetailView } from "@/components/DetailViewSwitch";
 
+function splitName(name: string): { zh: string; en: string } {
+  const [zh, ...rest] = name.split(" ");
+  return { zh, en: rest.join(" ") };
+}
+
 // 遊戲資訊分頁裡、城堡模型下方的一列入口，取代原本 200px 高、要裁切再「展開全文」的考究區塊。
-// 考據長到四五百字後那個區塊塞不下了；長文搬去「城堡考究」分頁，這裡只留縮圖、原型名稱、
-// 第一句，以及一顆切過去的按鈕。切過去要捲回頂端——手機內容長，不捲的話會落在文章中段。
-export default function CastleEntryRow({
-  thumb,
-  label,
-  summary,
-}: {
-  /** 縮圖：第一張原型照片，沒有就用遊戲模型 */
-  thumb: string | null;
-  /** 原型名稱；沒有特定原型建築時留 null */
-  label: string | null;
-  /** 考據第一句 */
-  summary: string | null;
-}) {
+// 考據長到四五百字後那個區塊塞不下了；長文搬去「城堡考究」分頁，這裡只留標題、原型建築
+// 名單，以及一顆切過去的按鈕——不放縮圖，縮圖跟遊戲模型長得太像，這裡只需要文字資訊。
+// 切過去要捲回頂端——手機內容長，不捲的話會落在文章中段。
+export default function CastleEntryRow({ names }: { names: string[] }) {
   const { setView } = useDetailView();
+  const count = names.length;
   return (
-    <div className="flex w-full shrink-0 items-center gap-3 rounded-lg border border-border-gold bg-parchment-panel p-2.5 pr-3">
-      <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-md border border-border-gold bg-white">
-        {thumb && <Image src={thumb} alt="" fill className="object-cover" sizes="96px" />}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+    <div className="flex w-full shrink-0 items-center gap-4 rounded-lg border border-border-gold bg-parchment-panel p-3.5 pr-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className="flex items-center gap-1.5 font-serif-tc text-[15px] font-bold text-brown">
           <span aria-hidden className="inline-block h-3 w-[3px] shrink-0 rounded-sm bg-gold-dark" />
           原型建築
-          {label && <span className="min-w-0 truncate font-normal text-gold-dark">· {label}</span>}
+          <span className="rounded-full bg-gold-dark px-2.5 py-0.5 text-[11px] font-bold text-white">
+            {count === 0 ? "無特定原型建築" : `原型 ${count} 處`}
+          </span>
         </p>
-        {summary && (
-          <p className="truncate font-sans-tc text-[13.5px] text-brown-soft">{summary}</p>
+        {count > 0 && (
+          <ul className="flex flex-col gap-0.5">
+            {names.map((name) => {
+              const { zh, en } = splitName(name);
+              return (
+                <li key={name} className="flex items-baseline gap-2 text-sm">
+                  <span aria-hidden className="text-[6px] text-gold-dark">●</span>
+                  <span className="font-serif-tc font-black text-brown">{zh}</span>
+                  {en && <span className="font-mono text-xs text-gold-dark">{en}</span>}
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
       <button

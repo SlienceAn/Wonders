@@ -84,27 +84,37 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
   );
 }
 
-// 圖片在上、文字在下：圖片大小不受文字行數限制，能放到最大
+// 圖片浮在一側、文字順著流過去——跟同一頁「城堡考究」段落原型照片同一套文繞圖做法，
+// 只是圖縮小很多：這裡的考據大多只有一兩句話（中位數約 70 字），192px 高的圖片會空在
+// 文字下面一大截；改成 112px 見方，大部分文字至少能繞滿前兩三行，短句留的空隙也小很多。
+// 手機版面窄，繞不開，圖片退回堆疊在文字上方。float 決定桌機浮向哪一側，紋章／圖徽
+// 兩節交錯左右浮動，增加一點節奏感，不會兩節都靠同一邊。
 function WatermarkSection({
   label,
   text,
   thumbSrc,
   thumbAlt,
+  float = "right",
 }: {
   label: string;
   text: string;
   thumbSrc: string | null;
   thumbAlt: string;
+  float?: "left" | "right";
 }) {
   return (
     <InfoSection heading={label}>
-      <div className="flex flex-col gap-1.5">
+      <div className="overflow-hidden">
         {thumbSrc && (
-          <div className="relative mx-auto h-44 w-full max-w-[300px] shrink-0">
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="300px" />
+          <div
+            className={`relative mx-auto mb-3 h-28 w-28 shrink-0 sm:mx-0 sm:mb-1 ${
+              float === "right" ? "sm:float-right sm:ml-5" : "sm:float-left sm:mr-5"
+            }`}
+          >
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="112px" />
           </div>
         )}
-        <p className="text-base leading-relaxed text-brown-soft">{text}</p>
+        <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
       </div>
     </InfoSection>
   );
@@ -332,8 +342,6 @@ export default async function CivDetailPage({
     name,
     src: castlePrototypePhotos[i] ?? null,
   }));
-  // 遊戲資訊分頁的入口列只放考據第一句，整段在城堡考究分頁
-  const castleSummary = civ.castleReference ? `${civ.castleReference.split("。")[0]}。` : null;
   // 標題括號要維持固定長度，多筆時只報數量，完整名單交給下方「原型建築」區塊
   const castlePrototypeLabel =
     castlePrototypeNames.length > 1
@@ -545,11 +553,7 @@ export default async function CivDetailPage({
           />
         </div>
 
-        <CastleEntryRow
-          thumb={castlePrototypePhotos[0] ?? castleImage}
-          label={castlePrototypeLabel}
-          summary={castleSummary}
-        />
+        <CastleEntryRow names={castlePrototypeNames} />
       </div>
 
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
@@ -566,6 +570,7 @@ export default async function CivDetailPage({
               text={civ.watermarkTrivia}
               thumbSrc={watermarkSrc}
               thumbAlt={`${civ.nameZh} 文明紋章`}
+              float="right"
             />
           )}
           {civ.iconTrivia && (
@@ -574,6 +579,7 @@ export default async function CivDetailPage({
               text={civ.iconTrivia}
               thumbSrc={iconSrc}
               thumbAlt={`${civ.nameZh} 文明圖徽`}
+              float="left"
             />
           )}
 
