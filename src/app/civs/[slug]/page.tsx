@@ -117,7 +117,7 @@ function WatermarkSection({
               </div>
             }
           >
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-4" sizes="140px" />
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-4" sizes="420px" />
           </Lightbox>
         )}
         <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
@@ -601,7 +601,7 @@ export default async function CivDetailPage({
   );
 
   return (
-    <div className="min-h-screen bg-parchment sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
+    <div className="min-h-screen bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
       <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
         <KeyboardCivNav
