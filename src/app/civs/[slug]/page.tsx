@@ -85,23 +85,22 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
 }
 
 // 標題維持 InfoSection 的標準樣式（獨立一行，跟文明原型、獨特單位同一套語彙），
-// 圖片跟文字併成下面兩欄。紋章原圖是 450×280 的橫幅、圖徽是 104×104 正方形；紋章框
-// 加大到 172px 讓內容更清楚可見，圖徽維持 140px 並多留內距把畫面縮小一點，份量才不會
-// 比紋章重一截。兩張圖都可以點擊放大成燈箱檢視（跟奇觀／城堡大圖共用同一套 Lightbox）。
+// 圖片跟文字併成下面兩欄，兩個展示框統一 140×140。紋章來源圖原本是 450×280 的畫布，
+// 四周留了大片透明空白，框加大留白也跟著放大、圖案還是小；改用
+// scripts/normalize-emblems.mjs 先把每張圖裁到實際圖案邊界，再貼回統一留白比例（86%
+// 內容、跟圖徽同一套）的正方形畫布，圖案本身才會跟圖徽一樣填得滿、看起來一樣大。
+// 兩張圖都可以點擊放大成燈箱檢視（跟奇觀／城堡大圖共用同一套 Lightbox）。
 // 手機欄位窄，圖片跟文字改堆疊置中。
 function WatermarkSection({
   label,
   text,
   thumbSrc,
   thumbAlt,
-  dense = false,
 }: {
   label: string;
   text: string;
   thumbSrc: string | null;
   thumbAlt: string;
-  /** 圖徽本身比紋章填得滿，多留一點內距、框也維持較小尺寸，份量才不會比紋章重 */
-  dense?: boolean;
 }) {
   return (
     <InfoSection heading={label}>
@@ -109,28 +108,16 @@ function WatermarkSection({
         {thumbSrc && (
           <Lightbox
             alt={thumbAlt}
-            triggerClassName={`relative block shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel ${
-              dense ? "h-[140px] w-[140px]" : "h-[172px] w-[172px]"
-            }`}
+            triggerClassName="relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel"
             full={
               <div className="flex h-full w-full items-center justify-center">
-                <div
-                  className={`relative w-full overflow-hidden rounded-2xl border border-border-gold bg-parchment-panel ${
-                    dense ? "aspect-square max-w-[22rem] p-12" : "aspect-[450/280] max-w-[32rem] p-10"
-                  }`}
-                >
+                <div className="relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl border border-border-gold bg-parchment-panel p-10">
                   <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="90vw" />
                 </div>
               </div>
             }
           >
-            <Image
-              src={thumbSrc}
-              alt={thumbAlt}
-              fill
-              className={`object-contain ${dense ? "p-6" : "p-4"}`}
-              sizes={dense ? "140px" : "172px"}
-            />
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-4" sizes="140px" />
           </Lightbox>
         )}
         <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
@@ -595,7 +582,6 @@ export default async function CivDetailPage({
               text={civ.iconTrivia}
               thumbSrc={iconSrc}
               thumbAlt={`${civ.nameZh} 文明圖徽`}
-              dense
             />
           )}
 
