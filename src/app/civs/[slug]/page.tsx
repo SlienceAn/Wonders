@@ -21,7 +21,6 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
-import DetailEntryRow from "@/components/DetailEntryRow";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
@@ -85,12 +84,12 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
   );
 }
 
-// 標題／圖片／文字固定同一套三欄網格，紋章、圖徽兩節對齊在同一條線上，不會因為圖片
-// 形狀不同而讓文字起點跳來跳去。圖片統一放進同樣尺寸、同樣淺色底的展示框——紋章原圖
-// 是 450×280 的橫幅、圖徽是 104×104 正方形，硬塞進同一個正方形框裡紋章會比較小張，
+// 標題維持 InfoSection 的標準樣式（獨立一行，跟文明原型、獨特單位同一套語彙），
+// 圖片跟文字併成下面兩欄。圖片統一放進同樣尺寸、同樣淺色底的展示框——紋章原圖是
+// 450×280 的橫幅、圖徽是 104×104 正方形，硬塞進同一個正方形框裡紋章會比較小張，
 // 但淺色卡片底把留白也算進畫面的一部分，兩張圖依然讀起來像同一組東西。圖徽本身填得
 // 比紋章滿，另外加大內距讓它縮小一點，份量才不會比紋章重一截。
-// 手機欄位太窄擺不下三欄，改回堆疊：標題在上、圖片置中、文字在下。
+// 手機欄位窄，圖片跟文字改堆疊置中。
 function WatermarkSection({
   label,
   text,
@@ -106,14 +105,10 @@ function WatermarkSection({
   dense?: boolean;
 }) {
   return (
-    <InfoSection>
-      <div className="flex flex-col gap-3 sm:grid sm:grid-cols-[92px_140px_minmax(0,1fr)] sm:items-start sm:gap-x-5">
-        <p className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown sm:pt-2.5">
-          <span aria-hidden className="inline-block h-3 w-[3px] shrink-0 rounded-sm bg-gold-dark" />
-          {label}
-        </p>
+    <InfoSection heading={label}>
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:gap-5">
         {thumbSrc && (
-          <div className="relative mx-auto h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel sm:mx-0">
+          <div className="relative h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel">
             <Image
               src={thumbSrc}
               alt={thumbAlt}
@@ -123,7 +118,7 @@ function WatermarkSection({
             />
           </div>
         )}
-        <p className="text-justify text-base leading-relaxed text-brown-soft sm:pt-2.5">{text}</p>
+        <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
       </div>
     </InfoSection>
   );
@@ -554,26 +549,13 @@ export default async function CivDetailPage({
           wonderSrc={heroImage}
           wonderAlt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
           wonderLabel={wonder?.worldWonder ?? null}
+          wonderNames={wonder ? [{ zh: wonder.worldWonder }] : []}
           castleSrc={castleImage}
           castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
           castleLabel={castlePrototypeLabel}
+          castleNames={castlePrototypeNames.map(splitName)}
           icon="🏰"
         />
-
-        <DetailEntryRow
-          heading="原型建築"
-          items={castlePrototypeNames.map(splitName)}
-          buttonLabel="閱讀考究 →"
-          targetView="castle"
-        />
-        {wonder && (
-          <DetailEntryRow
-            heading="奇觀歷史"
-            items={[{ zh: wonder.worldWonder }]}
-            buttonLabel="閱讀歷史 →"
-            targetView="history"
-          />
-        )}
       </div>
 
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
