@@ -21,7 +21,7 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
-import CastleEntryRow from "@/components/CastleEntryRow";
+import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
@@ -84,7 +84,13 @@ function InfoSection({ heading, children }: { heading?: string; children: React.
   );
 }
 
-// 圖片在上、文字在下：圖片大小不受文字行數限制，能放到最大
+// 標題維持 InfoSection 的標準樣式（獨立一行，跟文明原型、獨特單位同一套語彙），
+// 圖片跟文字併成下面兩欄，兩個展示框統一 140×140。紋章來源圖原本是 450×280 的畫布，
+// 四周留了大片透明空白，框加大留白也跟著放大、圖案還是小；改用
+// scripts/normalize-emblems.mjs 先把每張圖裁到實際圖案邊界，再貼回統一留白比例（86%
+// 內容、跟圖徽同一套）的正方形畫布，圖案本身才會跟圖徽一樣填得滿、看起來一樣大。
+// 兩張圖都可以點擊放大成燈箱檢視（跟奇觀／城堡大圖共用同一套 Lightbox）。
+// 手機欄位窄，圖片跟文字改堆疊置中。
 function WatermarkSection({
   label,
   text,
@@ -98,13 +104,23 @@ function WatermarkSection({
 }) {
   return (
     <InfoSection heading={label}>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:gap-5">
         {thumbSrc && (
-          <div className="relative mx-auto h-44 w-full max-w-[300px] shrink-0">
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="300px" />
-          </div>
+          <Lightbox
+            alt={thumbAlt}
+            triggerClassName="relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel"
+            full={
+              <div className="flex h-full w-full items-center justify-center">
+                <div className="relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl border border-border-gold bg-parchment-panel p-10">
+                  <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="90vw" />
+                </div>
+              </div>
+            }
+          >
+            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-4" sizes="420px" />
+          </Lightbox>
         )}
-        <p className="text-base leading-relaxed text-brown-soft">{text}</p>
+        <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
       </div>
     </InfoSection>
   );
@@ -163,6 +179,12 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
+
+// 「中文名 English Name」格式的名稱拆成中英兩段，DetailEntryRow 的項目清單用
+function splitName(name: string): { zh: string; en: string } {
+  const [zh, ...rest] = name.split(" ");
+  return { zh, en: rest.join(" ") };
+}
 
 // civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
 function renderHighlighted(text: string) {
@@ -332,8 +354,6 @@ export default async function CivDetailPage({
     name,
     src: castlePrototypePhotos[i] ?? null,
   }));
-  // 遊戲資訊分頁的入口列只放考據第一句，整段在城堡考究分頁
-  const castleSummary = civ.castleReference ? `${civ.castleReference.split("。")[0]}。` : null;
   // 標題括號要維持固定長度，多筆時只報數量，完整名單交給下方「原型建築」區塊
   const castlePrototypeLabel =
     castlePrototypeNames.length > 1
@@ -527,28 +547,16 @@ export default async function CivDetailPage({
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
-        <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">
-          城堡
-          {castlePrototypeLabel && (
-            <span className="ml-1.5 text-base font-bold text-gold-dark">
-              （{castlePrototypeLabel}）
-            </span>
-          )}
-        </h2>
-        {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
-        <div className="flex min-h-0 flex-1 items-center justify-center">
-          <DetailImageBox
-            src={castleImage}
-            alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
-            icon="🏰"
-            stretch
-          />
-        </div>
-
-        <CastleEntryRow
-          thumb={castlePrototypePhotos[0] ?? castleImage}
-          label={castlePrototypeLabel}
-          summary={castleSummary}
+        <WonderCastleSwitch
+          wonderSrc={heroImage}
+          wonderAlt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
+          wonderLabel={wonder?.worldWonder ?? null}
+          wonderNames={wonder ? [{ zh: wonder.worldWonder }] : []}
+          castleSrc={castleImage}
+          castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+          castleLabel={castlePrototypeLabel}
+          castleNames={castlePrototypeNames.map(splitName)}
+          icon="🏰"
         />
       </div>
 
@@ -562,10 +570,10 @@ export default async function CivDetailPage({
 
           {civ.watermarkTrivia && (
             <WatermarkSection
-              label="浮水印圖示"
+              label="文明紋章"
               text={civ.watermarkTrivia}
               thumbSrc={watermarkSrc}
-              thumbAlt={`${civ.nameZh} 浮水印圖示`}
+              thumbAlt={`${civ.nameZh} 文明紋章`}
             />
           )}
           {civ.iconTrivia && (
@@ -593,7 +601,7 @@ export default async function CivDetailPage({
   );
 
   return (
-    <div className="min-h-screen bg-parchment sm:p-6 md:p-6 bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
+    <div className="min-h-screen bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
       <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
         <KeyboardCivNav

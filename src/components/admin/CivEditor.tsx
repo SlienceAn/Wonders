@@ -319,7 +319,7 @@ export default function CivEditor({
             <InlineImageUpload
               nameEn={nameEn}
               type="watermark"
-              label="浮水印圖示"
+              label="文明紋章"
               currentSrc={images.watermark}
               pathHint={`ui_icon/${nameEn.toLowerCase()}.*`}
             />

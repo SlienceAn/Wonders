@@ -69,38 +69,23 @@ function DiceIcon({ className }: { className?: string }) {
   );
 }
 
-function CivTabIcon({ className }: { className?: string }) {
+function AdminIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="round"
-      strokeLinejoin="round"
       className={className}
       aria-hidden
     >
-      <path d="M4 17V9l3-3 3 3v8M10 17V6l3-3 3 3v11" />
-    </svg>
-  );
-}
-
-function MonasteryTabIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden
-    >
-      <path d="M10 2.5 6 6h8l-4-3.5Z" />
-      <path d="M6 6v9M14 6v9M4 15h12" />
-      <path d="M8.5 15v-4a1.5 1.5 0 0 1 3 0v4" />
+      <line x1="3" y1="6" x2="17" y2="6" />
+      <circle cx="8" cy="6" r="1.7" fill="currentColor" stroke="none" />
+      <line x1="3" y1="10" x2="17" y2="10" />
+      <circle cx="13" cy="10" r="1.7" fill="currentColor" stroke="none" />
+      <line x1="3" y1="14" x2="17" y2="14" />
+      <circle cx="6" cy="14" r="1.7" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -160,104 +145,95 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
-      {/* 漸層橫幅＋浮動膠囊導覽列：品牌識別／總覽切換／到訪進度／搜尋篩選／隨機探索
-          整合在同一列。列內依性質分成三段，中間用分隔線隔開：品牌｜導覽 ⋯ 進度｜工具。
-          主導覽改用 segmented control（跟文明詳細頁的「遊戲資訊／奇觀歷史」同一個元件語彙）：
-          先前桌機是靠顏色分辨的純文字（實測只有 20px 高，低於專案自訂的 44×44 規則），
-          手機卻是另起一行的填色膠囊——同一組導覽兩套語彙。統一之後手機也不必再多佔一行，
-          標題列從 116px 降回單行。 */}
-      <div className="shrink-0 bg-gradient-to-r from-gold-light via-gold-dark to-brown px-4 py-3 sm:px-6">
-        <div className="flex w-full flex-wrap items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-lg sm:gap-3 sm:px-6">
+      {/* 單一平面的標題列：拿掉「背景色帶裡面再浮一張白卡」的兩層結構，品牌／導覽／工具
+          直接畫在漸層橫條上（改用白／淺色系配色），跟下面內容只靠一道淡陰影分隔。
+          工具區只留兩種實色造型：導覽膠囊＋隨機探索（唯一的實心白色按鈕）；已到訪、
+          搜尋、後台改成純圖示、無外框，靠間距分組不靠外框，減少同時競爭視覺的形狀數量。 */}
+      <div className="shrink-0 bg-gradient-to-r from-gold via-gold-dark to-gold-dark px-4 py-2.5 shadow-md sm:px-6 sm:py-3">
+        <div className="flex w-full items-center gap-2 sm:gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="回首頁">
             <Image
               src="/icons/icon_192.png"
               alt=""
               width={34}
               height={34}
-              className="h-[34px] w-[34px] shrink-0 rounded-lg"
+              className="h-8 w-8 shrink-0 rounded-lg sm:h-9 sm:w-9"
             />
-            <span className="hidden font-serif-tc text-base font-black text-brown sm:inline">
+            <span className="hidden font-serif-tc text-lg font-black text-white sm:inline">
               世界奇觀
             </span>
           </Link>
 
-          <div className="hidden h-6 w-px shrink-0 bg-border-gold sm:block" aria-hidden />
-
           {/* 修道院從「同一頁的另一個分頁」變成獨立的一組頁面（隨機一篇文章），所以這裡
               不再是 tablist——tab 的語意是同一頁內互斥的面板，這兩顆現在一個是目前位置、
-              一個是連到別處的導覽。造型維持 segmented control 不變，只是右邊那顆會換頁。
-              手機用 flex-1 撐滿剩餘寬度，桌機收回自然寬度讓右側靠右 */}
+              一個是連到別處的導覽。手機用 flex-1 撐滿剩餘寬度，桌機收回自然寬度讓右側靠右 */}
           <nav
             aria-label="總覽切換"
-            className="flex min-w-[120px] flex-1 items-center rounded-full border border-border-gold bg-parchment-panel p-[3px] md:flex-none"
+            className="flex min-w-[110px] flex-1 items-center rounded-full bg-white/20 p-[3px] sm:flex-none"
           >
             <span
               aria-current="page"
-              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-gold-dark px-2.5 font-serif-tc text-xs font-bold text-white md:flex-none md:px-4 md:text-sm"
+              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full bg-white px-3 font-serif-tc text-xs font-bold text-gold-dark sm:min-h-11 sm:flex-none sm:px-6 sm:text-sm"
             >
-              <CivTabIcon className="hidden h-[13px] w-[13px] shrink-0 sm:block" />
               <span className="truncate sm:hidden">文明</span>
               <span className="hidden truncate sm:inline">文明總覽</span>
             </span>
             <Link
               href="/monasteries/random"
               prefetch={false}
-              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 font-serif-tc text-xs font-bold text-brown-soft transition-colors duration-100 hover:text-brown active:scale-95 active:bg-white/60 md:flex-none md:px-4 md:text-sm"
+              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full px-3 font-serif-tc text-xs font-bold text-white/80 transition-colors duration-100 hover:text-white active:scale-95 sm:min-h-11 sm:flex-none sm:px-6 sm:text-sm"
             >
-              <MonasteryTabIcon className="hidden h-[13px] w-[13px] shrink-0 sm:block" />
               <span className="truncate sm:hidden">修道院</span>
               <span className="hidden truncate sm:inline">修道院總覽</span>
             </Link>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
             <VisitedProgress visited={visited.size} total={civs.length} />
 
-            <div className="hidden h-6 w-px shrink-0 bg-border-gold sm:block" aria-hidden />
-
             <IconTooltip label="搜尋與篩選">
-                <button
-                  type="button"
-                  onClick={() => setPanelOpen((v) => !v)}
-                  aria-expanded={panelOpen}
-                  aria-label="搜尋與篩選"
-                  className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-100 active:scale-95 ${
-                    panelOpen
-                      ? "border-gold-dark bg-gold-dark text-white active:opacity-80"
-                      : "border-border-gold text-brown-soft hover:border-gold-dark hover:text-brown active:bg-parchment-panel"
-                  }`}
-                >
-                  <SearchIcon className="h-4 w-4" />
-                  {activeFilterCount > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brown text-[9px] font-bold text-white">
-                      {activeFilterCount}
-                    </span>
-                  )}
-                </button>
+              <button
+                type="button"
+                onClick={() => setPanelOpen((v) => !v)}
+                aria-expanded={panelOpen}
+                aria-label="搜尋與篩選"
+                className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-100 active:scale-95 sm:h-10 sm:w-10 ${
+                  panelOpen
+                    ? "bg-white text-gold-dark"
+                    : "text-white/85 hover:text-white active:bg-white/15"
+                }`}
+              >
+                <SearchIcon className="h-4 w-4" />
+                {activeFilterCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold text-gold-dark">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
             </IconTooltip>
-
-            <button
-              type="button"
-              onClick={handleRandomExplore}
-              aria-label="隨機探索"
-              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold-dark px-3 text-xs font-bold text-white shadow-sm transition-colors duration-100 hover:bg-brown active:scale-95 active:opacity-80 sm:px-3.5"
-            >
-              <DiceIcon className="h-[15px] w-[15px] shrink-0" />
-              <span className="hidden sm:inline">隨機探索</span>
-            </button>
-
-            {process.env.NODE_ENV === "development" && (
-              <IconTooltip label="後台管理">
-                <Link
-                  href="/admin"
-                  aria-label="後台管理"
-                  className="hidden h-11 w-11 items-center justify-center rounded-full border border-border-gold text-brown-soft/60 transition-colors hover:border-gold-dark hover:text-brown md:flex"
-                >
-                  ⚙
-                </Link>
-              </IconTooltip>
-            )}
           </div>
+
+          <button
+            type="button"
+            onClick={handleRandomExplore}
+            aria-label="隨機探索"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-gold-dark shadow-sm transition-transform duration-100 hover:bg-parchment-panel active:scale-95 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm"
+          >
+            <DiceIcon className="h-[15px] w-[15px] shrink-0" />
+            <span className="hidden sm:inline">隨機探索</span>
+          </button>
+
+          {process.env.NODE_ENV === "development" && (
+            <IconTooltip label="後台管理">
+              <Link
+                href="/admin"
+                aria-label="後台管理"
+                className="hidden h-10 w-10 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white md:flex"
+              >
+                <AdminIcon className="h-4 w-4" />
+              </Link>
+            </IconTooltip>
+          )}
         </div>
 
         {/* 搜尋與篩選展開面板：點標題列的搜尋圖示才出現，收合時不佔版面 */}

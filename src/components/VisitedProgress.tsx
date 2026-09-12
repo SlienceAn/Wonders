@@ -1,7 +1,5 @@
-// 標題列的「已到訪」進度。原本只是一行 12px 的灰字，而且在手機（sm 以下）整個藏起來——
-// 但到訪紀錄是全站唯一的個人化狀態，詳細頁的到訪標記與底部固定列都在餵它，7/59 這種
-// 比例光看數字也感覺不出來。改成環形進度：弧長就是到訪比例，桌機在環旁保留完整文字，
-// 手機把數字放進環中央，不再整個消失。
+// 標題列的「已到訪」進度。環形進度：弧長就是到訪比例，數字直接放在環中央（桌機／手機
+// 共用同一種畫法），靠 title/aria-label 補上完整的「已到訪 X/Y」說明，不在列上另外佔一塊文字。
 export default function VisitedProgress({
   visited,
   total,
@@ -15,17 +13,17 @@ export default function VisitedProgress({
 
   return (
     <span
-      className="flex shrink-0 items-center gap-1.5"
+      className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10"
       title={`已到訪 ${visited}／${total} 個文明`}
       aria-label={`已到訪 ${visited} 個文明，共 ${total} 個`}
     >
-      <svg viewBox="0 0 36 36" className="h-[30px] w-[30px] shrink-0" aria-hidden>
+      <svg viewBox="0 0 36 36" className="h-full w-full" aria-hidden>
         <circle
           cx="18"
           cy="18"
           r={radius}
           fill="none"
-          className="stroke-parchment-header"
+          className="stroke-white/35"
           strokeWidth="4"
         />
         <circle
@@ -33,28 +31,24 @@ export default function VisitedProgress({
           cy="18"
           r={radius}
           fill="none"
-          className="stroke-gold-dark"
+          className="stroke-white"
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - ratio)}
           transform="rotate(-90 18 18)"
         />
-        {/* 手機沒有旁邊的文字，數字放進環裡 */}
         <text
           x="18"
           y="22.5"
           textAnchor="middle"
           fontSize="13"
           fontWeight="700"
-          className="fill-brown lg:hidden"
+          className="fill-white"
         >
           {visited}
         </text>
       </svg>
-      <span className="hidden whitespace-nowrap text-xs font-bold text-brown-soft lg:inline">
-        已到訪 <span className="text-[13px] text-brown">{visited}</span>/{total}
-      </span>
     </span>
   );
 }
