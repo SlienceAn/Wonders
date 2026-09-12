@@ -21,7 +21,8 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
-import CastleEntryRow from "@/components/CastleEntryRow";
+import DetailEntryRow from "@/components/DetailEntryRow";
+import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
@@ -170,6 +171,12 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
+
+// 「中文名 English Name」格式的名稱拆成中英兩段，DetailEntryRow 的項目清單用
+function splitName(name: string): { zh: string; en: string } {
+  const [zh, ...rest] = name.split(" ");
+  return { zh, en: rest.join(" ") };
+}
 
 // civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
 function renderHighlighted(text: string) {
@@ -532,25 +539,30 @@ export default async function CivDetailPage({
   const infoContent = (
     <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
       <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
-        <h2 className="shrink-0 text-center font-serif-tc text-[26px] font-bold text-brown">
-          城堡
-          {castlePrototypeLabel && (
-            <span className="ml-1.5 text-base font-bold text-gold-dark">
-              （{castlePrototypeLabel}）
-            </span>
-          )}
-        </h2>
-        {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
-        <div className="flex min-h-0 flex-1 items-center justify-center">
-          <DetailImageBox
-            src={castleImage}
-            alt={`${civ.nameZh} ${civ.nameEn} 城堡`}
-            icon="🏰"
-            stretch
-          />
-        </div>
+        <WonderCastleSwitch
+          wonderSrc={heroImage}
+          wonderAlt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
+          wonderLabel={wonder?.worldWonder ?? null}
+          castleSrc={castleImage}
+          castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+          castleLabel={castlePrototypeLabel}
+          icon="🏰"
+        />
 
-        <CastleEntryRow names={castlePrototypeNames} />
+        <DetailEntryRow
+          heading="原型建築"
+          items={castlePrototypeNames.map(splitName)}
+          buttonLabel="閱讀考究 →"
+          targetView="castle"
+        />
+        {wonder && (
+          <DetailEntryRow
+            heading="奇觀歷史"
+            items={[{ zh: wonder.worldWonder }]}
+            buttonLabel="閱讀歷史 →"
+            targetView="history"
+          />
+        )}
       </div>
 
       <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
