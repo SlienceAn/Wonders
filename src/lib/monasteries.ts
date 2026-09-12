@@ -34,6 +34,9 @@ export type MonasteryGroup = {
   civs: MonasteryCiv[];
 };
 
+// 以下到 civsByNameEn 這段都是舊版（中文 key）資料，對照表確認前先保留不刪，
+// 目前 getMonasteryGroups 還沒接回來，故一律標成允許 unused
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const MONASTERY_DIR = path.join(
   process.cwd(),
   "public",
@@ -41,6 +44,12 @@ const MONASTERY_DIR = path.join(
   "civs",
   "monastery",
 );
+
+// 新一批修道院模型圖，檔名直接是現實原型建築的英文名（例如 KonarkSunTemple.webp），
+// 畫質／裁切比舊版 monastery/ 底下的去背圖更好。檔名跟現有的中文風格 key
+// （STYLE_DISPLAY_NAMES 等字典）還沒有確認過的對照表，先以檔名本身列出每一篇，
+// 設計考據／現實原型建築／共用文明都留空，等對照表確認後再接上舊字典。
+const MONASTERY_DIR_V2 = path.join(process.cwd(), "public", "images", "monastery");
 
 // 現實建築對照片：檔名沿用修道院模型圖的 key（中國、哥德、拜占庭⋯⋯），
 // 放進資料夾就會自動出現在對照圖位，不需要改版面
@@ -66,6 +75,14 @@ function resolveRealImage(key: string): string | null {
 function labelFromFilename(filename: string): string {
   const withoutExt = filename.replace(/\.[^.]+$/, "");
   return withoutExt.replace(/-Photoroom$/i, "");
+}
+
+// 檔名（英文建築名，可能帶空白）轉網址片段：小寫、非英數字元換成連字號
+function slugFromLabel(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 // 各修道院模組（以代表圖片檔名為 key）實際共用該建築模組的文明（nameEn），資料由使用者逐一確認後填入
@@ -178,37 +195,35 @@ async function resolveGroupCivs(nameEnList: string[]): Promise<MonasteryCiv[]> {
     })),
   );
 }
+/* eslint-enable @typescript-eslint/no-unused-vars */
 
-// 讀取 public/images/civs/monastery/ 底下的所有圖片，動態組成模組清單
+// 讀取 public/images/monastery/ 底下的所有圖片，動態組成模組清單。檔名（現實原型建築的
+// 英文名）直接當標題與網址片段；跟舊字典（STYLE_DISPLAY_NAMES／CIV_GROUPS 等）的對照表
+// 還沒確認，設計考據／現實原型建築／共用文明先留空，不用猜的。
 export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
   let filenames: string[] = [];
   try {
     filenames = fs
-      .readdirSync(MONASTERY_DIR)
+      .readdirSync(MONASTERY_DIR_V2)
       .filter((name) => /\.(png|jpe?g|webp)$/i.test(name))
-      .sort((a, b) => a.localeCompare(b, "zh-Hant"));
+      .sort((a, b) => a.localeCompare(b, "en"));
   } catch {
     return [];
   }
 
-  const groups = await Promise.all(
-    filenames.map(async (filename, i) => {
-      const key = labelFromFilename(filename);
-      return {
-        id: `group-${i + 1}`,
-        slug: STYLE_SLUGS[key] ?? key,
-        styleName: STYLE_DISPLAY_NAMES[key] ?? key,
-        description: STYLE_DESCRIPTIONS[key] ?? null,
-        imageSrc: `/images/civs/monastery/${filename}`,
-        realImageSrc: resolveRealImage(key),
-        realBuilding: REAL_BUILDINGS[key] ?? null,
-        civs: await resolveGroupCivs(CIV_GROUPS[key] ?? []),
-      };
-    }),
-  );
-
-  // 依共用文明數量由多到少排序，讓總覽頁能直接依此份量呈現
-  return groups.sort((a, b) => b.civs.length - a.civs.length);
+  return filenames.map((filename, i) => {
+    const label = labelFromFilename(filename);
+    return {
+      id: `group-${i + 1}`,
+      slug: slugFromLabel(label),
+      styleName: label,
+      description: null,
+      imageSrc: `/images/monastery/${filename}`,
+      realImageSrc: null,
+      realBuilding: null,
+      civs: [],
+    };
+  });
 }
 
 /** 文章頁用：依總覽的排序找出某一篇，順便給出前後篇與它在序列中的位置 */
