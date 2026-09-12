@@ -1,70 +1,83 @@
+import fs from "node:fs";
+import path from "node:path";
 import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
 import type { Continent } from "@/lib/civMeta";
 import { applyCivOverrides } from "@/lib/civOverrides";
-import { getBlobImageIndex } from "@/lib/blobImages";
 
 export { slugify, CONTINENTS, getCivContinent };
 export type { Continent };
 
-// 圖片都存在 Vercel Blob（見 blobImages.ts），路徑規則固定是 civs/<分類>/<slug>.webp。
-// 上傳一律轉存 .webp（見 api/upload/route.ts），這裡不用再像本機檔案系統時代那樣逐一
-// 嘗試 .jpg/.jpeg/.png 這些舊副檔名。
+// 圖片改回讀本地 public/images/civs/<slug>/<分類>/<slug>.<副檔名>，每個文明一個資料夾，
+// 底下依用途分 castle／emblem／icon／wonders 等子資料夾（見 public/images/civs/README.md）。
+const CIVS_IMAGE_DIR = path.join(process.cwd(), "public", "images", "civs");
+const IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png"];
+
+// folder 是相對 CIVS_IMAGE_DIR 的資料夾路徑（例如 `${slug}/castle`），filename 不含副檔名；
+// 依序試副檔名，資料夾／檔案還沒補齊時回傳 null，讓版面顯示佔位框而不是報錯。
+function findImage(folder: string, filename: string): string | null {
+  for (const ext of IMAGE_EXTENSIONS) {
+    if (fs.existsSync(path.join(CIVS_IMAGE_DIR, folder, `${filename}${ext}`))) {
+      return `/images/civs/${folder}/${filename}${ext}`;
+    }
+  }
+  return null;
+}
 
 // 奇觀建築照片，只在詳細頁使用
 export async function resolveCivImage(nameEn: string): Promise<string | null> {
-  const index = await getBlobImageIndex();
-  return index[`civs/${slugify(nameEn)}.webp`] ?? null;
+  const slug = slugify(nameEn);
+  return findImage(`${slug}/wonders`, slug);
 }
 
 // 文明圖示，首頁卡片用
 export async function resolveCivIcon(nameEn: string): Promise<string | null> {
-  const index = await getBlobImageIndex();
-  return index[`civs/icons/${slugify(nameEn)}.webp`] ?? null;
+  const slug = slugify(nameEn);
+  return findImage(`${slug}/icon`, slug);
 }
 
 // 城堡建築照片，詳細頁的奇觀／城堡切換用
 export async function resolveCivCastle(nameEn: string): Promise<string | null> {
-  const index = await getBlobImageIndex();
-  return index[`civs/castle/${slugify(nameEn)}.webp`] ?? null;
+  const slug = slugify(nameEn);
+  return findImage(`${slug}/castle`, slug);
 }
 
 // 官方遊戲預覽畫面，跟城堡渲染圖（resolveCivCastle）是兩份不同的圖，資料尚待逐一補齊
 export async function resolveCivOfficialPreview(nameEn: string): Promise<string | null> {
-  const index = await getBlobImageIndex();
-  return index[`civs/official_preview/${slugify(nameEn)}.webp`] ?? null;
+  const slug = slugify(nameEn);
+  return findImage(`${slug}/official_preview`, slug);
 }
 
-// 文明浮水印圖示，詳細頁背景用
+// 文明紋章圖示，詳細頁背景用
 export async function resolveCivWatermark(nameEn: string): Promise<string | null> {
-  const index = await getBlobImageIndex();
-  return index[`civs/ui_icon/${slugify(nameEn)}.webp`] ?? null;
+  const slug = slugify(nameEn);
+  return findImage(`${slug}/emblem`, slug);
 }
 
-// 現存奇觀的實際照片，詳細頁地圖旁使用
+// 現存奇觀的實際照片，詳細頁地圖旁使用；real_wonders 資料夾尚未補齊，目前一律回傳 null
 export async function resolveCivRealWonderPhoto(nameEn: string): Promise<string | null> {
-  const index = await getBlobImageIndex();
-  return index[`civs/real_wonders/${slugify(nameEn)}.webp`] ?? null;
+  const slug = slugify(nameEn);
+  return findImage(`${slug}/real_wonders`, slug);
 }
 
 // 城堡考究的真實原型建築照片，順序對應 castlePrototypeNames：
-// 第 n 張找 <slug>-n.webp；第一張另外接受沒有序號的 <slug>.webp（既有照片沿用這個命名，
-// 不用改名）。找不到的位置回傳 null，讓版面能在同一個位置放佔位框，而不是整個往前擠。
+// 第 n 張找 <slug>-n；第一張另外接受沒有序號的 <slug>。找不到的位置回傳 null，讓版面能在
+// 同一個位置放佔位框，而不是整個往前擠。castle_prototype 資料夾尚未補齊，目前一律回傳 null。
 export async function resolveCivCastlePrototypes(nameEn: string, count: number): Promise<(string | null)[]> {
-  const index = await getBlobImageIndex();
   const slug = slugify(nameEn);
-  const find = (base: string): string | null => index[`civs/castle_prototype/${base}.webp`] ?? null;
+  const folder = `${slug}/castle_prototype`;
+  const find = (base: string): string | null => findImage(folder, base);
   return Array.from({ length: Math.max(count, 1) }, (_, i) =>
     find(`${slug}-${i + 1}`) ?? (i === 0 ? find(slug) : null),
   ).slice(0, count);
 }
 
 // 獨特單位圖示，遊戲資訊頁「獨特單位」小節用，沒有圖片時退回 🏹 表情符號。部分文明有
-// 兩個獨有單位（見 uniqueUnitDetails），各自一張圖：第 n 個單位找 <slug>-n.webp；
-// 第一個單位另外接受沒有序號的 <slug>.webp（既有圖檔都是這個命名，不用改名）。
+// 兩個獨有單位（見 uniqueUnitDetails），各自一張圖：第 n 個單位找 <slug>-n；第一個單位
+// 另外接受沒有序號的 <slug>。unique_unit 資料夾尚未補齊，目前一律回傳 null。
 export async function resolveCivUniqueUnit(nameEn: string, count: number): Promise<(string | null)[]> {
-  const index = await getBlobImageIndex();
   const slug = slugify(nameEn);
-  const find = (base: string): string | null => index[`civs/unique_unit/${base}.webp`] ?? null;
+  const folder = `${slug}/unique_unit`;
+  const find = (base: string): string | null => findImage(folder, base);
   return Array.from({ length: Math.max(count, 1) }, (_, i) =>
     find(`${slug}-${i + 1}`) ?? (i === 0 ? find(slug) : null),
   ).slice(0, count);
@@ -940,7 +953,7 @@ const CIVS_DATA: Civ[] = [
   {
     icon: "🦙",
     nameZh: "印加人",
-    nameEn: "Inca",
+    nameEn: "Incas",
     civType: "步兵文明",
     region: "南美洲",
     architecture: "美洲建築",
@@ -984,7 +997,7 @@ const CIVS_DATA: Civ[] = [
   {
     icon: "🐘",
     nameZh: "印度斯坦",
-    nameEn: "Indians",
+    nameEn: "Hindustanis",
     civType: "駱駝與火藥文明",
     region: "南亞",
     architecture: "南亞建築",
@@ -1108,7 +1121,7 @@ const CIVS_DATA: Civ[] = [
   {
     icon: "🐫",
     nameZh: "柏柏人",
-    nameEn: "Berber",
+    nameEn: "Berbers",
     civType: "騎兵與海軍文明",
     region: "北非",
     architecture: "非洲建築",
