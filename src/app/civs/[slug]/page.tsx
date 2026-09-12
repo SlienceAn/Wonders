@@ -562,10 +562,10 @@ export default async function CivDetailPage({
 
           {civ.watermarkTrivia && (
             <WatermarkSection
-              label="浮水印圖示"
+              label="文明紋章"
               text={civ.watermarkTrivia}
               thumbSrc={watermarkSrc}
-              thumbAlt={`${civ.nameZh} 浮水印圖示`}
+              thumbAlt={`${civ.nameZh} 文明紋章`}
             />
           )}
           {civ.iconTrivia && (
