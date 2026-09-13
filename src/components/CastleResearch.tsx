@@ -99,6 +99,8 @@ export default function CastleResearch({
   prototypes,
   reference,
   source,
+  buildingWord = "城堡",
+  buildingWordEn = "Castle",
 }: {
   civZh: string;
   civEn: string;
@@ -106,6 +108,9 @@ export default function CastleResearch({
   prototypes: CastlePrototype[];
   reference: string | null;
   source?: string | null;
+  /** 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle） */
+  buildingWord?: string;
+  buildingWordEn?: string;
 }) {
   const paragraphs = (reference ?? "")
     .split(/\n\s*\n/)
@@ -114,7 +119,7 @@ export default function CastleResearch({
   const chars = paragraphs.join("").length;
   const count = prototypes.length;
   const wrap = count > 0 && count <= 2 && chars >= 250 && paragraphs.length >= count;
-  const title = `${civZh.replace(/人$/, "")}城堡`;
+  const title = `${civZh.replace(/人$/, "")}${buildingWord}`;
 
   const galleryCols =
     count <= 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-4";
@@ -144,7 +149,7 @@ export default function CastleResearch({
   return (
     <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7">
       <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
-        城堡考究 · Castle
+        {buildingWord}考究 · {buildingWordEn}
       </p>
       <h2 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px]">
         {title}
@@ -161,7 +166,7 @@ export default function CastleResearch({
         {modelSrc ? (
           <Image
             src={modelSrc}
-            alt={`${civZh} ${civEn} 城堡模型`}
+            alt={`${civZh} ${civEn} ${buildingWord}模型`}
             fill
             priority
             className="object-contain"

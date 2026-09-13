@@ -18,6 +18,7 @@ export default function WonderCastleSwitch({
   castleAlt,
   castleLabel,
   castleNames,
+  castleWord = "城堡",
   icon,
 }: {
   wonderSrc: string | null;
@@ -32,6 +33,8 @@ export default function WonderCastleSwitch({
   castleLabel: string | null;
   /** 原型建築入口卡的名稱清單 */
   castleNames: { zh: string; en?: string }[];
+  /** 編年史文明的這座建築在遊戲中叫「堡壘」而非「城堡」，切換鈕跟標題都要跟著換 */
+  castleWord?: string;
   icon: string;
 }) {
   const [mode, setMode] = useState<"wonder" | "castle">("castle");
@@ -43,7 +46,7 @@ export default function WonderCastleSwitch({
           標題才會是整列的正中央，不會因為左邊多了開關而偏移 */}
       <div className="grid shrink-0 grid-cols-[50px_1fr_50px] items-center gap-2">
         <div role="tablist" className="flex flex-col items-center gap-0.5 rounded-2xl border border-border-gold bg-parchment-panel p-[3px]">
-          {(["wonder", "castle"] as const).map((key) => (
+          {(["castle", "wonder"] as const).map((key) => (
             <button
               key={key}
               type="button"
@@ -54,13 +57,13 @@ export default function WonderCastleSwitch({
                 mode === key ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
-              {key === "wonder" ? "奇觀" : "城堡"}
+              {key === "wonder" ? "奇觀" : castleWord}
             </button>
           ))}
         </div>
 
         <h2 className="text-center font-serif-tc text-[26px] font-bold text-brown">
-          {mode === "wonder" ? "奇觀" : "城堡"}
+          {mode === "wonder" ? "奇觀" : castleWord}
           {label && <span className="ml-1.5 text-base font-bold text-gold-dark">（{label}）</span>}
         </h2>
 

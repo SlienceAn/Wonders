@@ -540,6 +540,11 @@ export default async function CivDetailPage({
     </div>
   );
 
+  // 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle），切換鈕、
+  // 標題、考究頁標籤都要跟著換
+  const castleWord = civ.isChronicles ? "堡壘" : "城堡";
+  const castleWordEn = civ.isChronicles ? "Fort" : "Castle";
+
   const castleContent = (
     <CastleResearch
       civZh={civ.nameZh}
@@ -548,6 +553,8 @@ export default async function CivDetailPage({
       prototypes={castlePrototypes}
       reference={civ.castleReference ?? null}
       source={civ.castleSource ?? null}
+      buildingWord={castleWord}
+      buildingWordEn={castleWordEn}
     />
   );
 
@@ -560,9 +567,10 @@ export default async function CivDetailPage({
           wonderLabel={wonder?.worldWonder ?? null}
           wonderNames={wonder ? [{ zh: wonder.worldWonder }] : []}
           castleSrc={castleImage}
-          castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+          castleAlt={`${civ.nameZh} ${civ.nameEn} ${castleWord}`}
           castleLabel={castlePrototypeLabel}
           castleNames={castlePrototypeNames.map(splitName)}
+          castleWord={castleWord}
           icon="🏰"
         />
       </div>
