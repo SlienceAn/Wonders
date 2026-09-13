@@ -22,7 +22,6 @@ export const CIV_OVERRIDE_KEYS = [
   "civBonuses",
   "teamBonus",
   "historicalBasis",
-  "historicalBasisNote",
   "castlePrototypeNames",
   "castleSource",
 ] as const satisfies readonly (keyof Civ)[];

@@ -7,7 +7,12 @@ import { CIV_OVERRIDE_KEYS, type CivOverrideKey } from "@/lib/overrideKeys";
 import { WONDER_OVERRIDE_KEYS, type WonderOverrideKey } from "@/lib/overrideKeys";
 import type { CivFormValues, WonderFormValues } from "@/lib/civFormValues";
 import { Field, FieldCard, textInputClass, textareaClass } from "@/components/admin/FormPrimitives";
-import { StringListField, EntryListField, UniqueUnitListField } from "@/components/admin/ListFields";
+import {
+  StringListField,
+  EntryListField,
+  UniqueUnitListField,
+  HistoricalBasisListField,
+} from "@/components/admin/ListFields";
 import InlineImageUpload from "@/components/admin/InlineImageUpload";
 
 // ── 城堡原型建築的名稱是存成單一字串「中文 English」（跟站上 castlePrototypeNames
@@ -369,31 +374,12 @@ export default function CivEditor({
           </div>
         </FieldCard>
 
-        <FieldCard id="origin" title="文明原型" hint="對應真實歷史政權；多筆時依時間先後排列">
-          <EntryListField
+        <FieldCard id="origin" title="文明原型" hint="對應真實歷史政權；多筆時依時間先後排列，每筆政權自己帶一段說明">
+          <HistoricalBasisListField
             value={values.historicalBasis}
-            columns={[
-              { key: "nameZh", placeholder: "政權中文名" },
-              { key: "nameEn", placeholder: "政權英文名" },
-              { key: "period", placeholder: "年代，例如「794 年起」" },
-            ]}
-            onChange={(rows) => set("historicalBasis", rows as CivFormValues["historicalBasis"])}
+            onChange={(rows) => set("historicalBasis", rows)}
             addLabel="新增政權"
           />
-          <div className="mt-3.5">
-            <Field
-              label="整合說明"
-              overridden={isOverridden("historicalBasisNote")}
-              onReset={() => resetField("historicalBasisNote")}
-            >
-              <textarea
-                value={values.historicalBasisNote}
-                onChange={(e) => set("historicalBasisNote", e.target.value)}
-                rows={3}
-                className={textareaClass}
-              />
-            </Field>
-          </div>
         </FieldCard>
 
         <FieldCard id="castle" title="城堡" hint="原型建築名稱、來源連結、照片可在此編輯">

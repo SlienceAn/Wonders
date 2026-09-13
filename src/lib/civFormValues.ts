@@ -5,7 +5,7 @@
 import type { Civ, UniqueEntry } from "@/lib/civs";
 import type { PreservationStatus, WorldWonder } from "@/lib/wonders";
 
-export type HistoricalEntry = { nameZh: string; nameEn: string; period: string };
+export type HistoricalEntry = { nameZh: string; nameEn: string; period: string; note: string };
 
 export type CivFormValues = {
   icon: string;
@@ -23,7 +23,6 @@ export type CivFormValues = {
   civBonuses: string[];
   teamBonus: string;
   historicalBasis: HistoricalEntry[];
-  historicalBasisNote: string;
   castlePrototypeNames: string[];
   castleSource: string;
 };
@@ -48,8 +47,8 @@ export function normalizeCivFormValues(civ: Civ): CivFormValues {
       nameZh: h.nameZh,
       nameEn: h.nameEn,
       period: h.period,
+      note: h.note,
     })),
-    historicalBasisNote: civ.historicalBasisNote ?? "",
     castlePrototypeNames: civ.castlePrototypeNames ?? [],
     castleSource: civ.castleSource ?? "",
   };
