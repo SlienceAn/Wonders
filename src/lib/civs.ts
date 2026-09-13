@@ -126,6 +126,9 @@ export type UniqueEntry = {
   /** 沒有把握英文名稱正確時留空，不要用未經查證的英文名稱猜測填入 */
   nameEn?: string;
   effect: string;
+  /** 名稱本身的歷史／文化考據（不是遊戲效果），有資料時遊戲資訊頁會在名稱旁加一個可點擊的
+   * 「i」按鈕、點開彈窗顯示；目前只有少數獨特科技補齊，資料尚待逐一查證 */
+  note?: string;
 };
 
 // 原始資料——後台編輯過的欄位一律不動這份，只疊在讀取端（見下面 export const civs）。
@@ -1315,8 +1318,18 @@ const CIVS_DATA: Civ[] = [
     ],
     uniqueUnitDetails: [{ name: "飛鏢騎兵", nameEn: "Arambai", effect: "遠程騎兵單位" }],
     uniqueTechDetails: [
-      { name: "曼尼普爾騎兵", nameEn: "Manipur Cavalry", effect: "騎兵對抗遠程士兵時攻擊 +4" },
-      { name: "象轎", nameEn: "Howdah", effect: "矛象伕 +1 近戰護甲/+1 遠程護甲" },
+      {
+        name: "曼尼普爾騎兵",
+        nameEn: "Manipur Cavalry",
+        effect: "騎兵對抗遠程士兵時攻擊 +4",
+        note: "曼尼普爾王國（又稱岡勒帕克王國）長期與緬甸東吁帝國交戰、多次抵禦緬甸入侵；直到莽應龍身後的17–18世紀，曼尼普爾騎兵才轉而效力於緬甸軍隊，而且主要擔任長槍騎兵——跟這項科技「剋制遠程兵種」的效果不同，緬甸騎兵傳統上其實是用短標槍，打法接近象戰弓兵（Arambai）。",
+      },
+      {
+        name: "象轎",
+        nameEn: "Howdah",
+        effect: "矛象伕 +1 近戰護甲/+1 遠程護甲",
+        note: "「Howdah」源自印地語「हौदा」與阿拉伯語「هَوْدَج」，字面意思是「駱駝轎」，指架在大象背上供人乘坐的座椅或平台，南亞、東南亞的士兵與王室成員騎乘戰象時常見使用。",
+      },
     ],
     civBonuses: [
       "伐木場科技免費",
@@ -1480,11 +1493,17 @@ const CIVS_DATA: Civ[] = [
       { name: "波蘭翼騎兵", effect: "騎兵" },
     ],
     uniqueTechDetails: [
-      { name: "貴族特權", nameEn: "Szlachta Privileges", effect: "騎士系單位黃金花費 -60%" },
+      {
+        name: "貴族特權",
+        nameEn: "Szlachta Privileges",
+        effect: "騎士系單位黃金花費 -60%",
+        note: "什拉赫塔（szlachta）是波蘭王國、立陶宛大公國以及後來波蘭立陶宛聯邦的貴族階層，長期在國家政治中占主導地位、握有廣泛政治權力；作為一個階級，什拉赫塔跟西歐傳統的封建貴族有顯著差異。",
+      },
       {
         name: "列克提克遺產",
         nameEn: "Lechitic Legacy",
         effect: "偵察騎兵系單位能造成踐踏傷害",
+        note: "「Lechitic」源自列赫人（Lechites），是西斯拉夫部落的一支，居住在今日波蘭一帶、使用列赫語支（跟捷克－斯洛伐克語支不同），是現代波蘭人以及已消失的波美拉尼亞人、波拉比亞人最直系的祖先。",
       },
     ],
     civBonuses: [

@@ -24,6 +24,7 @@ import DetailImageBox from "@/components/DetailImageBox";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
+import InfoPopover from "@/components/InfoPopover";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
@@ -212,6 +213,11 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
         <span className="font-bold text-brown">{entry.name}</span>
         {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
         ：{entry.effect}
+        {entry.note && (
+          <InfoPopover label={`${entry.name}的歷史考據`} title={entry.name}>
+            {entry.note}
+          </InfoPopover>
+        )}
       </p>
     </li>
   );
