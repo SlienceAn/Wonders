@@ -91,6 +91,10 @@ export type Civ = {
   region: string;
   architecture: string;
   expansion: string;
+  /** 編年史系列（Chronicles）文明：規則跟正篇不同（例如城堡改叫「堡壘」），首頁卡片與
+   * 文明詳細頁標題旁會加一枚「編年史」標籤區隔。不能靠 expansion 文字判斷是否為編年史——
+   * 馬其頓人 expansion 寫的是「羅馬再起」而非「編年史」，得逐一手動標記 */
+  isChronicles?: boolean;
   uniqueUnit: string;
   uniqueTechs?: string;
   desc: string;
@@ -2322,6 +2326,7 @@ const CIVS_DATA: Civ[] = [
     icon: "🏛️",
     nameZh: "雅典人",
     nameEn: "Athenians",
+    isChronicles: true,
     civType: "步兵與海軍文明",
     region: "古希臘",
     architecture: "地中海建築",
@@ -2376,6 +2381,7 @@ const CIVS_DATA: Civ[] = [
     icon: "🛡️",
     nameZh: "斯巴達人",
     nameEn: "Spartans",
+    isChronicles: true,
     civType: "步兵文明",
     region: "古希臘",
     architecture: "地中海建築",
@@ -2399,6 +2405,7 @@ const CIVS_DATA: Civ[] = [
     icon: "🏺",
     nameZh: "馬其頓人",
     nameEn: "Macedonians",
+    isChronicles: true,
     civType: "步兵與騎兵文明",
     region: "古希臘",
     architecture: "地中海建築",
@@ -2423,6 +2430,7 @@ const CIVS_DATA: Civ[] = [
     icon: "⚔️",
     nameZh: "色雷斯人",
     nameEn: "Thracians",
+    isChronicles: true,
     civType: "步兵文明",
     region: "巴爾幹",
     architecture: "地中海建築",
@@ -2445,6 +2453,7 @@ const CIVS_DATA: Civ[] = [
     icon: "🐎",
     nameZh: "阿契美尼德人",
     nameEn: "Achaemenids",
+    isChronicles: true,
     civType: "弓兵與騎兵文明",
     region: "中東",
     architecture: "中東建築",
@@ -2494,6 +2503,7 @@ const CIVS_DATA: Civ[] = [
     icon: "🐘",
     nameZh: "波魯人",
     nameEn: "Puru",
+    isChronicles: true,
     civType: "弓兵與大象文明",
     region: "南亞",
     architecture: "南亞建築",

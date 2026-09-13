@@ -3,6 +3,7 @@
 import Link from "next/link";
 import FadeImage from "@/components/FadeImage";
 import VisitedStamp from "@/components/VisitedStamp";
+import ChroniclesBadge from "@/components/ChroniclesBadge";
 
 type Props = {
   href: string;
@@ -12,6 +13,7 @@ type Props = {
   nameEn: string;
   civType: string;
   watermarkSrc: string | null;
+  isChronicles?: boolean;
   /** 第一張卡片通常是首頁的 LCP 元素，設 true 讓瀏覽器優先載入 */
   priority?: boolean;
 };
@@ -24,13 +26,18 @@ export default function CivCard({
   nameEn,
   civType,
   watermarkSrc,
+  isChronicles = false,
   priority = false,
 }: Props) {
   return (
     <Link
       href={href}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-gold bg-white p-3 shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 ease-out hover:border-gold-dark hover:bg-brown hover:shadow-lg active:scale-[0.97] active:duration-75 sm:p-5"
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white p-3 shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 ease-out hover:bg-brown hover:shadow-lg active:scale-[0.97] active:duration-75 sm:p-5 ${
+        isChronicles ? "border-[#9aab9a] hover:border-[#5c6f5c]" : "border-border-gold hover:border-gold-dark"
+      }`}
     >
+      {isChronicles && <ChroniclesBadge variant="corner" />}
+
       {watermarkSrc && (
         <div className="absolute inset-0 flex items-center justify-center opacity-[0.28] transition-opacity duration-300 ease-out group-hover:opacity-[0.16] sm:inset-y-auto sm:left-auto sm:right-[-35px] sm:top-3 sm:flex sm:h-[150px] sm:w-[150px] sm:items-center sm:justify-center sm:opacity-30 md:h-[200px] md:w-[200px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- 浮水印依原始比例縮放，寬度隨圖片自然延伸，用 plain img 才能撐開寬度，不像 next/image fill 需要固定容器比例 */}

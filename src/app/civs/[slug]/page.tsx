@@ -25,6 +25,7 @@ import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
 import InfoPopover from "@/components/InfoPopover";
+import ChroniclesBadge from "@/components/ChroniclesBadge";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
@@ -673,12 +674,15 @@ export default async function CivDetailPage({
             headerLeft={
               // 圖徽圖片已經移到右欄「文明圖徽」小節顯示，標題列不再重複放一次
               <div className="flex min-w-0 flex-col gap-0.5">
-                <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
-                  {civ.nameZh}
-                  <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
-                    {civ.nameEn}
-                  </span>
-                </h1>
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
+                    {civ.nameZh}
+                    <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
+                      {civ.nameEn}
+                    </span>
+                  </h1>
+                  {civ.isChronicles && <ChroniclesBadge />}
+                </div>
                 <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
                   {civ.civType}
                 </span>

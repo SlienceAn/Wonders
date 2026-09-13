@@ -16,6 +16,7 @@ export default async function Home() {
         icon: civ.icon,
         iconSrc,
         watermarkSrc,
+        isChronicles: civ.isChronicles ?? false,
       };
     }),
   );
