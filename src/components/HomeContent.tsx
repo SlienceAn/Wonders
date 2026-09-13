@@ -24,6 +24,7 @@ export type CivWithAssets = {
   icon: string;
   iconSrc: string | null;
   watermarkSrc: string | null;
+  isChronicles?: boolean;
 };
 
 export type FilterState = {
@@ -317,6 +318,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
                 nameEn={civ.nameEn}
                 civType={civ.civType}
                 watermarkSrc={civ.watermarkSrc}
+                isChronicles={civ.isChronicles}
                 priority={index === 0}
               />
             ))}

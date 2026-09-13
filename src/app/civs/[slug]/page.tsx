@@ -24,6 +24,8 @@ import DetailImageBox from "@/components/DetailImageBox";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
+import InfoPopover from "@/components/InfoPopover";
+import ChroniclesBadge from "@/components/ChroniclesBadge";
 import DetailViewSwitch from "@/components/DetailViewSwitch";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
@@ -126,32 +128,30 @@ function WatermarkSection({
   );
 }
 
-// 文明對應的真實歷史帝國／王朝：單一原型時清單只有一行，多個原型（如孟加拉橫跨四個朝代）
-// 依時間先後列成小清單，下面接一段整合說明講清楚彼此的關係，而不是逐條分別寫說明
+// 文明對應的真實歷史帝國／王朝：每個政權自己一組「黑點＋名稱＋年代」，下面直接接
+// 這個政權專屬的說明，文字對齊名稱起點（不是對齊黑點）。多筆時（如孟加拉橫跨四個
+// 朝代）讀到名字馬上就接得到對應說明，不用先看完整份清單再回頭比對一整段共用文字
+// 裡哪句話在講哪個政權；單一政權的文明看起來跟以前差不多，只是說明退到下一行。
 function HistoricalBasisSection({
   entries,
-  note,
 }: {
-  entries: { nameZh: string; nameEn: string; period: string }[];
-  note: string;
+  entries: { nameZh: string; nameEn: string; period: string; note: string }[];
 }) {
   return (
     <InfoSection heading="文明原型">
-      {/* 用 ul/li 加項目符號，跟同一頁的「文明加成」同一組樣式：這裡本來就是條列，
-          先前只靠換行分隔，多筆時（孟加拉橫跨四個朝代）看起來像一整段被折行的文字 */}
-      <ul className="mb-2 flex flex-col gap-1">
+      <div className="flex flex-col gap-3">
         {entries.map((entry) => (
-          <li key={entry.nameZh} className="flex items-baseline gap-2 text-sm">
-            <span aria-hidden className="text-[6px] text-gold-dark">●</span>
-            <span className="flex flex-wrap items-baseline gap-x-2">
+          <div key={entry.nameZh}>
+            <p className="flex flex-wrap items-baseline gap-2 text-sm">
+              <span aria-hidden className="text-[6px] text-gold-dark">●</span>
               <span className="font-serif-tc font-black text-brown">{entry.nameZh}</span>
               <span className="font-mono text-xs text-gold-dark">{entry.nameEn}</span>
               <span className="text-xs text-brown-soft">· {entry.period}</span>
-            </span>
-          </li>
+            </p>
+            <p className="pl-[14px] text-base leading-relaxed text-brown-soft">{entry.note}</p>
+          </div>
         ))}
-      </ul>
-      <p className="text-base leading-relaxed text-brown-soft">{note}</p>
+      </div>
     </InfoSection>
   );
 }
@@ -212,6 +212,11 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
         <span className="font-bold text-brown">{entry.name}</span>
         {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
         ：{entry.effect}
+        {entry.note && (
+          <InfoPopover label={`${entry.name}的歷史考據`} title={entry.name}>
+            {entry.note}
+          </InfoPopover>
+        )}
       </p>
     </li>
   );
@@ -533,6 +538,11 @@ export default async function CivDetailPage({
     </div>
   );
 
+  // 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle），切換鈕、
+  // 標題、考究頁標籤都要跟著換
+  const castleWord = civ.isChronicles ? "堡壘" : "城堡";
+  const castleWordEn = civ.isChronicles ? "Fort" : "Castle";
+
   const castleContent = (
     <CastleResearch
       civZh={civ.nameZh}
@@ -541,6 +551,8 @@ export default async function CivDetailPage({
       prototypes={castlePrototypes}
       reference={civ.castleReference ?? null}
       source={civ.castleSource ?? null}
+      buildingWord={castleWord}
+      buildingWordEn={castleWordEn}
     />
   );
 
@@ -553,9 +565,10 @@ export default async function CivDetailPage({
           wonderLabel={wonder?.worldWonder ?? null}
           wonderNames={wonder ? [{ zh: wonder.worldWonder }] : []}
           castleSrc={castleImage}
-          castleAlt={`${civ.nameZh} ${civ.nameEn} 城堡`}
+          castleAlt={`${civ.nameZh} ${civ.nameEn} ${castleWord}`}
           castleLabel={castlePrototypeLabel}
           castleNames={castlePrototypeNames.map(splitName)}
+          castleWord={castleWord}
           icon="🏰"
         />
       </div>
@@ -564,8 +577,8 @@ export default async function CivDetailPage({
         <InfoSheet>
           <DescQuoteSection text={civ.desc} />
 
-          {civ.historicalBasis && civ.historicalBasisNote && (
-            <HistoricalBasisSection entries={civ.historicalBasis} note={civ.historicalBasisNote} />
+          {civ.historicalBasis && civ.historicalBasis.length > 0 && (
+            <HistoricalBasisSection entries={civ.historicalBasis} />
           )}
 
           {civ.watermarkTrivia && (
@@ -667,12 +680,15 @@ export default async function CivDetailPage({
             headerLeft={
               // 圖徽圖片已經移到右欄「文明圖徽」小節顯示，標題列不再重複放一次
               <div className="flex min-w-0 flex-col gap-0.5">
-                <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
-                  {civ.nameZh}
-                  <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
-                    {civ.nameEn}
-                  </span>
-                </h1>
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
+                    {civ.nameZh}
+                    <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
+                      {civ.nameEn}
+                    </span>
+                  </h1>
+                  {civ.isChronicles && <ChroniclesBadge />}
+                </div>
                 <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
                   {civ.civType}
                 </span>
