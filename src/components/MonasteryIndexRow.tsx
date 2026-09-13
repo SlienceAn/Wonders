@@ -33,8 +33,11 @@ export default function MonasteryIndexRow({
         )}
       </span>
 
-      <span className="min-w-0 flex-1 truncate font-sans-tc text-base font-black text-brown transition-colors group-hover:text-gold-dark">
-        {group.styleName}
+      <span className="min-w-0 flex-1 truncate">
+        <span className="block font-sans-tc text-base font-black text-brown transition-colors group-hover:text-gold-dark">
+          {group.styleName}
+        </span>
+        <span className="block truncate font-mono text-[11px] text-brown-soft">{group.nameEn}</span>
       </span>
 
       <span className="hidden shrink-0 font-serif-tc text-sm font-bold text-gold-dark sm:inline-block">

@@ -47,10 +47,9 @@ export default async function MonasteryArticlePage({
   const { group, index, total, prev, next } = article;
   const allGroups = await getMonasteryGroups();
   const counter = `建築風格 ${String(index + 1).padStart(2, "0")} / ${total}`;
-  // 目前這批模型圖只確認了檔名，設計考據／現實原型建築／共用文明都還沒整理——
-  // 三塊空狀態合併成一則附註，版面也跟著改成單欄置中的展覽說明牌排法，把僅有的
-  // 這張模型圖當成整頁焦點。等對照表確認、任一塊資料補上後，會自動變回原本
-  // 逐節呈現的樣子。
+  // 建築中文名稱已查證 AoE II Wiki 確認，但設計考據／現實原型建築科普／共用文明
+  // 清單還沒整理——三塊空狀態合併成一則附註。等對照表確認、任一塊資料補上後，
+  // 會自動變回原本逐節呈現的樣子。
   const isPlaceholder = !group.description && !group.realBuilding && group.civs.length === 0;
 
   return (
@@ -59,35 +58,23 @@ export default async function MonasteryArticlePage({
 
       {/* 單欄 720px：這一頁是拿來讀的，欄寬直接鎖在舒適的行長上，不隨螢幕變寬 */}
       <main className="mx-auto w-full max-w-[720px] flex-1 px-4 pb-16 sm:px-6">
-        <header className={`pt-8 sm:pt-9 ${isPlaceholder ? "text-center" : ""}`}>
+        <header className="pt-8 sm:pt-9">
           <p className="mb-2.5 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
             修道院 · 建築風格
           </p>
-          {isPlaceholder ? (
-            <>
-              {/* 標題直接是檔名，用等寬字體＋淡色標籤呈現——誠實標示這是暫用的原始檔名，
-                  不假裝是正式的中文風格名稱 */}
-              <h1 className="inline-block rounded-xl border border-border-gold bg-parchment-panel px-5 py-2.5 font-mono text-xl font-black text-brown sm:text-2xl">
-                {group.styleName}
-              </h1>
-              <p className="mt-2.5 text-xs text-gold-dark">
-                風格名稱、設計考據、共用文明尚未整理，暫以檔名列出
-              </p>
-            </>
-          ) : (
-            <>
-              <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[38px]">
-                {group.styleName}
-              </h1>
-              {group.civs.length > 0 && (
-                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-sm text-brown-soft">
-                  <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
-                    {group.civs.length === 1 ? "文明限定" : `${group.civs.length} 個文明共用`}
-                  </span>
-                  <span>{group.civs.map((civ) => civ.nameZh).join("、")}</span>
-                </div>
-              )}
-            </>
+          {/* 建築中文名已查證 AoE II Wiki 確認，即使設計考據／共用文明還沒整理，
+              標題也不用再用暫用檔名的樣式呈現 */}
+          <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[38px]">
+            {group.styleName}
+          </h1>
+          <p className="mt-1.5 font-mono text-sm text-brown-soft">{group.nameEn}</p>
+          {group.civs.length > 0 && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-sm text-brown-soft">
+              <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
+                {group.civs.length === 1 ? "文明限定" : `${group.civs.length} 個文明共用`}
+              </span>
+              <span>{group.civs.map((civ) => civ.nameZh).join("、")}</span>
+            </div>
           )}
           {/* 手機看不到標題列裡的編號，補在標題下面，讀者才知道自己在 17 篇的哪裡 */}
           <p className="mt-2 font-mono text-xs font-bold tracking-wider text-brown-soft md:hidden">
@@ -134,10 +121,10 @@ export default async function MonasteryArticlePage({
                淡化附註，不再用兩張跟正文一樣重的卡片佔版面 */
             <div className="mx-auto max-w-[520px] rounded-2xl border border-dashed border-border-gold px-5 py-4 text-center">
               <p className="mb-1 font-serif-tc text-[13px] font-black text-brown-soft">
-                設計考據・現實原型建築・共用文明　尚未整理
+                設計考據・實景照・共用文明　尚未整理
               </p>
               <p className="font-sans-tc text-xs leading-relaxed text-brown-soft/80">
-                這批模型圖目前只確認了檔名（現實原型建築的英文名），風格名稱、設計考據、實景照與共用文明還在對照中，補齊後會出現在這裡。
+                建築中文名稱已查證 AoE II Wiki 確認，設計考據、實景照與共用文明清單還在對照中，補齊後會出現在這裡。
               </p>
             </div>
           ) : (

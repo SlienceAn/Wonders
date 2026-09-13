@@ -23,6 +23,8 @@ export type MonasteryGroup = {
   /** 文章頁的網址片段，例如 east-asian → /monasteries/east-asian */
   slug: string;
   styleName: string;
+  /** 檔名本身（現實原型建築的英文名，或風格分類的英文標籤），中文名旁做對照用 */
+  nameEn: string;
   description: string | null;
   /** 對應的現實原型建築；尚未整理的風格為 null */
   realBuilding: MonasteryRealBuilding | null;
@@ -197,9 +199,34 @@ async function resolveGroupCivs(nameEnList: string[]): Promise<MonasteryCiv[]> {
 }
 /* eslint-enable @typescript-eslint/no-unused-vars */
 
-// 讀取 public/images/monastery/ 底下的所有圖片，動態組成模組清單。檔名（現實原型建築的
-// 英文名）直接當標題與網址片段；跟舊字典（STYLE_DISPLAY_NAMES／CIV_GROUPS 等）的對照表
-// 還沒確認，設計考據／現實原型建築／共用文明先留空，不用猜的。
+// 中文名稱對照表，key 為檔名（labelFromFilename 的結果，也就是現實原型建築的英文名，
+// 或風格分類的英文標籤）。逐一查證 AoE II Wiki「Monastery」條目的 Design → Architecture
+// sets／Civilizations 兩段（update 141935 後的最新版本）取得，個別建築的翻譯僅代表遊戲
+// 模型取材的真實建築，不代表該建築與 AoE II 歷史背景有其他關聯。設計考據／現實原型建築
+// 科普／共用文明清單仍待整理，先留空，不用猜的。
+const STYLE_NAMES_ZH: Record<string, string> = {
+  Achaemenid: "阿契美尼德神廟",
+  Bayon: "巴戎寺",
+  "Bibi-KhanymMosque": "中亞建築",
+  "Church of SaintGeorge": "聖喬治教堂",
+  FortifiedChurch: "要塞教堂",
+  GelatiMonastery: "哥拉季修道院",
+  HosiosLoukas: "奧西奧斯·魯卡斯修道院",
+  Inca: "南美建築",
+  KonarkSunTemple: "科納拉克太陽神廟",
+  "Larabanga Mosque": "拉拉班加清真寺",
+  MiddleEastern: "中東建築",
+  Ovoo: "敖包",
+  PalenqueSunTemple: "帕倫克太陽神廟",
+  PiatnytskaChurch: "聖帕拉斯克維教堂",
+  SantaMariaNovella: "新聖母大殿",
+  Sparta: "希臘神廟",
+  ToriiAndBonsho: "東亞建築",
+};
+
+// 讀取 public/images/monastery/ 底下的所有圖片，動態組成模組清單。styleName 用上面查證過
+// 的中文名，nameEn 保留檔名本身供對照；設計考據／現實原型建築／共用文明的對照表還沒確認，
+// 先留空，不用猜的。
 export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
   let filenames: string[] = [];
   try {
@@ -216,7 +243,8 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
     return {
       id: `group-${i + 1}`,
       slug: slugFromLabel(label),
-      styleName: label,
+      styleName: STYLE_NAMES_ZH[label] ?? label,
+      nameEn: label,
       description: null,
       imageSrc: `/images/monastery/${filename}`,
       realImageSrc: null,
