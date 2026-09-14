@@ -301,7 +301,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "決定版中拜占庭的文明紋章是雙頭鷹；決定版推出前，此處描繪的則是一尾魚與一位漁夫，這是羅馬帝國時期早期基督徒使用的暗語符號，歷經拜占庭聖像破壞運動後仍流傳下來。",
     castleReference:
-      "拜占庭的專屬城堡是以君士坦丁堡的狄奧多西城牆（Theodosian Walls）城防形制為原型。這道陸牆始建於狄奧多西二世在位的5世紀初，由護城河、外牆與內牆構成三重防線，是中世紀歐洲最堅固的城防工事，直到1453年才被鄂圖曼的火砲攻破。",
+      "拜占庭的專屬城堡外觀近似君士坦丁堡的狄奧多西城牆（Theodosian Walls）城防形制。這道陸牆始建於狄奧多西二世在位的5世紀初，由護城河、外牆與內牆構成三重防線，是中世紀歐洲最堅固的城防工事，直到1453年才被鄂圖曼的火砲攻破。",
     castlePrototypeNames: ["狄奧多西城牆 Theodosian Walls"],
     uniqueUnitDetails: [{ name: "拜占庭聖騎兵", nameEn: "Cataphract", effect: "騎兵" }],
     uniqueTechDetails: [
@@ -1486,12 +1486,11 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "緬甸的文明紋章取自緬甸蒲甘的佛塔群景象，11至13世紀全盛時期蒲甘曾建有逾萬座佛塔、寺廟與僧院，如今仍留存約2,200座，與圖徽所用的綠孔雀是不同圖像。",
     castleReference:
-      "緬甸的專屬城堡並非以單一古蹟為原型，而是拼組多處緬甸歷史建築而成：頂部的鐘形佛塔取自敏貢的欣比梅白塔（Hsinbyume Pagoda），左側高塔取自因瓦古城的南明瞭望塔（Nanmyin Tower），基座磚牆取自同在敏貢的敏貢佛塔（Mingun Pahtodawgyi）巨大磚體，中段的平台與階梯則取自敏拉要塞（Minhla Fortress）。城牆雉堞另參考了因瓦古城外牆、曼德勒王宮城牆與溫加巴寺。",
+      "緬甸的專屬城堡並非以單一古蹟為原型，而是拼組多處緬甸歷史建築而成：頂部的鐘形佛塔取自敏貢的欣比梅白塔（Hsinbyume Pagoda），左側高塔取自因瓦古城的南明瞭望塔（Nanmyin Tower），基座磚牆取自同在敏貢的敏貢佛塔（Mingun Pahtodawgyi）巨大磚體。城牆雉堞另參考了因瓦古城外牆、曼德勒王宮城牆與溫加巴寺。",
     castlePrototypeNames: [
       "欣比梅白塔 Hsinbyume Pagoda",
       "南明瞭望塔 Nanmyin Tower",
       "敏貢佛塔 Mingun Pahtodawgyi",
-      "敏拉要塞 Minhla Fortress",
     ],
     uniqueUnitDetails: [{ name: "飛鏢騎兵", nameEn: "Arambai", effect: "遠程騎兵單位" }],
     uniqueTechDetails: [
