@@ -643,7 +643,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "決定版中不列顛的文明紋章取材自蘭開斯特紅玫瑰（Red Rose of Lancaster），這是14世紀蘭開斯特王室採用的紋章徽記，日後也成為玫瑰戰爭中蘭開斯特陣營的代表符號。",
     castleReference:
-      "不列顛的城堡是以英格蘭薩塞克斯郡建於14世紀末的博迪亞姆城堡（Bodiam Castle）為原型，這座護城河環繞的城堡是英式中世紀城堡的經典代表。",
+      "不列顛的專屬城堡外觀近似英格蘭薩塞克斯郡博迪亞姆城堡（Bodiam Castle，建於14世紀末）的前門——這座護城河環繞的城堡是英式中世紀城堡的經典代表。",
     castlePrototypeNames: ["博迪亞姆城堡 Bodiam Castle"],
     uniqueUnitDetails: [{ name: "長弓兵", nameEn: "Longbowman", effect: "步弓兵" }],
     uniqueTechDetails: [
