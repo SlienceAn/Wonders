@@ -1147,7 +1147,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "印度斯坦的文明紋章取自蒙兀兒帝國旗幟上的「獅與太陽」圖案——一頭雄獅立於旭日之前，象徵蒙兀兒（《阿克巴之書》中稱為「印度斯坦」）的王權，與圖徽所用的耶路撒冷八角星圓盾為不同圖像。",
     castleReference:
-      "印度斯坦的專屬城堡混合了德里數座城堡的元素，維基並未指明是哪幾座，也沒有指定單一原型。",
+      "印度斯坦的專屬城堡似乎混合了德里數座城堡的元素，維基並未指明是哪幾座，也沒有指定單一原型。",
     uniqueUnitDetails: [
       { name: "古拉姆", nameEn: "Ghulam", effect: "步兵" },
       { name: "帝王駱駝騎兵", nameEn: "Imperial Camel Rider", effect: "騎兵" },
