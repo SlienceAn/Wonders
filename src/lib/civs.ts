@@ -406,7 +406,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "波斯的文明紋章取自瑣羅亞斯德教（祆教）重要象徵「法拉瓦哈」（Faravahar）；決定版推出前，此處則是一塊刻有波斯詩句的六角磚飾，樣式類似土耳其科尼亞希爾恰勒經學院（Sırçalı Medrese）所見的磚雕。",
     castleReference:
-      "波斯的城堡是以伊朗巴姆古城（Arg-e Bam）的城門建築為靈感，不過遊戲中改用石材建造並簡化了造型，巴姆古城原建築其實是以土坯磚砌成。",
+      "波斯的城堡外觀近似伊朗巴姆古城（Arg-e Bam）的城門建築，不過遊戲中改用石材建造並簡化了造型，巴姆古城原建築其實是以土坯磚砌成；入口處另雕有波斯傳說旗幟「德拉弗什・卡維亞尼」（Derafsh Kaviani）的圖案。",
     castlePrototypeNames: ["巴姆古城城門 Arg-e Bam"],
     uniqueUnitDetails: [
       { name: "戰象", nameEn: "War Elephant", effect: "騎兵" },
@@ -1425,7 +1425,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "葡萄牙的文明紋章就是獨有戰船卡拉維爾帆船，船帆上繪有基督騎士團的十字紋章；決定版之前，導覽列左右下角原本是傳統藍白瓷磚畫「阿祖雷賀」。",
     castleReference:
-      "葡萄牙的專屬城堡是兩座城堡的混合體：聖瑪利亞達費拉城堡（Castle of Santa Maria da Feira）以多座尖頂角塔構成的獨特輪廓聞名，布拉干薩城堡（Castle of Bragança）則是葡萄牙東北部保存完整的中世紀城牆聚落。",
+      "葡萄牙的專屬城堡外觀近似兩座城堡的混合體：聖瑪利亞達費拉城堡（Castle of Santa Maria da Feira）以多座尖頂角塔構成的獨特輪廓聞名，布拉干薩城堡（Castle of Bragança）則是葡萄牙東北部保存完整的中世紀城牆聚落。",
     castlePrototypeNames: [
       "聖瑪利亞達費拉城堡 Castle of Santa Maria da Feira",
       "布拉干薩城堡 Castle of Bragança",
@@ -2830,8 +2830,12 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "決定版中羅馬人的文明紋章呈現的是奧古斯都普里馬波爾塔像（Augustus of Prima Porta），這尊全身大理石雕像描繪首位羅馬皇帝奧古斯都，約可追溯至西元1世紀，1863年出土於其妻莉薇雅（Livia）的別墅遺址，是現存最著名的羅馬帝王肖像之一。",
     castleReference:
-      "羅馬的城堡造型參考自羅馬帝國邊境常見的「軍團要塞」（Castra）雙門樓設計，以城牆將兩座門樓相連，一側為圓塔、另一側為方塔；此類要塞遍布帝國各邊疆行省，如不列顛尼亞哈德良長城沿線、西班牙、日耳曼尼亞等地，並非重現單一特定城堡。",
-    castlePrototypeNames: ["軍團要塞 Castra"],
+      "羅馬的城堡外觀近似多座羅馬「軍團要塞」（Castra）雙門樓的組合，包括匈牙利的孔特拉阿昆庫姆（Contra-Aquincum）、德國的比里齊亞納（Biriciana）與英格蘭的阿爾貝亞（Arbeia），並非重現單一特定城堡；城牆上的木造欄柵則參考了匈牙利費內克普茲塔（Fenékpuszta）羅馬要塞的重建樣貌。",
+    castlePrototypeNames: [
+      "孔特拉阿昆庫姆城門 Contra-Aquincum",
+      "比里齊亞納城門 Biriciana",
+      "阿爾貝亞城門 Arbeia",
+    ],
     uniqueUnitDetails: [
       { name: "百夫長", effect: "騎兵" },
       { name: "軍團兵", effect: "步兵" },
