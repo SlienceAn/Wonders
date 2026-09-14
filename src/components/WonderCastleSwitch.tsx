@@ -77,11 +77,17 @@ export default function WonderCastleSwitch({
           alt={mode === "wonder" ? wonderAlt : castleAlt}
           icon={icon}
           stretch
+          priority
         />
       </div>
 
       {mode === "castle" ? (
-        <DetailEntryRow heading="原型建築" items={castleNames} buttonLabel="閱讀考究 →" targetView="castle" />
+        <DetailEntryRow
+          heading={castleNames.length > 0 ? "近似原型" : "原型尚無定論"}
+          items={castleNames}
+          buttonLabel="閱讀考究 →"
+          targetView="castle"
+        />
       ) : (
         wonderNames.length > 0 && (
           <DetailEntryRow heading="奇觀歷史" items={wonderNames} buttonLabel="閱讀歷史 →" targetView="history" />

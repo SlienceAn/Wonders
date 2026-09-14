@@ -7,6 +7,11 @@ type Props = {
   icon: string;
   /** 奇觀歷史頁需要撐滿欄位高度當主視覺；遊戲資訊頁內容較短，維持固定比例就好，不撐滿高度留下空白 */
   stretch?: boolean;
+  /** 只有目前預設可見的那個分頁（遊戲資訊）該搶先載入——DetailViewSwitch 把三個分頁的內容
+   * 都放在 DOM 裡（只用 hidden/contents 切換顯示），若每處都放 priority，等於同時搶跑
+   * 載入三張圖，反而拖慢真正看得到的那張。預設 false，只有呼叫端明確知道自己是預設分頁
+   * 時才打開 */
+  priority?: boolean;
 };
 
 // 詳細頁單張圖片顯示框：奇觀歷史頁放奇觀圖，遊戲資訊頁放城堡圖，各自只顯示一張圖，
@@ -23,7 +28,7 @@ type Props = {
 // 不直接拿掉上限是因為 3840×2160 的欄高有 1716px，無上限時圖片會被拉到 1374px、需要約
 // 1476px 寬的來源才不糊；何況 4K 螢幕多半開 150～200% 縮放，CSS 視窗其實是 1920 或 2560，
 // 那兩個尺寸已經完全沒有留白。
-export default function DetailImageBox({ src, alt, icon, stretch = false }: Props) {
+export default function DetailImageBox({ src, alt, icon, stretch = false, priority = false }: Props) {
   return (
     <div
       className={`relative flex aspect-[4/3] max-h-[320px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[380px] md:max-h-[460px] ${
@@ -42,7 +47,7 @@ export default function DetailImageBox({ src, alt, icon, stretch = false }: Prop
             fill
             className="object-contain object-center"
             sizes="(min-width: 1024px) 60vw, 100vw"
-            priority
+            priority={priority}
           />
         </Lightbox>
       ) : (

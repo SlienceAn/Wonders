@@ -6,14 +6,21 @@ import { useEffect, useState } from "react";
 // 跟 Lightbox（點圖放大）共用同一套開關／ESC 關閉／背景鎖捲動邏輯，也一樣在開啟時於
 // body 標記 lightboxOpen，讓鍵盤與滑動切換文明（KeyboardCivNav／SwipeCivNav）知道要
 // 先讓出手勢，避免使用者關彈窗時被誤判成換頁。
+// 觸發區用名稱本身（trigger），不是額外一顆小圖示按鈕——點擊範圍從 18px 小圓放大成整串
+// 名稱文字，好點很多；再點一次名稱可以直接關閉（開關邏輯），不用特地去點 ✕。
 export default function InfoPopover({
   label,
   title,
+  trigger,
+  triggerClassName,
   children,
 }: {
   /** 觸發按鈕的無障礙標籤 */
   label: string;
   title: string;
+  /** 觸發區顯示的內容（例如單位／科技名稱），取代原本固定的「i」圖示 */
+  trigger: React.ReactNode;
+  triggerClassName?: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -40,11 +47,12 @@ export default function InfoPopover({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => setOpen((o) => !o)}
         aria-label={label}
-        className="ml-1 inline-flex h-[18px] w-[18px] shrink-0 translate-y-[-1px] items-center justify-center rounded-full border border-gold-dark align-middle text-[10px] font-bold leading-none text-gold-dark transition-colors duration-100 hover:bg-gold-dark hover:text-white active:scale-90"
+        aria-expanded={open}
+        className={triggerClassName}
       >
-        i
+        {trigger}
       </button>
 
       {open && (

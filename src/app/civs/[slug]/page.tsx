@@ -10,7 +10,6 @@ import {
   resolveCivIcon,
   resolveCivImage,
   resolveCivRealWonderPhoto,
-  resolveCivUniqueUnit,
   resolveCivWatermark,
   slugify,
   type UniqueEntry,
@@ -98,11 +97,15 @@ function WatermarkSection({
   text,
   thumbSrc,
   thumbAlt,
+  thumbFramed = true,
 }: {
   label: string;
   text: string;
   thumbSrc: string | null;
   thumbAlt: string;
+  /** 圖徽本身已經是完整、去背的圖案，不需要再加一層底色／邊框的展示框；
+   * 紋章原圖常帶大片留白，才需要框線把它跟旁邊的說明文字劃開 */
+  thumbFramed?: boolean;
 }) {
   return (
     <InfoSection heading={label}>
@@ -110,10 +113,16 @@ function WatermarkSection({
         {thumbSrc && (
           <Lightbox
             alt={thumbAlt}
-            triggerClassName="relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel"
+            triggerClassName={`relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl ${
+              thumbFramed ? "border border-border-gold bg-parchment-panel" : ""
+            }`}
             full={
               <div className="flex h-full w-full items-center justify-center">
-                <div className="relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl border border-border-gold bg-parchment-panel p-10">
+                <div
+                  className={`relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl p-10 ${
+                    thumbFramed ? "border border-border-gold bg-parchment-panel" : ""
+                  }`}
+                >
                   <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="90vw" />
                 </div>
               </div>
@@ -199,24 +208,46 @@ function renderHighlighted(text: string) {
   );
 }
 
-function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueEntry }) {
+function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: UniqueEntry }) {
   return (
     <li className="flex items-center gap-2">
-      <span
-        aria-hidden
-        className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
-      >
-        {icon}
-      </span>
-      <p className="text-base leading-relaxed text-brown-soft">
-        <span className="font-bold text-brown">{entry.name}</span>
-        {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
-        ：{entry.effect}
-        {entry.note && (
-          <InfoPopover label={`${entry.name}的歷史考據`} title={entry.name}>
+      {icon ? (
+        <span
+          aria-hidden
+          className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
+        >
+          {icon}
+        </span>
+      ) : (
+        <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center text-[6px] text-gold-dark">
+          ●
+        </span>
+      )}
+      {/* 名稱本身就是開關（點狀底線標示可點），點擊範圍比原本一顆 18px 小圓大得多，
+          所有尺寸統一用同一套互動，不分桌機／手機。沒有考據資料的名稱維持純粗體、
+          不加底線，一眼就能分辨兩種名稱。 */}
+      <p className="min-w-0 flex-1 text-base leading-relaxed text-brown-soft">
+        {entry.note ? (
+          <InfoPopover
+            label={`${entry.name}的歷史考據`}
+            title={entry.name}
+            triggerClassName="font-bold text-brown underline decoration-dotted decoration-gold-dark underline-offset-[3px] active:opacity-70"
+            trigger={
+              <>
+                {entry.name}
+                {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+              </>
+            }
+          >
             {entry.note}
           </InfoPopover>
+        ) : (
+          <span className="font-bold text-brown">
+            {entry.name}
+            {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+          </span>
         )}
+        ：{entry.effect}
       </p>
     </li>
   );
@@ -225,38 +256,17 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
 function UniqueUnitSection({
   uniqueUnit,
   uniqueUnitDetails,
-  iconSrcs,
 }: {
   uniqueUnit: string;
   uniqueUnitDetails?: UniqueEntry[];
-  iconSrcs: (string | null)[];
 }) {
   return (
     <InfoSection heading="獨特單位">
       {uniqueUnitDetails ? (
         <ul className="flex flex-col gap-2">
-          {uniqueUnitDetails.map((unit, i) => {
-            const iconSrc = iconSrcs[i] ?? null;
-            return (
-              <UniqueEntryRow
-                key={i}
-                icon={
-                  iconSrc ? (
-                    <Image
-                      src={iconSrc}
-                      alt={unit.name}
-                      width={48}
-                      height={48}
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    "🏹"
-                  )
-                }
-                entry={unit}
-              />
-            );
-          })}
+          {uniqueUnitDetails.map((unit, i) => (
+            <UniqueEntryRow key={i} entry={unit} />
+          ))}
         </ul>
       ) : (
         <p className="text-base text-brown-soft">{uniqueUnit}</p>
@@ -344,14 +354,13 @@ export default async function CivDetailPage({
 
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
 
-  const [heroImage, castleImage, iconSrc, watermarkSrc, castlePrototypePhotos, uniqueUnitIconSrcs, realWonderPhoto] =
+  const [heroImage, castleImage, iconSrc, watermarkSrc, castlePrototypePhotos, realWonderPhoto] =
     await Promise.all([
       resolveCivImage(civ.nameEn),
       resolveCivCastle(civ.nameEn),
       resolveCivIcon(civ.nameEn),
       resolveCivWatermark(civ.nameEn),
       resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length),
-      resolveCivUniqueUnit(civ.nameEn, civ.uniqueUnitDetails?.length ?? 1),
       resolveCivRealWonderPhoto(civ.nameEn),
     ]);
 
@@ -595,13 +604,13 @@ export default async function CivDetailPage({
               text={civ.iconTrivia}
               thumbSrc={iconSrc}
               thumbAlt={`${civ.nameZh} 文明圖徽`}
+              thumbFramed={false}
             />
           )}
 
           <UniqueUnitSection
             uniqueUnit={civ.uniqueUnit}
             uniqueUnitDetails={civ.uniqueUnitDetails}
-            iconSrcs={uniqueUnitIconSrcs}
           />
           <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
           <CivBonusesSection civBonuses={civ.civBonuses} />
@@ -626,16 +635,16 @@ export default async function CivDetailPage({
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
           nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
         />
-        {/* 上/下一個文明：卡片外側翻頁箭頭。桌機是實際導覽入口；手機版縮小、降低透明度，
-            改當作左右滑動（SwipeCivNav）的可發現性提示，同時仍可點按，非手勢操作的使用者
-            也能靠它換頁（一致性與標準：手機、桌機共用同一個 NavLink 元件與圖示語彙） */}
+        {/* 上/下一個文明：卡片外側翻頁箭頭。只在桌機（md+，滑鼠操作、沒有滑動手勢）顯示，
+            是實際導覽入口；手機／平板改用左右滑動（SwipeCivNav）切換，兩者功能重複，
+            箭頭不用再當「這裡可以滑動」的提示，直接隱藏 */}
         <NavLink
           direction="prev"
           href={`/civs/${slugify(prevCiv.nameEn)}`}
           replace
           aria-label="上一個文明"
           title={`上一個文明：${prevCiv.nameZh}`}
-          className="fixed left-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark opacity-70 shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:absolute md:-left-5 md:z-10 md:h-[46px] md:w-[46px] md:opacity-100"
+          className="hidden md:absolute md:left-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
         >
           <svg
             viewBox="0 0 20 20"
@@ -644,7 +653,7 @@ export default async function CivDetailPage({
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-3.5 w-3.5 md:h-[18px] md:w-[18px]"
+            className="h-[18px] w-[18px]"
             aria-hidden
           >
             <path d="M12.5 4 7 10l5.5 6" />
@@ -656,7 +665,7 @@ export default async function CivDetailPage({
           replace
           aria-label="下一個文明"
           title={`下一個文明：${nextCiv.nameZh}`}
-          className="fixed right-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark opacity-70 shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:absolute md:-right-5 md:z-10 md:h-[46px] md:w-[46px] md:opacity-100"
+          className="hidden md:absolute md:right-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
         >
           <svg
             viewBox="0 0 20 20"
@@ -665,7 +674,7 @@ export default async function CivDetailPage({
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-3.5 w-3.5 md:h-[18px] md:w-[18px]"
+            className="h-[18px] w-[18px]"
             aria-hidden
           >
             <path d="M7.5 4 13 10l-5.5 6" />
