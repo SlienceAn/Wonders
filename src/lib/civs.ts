@@ -1193,7 +1193,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "義大利的文明紋章取自「比斯奇歐內」（Biscione，吞人巨蛇紋章），是米蘭維斯孔蒂家族流傳已久的城市象徵；決定版之前，這個位置原本使用的是熱那亞共和國的紋章。",
     castleReference:
-      "義大利的專屬城堡是以奧斯塔谷的費尼斯城堡（Fénis Castle）為原型，這座由沙隆家族於14世紀擴建的城堡以雙重同心城牆與密集的塔樓群著稱。決定版之前，HD版的「地中海」共用城堡則是以帕爾馬省的托雷基亞拉城堡（Torrechiara Castle）為藍本。",
+      "義大利的專屬城堡外觀近似奧斯塔谷的費尼斯城堡（Fénis Castle）——這座由沙隆家族於14世紀擴建的城堡以雙重同心城牆與密集的塔樓群著稱。決定版之前，HD版的「地中海」共用城堡則是以帕爾馬省的托雷基亞拉城堡（Torrechiara Castle）為藍本。",
     castlePrototypeNames: ["費尼斯城堡 Fénis Castle"],
     uniqueUnitDetails: [
       { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵" },
@@ -2232,7 +2232,7 @@ const CIVS_DATA: Civ[] = [
       "決定版中女真的文明圖徽取材自金朝（Jin dynasty）的軍旗紋樣，該圖案可見於《瑞應圖》卷軸畫作之中，用以彰顯金朝統治的正統性與天命所歸。",
     watermarkTrivia: "決定版中女真的文明紋章以「鐵浮屠」的頭盔為藍本。鐵浮屠是金朝著名的重裝甲騎兵部隊，士卒與戰馬皆披覆厚重鐵甲，在宋金戰爭史料中以近乎不可摧毀的衝擊力聞名。",
     castleReference:
-      "女真的城堡推測是以長城居庸關一帶附甕城的關隘城樓為參考原型，居庸關自古即為華北要衝的重要軍事關隘。",
+      "女真的城堡推測是以長城居庸關一帶附甕城的關隘城樓為參考原型，居庸關自古即為華北要衝的重要軍事關隘；城堡上另裝飾著與金朝女真相關的旗幟紋樣。",
     castlePrototypeNames: ["居庸關"],
     uniqueUnitDetails: [
       { name: "鐵浮屠", nameEn: "Iron Pagoda", effect: "騎兵" },
