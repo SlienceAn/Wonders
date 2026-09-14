@@ -1008,7 +1008,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "朝鮮的文明紋章取材自韓國民間畫（Minhwa）中的「鵲虎圖」題材，描繪老虎與喜鵲相對的構圖，是朝鮮王朝時期常見、帶有辟邪祈福意涵的民俗畫風格。",
     castleReference:
-      "朝鮮的城堡是以建於18世紀末、朝鮮正祖時期的水原華城為原型；由於水原華城真正建成的年代其實晚於遊戲設定的中世紀，這項設計也被認為是刻意的時代錯置。",
+      "朝鮮的城堡外觀近似建於18世紀末、朝鮮正祖時期的水原華城；由於水原華城真正建成的年代其實晚於遊戲設定的中世紀，這項設計也被認為是刻意的時代錯置。",
     castlePrototypeNames: ["水原華城"],
     uniqueUnitDetails: [
       { name: "馬戰車", effect: "馬弓騎兵" },
@@ -1854,7 +1854,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "立陶宛的文明紋章是「帕霍尼亞」（Pahonia，又稱維提斯Vytis），為立陶宛大公國歷史上的紋章，描繪一名騎馬持劍的武士；其變體圖案至今仍是立陶宛共和國的國徽。",
     castleReference:
-      "立陶宛的專屬城堡是以維爾紐斯城堡（Vilnius Castle）為原型，這組城堡建築群坐落於立陶宛首都維爾紐斯，曾是立陶宛大公國的政治核心，其中上城堡的蓋迪米納斯塔至今仍是立陶宛的國家象徵。",
+      "立陶宛的專屬城堡外觀近似維爾紐斯城堡（Vilnius Castle），這組城堡建築群坐落於立陶宛首都維爾紐斯，曾是立陶宛大公國的政治核心，其中上城堡的蓋迪米納斯塔至今仍是立陶宛的國家象徵。",
     castlePrototypeNames: ["維爾紐斯城堡 Vilnius Castle"],
     uniqueUnitDetails: [
       { name: "烈堤司", nameEn: "Leitis", effect: "騎兵" },
@@ -2278,7 +2278,7 @@ const CIVS_DATA: Civ[] = [
     iconTrivia: "決定版中契丹的文明圖徽疑似取材自朱雀（Vermilion Bird）圖案。朱雀是中國傳統天文與神話中「四象」之一，代表南方與夏季，形象常與火焰及祥瑞相連。",
     watermarkTrivia: "決定版中契丹的文明紋章取自遼代龍冠（Liao dragon crown）。此類鎏金龍紋冠飾曾見於遼代貴族墓葬出土文物，融合契丹族與漢式服飾元素，象徵佩戴者的尊貴身分與皇室權威。",
     castleReference:
-      "契丹的城堡沿用自遊戲原先「西夏」文明的城堡樣式，是以西夏都城黑水城（哈拉浩特）的城防為參考原型；後因西夏文明的多項元素（含此城堡與投石戰車）被整併進契丹，該文明才更名為契丹。",
+      "契丹的城堡沿用自遊戲原先「西夏」文明的城堡樣式，外觀近似西夏都城黑水城（哈拉浩特）的城防；後因西夏文明的多項元素（含此城堡與投石戰車）被整併進契丹，該文明才更名為契丹。",
     castlePrototypeNames: ["黑水城（哈拉浩特）"],
     uniqueUnitDetails: [
       { name: "遼刀兵", nameEn: "Liao Dao", effect: "步兵" },
@@ -2325,7 +2325,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "馬普切的文明紋章描繪的是庫爾特朗鼓（cultrún），這是馬普切文化中「馬齊」（machi）薩滿在儀式中使用的傳統半球形鼓。",
     castleReference:
-      "馬普切的城堡推測是以印加古城薩克塞瓦曼（Sacsayhuamán）的城門為參考原型，這座遺跡也深深影響了南美建築風格組防禦城牆與大學建築的設計。",
+      "馬普切的城堡是以印加古城薩克塞瓦曼（Sacsayhuamán）的城門為原型，這座遺跡也深深影響了南美建築風格組防禦城牆與大學建築的設計。",
     castlePrototypeNames: ["薩克塞瓦曼 Sacsayhuamán"],
     uniqueUnitDetails: [
       { name: "科納", nameEn: "Kona", effect: "騎兵" },
