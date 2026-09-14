@@ -210,7 +210,7 @@ function renderHighlighted(text: string) {
 
 function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: UniqueEntry }) {
   return (
-    <li className="flex items-center gap-2 2xl:items-start">
+    <li className="flex items-center gap-2">
       {icon ? (
         <span
           aria-hidden
@@ -223,50 +223,32 @@ function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: Unique
           ●
         </span>
       )}
-      <div className="min-w-0 flex-1">
-        {/* 手機／平板（<2xl）：考據字數多，用彈窗讀，不撐開這頁本來就整頁一起捲動的長度；
-            名稱本身就是開關（點狀底線標示可點），點擊範圍比原本一顆 18px 小圓大得多，
-            再點一次名稱直接關閉，不用特地去點 ✕。沒有考據資料的名稱維持純粗體、不加底線，
-            一眼就能分辨兩種名稱。 */}
-        <p className="text-base leading-relaxed text-brown-soft 2xl:hidden">
-          {entry.note ? (
-            <InfoPopover
-              label={`${entry.name}的歷史考據`}
-              title={entry.name}
-              triggerClassName="font-bold text-brown underline decoration-dotted decoration-gold-dark underline-offset-[3px] active:opacity-70"
-              trigger={
-                <>
-                  {entry.name}
-                  {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
-                </>
-              }
-            >
-              {entry.note}
-            </InfoPopover>
-          ) : (
-            <span className="font-bold text-brown">
-              {entry.name}
-              {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
-            </span>
-          )}
-          ：{entry.effect}
-        </p>
-
-        {/* 桌機（2xl+）：這張卡本身是獨立捲動的面板，撐長只影響卡內捲軸，考據直接排在下面，
-            名稱不用再當開關，改回純文字 */}
-        <p className="hidden text-base leading-relaxed text-brown-soft 2xl:block">
+      {/* 名稱本身就是開關（點狀底線標示可點），點擊範圍比原本一顆 18px 小圓大得多，
+          所有尺寸統一用同一套互動，不分桌機／手機。沒有考據資料的名稱維持純粗體、
+          不加底線，一眼就能分辨兩種名稱。 */}
+      <p className="min-w-0 flex-1 text-base leading-relaxed text-brown-soft">
+        {entry.note ? (
+          <InfoPopover
+            label={`${entry.name}的歷史考據`}
+            title={entry.name}
+            triggerClassName="font-bold text-brown underline decoration-dotted decoration-gold-dark underline-offset-[3px] active:opacity-70"
+            trigger={
+              <>
+                {entry.name}
+                {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+              </>
+            }
+          >
+            {entry.note}
+          </InfoPopover>
+        ) : (
           <span className="font-bold text-brown">
             {entry.name}
             {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
           </span>
-          ：{entry.effect}
-        </p>
-        {entry.note && (
-          <p className="mt-1 hidden text-sm leading-relaxed text-brown-soft/85 2xl:block">
-            {entry.note}
-          </p>
         )}
-      </div>
+        ：{entry.effect}
+      </p>
     </li>
   );
 }
@@ -653,16 +635,16 @@ export default async function CivDetailPage({
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
           nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
         />
-        {/* 上/下一個文明：卡片外側翻頁箭頭。桌機是實際導覽入口；手機版縮小、降低透明度，
-            改當作左右滑動（SwipeCivNav）的可發現性提示，同時仍可點按，非手勢操作的使用者
-            也能靠它換頁（一致性與標準：手機、桌機共用同一個 NavLink 元件與圖示語彙） */}
+        {/* 上/下一個文明：卡片外側翻頁箭頭。只在桌機（md+，滑鼠操作、沒有滑動手勢）顯示，
+            是實際導覽入口；手機／平板改用左右滑動（SwipeCivNav）切換，兩者功能重複，
+            箭頭不用再當「這裡可以滑動」的提示，直接隱藏 */}
         <NavLink
           direction="prev"
           href={`/civs/${slugify(prevCiv.nameEn)}`}
           replace
           aria-label="上一個文明"
           title={`上一個文明：${prevCiv.nameZh}`}
-          className="fixed left-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark opacity-70 shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:absolute md:-left-5 md:z-10 md:h-[46px] md:w-[46px] md:opacity-100"
+          className="hidden md:absolute md:left-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
         >
           <svg
             viewBox="0 0 20 20"
@@ -671,7 +653,7 @@ export default async function CivDetailPage({
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-3.5 w-3.5 md:h-[18px] md:w-[18px]"
+            className="h-[18px] w-[18px]"
             aria-hidden
           >
             <path d="M12.5 4 7 10l5.5 6" />
@@ -683,7 +665,7 @@ export default async function CivDetailPage({
           replace
           aria-label="下一個文明"
           title={`下一個文明：${nextCiv.nameZh}`}
-          className="fixed right-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-border-gold bg-parchment-panel text-gold-dark opacity-70 shadow-[0_4px_10px_rgba(74,53,32,0.14)] transition-all hover:-translate-y-1/2 hover:scale-[1.06] hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)] md:absolute md:-right-5 md:z-10 md:h-[46px] md:w-[46px] md:opacity-100"
+          className="hidden md:absolute md:right-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
         >
           <svg
             viewBox="0 0 20 20"
@@ -692,7 +674,7 @@ export default async function CivDetailPage({
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-3.5 w-3.5 md:h-[18px] md:w-[18px]"
+            className="h-[18px] w-[18px]"
             aria-hidden
           >
             <path d="M7.5 4 13 10l-5.5 6" />
