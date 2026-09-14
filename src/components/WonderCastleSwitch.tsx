@@ -82,7 +82,7 @@ export default function WonderCastleSwitch({
       </div>
 
       {mode === "castle" ? (
-        <DetailEntryRow heading="原型建築" items={castleNames} buttonLabel="閱讀考究 →" targetView="castle" />
+        <DetailEntryRow heading="近似原型" items={castleNames} buttonLabel="閱讀考究 →" targetView="castle" />
       ) : (
         wonderNames.length > 0 && (
           <DetailEntryRow heading="奇觀歷史" items={wonderNames} buttonLabel="閱讀歷史 →" targetView="history" />
