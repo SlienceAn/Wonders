@@ -2533,8 +2533,8 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "達羅毗荼的文明紋章描繪的是「舞王」那羅陀羅闍（Nataraja），也就是印度教濕婆神化身為宇宙舞者的形象；這個圖像意象最早見於12世紀朱羅王朝時期的古典文獻記載。",
     castleReference:
-      "達羅毗荼的城堡是以海德拉巴的戈爾康達堡（Golconda Fort）為主要參考原型，並融入卡納塔卡地區若干堡壘的元素；此城堡（連同奇觀與漁業加成）是從拆分前的舊版「印度」文明直接繼承而來。",
-    castlePrototypeNames: ["戈爾康達堡 Golconda Fort"],
+      "達羅毗荼的城堡是以海德拉巴的戈爾康達堡（Golconda Fort）為主要參考原型，並融入卡納塔卡地區若干堡壘的元素，外觀另近似拉賈斯坦的昆巴爾加爾堡（Kumbhalgarh Fort）；此城堡（連同奇觀與漁業加成）是從拆分前的舊版「印度」文明直接繼承而來。",
+    castlePrototypeNames: ["戈爾康達堡 Golconda Fort", "昆巴爾加爾堡 Kumbhalgarh Fort"],
     uniqueUnitDetails: [
       { name: "鞭劍兵", nameEn: "Urumi Swordsman", effect: "步兵" },
       { name: "樓船", effect: "戰艦" },
