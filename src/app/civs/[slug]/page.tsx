@@ -98,11 +98,15 @@ function WatermarkSection({
   text,
   thumbSrc,
   thumbAlt,
+  thumbFramed = true,
 }: {
   label: string;
   text: string;
   thumbSrc: string | null;
   thumbAlt: string;
+  /** 圖徽本身已經是完整、去背的圖案，不需要再加一層底色／邊框的展示框；
+   * 紋章原圖常帶大片留白，才需要框線把它跟旁邊的說明文字劃開 */
+  thumbFramed?: boolean;
 }) {
   return (
     <InfoSection heading={label}>
@@ -110,10 +114,16 @@ function WatermarkSection({
         {thumbSrc && (
           <Lightbox
             alt={thumbAlt}
-            triggerClassName="relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl border border-border-gold bg-parchment-panel"
+            triggerClassName={`relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl ${
+              thumbFramed ? "border border-border-gold bg-parchment-panel" : ""
+            }`}
             full={
               <div className="flex h-full w-full items-center justify-center">
-                <div className="relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl border border-border-gold bg-parchment-panel p-10">
+                <div
+                  className={`relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl p-10 ${
+                    thumbFramed ? "border border-border-gold bg-parchment-panel" : ""
+                  }`}
+                >
                   <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="90vw" />
                 </div>
               </div>
@@ -595,6 +605,7 @@ export default async function CivDetailPage({
               text={civ.iconTrivia}
               thumbSrc={iconSrc}
               thumbAlt={`${civ.nameZh} 文明圖徽`}
+              thumbFramed={false}
             />
           )}
 
