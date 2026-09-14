@@ -50,7 +50,7 @@ export default function InfoPopover({
         onClick={() => setOpen((o) => !o)}
         aria-label={label}
         aria-expanded={open}
-        className={triggerClassName}
+        className={`cursor-pointer ${triggerClassName ?? ""}`}
       >
         {trigger}
       </button>
