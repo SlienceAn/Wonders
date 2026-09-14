@@ -211,23 +211,35 @@ function renderHighlighted(text: string) {
 
 function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueEntry }) {
   return (
-    <li className="flex items-center gap-2">
+    <li className="flex items-center gap-2 2xl:items-start">
       <span
         aria-hidden
         className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
       >
         {icon}
       </span>
-      <p className="text-base leading-relaxed text-brown-soft">
-        <span className="font-bold text-brown">{entry.name}</span>
-        {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
-        ：{entry.effect}
+      <div className="min-w-0 flex-1">
+        <p className="text-base leading-relaxed text-brown-soft">
+          <span className="font-bold text-brown">{entry.name}</span>
+          {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+          ：{entry.effect}
+          {/* 手機／平板（<2xl）：考據字數多，用彈窗讀，不撐開這頁本來就整頁一起捲動的長度。
+              桌機（2xl+）：這張卡本身是獨立捲動的面板，撐長只影響卡內捲軸，改直接排在下面，
+              不用多一次點擊（可見度優先於精簡） */}
+          {entry.note && (
+            <span className="2xl:hidden">
+              <InfoPopover label={`${entry.name}的歷史考據`} title={entry.name}>
+                {entry.note}
+              </InfoPopover>
+            </span>
+          )}
+        </p>
         {entry.note && (
-          <InfoPopover label={`${entry.name}的歷史考據`} title={entry.name}>
+          <p className="mt-1 hidden text-sm leading-relaxed text-brown-soft/85 2xl:block">
             {entry.note}
-          </InfoPopover>
+          </p>
         )}
-      </p>
+      </div>
     </li>
   );
 }
