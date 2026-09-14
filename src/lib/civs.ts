@@ -171,8 +171,18 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["香波爾城堡 Château de Chambord"],
     uniqueUnitDetails: [{ name: "擲斧兵", nameEn: "Throwing Axeman", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "倒鉤斧", nameEn: "Bearded Axe", effect: "擲斧兵射程 +2" },
-      { name: "騎士精神", nameEn: "Chivalry", effect: "馬廄工作速度 +40%" },
+      {
+        name: "倒鉤斧",
+        nameEn: "Bearded Axe",
+        effect: "擲斧兵射程 +2",
+        note: "「倒鉤斧」(Bearded Axe)之名源自其刀刃下緣加長、遠超出與斧柄連接處的造型；根據維基記載，這是法蘭克人（Franks）擲斧「法蘭西斯卡」(Francisca)——正是法蘭克人名稱由來的武器——的進一步發展型態，兼具投擲與近戰用途。法蘭克戰士在發展出騎兵戰術前慣以密集隊形接敵，會先以投擲斧擾亂敵陣、卡住敵方盾牌造成混亂，再近身以斧劍肉搏。",
+      },
+      {
+        name: "騎士精神",
+        nameEn: "Chivalry",
+        effect: "馬廄工作速度 +40%",
+        note: "「騎士精神」(Chivalry)一詞源自古法語「chevalerie」，字面意為「騎馬武力」，其理念可追溯至加洛林帝國（Carolingian Empire）時期對騎兵的理想化推崇，尤見於法蘭克統治者查理曼（Charlemagne）麾下的騎馬士兵之間。中世紀文學如圍繞查理曼與其「聖騎士」（Paladins）的「法蘭西素材」，以及以亞瑟王傳說為核心的「不列顛素材」，進一步將這套理想通俗化並與騎士道德規範連結。",
+      },
     ],
     civBonuses: [
       "漿果採集者工作速度 +15%",
@@ -208,8 +218,18 @@ const CIVS_DATA: Civ[] = [
       { name: "龍舟", nameEn: "Junk", effect: "戰艦" },
     ],
     uniqueTechDetails: [
-      { name: "長城", nameEn: "Great Wall", effect: "城牆、瞭望塔系建築和火炮塔生命值 +30%" },
-      { name: "火箭技術", nameEn: "Rocketry", effect: "弩砲、火箭車和樓船攻擊力 +25%；樓船會發射火箭" },
+      {
+        name: "長城",
+        nameEn: "Great Wall",
+        effect: "城牆、瞭望塔系建築和火炮塔生命值 +30%",
+        note: "中國萬里長城（Great Wall of China）是古代中國歷時約兩千年、由多個朝代陸續修築的大型防禦工事，現存規模最大、保存最完整的段落建於明朝（1368–1644年）。其雛形可追溯至西元前7世紀各諸侯國各自修築的邊境城牆，前221年秦始皇統一中國後，命大將蒙恬將秦、燕、趙等國原有城牆連接擴建，以抵禦北方游牧民族匈奴的侵擾，此後歷代持續增修，形成今日所見的「萬里長城」。",
+      },
+      {
+        name: "火箭技術",
+        nameEn: "Rocketry",
+        effect: "弩砲、火箭車和樓船攻擊力 +25%；樓船會發射火箭",
+        note: "「火箭技術」呼應中國在火藥與火箭發展史上的重要地位——一般認為火藥為中國所發明，並率先大量運用於火箭，兼具娛樂與軍事用途；早期火箭雖準確度不高，但聲光效果驚人，對缺乏應對經驗的敵軍仍具相當震懾與殺傷力。",
+      },
     ],
     civBonuses: [
       "開始時村民 +3，但木材 -50 及食物 -200",
@@ -241,8 +261,18 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["大阪城 Osaka Castle"],
     uniqueUnitDetails: [{ name: "日本武士", nameEn: "Samurai", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "射箭孔", nameEn: "Yasama", effect: "瞭望箭塔系能發射額外箭矢" },
-      { name: "彈射器", nameEn: "Kataparuto", effect: "巨型投石機攻擊與架設/拆解速度加快" },
+      {
+        name: "射箭孔",
+        nameEn: "Yasama",
+        effect: "瞭望箭塔系能發射額外箭矢",
+        note: "矢狭間（やざま，Yasama/Yazama）是日文中對日本城堡箭孔的稱呼，字面由「矢」（箭）與「狭間」（縫隙、槍眼）組成，依日語連濁規則讀作「Yazama」。與歐洲中世紀城堡狹長箭孔不同，日本城堡的矢狭間設計較具彈性，戰國時代引入火藥武器後，也能因應鐵炮與火砲的使用需求而持續演變。",
+      },
+      {
+        name: "彈射器",
+        nameEn: "Kataparuto",
+        effect: "巨型投石機攻擊與架設/拆解速度加快",
+        note: "彈射器（カタパルト，Kataparuto）其實只是英文「catapult」（投石機）以片假名音譯而成的外來語，並非日文原生詞彙。維基頁面本身也指出，這項科技無論名稱或設定都不符史實：日本在火藥傳入之前幾乎沒有大型攻城器械傳統，因為中世紀日本城堡多為木造山城，地形不利於操作笨重的攻城武器。",
+      },
     ],
     civBonuses: [
       "磨坊、伐木營地與採礦營地成本 -50%",
@@ -279,11 +309,13 @@ const CIVS_DATA: Civ[] = [
         name: "希臘之火",
         nameEn: "Greek Fire",
         effect: "火戰船射程 +1；提升德羅蒙戰艦和火炮塔爆炸半徑",
+        note: "希臘火（Greek Fire）是拜占庭帝國著名的海戰縱火武器，成分至今未有定論，推測含石油、硫磺等易燃物質，即使潑水仍能持續燃燒；史料顯示其實際使用時多為黏稠液態或泥狀物，須抵近敵艦才能直接潑灑到甲板上，射程其實很短——這與遊戲中此科技「增加射程」的設計方向相反，維基百科也點出此設計與史實有出入。",
       },
       {
         name: "後勤",
         nameEn: "Logistica",
         effect: "拜占庭聖騎兵對步兵造成踐踏傷害且攻擊力 +6",
+        note: "「Logistica」源自古希臘、拉丁文中與軍事後勤（logistics）相關的詞彙，指軍隊調度、補給與訓練體系。拜占庭帝國在羅馬滅亡後仍延續逾千年，很大程度上仰賴精良的後勤制度、訓練有素的軍官與嚴謹的軍事傳統，以較小規模但裝備精良的菁英部隊克敵制勝，其中最具代表性的正是能兼具弓騎與衝鋒能力的鐵甲聖騎兵（Cataphract）。",
       },
     ],
     civBonuses: [
@@ -328,11 +360,13 @@ const CIVS_DATA: Civ[] = [
         name: "胡爾切擲矛兵",
         nameEn: "Hul'che Javelineers",
         effect: "矛兵能發射額外箭矢",
+        note: "胡爾切（hul'che）是馬雅人常用的遠程武器，本質上是一根前端開槽、用來輔助投擲的木製長桿，馬雅擲矛兵以此高速甩出標槍或箭矢，藉此在戰場上形成密集的火力。類似的「擲矛器」在美洲原住民文化中相當普遍，例如阿茲提克人（Aztecs）使用的阿特拉特爾（Atlatl），中南美洲各文明相對歐亞大陸更長期依賴此類投擲武器，而非改用弓箭或早期火器。",
       },
       {
         name: "霍爾坎戰士",
         nameEn: "Holcans",
         effect: "鷹勇士生命值 +40",
+        note: "霍爾坎（holkan）字面意思是「蛇頭」，引申為「戰士」，在馬雅社會中指效力於領主或城邦、負責領土防禦與政治衝突的精銳戰士，由馬雅軍事統帥指揮，僅在出征時領取薪餉。此科技原名「黃金國」（El Dorado），源自16、17世紀西班牙殖民者間流傳的黃金城傳說，但該傳說地點多指向南美洲亞馬遜盆地，與馬雅文明並無直接關聯；《征服者》手冊的說法則將其詮釋為馬雅人保衛財富的決心，同樣與黃金國傳說本身無關。",
       },
     ],
     civBonuses: [
@@ -383,11 +417,13 @@ const CIVS_DATA: Civ[] = [
         name: "波斯弓兵",
         nameEn: "Kamandaran",
         effect: "弓兵系單位黃金花費由額外木材成本取代",
+        note: "「Kamandaran」一詞維基百科並未提供命名典故的專門考據，僅能從字面推測：波斯語「کمان」(kamān) 意為「弓」，加上表示人物的字尾後近似「弓箭手／持弓者」之意，與科技效果聚焦於弓兵系單位相符，但此推測未見於維基原文，僅供參考。",
       },
       {
         name: "堡壘",
         nameEn: "Citadels",
         effect: "城堡攻擊 +4，對抗衝車 +3，對抗步兵 +3，承受傷害 -25%",
+        note: "「堡壘（Citadel）」指城市中地勢較高、防禦力更強的核心要塞區，是統治者與守軍在主城牆失守後可長期固守之處，性質不同於單純作為貴族居所的城堡（Castle）。波斯歷史上著名的堡壘包括巴姆堡壘（Bam Citadel，可追溯至阿契美尼德時期）、伊扎德哈斯特堡壘（Izadkhast Citadel）與帕提亞人所建的札哈克堡壘（Zahhak Citadel）等。",
       },
     ],
     civBonuses: [
@@ -421,8 +457,18 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["中美洲金字塔 Mesoamerican Pyramid"],
     uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "擲矛器", nameEn: "Atlatl", effect: "矛兵攻擊 +1，射程 +1" },
-      { name: "榮冠戰爭", nameEn: "Garland Wars", effect: "步兵攻擊 +4" },
+      {
+        name: "擲矛器",
+        nameEn: "Atlatl",
+        effect: "矛兵攻擊 +1，射程 +1",
+        note: "「Atlatl」是古典納瓦特語（Nahuatl）詞彙，指投矛器——一端帶有凹槽的木棍，用來延伸使用者手臂長度，讓投擲的標槍或飛鏢獲得更大動能與射程。阿茲特克戰士廣泛使用這種投擲器，有效射程可達百米以上。",
+      },
+      {
+        name: "榮冠戰爭",
+        nameEn: "Garland Wars",
+        effect: "步兵攻擊 +4",
+        note: "這項科技的命名典故是阿茲特克的「花之戰爭」（Xochiyaoyotl，Flower Wars）——阿茲特克帝國與特拉斯卡拉（Tlaxcala）等鄰邦之間的一種儀式性戰爭，主要目的並非奪取土地，而是俘獲戰俘以供宗教獻祭之用，是阿茲特克宗教與軍事文化中相當獨特的制度。",
+      },
     ],
     civBonuses: [
       "開始時黃金 +50",
@@ -466,11 +512,17 @@ const CIVS_DATA: Civ[] = [
     ],
     uniqueUnitDetails: [{ name: "爪刀勇士", nameEn: "Karambit Warrior", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "海上霸主", nameEn: "Thalassocracy", effect: "碼頭升級為海港" },
+      {
+        name: "海上霸主",
+        nameEn: "Thalassocracy",
+        effect: "碼頭升級為海港",
+        note: "「海上霸主」(Thalassocracy)一詞源自希臘語「thalassa」（海洋）與「kratia」（統治），意指掌控海權的國家。得益於馬來群島豐富的資源與戰略位置，室利佛逝（Srivijaya）等海上王國自數世紀前便在此興起，往來印度與中國航線的商船會停靠其港口進行貿易與補給。",
+      },
       {
         name: "強制徵兵",
         nameEn: "Forced Levy",
         effect: "民兵系單位的黃金花費由額外的食物花費取代",
+        note: "「levy」在英語中泛指強制徵召、通常不支薪的臨時部隊，常用來描述中世紀徵兵制度下拼湊而成的兵員，並非專屬於某個特定歷史事件的稱呼。就維基現有資料，並未找到此科技名稱與馬來文明史直接對應的專屬來源，應理解為對「強制徵兵」這一普遍軍事現象的泛稱式命名。",
       },
     ],
     civBonuses: [
@@ -504,11 +556,17 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["開羅城堡 Cairo Citadel"],
     uniqueUnitDetails: [{ name: "阿拉伯奴隸兵", nameEn: "Mameluke", effect: "騎兵" }],
     uniqueTechDetails: [
-      { name: "狂熱", nameEn: "Bimaristan", effect: "僧侶會自動治療附近多個單位" },
+      {
+        name: "狂熱",
+        nameEn: "Bimaristan",
+        effect: "僧侶會自動治療附近多個單位",
+        note: "「Bimaristan」（بِيْمَارِسْتَان）一詞源自波斯語，字面意思是「病人所在之處」，在阿拉伯語中也稱為「dar al-shifa」或「maristan」，指的是伊斯蘭世界歷史上專門收治病患的醫院機構，中世紀伊斯蘭世界的醫療與醫學教育體系即以此類機構為核心發展。",
+      },
       {
         name: "配重",
         nameEn: "Counterweights",
         effect: "巨型投石機和輕型投石車系單位攻擊 +15%",
+        note: "配重投石機（counterweight trebuchet）以重物下墜取代人力拉繩來提供拋射動力，曾被形容為中世紀「最強大的武器」之一；阿拉伯文獻稱之為「manjaniq maghribi（摩洛哥砲）」或「majaniq ifranji（法蘭克／敘利亞砲）」，中國史料則稱為「回回砲」。其起源眾說紛紜，現存最早的文字與圖像記載出自1187年一篇評述薩拉丁（Saladin）征戰事蹟的文獻，但也有學者主張穆斯林世界的配重投石機出現得更早。",
       },
     ],
     civBonuses: [
@@ -549,8 +607,14 @@ const CIVS_DATA: Civ[] = [
         name: "羅斯堡壘",
         nameEn: "Detinets",
         effect: "城堡和瞭望塔系建築的 40% 石料費用由額外的木材費用取代",
+        note: "底特涅茨（Детинец，Detinets）是古羅斯（Kievan Rus'）城市中設防的中心城塞區域，語意近似「克里姆林」（kremlin）或城堡（citadel），在基輔、切爾尼戈夫、諾夫哥羅德等城市的史料中均有記載，最早可追溯至11世紀末的古俄語手稿。這個詞的字源尚無定論，一說認為源自古東斯拉夫語「deti」（孩童），意指圍城時用來藏匿孩童與弱勢居民的場所。",
       },
-      { name: "王家侍從", nameEn: "Druzhina", effect: "步兵會造成踐踏傷害" },
+      {
+        name: "王家侍從",
+        nameEn: "Druzhina",
+        effect: "步兵會造成踐踏傷害",
+        note: "德魯日納（дружина，Druzhina；波蘭語作 drużyna，意為「隊伍、夥伴團」）是早期波蘭與羅斯公國中協助王公治理領地的武裝扈從團體，最初成員多為北歐（諾斯）戰士，之後逐漸融入當地斯拉夫貴族與各族冒險者。其資深成員稱為波雅爾（Boyar），是王公最親近的顧問，這個詞在13世紀後逐漸不再使用。",
+      },
     ],
     civBonuses: [
       "農夫工作速度 +15%",
@@ -587,8 +651,14 @@ const CIVS_DATA: Civ[] = [
         name: "義勇騎兵",
         nameEn: "Yeomen",
         effect: "步弓兵和矛兵系單位射程 +1；瞭望塔系建築攻擊 +2",
+        note: "義勇弓箭手（Yeoman archer）一詞特指14至15世紀英格蘭與威爾斯的長弓步騎兵；「約曼」（yeoman）指自由平民出身、地位介於貴族仕紳與農奴之間的階層。英王愛德華一世大力推行源自威爾斯的長弓戰術，義勇弓箭手其後在英法百年戰爭中重創法軍，是英格蘭以有償短期兵役逐漸取代傳統封建騎士義務兵制的產物。",
       },
-      { name: "戰狼號", nameEn: "Warwolf", effect: "巨型投石機能造成爆炸傷害且更加準確" },
+      {
+        name: "戰狼號",
+        nameEn: "Warwolf",
+        effect: "巨型投石機能造成爆炸傷害且更加準確",
+        note: "「戰狼」（Warwolf）是英王愛德華一世在蘇格蘭獨立戰爭期間所使用的巨型投石機，專為圍攻史特靈城堡（Stirling Castle）而打造，被視為中世紀已知體型最大、威力最強、也最著名的投石機。",
+      },
     ],
     civBonuses: [
       "牧羊人工作速度 +25%",
@@ -623,8 +693,14 @@ const CIVS_DATA: Civ[] = [
         name: "堡壘",
         nameEn: "Stronghold",
         effect: "城堡和瞭望塔系建築攻擊速度 +33%；城堡會治療半徑 7 格內的友方步兵",
+        note: "「堡壘」（Stronghold）指涉的是中世紀蘇格蘭高地上塞爾特人所建的大量城堡與防禦工事；崎嶇地形加上堅固的城堡，長期抵禦英格蘭入侵，直到愛德華一世（Edward I，即「長脛王」Edward Longshanks）征服蘇格蘭為止。愛丁堡城堡（Edinburgh Castle）與凱爾拉維洛克城堡（Caerlaverock Castle）都是這類「堡壘」遺留至今的著名例子。",
       },
-      { name: "塞爾特狂熱", nameEn: "Furor Celtica", effect: "攻城武器生命值 +40%" },
+      {
+        name: "塞爾特狂熱",
+        nameEn: "Furor Celtica",
+        effect: "攻城武器生命值 +40%",
+        note: "「塞爾特狂熱」（Furor Celtica，即「凱爾特之怒」Celtic Fury）指古代不列顛塞爾特戰士以情緒起伏劇烈著稱的戰鬥風格：一旦被激怒便會陷入極端亢奮、令敵軍聞風喪膽的戰鬥狀態，但這股狂熱一旦被壓制住，也可能瞬間轉為潰散恐慌。此說法出自《世紀帝國II》官方手冊對塞爾特文明的描述，強調若將領能妥善引導這股狂熱，便能將其轉化為強大的戰力倍增器。",
+      },
     ],
     civBonuses: [
       "伐木工工作速度 +15%",
@@ -661,8 +737,18 @@ const CIVS_DATA: Civ[] = [
     ],
     uniqueUnitDetails: [{ name: "哥德衛隊", nameEn: "Huskarl", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "無政府狀態", nameEn: "Anarchy", effect: "可在兵營訓練哥德衛隊" },
-      { name: "井噴", nameEn: "Perfusion", effect: "軍營工作速度 +100%" },
+      {
+        name: "無政府狀態",
+        nameEn: "Anarchy",
+        effect: "可在兵營訓練哥德衛隊",
+        note: "「無政府狀態（Anarchy）」原意指缺乏中央統治權威的社會狀態。維基百科對哥德文明的背景描述指出，哥德人的部落制度適合一個經常遷移、居無定所的社會，軍隊缺乏常設產業卻具高度組織彈性，能突然出現又迅速消失，這種缺乏中央集權常備體制、仰賴部落彈性動員的特色，正是此科技命名所呼應的意象。",
+      },
+      {
+        name: "井噴",
+        nameEn: "Perfusion",
+        effect: "軍營工作速度 +100%",
+        note: "「井噴（Perfusion）」原文是醫學術語，指體液（通常是血液）持續透過循環系統流向組織或器官的過程。維基百科指出，這個命名可能借用「穩定持續流動」的意象，比喻軍營如同血管一般，能穩定源源不絕地「輸送」出訓練完成的部隊。",
+      },
     ],
     civBonuses: [
       "可立即研究織布技術",
@@ -696,11 +782,17 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["羅徹斯特城堡 Rochester Castle"],
     uniqueUnitDetails: [{ name: "條頓騎士", nameEn: "Teutonic Knight", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "鋼鐵甲", nameEn: "Ironclad", effect: "攻城武器近戰護甲 +4" },
+      {
+        name: "鋼鐵甲",
+        nameEn: "Ironclad",
+        effect: "攻城武器近戰護甲 +4",
+        note: "「Ironclad」（鐵甲艦）是通用的歷史軍事詞彙，泛指19世紀以鋼鐵裝甲包覆的軍艦；維基目前並未針對這項科技提供更具體的歷史考據段落，因此這裡僅能就詞彙本身的字面意義說明，而非引用特定史實事件。",
+      },
       {
         name: "砲門垛口",
         nameEn: "Crenellations",
         effect: "城堡射程 +3，駐守的步兵能發射箭矢",
+        note: "「Crenellation」是建築學用語，指城牆頂端呈鋸齒狀凹凸交錯的雉堞（城垛），是中世紀城堡防禦工事的典型特徵。維基引用《征服者》資料片手冊的敘述，指出條頓騎士團尤其擅長興建與運用城堡來控制周邊鄉間地區，呼應這項科技強化城堡與駐守步兵防禦力的設計。",
       },
     ],
     civBonuses: [
@@ -735,8 +827,18 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["魯梅利堡壘 Rumelihisarı"],
     uniqueUnitDetails: [{ name: "土耳其火槍兵", nameEn: "Janissary", effect: "火槍步兵" }],
     uniqueTechDetails: [
-      { name: "采邑騎兵", nameEn: "Sipahi", effect: "騎馬弓兵生命值 +20" },
-      { name: "砲兵", nameEn: "Artillery", effect: "火炮塔、火砲、火砲戰船射程 +2" },
+      {
+        name: "采邑騎兵",
+        nameEn: "Sipahi",
+        effect: "騎馬弓兵生命值 +20",
+        note: "「采邑騎兵」(Sipahi，鄂圖曼土耳其語 سپاهی、波斯語 سپاهی)字面意為「騎兵」，原指塞爾柱（Seljuk）的重騎兵，後來幾乎泛指各類正規鄂圖曼騎兵，用以和阿金吉（Akıncı）、德利（Delü）等非正規騎兵區別；采邑騎兵傳統上身著鎖子甲，維基也提到此科技提升生命值的效果，可視為呼應了他們晉升後獲得較佳護甲防護的史實。",
+      },
+      {
+        name: "砲兵",
+        nameEn: "Artillery",
+        effect: "火炮塔、火砲、火砲戰船射程 +2",
+        note: "「砲兵」(Artillery)科技的史料說明取自《征服者》(The Conquerors)手冊：中世紀晚期，操作火砲等新式火器的多是受雇於出價最高者的專業砲手與傭兵，而掌控通往東方重要貿易路線的鄂圖曼土耳其人常是這些傭兵的僱主，因此累積了豐富的火器實戰經驗，並曾用於攻打君士坦丁堡等基督教堡壘。",
+      },
     ],
     civBonuses: [
       "金礦工工作速度 +25%",
@@ -775,11 +877,13 @@ const CIVS_DATA: Civ[] = [
         name: "酋長",
         nameEn: "Chieftains",
         effect: "步兵對抗騎兵攻擊 +5、對抗駱駝單位 +4；擊敗村民、貿易單位和僧侶時產生黃金 +5",
+        note: "「Chieftain」（酋長、首領）是對維京時代斯堪地那維亞部落或戰團領袖的泛稱，這類人物通常憑藉血緣、戰功或財富取得威望，率眾出征、劫掠或殖民海外；這項科技的命名並未指涉特定歷史人物或事件，而是借用這個具代表性的維京領袖稱謂本身。",
       },
       {
         name: "狂暴戰士幫",
         nameEn: "Bogsveigar",
         effect: "弓兵系單位和大艇攻擊 +1",
+        note: "「Bogsveigar」在古諾斯語中意為「彎弓者」（Bow Swayer），即「弓箭手」之意。維京人在通俗文化中常與斧、劍等近戰武器聯繫在一起，但文獻、圖像與考古證據顯示弓箭在中世紀早期斯堪地那維亞人的戰事中其實扮演重要角色——例如丹麥海澤比（Hedeby）出土的維京墓葬中，即發現以紫杉木製成、長逾190公分的長弓，推估拉力可達約45公斤。",
       },
     ],
     civBonuses: [
@@ -822,8 +926,18 @@ const CIVS_DATA: Civ[] = [
       "蒙古的專屬城堡取材自蒙古帝國的都城宮殿，但確切原型尚無定論——可能是窩闊台於1235年營建的哈拉和林（Karakorum），也可能是元朝大都（汗八里）的宮殿。兩者相隔約一個世代、建築風格差異不小，因此此處不指定單一原型。",
     uniqueUnitDetails: [{ name: "蒙古突騎", nameEn: "Mangudai", effect: "馬騎弓兵" }],
     uniqueTechDetails: [
-      { name: "游牧", nameEn: "Nomads", effect: "失去居住房舍不會減少人口空間" },
-      { name: "操練", nameEn: "Drill", effect: "攻城器製造所單位移動速度 +50%" },
+      {
+        name: "游牧",
+        nameEn: "Nomads",
+        effect: "失去居住房舍不會減少人口空間",
+        note: "這項科技的名稱直接取自「游牧民」（nomads）一詞，呼應蒙古人傳統的游牧生活方式：依水草而居、一年數度遷徙，居住於可在30至60分鐘內快速搭建拆卸的圓形毛氈帳篷「蒙古包」（ger，突厥語稱 yurt），這種生活型態也使他們難以長期囤積糧食或其他物資。",
+      },
+      {
+        name: "操練",
+        nameEn: "Drill",
+        effect: "攻城器製造所單位移動速度 +50%",
+        note: "「Drill」在英文中泛指軍事「操練」。維基頁面引用《征服者》遊戲手冊指出，蒙古人強盛的祕訣之一在於高度的軍紀與操練：相較於當時擁有複雜階級制度與傳統的「文明」軍隊，蒙古人以長時間在草原與獵場上的反覆演練取而代之，造就了令對手震驚的行軍與作戰速度；不過這更多是對蒙古軍事文化的概括描述，而非「Drill」一詞本身的特定歷史考據。",
+      },
     ],
     civBonuses: [
       "獵人工作速度 +40%",
@@ -854,11 +968,17 @@ const CIVS_DATA: Civ[] = [
       "匈奴的專屬城堡沒有對應的真實古蹟，而是一組概念設計：在羅馬石造要塞的殘構上加蓋羅馬軍營式的木造工事，屋頂鋪設日耳曼常見的茅草，頂端再冠上取自蒙古包的圓形結構，呼應匈人佔用並改造羅馬邊防遺構的歷史形象。",
     uniqueUnitDetails: [{ name: "答剌罕騎兵", nameEn: "Tarkan", effect: "騎兵" }],
     uniqueTechDetails: [
-      { name: "掠奪者", nameEn: "Marauders", effect: "可以在馬廄訓練答剌罕騎兵" },
+      {
+        name: "掠奪者",
+        nameEn: "Marauders",
+        effect: "可以在馬廄訓練答剌罕騎兵",
+        note: "「掠奪者」（Marauders）一詞呼應了古代作家如約達尼斯（Jordanes，6世紀）與阿米阿努斯・馬爾切利努斯（Ammianus Marcellinus，4世紀）筆下對匈人的描述——他們將匈人描繪成野蠻嗜殺的劫掠者，例如約達尼斯記載阿提拉麾下軍隊攻陷阿奎萊亞（Aquileia）後大肆劫掠、破壞城市的情景，反映了羅馬世界對游牧民族匈人的刻板印象。",
+      },
       {
         name: "無神論",
         nameEn: "Atheism",
         effect: "敵方聖物資源產生 -50%；世界奇觀與生物勝利需要 +100 年",
+        note: "「無神論」（Atheism）呼應了古羅馬人對匈人信仰型態的描述：由於匈人不信奉羅馬人熟悉的體制化宗教，羅馬人一度視其近乎不具人性；身為游牧民族，匈人也不受成文的宗教與社會秩序戒律拘束，較不重視紀念性建築與文物，而更專注於當下的生存與征戰。",
       },
     ],
     civBonuses: [
@@ -895,11 +1015,17 @@ const CIVS_DATA: Civ[] = [
       { name: "龜甲船", effect: "戰艦" },
     ],
     uniqueTechDetails: [
-      { name: "邑城", nameEn: "Eupseong", effect: "瞭望台系 +2 射程" },
+      {
+        name: "邑城",
+        nameEn: "Eupseong",
+        effect: "瞭望台系 +2 射程",
+        note: "邑城（읍성／Eupseong）字面意思是「城市要塞」，指朝鮮半島自三國時代以來發展出的獨特地方城郭傳統，韓國境內至今已發現近2,400處山城遺址。此科技即以這種朝鮮傳統城郭形式命名，呼應其強化城塞類建築（瞭望塔、城堡）射程的效果。",
+      },
       {
         name: "神機箭",
         nameEn: "Shinkichon",
         effect: "火箭車與龜甲船 +1 射程, 發射額外投射物",
+        note: "神機箭（신기전／Shinkichon）是朝鮮王朝（1392–1897）時期使用的一種火箭推進式火箭，屬於高麗、朝鮮火器發展的產物；史書記載高麗王朝可能是最早將火藥應用於火箭與火砲的勢力之一。這類火箭常由被稱為「火車」（Hwacha）的多管發射器一次齊射上百支神機箭。",
       },
     ],
     civBonuses: [
@@ -940,11 +1066,13 @@ const CIVS_DATA: Civ[] = [
         name: "異端審判",
         nameEn: "Inquisition",
         effect: "僧侶和傳教士招降速度提升；傳教士射程 +1",
+        note: "「異端審判（Inquisition）」指天主教會內部設立、用以打擊異端的機構「宗教裁判所」，最初於12世紀末設立以鎮壓卡特里派（Cathars）與瓦勒度派（Waldensians），15世紀末至16世紀初新教興起後，該機構在反宗教改革運動中扮演重要角色，於中世紀的法國、卡斯提亞、亞拉岡、葡萄牙及義大利諸邦皆十分活躍。",
       },
       {
         name: "霸權",
         nameEn: "Supremacy",
         effect: "村民生命值 +40、攻擊 +6，+2 近戰護甲/遠程護甲",
+        note: "「霸權（Supremacy）」是較為通用的字詞，維基百科並未特別考據此命名典故。其「History」段落引用《The Conquerors》遊戲手冊，描述中世紀收復失地運動（Reconquista）期間，西班牙半島長年是基督教諸國與伊斯蘭勢力的戰場，當地農民因而往往也兼具戰士身分，此背景與科技「強化村民戰鬥力」的設計精神相呼應，但並非「Supremacy」一詞本身的專門考據來源。",
       },
     ],
     civBonuses: [
@@ -983,11 +1111,13 @@ const CIVS_DATA: Civ[] = [
         name: "安地斯彈弓",
         nameEn: "Andean Sling",
         effect: "矛兵與投石手無最小射程；投石手攻擊力 +1",
+        note: "安地斯投石索（huaraca）是印加帝國等安地斯文明傳統製作的編織羊駝毛投石器，纖細而帶有長縫的兜袋，除用於放牧時驅趕駱馬，也是狩獵與戰爭工具；印加人在抵抗西班牙征服者時大量使用投石索，據記載其威力甚至能打斷刀劍、擊倒馬匹。",
       },
       {
         name: "織物護盾",
         nameEn: "Fabric Shields",
         effect: "槍隊長、投石手與贊皮戰士 +1 近戰護甲/+1 遠程護甲",
+        note: "這項科技的命名源自印加盾牌「hualcanca」——以輕質木材為底、外覆皮革並鑲有布質（棉或駱馬毛）滾邊與流蘇的盾牌，能在不犧牲士兵機動性的前提下防護腿部免受投射武器傷害；科技在《決定版》前舊名「Couriers」，則是取自印加信使「查斯基」（chasqui）擅長長途快速傳訊奔跑的典故。",
       },
     ],
     civBonuses: [
@@ -1027,8 +1157,14 @@ const CIVS_DATA: Civ[] = [
         name: "大幹道",
         nameEn: "Grand Trunk Road",
         effect: "所有黃金收入 +10%；市集交易費用降低 10%",
+        note: "「大幹道」(Grand Trunk Road)是亞洲歷史最悠久、最長的主要道路之一，已存在至少 2,500 年，連結中亞與印度次大陸，全長約 2,400 公里，自孟加拉—緬甸邊境的德納夫（Teknaf）延伸至阿富汗首都喀布爾（Kabul）。此科技在《失落的帝國》(The Forgotten) 中原名「蘇丹」(Sultans)——阿拉伯語中指同時掌握世俗與伊斯蘭宗教權威的統治者，首位以此為號的重要人物是伽色尼王朝（Ghaznavid dynasty）建立者馬哈茂德（Mahmud，998–1030 年在位）。",
       },
-      { name: "印度火銃", nameEn: "Shatagni", effect: "火槍兵射程 +2" },
+      {
+        name: "印度火銃",
+        nameEn: "Shatagni",
+        effect: "火槍兵射程 +2",
+        note: "「印度火銃」(Shatagni)一名源自梵語「shat」（शत，意為「百」）與「agni」（अग्नी，意為「火」），是近代早期印度人對火砲、火槍等火器的稱呼，因他們相信這類武器有能力擊殺上百名敵軍而得名。",
+      },
     ],
     civBonuses: [
       "黑暗/封建/城堡/帝王時代村民費用 -8/13/18/23%",
@@ -1064,11 +1200,17 @@ const CIVS_DATA: Civ[] = [
       { name: "傭兵", effect: "步兵" },
     ],
     uniqueTechDetails: [
-      { name: "絲綢之路", nameEn: "Silk Road", effect: "貿易單位費用 -50%" },
+      {
+        name: "絲綢之路",
+        nameEn: "Silk Road",
+        effect: "貿易單位費用 -50%",
+        note: "絲路（Silk Road）是起自中國、貫穿歐亞大陸的古代貿易路線網絡，形成於漢朝，往來的不只是絲綢等亞洲奢侈品與歐洲物產，宗教、思想乃至疾病也隨之傳播，其興盛與變遷橫跨約西元前200年至西元1450年間。中世紀晚期的義大利各城邦（如威尼斯、熱那亞）正是東西方貿易的重要轉運樞紐，這項科技即以絲路貿易為名。",
+      },
       {
         name: "火器學",
         nameEn: "Pirotechnia",
         effect: "火槍兵造成的穿越傷害 +15%，並提升命中率",
+        note: "「Pirotecnìa」是義大利文詞彙，原泛指以火冶煉、加工金屬的技術，其後（與更常見的「pirotecnica」一詞並用）逐漸轉指製作煙火的技藝。這項科技的命名很可能致敬西恩納（Siena）化學家、礦物學家暨冶金學家萬諾喬・比林古喬（Vannoccio Biringuccio，1480年－約1539年）身後於1540年出版的十卷本著作《De la pirotechnia》（論火器術）。",
       },
     ],
     civBonuses: [
@@ -1110,8 +1252,14 @@ const CIVS_DATA: Civ[] = [
         name: "科維尼安軍隊",
         nameEn: "Corvinian Army",
         effect: "馬扎爾驃騎黃金費用由額外食物成本取代",
+        note: "科維尼安軍隊（Corvinian Army）指15世紀中後期匈牙利國王馬加什一世·科維努斯（Matthias Corvinus）麾下的軍隊，俗稱「黑軍」（Black Army，可能因其盔甲顏色得名），是中世紀歐洲最早大量配備早期火器的職業常備軍之一。1485年時規模約28,000人，為當時歐洲最大的常備軍，成員來自捷克、日耳曼、塞爾維亞、波蘭及匈牙利等多個民族，曾與神聖羅馬帝國、鄂圖曼帝國及胡斯派交戰；決定版之前此科技原稱「Mercenaries」，取材自9至10世紀匈牙利騎兵常受拜占庭等統治者雇傭作戰的歷史。",
       },
-      { name: "反曲弓", nameEn: "Recurve Bow", effect: "騎馬弓兵攻擊力 +1、射程 +1" },
+      {
+        name: "反曲弓",
+        nameEn: "Recurve Bow",
+        effect: "騎馬弓兵攻擊力 +1、射程 +1",
+        note: "反曲弓（recurve bow）指弓臂末端向外反彎的複合弓，歷史上廣泛見於歐亞草原游牧民族，包括馬扎爾人、斯基泰人、薩爾馬提亞人、匈人、保加爾人、突厥人、蒙古人等，多以木料、獸角與筋腱層疊膠合製成。匈牙利騎兵所用的反曲弓常以骨料強化，配合迂迴騎射、佯裝撤退誘敵的游牧戰術，是匈牙利王國時期的重要傳統武器。",
+      },
     ],
     civBonuses: ["村民一擊即可擊敗狼", "偵察騎兵系單位費用 -15%", "近戰攻擊升級免費"],
     teamBonus: "騎馬弓兵訓練速度 +25%",
@@ -1153,11 +1301,17 @@ const CIVS_DATA: Civ[] = [
       { name: "標槍騎兵", effect: "騎馬矛兵" },
     ],
     uniqueTechDetails: [
-      { name: "聚居堡壘", nameEn: "Kasbah", effect: "團隊城堡工作速度 +25%" },
+      {
+        name: "聚居堡壘",
+        nameEn: "Kasbah",
+        effect: "團隊城堡工作速度 +25%",
+        note: "卡斯巴（Kasbah，阿拉伯文 قصبة）是北非馬格里布（Maghreb）地區常見的堡壘式建築，柏柏人正發源於此地；在不同語言中，這個詞或其在地借詞也可泛指聚落、要塞、瞭望塔或碉堡。中世紀馬格里布政治分裂、部族林立，當地城市、商站與糧倉因此多築有堡壘防禦；摩爾人征服伊比利半島後，也把這種建築傳統帶入西班牙，當地借用此詞衍生出「alcazaba」（意為要塞）。",
+      },
       {
         name: "馬格里布駱駝",
         nameEn: "Maghrebi Camels",
         effect: "駱駝單位每分鐘恢復 15 點生命值",
+        note: "「馬格里布」（Maghreb／Maghrib）是阿拉伯文對非洲西北部（今摩洛哥、阿爾及利亞、突尼西亞，有時也含利比亞）的稱呼，字面上也有「西方」之意；因此「馬格里布駱駝」（Maghrebi Camels）字面即為「來自馬格里布地區的駱駝」，呼應柏柏人正發源自這片以駱駝商隊貿易聞名的北非地區。",
       },
     ],
     civBonuses: [
@@ -1187,11 +1341,13 @@ const CIVS_DATA: Civ[] = [
         name: "皇族血脈",
         nameEn: "Royal Heirs",
         effect: "彎刀戰士和駱駝騎乘單位受到騎乘單位的傷害 -3",
+        note: "「皇族血脈」（Royal Heirs）指的是所羅門王朝（Solomonic dynasty），衣索比亞帝國自稱其王室世系可追溯至《聖經》中的所羅門王與示巴女王（Queen of Sheba），傳說示巴女王在耶路撒冷覲見所羅門後誕下王子孟利克一世（Menelik I）。1270年，耶庫諾·阿姆拉克（Yekuno Amlak）推翻扎格維王朝（Zagwe dynasty）並自稱所羅門後裔，建立所羅門王朝，該王朝一直延續到1974年才告終。",
       },
       {
         name: "扭力彈射器",
         nameEn: "Torsion Engines",
         effect: "攻城器製造所單位的爆炸半徑提升",
+        note: "「扭力彈射器」（Torsion Engines）泛指利用絞緊繩束或獸筋產生扭力來發射投射物的古代攻城武器類型，最早由古希臘（如馬其頓腓力二世與亞歷山大大帝麾下工程師）發展，一直沿用至14世紀火砲攻城武器興起後才逐漸被淘汰。這項科技也呼應衣索比亞所在的庫施王國（Kingdom of Kush，建於西元前1070年）：努比亞地區的庫施在西元前8世紀已發展出攻城塔、破城槌等成熟的攻城技術，其軍事組織也深深影響後繼的努比亞基督教王國。",
       },
     ],
     civBonuses: [
@@ -1230,8 +1386,18 @@ const CIVS_DATA: Civ[] = [
       "馬利的專屬城堡近似北非的穆拉比特泥造建築，例如馬拉喀什的庫巴（Koubba）與摩洛哥的艾本哈杜（Aït Benhaddou）土堡群；同時帶有蘇丹－薩赫勒式清真寺的特徵，例如廷巴克圖的津加里貝爾清真寺（Djinguereber Mosque）。這些都是風格範例而非特定原型。",
     uniqueUnitDetails: [{ name: "飛刀女獵手", nameEn: "Gbeto", effect: "步兵" }],
     uniqueTechDetails: [
-      { name: "部落領袖", nameEn: "Farimba", effect: "城鎮中心沒有駐軍也會發射箭矢" },
-      { name: "驃悍精神", nameEn: "Tigui", effect: "騎兵攻擊 +5" },
+      {
+        name: "部落領袖",
+        nameEn: "Farimba",
+        effect: "城鎮中心沒有駐軍也會發射箭矢",
+        note: "「部落領袖（Farimba）」源自馬利帝國（Mali Empire）軍事貴族階層「法拉里」（Farari）的成員頭銜，法林巴在戰時擔任騎兵指揮官，負責監督地方統治者、確保地方政策不違背皇帝旨意，並在各行省首府自行率領小規模駐軍，若判斷附庸領主行事失當甚至可能接管當地朝政。",
+      },
+      {
+        name: "驃悍精神",
+        nameEn: "Tigui",
+        effect: "騎兵攻擊 +5",
+        note: "「驃悍精神（Tigui）」原意是馬利家戶中的「一家之主」，負責確保家務運作順暢。此科技以此為喻，讓城鎮中心即使沒有駐軍也能自行發射箭矢防禦，象徵城鎮中心如同「Tigui」一般，具備不需仰賴他人（駐軍）介入即可自主運作、防禦的能力。",
+      },
     ],
     civBonuses: [
       "建築木材費用 -15%",
@@ -1273,8 +1439,14 @@ const CIVS_DATA: Civ[] = [
         name: "環球航行",
         nameEn: "Circumnavigation",
         effect: "探索全地圖；船隻訓練速度 +33%",
+        note: "這項科技呼應人類史上首次環球航行——由葡萄牙探險家麥哲倫（Ferdinand Magellan）率領的麥哲倫遠征（1519–1522），儘管該船隊實際上是效力於西班牙王室；葡萄牙本身則以率先開展大航海時代、開闢經非洲繞行至印度的新航路而聞名。",
       },
-      { name: "火繩槍", nameEn: "Arquebus", effect: "火藥單位對移動目標射擊更準確" },
+      {
+        name: "火繩槍",
+        nameEn: "Arquebus",
+        effect: "火藥單位對移動目標射擊更準確",
+        note: "火繩槍（arquebus）是文藝復興時期在歐洲與地中海地區出現的早期長管手持火器，最初指槍身下方帶鉤狀凸起、可倚靠城垛等物穩定射擊的「掛鉤槍」；15世紀晚期加裝槍托、火藥皿與火繩槍機後，成為最早配備扳機的手持火器。葡萄牙人早在1472年薩莫拉（Zamora）之戰便已使用火繩槍。",
+      },
     ],
     civBonuses: [
       "漿果採集者除了食物外，也能產生木材",
@@ -1367,11 +1539,17 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["空中宮殿 Phimeanakas"],
     uniqueUnitDetails: [{ name: "弩砲象", nameEn: "Ballista Elephant", effect: "攻城騎兵" }],
     uniqueTechDetails: [
-      { name: "象牙劍", nameEn: "Tusk Swords", effect: "矛象伕攻擊 +3" },
+      {
+        name: "象牙劍",
+        nameEn: "Tusk Swords",
+        effect: "矛象伕攻擊 +3",
+        note: "「象牙劍」(Tusk Swords)指專門設計、成對裝設在戰象象牙上的利刃，搭配戰象護甲後能大幅提升戰象在戰場上的威嚇力與殺傷力；史料顯示曾存在數以百計甚至上千把象牙劍，但如今僅有少數留存，可在博物館中見到實物。",
+      },
       {
         name: "雙弩箭",
         nameEn: "Double Crossbow",
         effect: "弩砲象和弩砲能同時發射額外箭矢",
+        note: "「雙弩箭」(Double Crossbow)反映了弩的設計演進：透過裝配多組弩臂增加張力，發展出雙弓甚至三弓弩。12、13 世紀的高棉（Khmer）浮雕顯示，高棉人曾使用雙弩，這項技術原是從中國引進、用於圍城與城池防禦，而高棉人則將其安裝在戰象背上使用。",
       },
     ],
     civBonuses: [
@@ -1408,11 +1586,17 @@ const CIVS_DATA: Civ[] = [
       { name: "帝王戰矛兵", effect: "矛兵" },
     ],
     uniqueTechDetails: [
-      { name: "恰特拉傘", nameEn: "Chatras", effect: "矛象伕生命值 +100" },
+      {
+        name: "恰特拉傘",
+        nameEn: "Chatras",
+        effect: "矛象伕生命值 +100",
+        note: "「Chatra」（छत्त्र，梵語，字面意思是「傘」）是印度教、耆那教與佛教傳統中具特殊儀式與象徵意義的裝飾物，常作為王室儀仗（regalia）使用，泰國至今仍可見其身影；它通常安置於戰象轎座（howdah）頂端，象徵身分地位，本身並無實戰用途。",
+      },
       {
         name: "紙幣",
         nameEn: "Paper Money",
         effect: "伐木工不僅能產生木材，還能緩慢地產生黃金",
+        note: "這項科技的命名很可能取材自越南胡朝（Ho dynasty）建立者胡季犛（Ho Quy Ly）在15世紀初推行的貨幣改革，他以紙幣取代金屬硬幣作為交易媒介；不過紙幣本身其實是中國人的發明，因此wiki也指出「貨幣改革」會是更貼切的譯名。",
       },
     ],
     civBonuses: [
@@ -1449,11 +1633,17 @@ const CIVS_DATA: Civ[] = [
       { name: "榴彈砲", effect: "攻城火藥單位" },
     ],
     uniqueTechDetails: [
-      { name: "車陣戰術", nameEn: "Wagenburg Tactics", effect: "火藥單位移動速度 +15%" },
+      {
+        name: "車陣戰術",
+        nameEn: "Wagenburg Tactics",
+        effect: "火藥單位移動速度 +15%",
+        note: "「Wagenburg」為德語詞，字面意為「車陣堡壘」，指用車輛（多為篷車）圍成方陣或圓陣充當臨時防禦工事的戰術，類似英語「circling the wagons」的概念；波希米亞人所使用的捷克語則稱其為「vozová hradba」。這種以火器與篷車結合的車陣戰術，在15世紀胡斯戰爭中因胡斯派軍隊的運用而聞名於歐洲軍事史。",
+      },
       {
         name: "胡斯派革新",
         nameEn: "Hussite Reforms",
         effect: "僧侶和修道院科技黃金成本由食物成本取代",
+        note: "胡斯派革新（Hussite Reforms，又稱波希米亞宗教改革或捷克宗教改革）是波希米亞王國晚期中世紀至近代早期的一場基督教改革運動，早於16世紀馬丁·路德所發起的宗教改革，訴求改革羅馬天主教會。這場運動持續逾兩百年，對中歐歷史發展影響深遠，被視為近代早期最重要的宗教、社會、思想與政治運動之一。",
       },
     ],
     civBonuses: [
@@ -1541,11 +1731,13 @@ const CIVS_DATA: Civ[] = [
         name: "勃艮第葡萄園",
         nameEn: "Burgundian Vineyards",
         effect: "農夫除了生產食物，還會緩慢生產黃金",
+        note: "勃艮第葡萄園呼應法國勃艮第（布根地）自中世紀以來享譽歐洲的釀酒傳統：羅馬公教的修道院對當地釀酒業影響深遠，最早的葡萄園捐贈紀錄可追溯至587年古特朗國王（Guntram）時期，查理曼時代後教會影響力更形重要。本篤會透過910年創立的克呂尼修道院、以及1098年創立的熙篤會（Cistercians），先後成為勃艮第最大的葡萄園主，熙篤會並於1336年建成著名的沃恩園（Clos de Vougeot），率先發現不同地塊釀出的酒風味各異，奠定了勃艮第「產區」（crus）與「風土」（terroir）概念的基礎。",
       },
       {
         name: "佛萊明革命",
         nameEn: "Flemish Revolution",
         effect: "所有現存村民將轉化為佛萊明民兵",
+        note: "「佛萊明革命」的歷史背景，與勃艮第公爵自1384年至1482年統治低地地區（約今比利時、荷蘭、盧森堡）有關，但科技名稱所影射的事件——1323至1328年的佛萊明農民起義——其實發生在勃艮第統治該地之前，屬於時代錯置。科技所代表的佛萊明民兵手持「goedendag」（荷蘭語意為「日安」）長柄棍棒兵器，這正是1302年7月11日科特賴克（Kortrijk）金馬刺之役中，法蘭德斯富庶城市的行會市民擊敗法國騎士所使用的著名武器。",
       },
     ],
     civBonuses: [
@@ -1583,8 +1775,14 @@ const CIVS_DATA: Civ[] = [
         name: "第一次十字軍東征",
         nameEn: "First Crusade",
         effect: "最多 5 個城鎮中心，每座城鎮中心可生產 5 名薩金特衛兵；更能抵抗招降的單位",
+        note: "「第一次十字軍東征」（First Crusade）指1096–1099年間歐洲基督教勢力發動的首次十字軍行動；西西里雖非此役主要戰場，但聖殿騎士團（Templars）、醫院騎士團（Hospitallers）、條頓騎士團（Teutonic Knights）等宗教軍事修會皆曾在西西里落腳。兩位出身南義諾曼貴族的十字軍領袖坦克雷德（Tancred）與安條克的博希蒙德一世（Bohemond I of Antioch）即參與了第一次十字軍東征，並分別在加利利與安條克建立公國。",
       },
-      { name: "鎖子甲", nameEn: "Hauberk", effect: "騎士系單位近戰護甲 +1/遠程護甲 +2" },
+      {
+        name: "鎖子甲",
+        nameEn: "Hauberk",
+        effect: "騎士系單位近戰護甲 +1/遠程護甲 +2",
+        note: "鎖子甲（Hauberk）指一種長度至少及大腿、附有袖子的鎖甲衫，以鉚接的鐵環環環相扣製成，因所需鐵料與工藝成本高昂，一般步兵鮮少能夠負擔，多為騎士等精銳裝備。11世紀完成的貝葉掛毯（Bayeux Tapestry）是描繪諾曼騎士穿著及膝、前後開衩以便乘馬的鎖子甲樣式最重要的圖像史料之一。",
+      },
     ],
     civBonuses: [
       "開始遊戲時 +100 石料",
@@ -1621,11 +1819,13 @@ const CIVS_DATA: Civ[] = [
         name: "大草原畜牧",
         nameEn: "Steppe Husbandry",
         effect: "偵察騎兵系、草原長矛騎兵和馬騎弓兵訓練速度 +100%",
+        note: "「大草原畜牧（Steppe Husbandry）」呼應歐亞大草原（Eurasian Steppe）作為馬匹馴化重要發源地之一的歷史：現有證據顯示，馬匹馴化最早可追溯至約西元前3500年的歐亞草原地帶，其馴化地可能位於黑海—裏海草原（今南俄羅斯與北哈薩克交界處）。庫曼人正是發源自歐亞草原的游牧民族，畜牧（husbandry）是其傳統經濟支柱之一。",
       },
       {
         name: "庫曼傭兵",
         nameEn: "Cuman Mercenaries",
         effect: "團隊所有成員都可以在每個城堡免費訓練 5 名精銳欽察",
+        note: "「庫曼傭兵（Cuman Mercenaries）」反映庫曼人歷史上常以軍事協助換取政治利益、甚至直接受雇於周邊國家的傳統：例如庫曼酋長博尼亞克（Boniak）曾協助拜占庭皇帝擊退佩切涅格人入侵，1185年保加利亞反抗拜占庭統治的起義也仰賴庫曼騎兵相助，部分庫曼領袖更因此在其後成立的第二保加利亞帝國中獲得封爵。",
       },
     ],
     civBonuses: [
@@ -1662,8 +1862,18 @@ const CIVS_DATA: Civ[] = [
       { name: "波蘭翼騎兵", effect: "騎兵" },
     ],
     uniqueTechDetails: [
-      { name: "山寨", nameEn: "Hill Forts", effect: "城鎮中心射程 +3" },
-      { name: "塔盾", nameEn: "Tower Shields", effect: "長槍兵系單位和矛兵遠程護甲 +2" },
+      {
+        name: "山寨",
+        nameEn: "Hill Forts",
+        effect: "城鎮中心射程 +3",
+        note: "立陶宛境內的山寨（piliakalniai，hillfort）數量遠多於鄰國，總數近千座；最早可追溯至西元前1千紀，黃金時期落在13世紀至15世紀初，正值立陶宛與條頓騎士團長期交戰的年代，克爾納韋（Kernavė）等山寨更曾是立陶宛公國權力中心。",
+      },
+      {
+        name: "塔盾",
+        nameEn: "Tower Shields",
+        effect: "長槍兵系單位和矛兵遠程護甲 +2",
+        note: "立陶宛步兵與遠程部隊常使用大型盾牌，部分為全身長度、帶有中央棱脊、功能類似塔盾（pavise）；立陶宛大公國使用的這類盾牌上常繪有其國家象徵——格迪米納斯王朝（Gediminids）的「格迪米納斯之柱」（Pillars of Gediminas）紋章。",
+      },
     ],
     civBonuses: [
       "每座城鎮中心提供 +100 食物",
@@ -1702,8 +1912,14 @@ const CIVS_DATA: Civ[] = [
         name: "絲護甲",
         nameEn: "Silk Armor",
         effect: "偵察騎兵系、草原長矛騎兵、馬騎弓兵近戰護甲 +1、遠程護甲 +1",
+        note: "蒙古（Mongol）甲冑歷史悠久，融合了中國、中東與中亞風格，多為鱗甲或札甲，以硬化皮革與鐵片綴合在織物襯底上，襯底有時使用絲綢。相傳成吉思汗（Genghis Khan）曾下令麾下騎兵配戴絲質內衣，因箭矢射入絲綢時絲綢不會被扯破，而是隨箭鏃一起嵌入傷口，之後只需輕輕撥開絲綢即可取出，不必像一般作法那樣直接切開或把箭貫穿肢體取出，其防護效果近似歐洲與拜占庭士兵所穿的棉甲（Gambesons）。",
       },
-      { name: "帖木兒攻城術", nameEn: "Timurid Siegecraft", effect: "巨型投石機射程 +2" },
+      {
+        name: "帖木兒攻城術",
+        nameEn: "Timurid Siegecraft",
+        effect: "巨型投石機射程 +2",
+        note: "帖木兒帝國（Timurid Empire）軍隊素以大量運用拋石類攻城武器聞名，這類武器通常用來轟擊城市、牽制守軍，同時讓帖木兒工兵得以靠近城牆進行爆破、開闢突破口；大馬士革（Damascus）與士麥那（Smyrna）之圍等戰事都曾使用這種戰術。",
+      },
     ],
     civBonuses: [
       "牲畜可持續收集食物 +50%",
@@ -1747,8 +1963,18 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["巴巴維達城堡 Baba Vida"],
     uniqueUnitDetails: [{ name: "保加利亞騎兵", nameEn: "Konnik", effect: "騎兵" }],
     uniqueTechDetails: [
-      { name: "馬鐙", nameEn: "Stirrups", effect: "騎兵攻擊速度 +33%" },
-      { name: "協議", nameEn: "Bagains", effect: "民兵系單位近戰護甲 +5" },
+      {
+        name: "馬鐙",
+        nameEn: "Stirrups",
+        effect: "騎兵攻擊速度 +33%",
+        note: "馬鐙（stirrup）能大幅提升騎手的穩定性，常被視為火藥出現之前戰爭史上最重要的發明之一，也被稱為繼戰車、馬鞍之後騎兵裝備的第三次革命性演進。馬鐙最早的雛形出現於印度，其後中國於4世紀的晉朝發展出成對馬鐙；西元7世紀，經由阿瓦爾人（Avars）與保加爾人（Bulgars）等中亞遊牧民族，馬鐙由中國逐步傳播至歐洲，考古上最早的證據見於匈牙利7世紀阿瓦爾人墓葬。",
+      },
+      {
+        name: "協議",
+        nameEn: "Bagains",
+        effect: "民兵系單位近戰護甲 +5",
+        note: "「Bagains」一詞源自「bagain」（багаин）的英語化複數形式，是保加爾語（Bulgar）中的貴族頭銜，指第一保加利亞帝國（First Bulgarian Empire）7至8世紀時最低階的指揮官；到了9世紀，Bagain已晉升為地位高於平民、但仍低於「Boila」（後演變為斯拉夫語系「Boyar／波雅爾」一詞）等高階貴族的軍事階層，負責統率小型軍事分隊並掌管重型盔甲與頭盔的維護、儲存。",
+      },
     ],
     civBonuses: [
       "民兵系單位升級免費",
@@ -1787,11 +2013,13 @@ const CIVS_DATA: Civ[] = [
         name: "奇里乞亞艦隊",
         nameEn: "Cilician Fleet",
         effect: "爆破船爆破半徑 +20%，戰船系單位和德羅蒙戰艦射程 +1",
+        note: "亞美尼亞這個文明的設計原型是巴格拉圖尼王朝亞美尼亞（Bagratid Armenia）與奇里乞亞亞美尼亞王國（Cilician Armenia）；後者位於地中海東岸的奇里乞亞（今土耳其安納托利亞南部），與內陸的亞美尼亞高原本土不同，是一個瀕海王國，得以維持港口與艦隊，並與十字軍國家及地中海貿易網絡往來，這項科技的名稱即取自這段歷史脈絡。",
       },
       {
         name: "費雷特斯",
         nameEn: "Fereters",
         effect: "長槍兵系單位以外步兵生命值 +30、戰鬥祭司治療速度 +100%",
+        note: "「Fereter」意指用來安放聖髑（relics）的聖龕，通常為可移動式，字源可追溯至希臘語 φέρετρον（pheretron，意為「棺、靈柩、擔架」），經拉丁語 feretrum 演變而來，是中世紀基督教會（包括亞美尼亞使徒教會）常見用來盛裝、奉迎聖人遺物的器物。",
       },
     ],
     civBonuses: [
@@ -1830,8 +2058,14 @@ const CIVS_DATA: Civ[] = [
         name: "斯萬塔",
         nameEn: "Svan Towers",
         effect: "防禦建築攻擊 +2，瞭望塔系建築能造成穿透傷害",
+        note: "斯萬塔（Svan Towers）是喬治亞歷史地區斯萬提亞（Svaneti）特有的防禦性塔樓民居，主要興建於9至12世紀喬治亞黃金時代，是當地獨有的建築形式。",
       },
-      { name: "阿茲諾騎兵", nameEn: "Aznauri Cavalry", effect: "騎兵單位佔用人口空間減少 20%" },
+      {
+        name: "阿茲諾騎兵",
+        nameEn: "Aznauri Cavalry",
+        effect: "騎兵單位佔用人口空間減少 20%",
+        note: "阿茲瑙里（Aznauri）是喬治亞貴族體系中位階最低的一級，15世紀以後屬於依附型貴族，地位介於平民與大貴族（王公）之間；相較於大貴族對國王的效忠常較為鬆散，阿茲瑙里與其領主之間的從屬關係反而更為緊密穩固。",
+      },
     ],
     civBonuses: [
       "從一輛驢車開始",
@@ -1868,11 +2102,13 @@ const CIVS_DATA: Civ[] = [
         name: "盤蛇陣",
         nameEn: "Coiled Serpent Array",
         effect: "長槍兵系和白羽衛在靠攏時獲得額外生命值",
+        note: "「盤蛇陣」（Coiled Serpent Array）之名源自中國古代兵法中八卦陣（Baguazhen）所記載的「蛇盤陣」隊形，是傳統陣法中利用士兵環繞聚攏、彼此掩護支援的一種佈陣方式，呼應此科技中單位靠攏成群即可獲得額外生命值加成的設計。",
       },
       {
         name: "弩箭匣",
         nameEn: "Bolt Magazine",
         effect: "弓兵系、戰車和樓船能發射額外箭矢",
+        note: "維基上未提供這項科技命名由來的歷史考據，並非特定歷史事件或人物的專有名稱。就字面而言，「bolt」在英文中泛指弩弓所發射的箭矢（弩箭），「magazine」則指彈藥（或箭矢）的儲存與供給裝置，兩者合起來只是描述遊戲中弓兵系、戰車與樓船能額外發射箭矢的機制，並非影射特定史實或文物。",
       },
     ],
     civBonuses: [
@@ -1912,8 +2148,18 @@ const CIVS_DATA: Civ[] = [
       { name: "曹操", effect: "英雄" },
     ],
     uniqueTechDetails: [
-      { name: "屯田制", nameEn: "Tuntian", effect: "士兵被動生產食物" },
-      { name: "明光甲", nameEn: "Ming Guang Armor", effect: "騎兵單位近戰護甲 +4" },
+      {
+        name: "屯田制",
+        nameEn: "Tuntian",
+        effect: "士兵被動生產食物",
+        note: "「屯田制（Tuntian）」是中國古代由國家主導、讓軍隊或百姓於邊疆及戰略要地墾殖以自給軍糧的制度，東漢末年曹操在許昌一帶大規模推行屯田，以解決長年征戰下的糧食短缺問題，這項政策後來成為曹魏立國的重要經濟基礎。維基百科目前並未針對這個科技命名另闢歷史考據段落，此處說明取自屯田制本身廣為人知的史實背景。",
+      },
+      {
+        name: "明光甲",
+        nameEn: "Ming Guang Armor",
+        effect: "騎兵單位近戰護甲 +4",
+        note: "「明光甲（Ming Guang Armor，又稱明光鎧）」是中國南北朝至唐代流行的一種鎧甲樣式，特色是胸背處裝有打磨光亮的圓形金屬護片，兩片護甲有如鏡面，在陽光下能反射出耀眼光芒，「明光」之名即由此而來。維基百科目前並未針對這個科技命名另闢歷史考據段落，此處說明取自明光甲本身廣為人知的史實背景。",
+      },
     ],
     civBonuses: [
       "每研發一項經濟升級，便獲得一名免費村民",
@@ -1952,11 +2198,13 @@ const CIVS_DATA: Civ[] = [
         name: "赤壁戰術",
         nameEn: "Red Cliffs Tactics",
         effect: "爆破船和火弓兵能對船隻和建築造成火焰傷害",
+        note: "這項科技直接指涉三國時期著名的赤壁之戰（西元208年）：孫權（東吳）與劉備聯軍在長江上以火攻擊敗人數占優、船艦相連的曹操艦隊，奠定三國鼎立局勢。吳（Wu）文明正是以歷史上的東吳政權為原型，此科技聚焦爆破船與火弓兵對船隻、建築的燃燒傷害，呼應該戰役的火攻主題。",
       },
       {
         name: "虎蹲砲",
         nameEn: "Sitting Tiger",
         effect: "牽引投石機和樓船投石機發射額外的射彈",
+        note: "根據維基資料，這項科技名稱典故是「虎蹲砲」（Hu Dun Pao），字面常被譯為「蹲踞的老虎」（Crouching/Sitting Tiger），是中國歷史上一種輕型火砲；不過遊戲中此科技實際效果是強化牽引投石機與樓船的拋石攻擊，與虎蹲砲原本作為火藥兵器的定位並不完全對應，屬於借名不借形的設計。",
       },
     ],
     civBonuses: [
@@ -1996,11 +2244,13 @@ const CIVS_DATA: Civ[] = [
         name: "強化堡壘",
         nameEn: "Fortified Bastions",
         effect: "防禦工事每分鐘恢復 500 點生命值",
+        note: "「堡壘」(Bastion)是西式稜堡防禦工事中向外突出的稜角結構，用以讓守軍能以交叉火力涵蓋城牆各面、消除防禦死角，是歐洲築城史上的通用軍事建築詞彙。就維基現有資料，並未找到此科技名稱與女真歷史的專屬關聯記載，應理解為對「強化防禦工事」概念的泛稱式命名。",
       },
       {
         name: "霹靂彈",
         nameEn: "Thunderclap Bombs",
         effect: "火箭車、擲彈兵與樓船在被擊敗時會爆炸；投射物會產生額外爆炸",
+        note: "維基將「霹靂彈」(Thunderclap Bombs)條目名稱直接連結至真實歷史武器「震天雷」(Thunder Crash Bomb)，這是金朝（女真人所建立的政權）末期對抗蒙古軍隊時使用的火藥爆炸武器，13 世紀開封之圍等戰事中留有相關記載，是早期火藥兵器發展史上的重要例證。",
       },
     ],
     civBonuses: [
@@ -2040,8 +2290,14 @@ const CIVS_DATA: Civ[] = [
         name: "札甲",
         nameEn: "Lamellar Armor",
         effect: "步兵與矛兵將 25% 的近戰傷害反彈給攻擊者",
+        note: "札甲（lamellar armor）是以許多小型甲片以繩線編綴、層疊縫合而成的護甲形式，自古至中世紀廣泛見於東亞、中亞及歐亞草原各民族（包括契丹人所建立的遼朝），是這些地區最普及的甲冑形制之一。",
       },
-      { name: "斡魯朵騎兵", nameEn: "Ordo Cavalry", effect: "騎兵在戰鬥中會恢復生命值" },
+      {
+        name: "斡魯朵騎兵",
+        nameEn: "Ordo Cavalry",
+        effect: "騎兵在戰鬥中會恢復生命值",
+        note: "「Ordo」是遼朝（Liao dynasty）用來指稱其常備軍中一個團級單位的稱呼，該部隊編制包含重甲、中甲與無甲騎兵；英語中的「horde（部落、遊牧大軍）」一詞即與「Ordo」同源，語意也相近。",
+      },
     ],
     civBonuses: [
       "牧場取代農田",
@@ -2081,11 +2337,13 @@ const CIVS_DATA: Civ[] = [
         name: "突襲",
         nameEn: "Malon",
         effect: "擲石繩騎兵、投石手與矛兵造成貫穿傷害",
+        note: "「Malón」是源自馬普切語（Mapudungun）、後被西班牙語吸收的詞彙，指馬普切戰士對外發動的懲罰性突襲，目的可能是征服、掠奪或復仇。官方開發者訪談形容 malón 曾如烏雲般籠罩著馬普切人的西班牙敵人，是馬普切人對抗西班牙殖民擴張時代表性的戰術與歷史記憶。",
       },
       {
         name: "布塔爾馬普",
         nameEn: "Butalmapu",
         effect: "團隊城堡特殊單位與擲石繩騎兵成本 -15%",
+        note: "布塔爾馬普（Butalmapu）是歷史上馬普切人面對外敵威脅時組成的區域性部落聯盟，不僅止於軍事同盟，更帶有神聖盟約的性質，將各地馬普切戰士凝聚在同一面旗幟之下。官方開發者訪談即以此描述這個詞背後所承載的部落團結與抵抗精神。",
       },
     ],
     civBonuses: [
@@ -2121,8 +2379,18 @@ const CIVS_DATA: Civ[] = [
       { name: "神廟衛兵", nameEn: "Temple Guard", effect: "步兵" },
     ],
     uniqueTechDetails: [
-      { name: "草藥學", nameEn: "Herbalism", effect: "弓兵系與贊皮戰士移動速度 +15%" },
-      { name: "烏拉卡斯", nameEn: "Huaracas", effect: "投石手射程 +1；訓練速度快 50%" },
+      {
+        name: "草藥學",
+        nameEn: "Herbalism",
+        effect: "弓兵系與贊皮戰士移動速度 +15%",
+        note: "「草藥學」（Herbalism）呼應穆伊斯卡人對安地斯山北部原生植物的草藥知識；官方文宣指出，穆伊斯卡人憑藉對當地植物的深入了解，得以從中獲取多種有益健康與體力的效用。由於維基百科在此僅引用官方文宣說明、缺乏更具體的歷史考據，此條目性質較為概略。",
+      },
+      {
+        name: "烏拉卡斯",
+        nameEn: "Huaracas",
+        effect: "投石手射程 +1；訓練速度快 50%",
+        note: "瓦拉卡（Huaraca）是安地斯地區常見的投石索，操作簡便卻能將石塊迅速甩擲至遠處，在當地歷史上始終是一種容易取得、卻威力不容小覷的投射武器。",
+      },
     ],
     civBonuses: [
       "進階下一時代的金幣成本 -50%",
@@ -2157,8 +2425,18 @@ const CIVS_DATA: Civ[] = [
       { name: "伊比拉佩馬戰士", nameEn: "Ibirapema Warrior", effect: "步兵" },
     ],
     uniqueTechDetails: [
-      { name: "卡西克斯", nameEn: "Caciques", effect: "贊皮戰士與投石手攻擊速度 +25%" },
-      { name: "箭毒", nameEn: "Curare", effect: "弓兵與防禦工事會造成中毒傷害" },
+      {
+        name: "卡西克斯",
+        nameEn: "Caciques",
+        effect: "贊皮戰士與投石手攻擊速度 +25%",
+        note: "卡西克（Cacique）是源自泰諾人（Taíno）語言、經葡萄牙語轉譯而來的詞彙，泛指美洲原住民部落的酋長或首領，這類具有領袖魅力的酋長不僅鼓舞戰士士氣，也在戰場上指揮部隊的戰術行動。值得注意的是，圖皮人（Tupi）本身另有對應詞彙，如「morubixaba」、「muruxaua」或「tuxaua」等，「cacique」嚴格來說並非圖皮語固有用詞，而是外來（加勒比地區）借詞。",
+      },
+      {
+        name: "箭毒",
+        nameEn: "Curare",
+        effect: "弓兵與防禦工事會造成中毒傷害",
+        note: "箭毒（Curare）是中南美洲原住民長期用來塗抹武器與箭矢前端的植物性毒藥，依劑量與濃度不同，中毒者可能出現肌肉無力、局部麻痺甚至窒息死亡等症狀，是亞馬遜等地區部落狩獵與作戰時常見的傳統毒物。",
+      },
     ],
     civBonuses: [
       "初始資源各 +25",
@@ -2215,8 +2493,18 @@ const CIVS_DATA: Civ[] = [
     ],
     uniqueUnitDetails: [{ name: "戰車", nameEn: "Ratha", effect: "騎馬弓兵" }],
     uniqueTechDetails: [
-      { name: "派", nameEn: "Paiks", effect: "戰車與大象單位攻擊速度 +20%" },
-      { name: "大乘佛教", nameEn: "Mahayana", effect: "村民與僧侶佔用人口空間 -10%" },
+      {
+        name: "派",
+        nameEn: "Paiks",
+        effect: "戰車與大象單位攻擊速度 +20%",
+        note: "「派（Paiks）」指西元13至19世紀間，印度東部各邦讓平民以勞役形式服兵役、繳納「勞役稅」的一種制度，工作內容常包含軍事勤務與軍需生產（如製箭）。其確切字源不明，但可能源自泰語系（Tai-Kradai）語言，因為此制度最早見於由東方遷入阿薩姆地區的阿洪姆人（Ahom people）之間。",
+      },
+      {
+        name: "大乘佛教",
+        nameEn: "Mahayana",
+        effect: "村民與僧侶佔用人口空間 -10%",
+        note: "「大乘佛教（Mahayana，梵語महायान，字面意為「大車」或「大乘」）」是西元前1世紀左右起源於印度、涵蓋廣泛教義流派與修行方式的佛教傳統統稱。孟加拉地區的帕拉王朝（Pala dynasty，8至12世紀）是大乘佛教與密教流派的重要支持者，曾興建維克拉瑪希拉寺（Vikramashila）等重要寺院，使大乘佛教在當時的印度佛教中占主導地位。",
+      },
     ],
     civBonuses: [
       "升級到下一個時代時，城鎮中心會產生 2 位村民",
@@ -2253,8 +2541,18 @@ const CIVS_DATA: Civ[] = [
       { name: "樓船", effect: "戰艦" },
     ],
     uniqueTechDetails: [
-      { name: "醫療隊", nameEn: "Medical Corps", effect: "大象單位每分鐘恢復 30 點生命值" },
-      { name: "烏茲鋼", nameEn: "Wootz Steel", effect: "步兵和騎兵的攻擊能無視裝甲" },
+      {
+        name: "醫療隊",
+        nameEn: "Medical Corps",
+        effect: "大象單位每分鐘恢復 30 點生命值",
+        note: "根據維基資料，這項科技的命名取材自維基百科「朱羅王朝軍事」（Chola military）條目中一段已被撤下的內容，該內容宣稱朱羅軍隊每個將領（Thalapati）麾下編制有稱為「Marathuvarani」、約200至300名醫官組成並配備馬車與醫療物資的醫療隊；該說法缺乏史料佐證，被懷疑與同樣造假的「朱羅海軍」條目類似，已於2022年6月經調查後從維基百科移除。",
+      },
+      {
+        name: "烏茲鋼",
+        nameEn: "Wootz Steel",
+        effect: "步兵和騎兵的攻擊能無視裝甲",
+        note: "烏茲鋼（Wootz Steel，又稱「賽里斯鋼」）是真實存在的坩堝鋼材，具有高碳含量與獨特花紋，約在西元前1千紀中期由印度率先發展並外銷各地；經由阿拉伯海貿易傳入阿拉伯世界，再輾轉傳至大馬士革，催生出著名的「大馬士革鋼」兵器工藝，12世紀阿拉伯旅行家伊德里西（Edrisi）更盛讚印度鋼是世上最好的鋼材。",
+      },
     ],
     civBonuses: [
       "漁民和漁船攜帶量 +15",
@@ -2292,11 +2590,17 @@ const CIVS_DATA: Civ[] = [
       { name: "駱駝斥候", effect: "騎兵" },
     ],
     uniqueTechDetails: [
-      { name: "剎帝利", nameEn: "Kshatriyas", effect: "軍事單位 -25% 食物成本" },
+      {
+        name: "剎帝利",
+        nameEn: "Kshatriyas",
+        effect: "軍事單位 -25% 食物成本",
+        note: "「剎帝利」(Kshatriyas，梵語 kṣatra，意為「統治、權威」)是印度教社會四種姓（varna）之一，傳統上與武士貴族及軍事、統治階層相關聯。拉傑普特人（Rajputs）約自中世紀早期起在印度西北部以剎帝利身分自居，並透過軍事力量成為當地統治菁英；後來英屬印度政府沿用此一區分，將部分族群列為「尚武民族」（martial races），優先徵募進入殖民地軍隊。",
+      },
       {
         name: "邊境防衛",
         nameEn: "Frontier Guards",
         effect: "駱駝騎兵與象弓兵近戰防禦 +4",
+        note: "在伊斯蘭勢力征服印度次大陸之前，印度北部與西部大半由拉傑普特（Rajput）諸王朝統治，這些尚武的印度教家族長期與阿拉伯人、突厥人等擴張中的穆斯林政權交鋒。其中屢次擊退阿拉伯入侵、交鋒次數最多的拉傑普特政權，正是「瞿折羅人」(Gurjaras)之名所本的瞿折羅—普拉蒂哈拉王朝（Gurjara-Pratihara dynasty），尤以那伽跋吒一世（Nagabhata I）在位期間戰績最為顯著，可謂印度西北邊疆的守衛者。",
       },
     ],
     civBonuses: [
@@ -2335,21 +2639,25 @@ const CIVS_DATA: Civ[] = [
         name: "步兵旅指揮官",
         nameEn: "Taxiarchs",
         effect: "將軍為附近的近戰單位提供額外 +1 攻擊，且其光環擴大 33%",
+        note: "「Taxiarch」是古希臘軍隊中「旅長」一類指揮官的稱謂，在雅典等城邦的重裝步兵（hoplite）部隊編制中負責統率一個「taxis」（部／團級單位），是介於將軍與較低階軍官之間的中高階指揮職務。",
       },
       {
         name: "三列槳戰船",
         nameEn: "Trierarchies",
         effect: "槳帆船的充能攻擊造成額外範圍傷害，且充能更快",
+        note: "「Trierarchy」源自古雅典的「三列槳戰船指揮官（trierarch）」制度：雅典富裕公民依「liturgy（公益捐獻）」制度輪流出資裝備、指揮一艘三列槳戰船（trireme），是雅典海軍得以維持強大戰力、稱霸愛琴海的重要財政與軍事制度之一。",
       },
       {
         name: "艾芙弗拉",
         nameEn: "Eisphora",
         effect: "50% 的重裝步兵黃金成本由額外食物成本取代",
+        note: "「Eisphora」是古雅典在戰爭等危急時期針對富裕公民徵收的一種財產稅，屬於臨時性的戰爭特別稅，用以籌措龐大的軍費開支。",
       },
       {
         name: "提洛同盟",
         nameEn: "Delian League",
         effect: "港口與船塢使附近的戰船攻擊速度快 15%",
+        note: "提洛同盟（Delian League）是以雅典為首、由愛琴海周邊多個希臘城邦組成的軍事同盟，成立初衷是聯合抵禦阿契美尼德（Achaemenid）波斯帝國的擴張；其後雅典逐漸將同盟轉化為自身的海上霸權工具，並與以斯巴達為首的伯羅奔尼撒同盟（Peloponnesian League）爆發伯羅奔尼撒戰爭。",
       },
     ],
     civBonuses: [
@@ -2454,17 +2762,25 @@ const CIVS_DATA: Civ[] = [
         name: "波斯持盾步兵",
         nameEn: "Sparabaras",
         effect: "不死軍團和長槍兵為附近單位提供 +2/+1 護甲",
+        note: "「Sparabara」（斯帕拉巴拉）源自古波斯語，字面意為「持盾者」，指阿契美尼德波斯軍隊中以密集陣形（類似希臘方陣）作戰的第一線步兵：士兵手持大型柳條盾牌「斯帕拉」（spara）掩護身後的弓箭手，是希羅多德等古典史料所描述的波斯步兵典型戰法。",
       },
       {
         name: "蘆葦箭",
         nameEn: "Reed Arrows",
         effect: "弓兵，遠程不死軍團和戰船的射擊速度提升 25%",
+        note: "「蘆葦箭」字面指以蘆葦、竹管等中空植物莖桿製作箭桿的箭矢，相較實心木箭桿更輕、更具彈性，是古代波斯及中亞、近東地區弓箭工藝傳統中常見的箭桿材料；維基頁面本身並未針對此科技名稱提供更詳細的歷史考據，此處說明偏向該詞彙字面所指涉的通用弓箭工藝知識，而非特定歷史事件。",
       },
-      { name: "鐮刀戰車", nameEn: "Scythed Chariots", effect: "戰車增加了踐踏半徑" },
+      {
+        name: "鐮刀戰車",
+        nameEn: "Scythed Chariots",
+        effect: "戰車增加了踐踏半徑",
+        note: "鐮刀戰車（scythed chariot）是古代近東與地中海世界一種在車輪軸上加裝長刃、行進時可切割敵軍步兵的戰車，阿契美尼德波斯是歷史上最著名的使用者之一：西元前331年高加米拉戰役（Battle of Gaugamela）中，大流士三世即曾部署鐮刀戰車對抗亞歷山大大帝的軍隊，但戰果並不理想。",
+      },
       {
         name: "薩格理斯斧",
         nameEn: "Sagaris",
         effect: "騎兵對單位造成 +2 無法格擋的傷害",
+        note: "「Sagaris」（薩格理斯）是古代斯基泰人與波斯人使用的一種長柄戰斧／戰鎬，斧刃通常狹長，單面或雙面開刃；古典史料（如希羅多德的著作）記載斯基泰人與馬薩革泰人以薩格理斯作戰，這種武器後來也為阿契美尼德波斯的騎兵與步兵所採用。維基頁面本身未對此科技名稱提供進一步的歷史考據段落，此處說明主要根據該詞彙在古代文獻中的通用記載。",
       },
     ],
     civBonuses: [
@@ -2526,11 +2842,13 @@ const CIVS_DATA: Civ[] = [
         name: "投射器",
         nameEn: "Ballistas",
         effect: "弩砲攻擊速度 +33%；戰船系單位攻擊 +2",
+        note: "羅馬人於西元前146年併吞希臘城邦後，吸收了希臘先進的技術，其中包括希臘人（尤其是敘拉古的戴奧尼修斯一世）發展出的軍事器械技術；羅馬弩砲（ballista）正是承襲自希臘的扭力式（torsion）投射兵器，經羅馬人改良後廣泛用於野戰與圍城作戰。",
       },
       {
         name: "隨從軍",
         nameEn: "Comitatenses",
         effect: "民兵系單位、騎士系和百夫長訓練速度 +50% 並獲得衝鋒攻擊能力",
+        note: "「Comitatenses」是拉丁文「comitatensis」的複數形，源自「comitatus」（隨扈，軍事上指野戰軍），該詞又源於「comes」（同伴、扈從）。隨從軍與其後的帕拉提尼（palatini）是羅馬帝國晚期野戰軍的主力部隊，取代了自馬略改革以來長期作為羅馬軍事骨幹的軍團步兵；相對於駐守邊境「界牆」（limes）的邊防軍（limitanei），隨從軍是機動部隊，負責因應帝國境內隨時可能爆發的入侵與大規模戰事。",
       },
     ],
     civBonuses: [
