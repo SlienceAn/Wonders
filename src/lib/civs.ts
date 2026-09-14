@@ -453,7 +453,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "阿茲特克的文明紋章取自阿茲特克太陽石（俗稱「阿茲特克曆法石」）；決定版推出前的版本則是同一件文物的臉部特寫。",
     castleReference:
-      "阿茲特克的專屬城堡是一座泛中美洲式的階梯金字塔，頂部神廟的屋頂形制近似馬雅古城帕連克（Palenque）的神廟，牆面帶有馬雅普克式（Puuc）的格紋浮雕，屋脊冠飾取自大神廟（Templo Mayor）的重建樣貌，入口兩側則立有源自奇琴伊察的羽蛇神（Kukulcán）石柱。",
+      "阿茲特克的專屬城堡是一座泛中美洲式的階梯金字塔，頂部神廟的屋頂形制近似馬雅古城帕連克（Palenque）的神廟，牆面帶有馬雅普克式（Puuc）的格紋浮雕，入口兩側則立有源自奇琴伊察的羽蛇神（Kukulcán）石柱。",
     castlePrototypeNames: ["中美洲金字塔 Mesoamerican Pyramid"],
     uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵" }],
     uniqueTechDetails: [
