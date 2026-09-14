@@ -1294,7 +1294,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "柏柏人的文明紋章取自納斯里王朝的紋章，這是伊比利半島最後一個穆斯林政權，統治格拉納達酋長國，直到1492年被卡斯提亞攻陷為止。",
     castleReference:
-      "柏柏人的專屬城堡是以摩洛哥馬拉喀什的卡斯巴城防（Kasbah of Marrakesh）為原型，這片夯土城塞區由穆瓦希德王朝於12世紀闢建，長期做為馬拉喀什舊城的統治核心。",
+      "柏柏人的專屬城堡外觀近似摩洛哥馬拉喀什的卡斯巴城防（Kasbah of Marrakesh）——這片夯土城塞區由穆瓦希德王朝於12世紀闢建，長期做為馬拉喀什舊城的統治核心。",
     castlePrototypeNames: ["馬拉喀什卡斯巴 Kasbah of Marrakesh"],
     uniqueUnitDetails: [
       { name: "駱駝弓兵", nameEn: "Camel Archer", effect: "騎馬弓兵" },
