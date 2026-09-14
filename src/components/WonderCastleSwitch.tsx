@@ -77,6 +77,7 @@ export default function WonderCastleSwitch({
           alt={mode === "wonder" ? wonderAlt : castleAlt}
           icon={icon}
           stretch
+          priority
         />
       </div>
 

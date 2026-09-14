@@ -168,7 +168,6 @@ export default function CastleResearch({
             src={modelSrc}
             alt={`${civZh} ${civEn} ${buildingWord}模型`}
             fill
-            priority
             className="object-contain"
             sizes="(min-width: 768px) 760px, 100vw"
           />
