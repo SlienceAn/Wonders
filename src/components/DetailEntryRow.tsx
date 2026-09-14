@@ -40,7 +40,7 @@ export default function DetailEntryRow({
             </span>
           )}
         </p>
-        {items.length > 0 && (
+        {items.length > 0 ? (
           <p className="mt-1 truncate text-sm text-brown-soft">
             {items.length === 1 ? (
               <>
@@ -54,6 +54,8 @@ export default function DetailEntryRow({
               </>
             )}
           </p>
+        ) : (
+          <p className="mt-1 truncate text-sm text-brown-soft">沒有明確的單一候選，詳情請見完整考據</p>
         )}
       </div>
       <button
