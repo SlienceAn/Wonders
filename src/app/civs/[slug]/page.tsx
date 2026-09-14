@@ -224,20 +224,42 @@ function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: Unique
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-base leading-relaxed text-brown-soft">
-          <span className="font-bold text-brown">{entry.name}</span>
-          {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
-          ：{entry.effect}
-          {/* 手機／平板（<2xl）：考據字數多，用彈窗讀，不撐開這頁本來就整頁一起捲動的長度。
-              桌機（2xl+）：這張卡本身是獨立捲動的面板，撐長只影響卡內捲軸，改直接排在下面，
-              不用多一次點擊（可見度優先於精簡） */}
-          {entry.note && (
-            <span className="2xl:hidden">
-              <InfoPopover label={`${entry.name}的歷史考據`} title={entry.name}>
-                {entry.note}
-              </InfoPopover>
+        {/* 手機／平板（<2xl）：考據字數多，用彈窗讀，不撐開這頁本來就整頁一起捲動的長度；
+            名稱本身就是開關（點狀底線標示可點），點擊範圍比原本一顆 18px 小圓大得多，
+            再點一次名稱直接關閉，不用特地去點 ✕。沒有考據資料的名稱維持純粗體、不加底線，
+            一眼就能分辨兩種名稱。 */}
+        <p className="text-base leading-relaxed text-brown-soft 2xl:hidden">
+          {entry.note ? (
+            <InfoPopover
+              label={`${entry.name}的歷史考據`}
+              title={entry.name}
+              triggerClassName="font-bold text-brown underline decoration-dotted decoration-gold-dark underline-offset-[3px] active:opacity-70"
+              trigger={
+                <>
+                  {entry.name}
+                  {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+                </>
+              }
+            >
+              {entry.note}
+            </InfoPopover>
+          ) : (
+            <span className="font-bold text-brown">
+              {entry.name}
+              {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
             </span>
           )}
+          ：{entry.effect}
+        </p>
+
+        {/* 桌機（2xl+）：這張卡本身是獨立捲動的面板，撐長只影響卡內捲軸，考據直接排在下面，
+            名稱不用再當開關，改回純文字 */}
+        <p className="hidden text-base leading-relaxed text-brown-soft 2xl:block">
+          <span className="font-bold text-brown">
+            {entry.name}
+            {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+          </span>
+          ：{entry.effect}
         </p>
         {entry.note && (
           <p className="mt-1 hidden text-sm leading-relaxed text-brown-soft/85 2xl:block">
