@@ -10,7 +10,6 @@ import {
   resolveCivIcon,
   resolveCivImage,
   resolveCivRealWonderPhoto,
-  resolveCivUniqueUnit,
   resolveCivWatermark,
   slugify,
   type UniqueEntry,
@@ -209,15 +208,21 @@ function renderHighlighted(text: string) {
   );
 }
 
-function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueEntry }) {
+function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: UniqueEntry }) {
   return (
     <li className="flex items-center gap-2 2xl:items-start">
-      <span
-        aria-hidden
-        className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
-      >
-        {icon}
-      </span>
+      {icon ? (
+        <span
+          aria-hidden
+          className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
+        >
+          {icon}
+        </span>
+      ) : (
+        <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center text-[6px] text-gold-dark">
+          ●
+        </span>
+      )}
       <div className="min-w-0 flex-1">
         <p className="text-base leading-relaxed text-brown-soft">
           <span className="font-bold text-brown">{entry.name}</span>
@@ -247,38 +252,17 @@ function UniqueEntryRow({ icon, entry }: { icon: React.ReactNode; entry: UniqueE
 function UniqueUnitSection({
   uniqueUnit,
   uniqueUnitDetails,
-  iconSrcs,
 }: {
   uniqueUnit: string;
   uniqueUnitDetails?: UniqueEntry[];
-  iconSrcs: (string | null)[];
 }) {
   return (
     <InfoSection heading="獨特單位">
       {uniqueUnitDetails ? (
         <ul className="flex flex-col gap-2">
-          {uniqueUnitDetails.map((unit, i) => {
-            const iconSrc = iconSrcs[i] ?? null;
-            return (
-              <UniqueEntryRow
-                key={i}
-                icon={
-                  iconSrc ? (
-                    <Image
-                      src={iconSrc}
-                      alt={unit.name}
-                      width={48}
-                      height={48}
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    "🏹"
-                  )
-                }
-                entry={unit}
-              />
-            );
-          })}
+          {uniqueUnitDetails.map((unit, i) => (
+            <UniqueEntryRow key={i} entry={unit} />
+          ))}
         </ul>
       ) : (
         <p className="text-base text-brown-soft">{uniqueUnit}</p>
@@ -366,14 +350,13 @@ export default async function CivDetailPage({
 
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
 
-  const [heroImage, castleImage, iconSrc, watermarkSrc, castlePrototypePhotos, uniqueUnitIconSrcs, realWonderPhoto] =
+  const [heroImage, castleImage, iconSrc, watermarkSrc, castlePrototypePhotos, realWonderPhoto] =
     await Promise.all([
       resolveCivImage(civ.nameEn),
       resolveCivCastle(civ.nameEn),
       resolveCivIcon(civ.nameEn),
       resolveCivWatermark(civ.nameEn),
       resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length),
-      resolveCivUniqueUnit(civ.nameEn, civ.uniqueUnitDetails?.length ?? 1),
       resolveCivRealWonderPhoto(civ.nameEn),
     ]);
 
@@ -624,7 +607,6 @@ export default async function CivDetailPage({
           <UniqueUnitSection
             uniqueUnit={civ.uniqueUnit}
             uniqueUnitDetails={civ.uniqueUnitDetails}
-            iconSrcs={uniqueUnitIconSrcs}
           />
           <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
           <CivBonusesSection civBonuses={civ.civBonuses} />
