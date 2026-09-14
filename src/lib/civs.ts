@@ -596,7 +596,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "斯拉夫的文明紋章是一頂波雅爾頭盔（亦稱格聶茲多沃／羅斯式淚滴形頭盔）；決定版推出前，此處描繪的是莫斯科大公國所使用的雙頭鷹圖案。",
     castleReference:
-      "斯拉夫的專屬城堡結合了兩座磚造要塞的特徵：俄羅斯的下諾夫哥羅德克里姆林（Nizhny Novgorod Kremlin，16世紀初完工的環形城塞），以及波蘭的馬爾堡城堡（Malbork Castle，條頓騎士團總部，是全世界面積最大的磚造城堡）。",
+      "斯拉夫的專屬城堡與兩座磚造要塞皆有相似之處：俄羅斯的下諾夫哥羅德克里姆林（Nizhny Novgorod Kremlin，16世紀初完工的環形城塞），以及波蘭的馬爾堡城堡（Malbork Castle，條頓騎士團總部，是全世界面積最大的磚造城堡）。",
     castlePrototypeNames: [
       "下諾夫哥羅德克里姆林 Nizhny Novgorod Kremlin",
       "馬爾堡城堡 Malbork Castle",
@@ -866,7 +866,7 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "維京的文明紋章取材自「維格維希爾」（Vegvísir），這是源自冰島赫爾德手抄本的北歐魔法羅盤符文，相傳能助持有者在惡劣天候中辨明方向；決定版之前，此處圖案類似希臘神話中的海神特里頓（Triton）。",
     castleReference:
-      "維京的專屬城堡以瑞典布胡斯要塞（Bohus Fortress）的塔樓為主體——該要塞實際興建於維京時代結束之後；屋頂、雕花山牆與各式木雕裝飾則廣泛取材自斯堪地那維亞的木板教堂與長屋，例如丹麥萊爾（Lejre）的重建王廳。",
+      "維京的專屬城堡主塔近似瑞典布胡斯要塞（Bohus Fortress）的塔樓——該要塞實際興建於維京時代結束之後；屋頂、雕花山牆與各式木雕裝飾則廣泛取材自斯堪地那維亞的木板教堂與長屋，例如丹麥萊爾（Lejre）的重建王廳。",
     castlePrototypeNames: ["布胡斯要塞 Bohus Fortress"],
     uniqueUnitDetails: [
       { name: "狂戰士", nameEn: "Berserk", effect: "步兵" },
@@ -1578,8 +1578,8 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "越南的文明紋章取材自河內還劍湖的金龜（還劍神龜），呼應黎利向金龜神歸還寶劍的傳說；決定版之前的舊版介面圖案其實是黎朝風格的龍，兩側各站一名持劍女子，可能影射徵氏姊妹。",
     castleReference:
-      "越南的城堡是以19世紀阮朝於順化興建的順化皇城為藍本；由於順化皇城的興建年代明顯晚於遊戲設定的中世紀，這是遊戲中著名的時代錯置案例之一。",
-    castlePrototypeNames: ["順化皇城"],
+      "越南的城堡是以19世紀阮朝於順化興建的順化皇城為藍本，並融入 Ngan Gate 的元素；由於順化皇城的興建年代明顯晚於遊戲設定的中世紀，這是遊戲中著名的時代錯置案例之一。",
+    castlePrototypeNames: ["順化皇城", "Ngan Gate"],
     uniqueUnitDetails: [
       { name: "藤甲弓兵", nameEn: "Rattan Archer", effect: "步弓兵" },
       { name: "帝王戰矛兵", effect: "矛兵" },
