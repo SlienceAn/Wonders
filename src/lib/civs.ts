@@ -1491,6 +1491,9 @@ const CIVS_DATA: Civ[] = [
       "欣比梅白塔 Hsinbyume Pagoda",
       "南明瞭望塔 Nanmyin Tower",
       "敏貢佛塔 Mingun Pahtodawgyi",
+      "因瓦古城外牆 Outer Walls of Inwa",
+      "曼德勒王宮城牆 Mandalay Palace Wall",
+      "溫加巴寺 Wingaba Monastery",
     ],
     uniqueUnitDetails: [{ name: "飛鏢騎兵", nameEn: "Arambai", effect: "遠程騎兵單位" }],
     uniqueTechDetails: [
