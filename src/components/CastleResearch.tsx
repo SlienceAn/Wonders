@@ -1,28 +1,29 @@
 "use client";
 
-import Image from "next/image";
 import DetailImageBox from "@/components/DetailImageBox";
-import Lightbox from "@/components/Lightbox";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import { useDetailView } from "@/components/DetailViewSwitch";
 
 export type CastlePrototype = { name: string; src: string | null };
 
-function PhotoPlaceholderIcon({ className }: { className?: string }) {
+// 正文卡片目前用「施工中」提示取代真正的考據內容（見下面 CastleResearchWipIcon 與
+// return 裡的施工中區塊），這裡先畫個屋頂輪廓，跟其他佔位圖示一樣走 stroke-based 簡筆風格。
+function CastleResearchWipIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.4}
+      strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden
     >
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="M3 16l5-5 4 4 3-3 6 6" />
-      <circle cx="16" cy="9" r="1.5" />
+      <path d="M3 21h18" />
+      <path d="M5 21V10l7-5 7 5v11" />
+      <path d="M9 21v-6h6v6" />
+      <path d="M3 10l9-6 9 6" />
     </svg>
   );
 }
@@ -37,8 +38,7 @@ function splitName(name: string): { zh: string; en: string } {
 // 原型清單純文字條列、不放縮圖——這份清單只是索引，實際照片留給讀者點正文裡的
 // 連結／圖列看原尺寸。高度只跟著自己的內容走（不設 max-height/overflow-y-auto），
 // 內容比正文短就矮、比正文長也不會被裁切，捲動交給整個頁面，不用在側欄裡面再包
-// 一層獨立捲動。手機／平板沒有側欄空間，維持原本的浮貼／圖列排法（見下面 gallery、
-// PrototypeFigure 的 lg:hidden）。
+// 一層獨立捲動。手機／平板沒有側欄空間，直接隱藏（見下面 hidden lg:block）。
 function PrototypeSidebar({
   prototypes,
   modelSrc,
@@ -157,92 +157,15 @@ function ViewTabs({
   );
 }
 
-// 一張原型照片（或還沒有照片時的佔位框）＋一行名稱。沒有卡片底、沒有邊框，照片本身圓角；
-// 名稱中英同一行，太長才自然折行。編號只在多處原型時出現，對應正文「頂部取自…／左側取自…」的順序。
-function PrototypeFigure({
-  item,
-  index,
-  numbered,
-  className,
-  sizes,
-}: {
-  item: CastlePrototype;
-  index: number;
-  numbered: boolean;
-  className?: string;
-  sizes: string;
-}) {
-  const { zh, en } = splitName(item.name);
-  const badge = numbered && (
-    <span className="absolute left-2 top-2 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full bg-gold-dark text-xs font-black text-white">
-      {index + 1}
-    </span>
-  );
-  return (
-    <figure className={className}>
-      {item.src ? (
-        <Lightbox
-          alt={item.name}
-          triggerClassName="relative block aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-parchment-panel"
-          full={
-            <Image
-              src={item.src}
-              alt={item.name}
-              fill
-              className="object-contain"
-              sizes="100vw"
-            />
-          }
-          fullMaxWidthClassName="max-w-3xl"
-        >
-          {badge}
-          <Image
-            src={item.src}
-            alt={item.name}
-            fill
-            className="object-cover brightness-[1.02] contrast-[.97] saturate-[.85]"
-            sizes={sizes}
-          />
-          {/* 實景照的色溫跟去背模型差一級，罩一層羊皮紙 multiply 拉近 */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-parchment-header opacity-[.16] mix-blend-multiply"
-          />
-        </Lightbox>
-      ) : (
-        /* 佔位框：這一處原型的照片還沒補。留在版面上同一個位置，補進來時排版不會跳動 */
-        <div className="relative flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-border-gold bg-parchment-panel">
-          {badge}
-          <PhotoPlaceholderIcon className="h-7 w-7 text-brown-soft/45" />
-          <span className="text-xs text-brown-soft/70">尚無照片</span>
-        </div>
-      )}
-      <figcaption className="px-0.5 pt-2 leading-snug">
-        <span className="font-serif-tc text-[13.5px] font-black text-brown">
-          {zh}
-        </span>
-        {en && (
-          <span className="ml-1.5 font-mono text-[11.5px] text-gold-dark">
-            {en}
-          </span>
-        )}
-      </figcaption>
-    </figure>
-  );
-}
-
-// 城堡考究分頁：遊戲模型是主圖（去背後直接浮在白底上，不加框、不放字），原型建築降成次要，
-// 照片嵌在考據正文裡、字順著照片流過去。原型有幾處照片就有幾張，依數量換擺法：
-//   一張 → 靠右浮動；兩張 → 右、左交錯，各浮在第一、二段前；三張以上 → 第一段之後接整寬圖列
-//   （四張圖浮在四百字裡沒有足夠的字可繞，會擠成一團）。
-// 字太少（< 250 字）也不浮動，直接走圖列——圖會孤零零掛在段落外面。
+// 城堡考究分頁：側欄（模型圖＋原型清單）維持既有版面，正文卡片目前先用「施工中」提示
+// 取代真正的考據內容——原型照片、部分文明的考據文字還在陸續查證與補齊，資料本身
+// （reference／source／prototypes 的照片）都還留在資料層，之後補齊時直接把正文卡片
+// 換回真正的圖文排版即可，不影響資料流。
 export default function CastleResearch({
   civZh,
   civEn,
   modelSrc,
   prototypes,
-  reference,
-  source,
   buildingWord = "城堡",
   buildingWordEn = "Castle",
   hasWonderHistory = false,
@@ -251,6 +174,8 @@ export default function CastleResearch({
   civEn: string;
   modelSrc: string | null;
   prototypes: CastlePrototype[];
+  /** 考據正文與出處——正文卡片目前顯示「施工中」提示，暫不用這兩個欄位，
+   * 資料仍照常從呼叫端傳入，補齊排版後即可直接接回來 */
   reference: string | null;
   source?: string | null;
   /** 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle） */
@@ -259,50 +184,8 @@ export default function CastleResearch({
   /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
   hasWonderHistory?: boolean;
 }) {
-  const paragraphs = (reference ?? "")
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-  const chars = paragraphs.join("").length;
   const count = prototypes.length;
-  const wrap =
-    count > 0 && count <= 2 && chars >= 250 && paragraphs.length >= count;
   const title = `${civZh.replace(/人$/, "")}${buildingWord}`;
-
-  const galleryCols =
-    count <= 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-4";
-  const gallery = count > 0 && !wrap && (
-    // lg+ 已經有左側固定清單顯示同樣的原型照片，圖列只在手機／平板（沒有側欄空間）出現
-    <div className="clear-both my-1 mb-5 lg:hidden">
-      {count > 1 && (
-        <p className="mb-2.5 flex items-center gap-2 font-serif-tc text-[15px] font-black text-brown">
-          <span
-            aria-hidden
-            className="inline-block h-[15px] w-[4px] rounded-sm bg-gold-dark"
-          />
-          原型建築
-          <span className="text-xs font-medium text-brown-soft">
-            · 共 {count} 處
-          </span>
-        </p>
-      )}
-      <div className={`grid gap-3 ${galleryCols}`}>
-        {prototypes.map((item, i) => (
-          <PrototypeFigure
-            key={item.name}
-            item={item}
-            index={i}
-            numbered={count > 1}
-            sizes={
-              count <= 2
-                ? "(min-width: 640px) 350px, 90vw"
-                : "(min-width: 640px) 170px, 45vw"
-            }
-          />
-        ))}
-      </div>
-    </div>
-  );
 
   return (
     // lg+ 鋪一層跟卡片本身不同色的羊皮紙底，底下三張獨立卡片（分頁／清單／正文）才襯得出來，
@@ -346,76 +229,21 @@ export default function CastleResearch({
                 )}
               </p>
 
-              {/* 主圖：去背模型直接浮在白底上，不加框、不加底色、下面不放字——它就是焦點 */}
-              <figure className="relative mb-6 h-[240px] sm:h-[380px] lg:mt-1">
-                {modelSrc ? (
-                  <Image
-                    src={modelSrc}
-                    alt={`${civZh} ${civEn} ${buildingWord}模型`}
-                    fill
-                    className="object-contain"
-                    sizes="(min-width: 768px) 760px, 100vw"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-4xl">
-                    🏰
-                  </div>
-                )}
-              </figure>
-
-              {paragraphs.length === 0 ? (
-                <>
-                  {gallery}
-                  <p className="font-sans-tc text-[17px] leading-[2] text-brown-soft">
-                    原型建築資料尚待考證。
+              {/* 施工中提示：取代原本的主圖＋考據段落，填滿正文卡片剩餘空間。
+                  標題列、手機版原型徽章維持原樣不受影響 */}
+              <div className="flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment">
+                  <CastleResearchWipIcon className="h-[26px] w-[26px] text-gold-dark" />
+                </div>
+                <div>
+                  <p className="mb-2 font-serif-tc text-base font-black text-brown">
+                    {buildingWord}考究頁面仍在施工中
                   </p>
-                </>
-              ) : (
-                paragraphs.map((text, i) => {
-                  const item = wrap ? prototypes[i] : undefined;
-                  return (
-                    <div
-                      key={i}
-                      className={i === 0 && !wrap ? "contents" : undefined}
-                    >
-                      {item && (
-                        <PrototypeFigure
-                          item={item}
-                          index={i}
-                          numbered={count > 1}
-                          className={`lg:hidden ${
-                            i % 2 === 0
-                              ? "mb-3 w-full sm:float-right sm:mb-2 sm:ml-7 sm:w-[280px]"
-                              : "mb-3 w-full sm:float-left sm:mb-2 sm:mr-7 sm:w-[260px]"
-                          }`}
-                          sizes="(min-width: 640px) 280px, 90vw"
-                        />
-                      )}
-                      <p className="mb-4 text-justify font-sans-tc text-[17px] leading-[2] text-brown-soft">
-                        {text}
-                      </p>
-                      {i === 0 && gallery}
-                    </div>
-                  );
-                })
-              )}
-
-              {source && (
-                <p className="clear-both mt-2 flex flex-wrap items-center gap-x-3 border-t border-border-gold pt-3.5 text-[13px] text-brown-soft">
-                  <span className="font-serif-tc text-[11.5px] font-bold tracking-wider text-gold-dark">
-                    來源
-                  </span>
-                  <a
-                    href={source}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-gold-dark underline decoration-border-gold underline-offset-4 hover:decoration-gold-dark"
-                  >
-                    AoE II Wiki · Castle → Design
-                  </a>
-                </p>
-              )}
-              <div className="clear-both" aria-hidden />
+                  <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
+                    這座{buildingWord}的考據內容還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
+                  </p>
+                </div>
+              </div>
             </div>
           </ScrollFadeBox>
         </article>
