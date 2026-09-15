@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import DetailImageBox from "@/components/DetailImageBox";
 import Lightbox from "@/components/Lightbox";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 import { useDetailView } from "@/components/DetailViewSwitch";
@@ -31,64 +32,96 @@ function splitName(name: string): { zh: string; en: string } {
   return { zh, en: rest.join(" ") };
 }
 
-// 桌機（lg+）專用的固定原型清單：貼在視窗上緣，捲動右側正文時不跟著移動，讀者隨時能看到
-// 「現在講的城堡到底參考了哪些建築」，取代原本要穿插在文章裡的浮貼圖／底部圖列。
-// 純文字條列、不放縮圖——這份清單只是索引，實際照片留給讀者點正文裡的連結／圖列看原尺寸。
-// 高度只跟著自己的內容走（不設 max-height/overflow-y-auto），內容比正文短就矮、比正文長
-// 也不會被裁切，捲動交給整個頁面，不用在側欄裡面再包一層獨立捲動。
-// 手機／平板沒有側欄空間，維持原本的浮貼／圖列排法（見下面 gallery、PrototypeFigure 的
-// lg:hidden）。
-function PrototypeSidebar({ prototypes }: { prototypes: CastlePrototype[] }) {
-  if (prototypes.length === 0) return null;
+// 桌機（lg+）專用的固定側欄：跟奇觀歷史頁的側欄同一套版面（標籤＋模型圖＋清單），
+// 寬度、分頁列寬度都對齊（280px），切換「OO考究／奇觀歷史」分頁時不會一大一小。
+// 原型清單純文字條列、不放縮圖——這份清單只是索引，實際照片留給讀者點正文裡的
+// 連結／圖列看原尺寸。高度只跟著自己的內容走（不設 max-height/overflow-y-auto），
+// 內容比正文短就矮、比正文長也不會被裁切，捲動交給整個頁面，不用在側欄裡面再包
+// 一層獨立捲動。手機／平板沒有側欄空間，維持原本的浮貼／圖列排法（見下面 gallery、
+// PrototypeFigure 的 lg:hidden）。
+function PrototypeSidebar({
+  prototypes,
+  modelSrc,
+  civZh,
+  civEn,
+  title,
+  buildingWord,
+  buildingWordEn,
+}: {
+  prototypes: CastlePrototype[];
+  modelSrc: string | null;
+  civZh: string;
+  civEn: string;
+  title: string;
+  buildingWord: string;
+  buildingWordEn: string;
+}) {
   return (
-    <aside className="hidden shrink-0 lg:block lg:w-[260px] 2xl:h-full">
+    <aside className="hidden shrink-0 lg:block lg:w-[280px] 2xl:h-full">
       {/* lg~xl：頁面本身會捲動，用 sticky 固定在視窗上緣。2xl+：外層改成固定高度、
           由文章欄自己內部捲動，這裡沒有頁面捲動可以 sticky，改成清單自己捲（內容通常
           很短，幾乎不會用到，純粹防止極端情況被裁掉） */}
       <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm 2xl:static 2xl:h-full 2xl:overflow-y-auto">
-        <p className="flex items-center gap-2 font-serif-tc text-[15px] font-black text-brown">
-          <span
-            aria-hidden
-            className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark"
-          />
-          原型建築
-          {prototypes.length > 1 && (
-            <span className="rounded-full bg-parchment-header px-2 py-0.5 font-sans-tc text-[11px] font-bold text-brown-soft">
-              共 {prototypes.length} 處
-            </span>
-          )}
+        <p className="mb-4 text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
+          {buildingWord}參考 · {buildingWordEn.toUpperCase()}
         </p>
-        <div className="mt-3 flex flex-col">
-          {prototypes.map((item, i) => {
-            const { zh, en } = splitName(item.name);
-            return (
-              <div
-                key={item.name}
-                className={`flex items-baseline gap-2.5 py-2.5 ${
-                  i === prototypes.length - 1
-                    ? ""
-                    : "border-b border-dashed border-border-gold"
-                }`}
-              >
-                {prototypes.length > 1 && (
-                  <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold-dark text-[10px] font-black text-white">
-                    {i + 1}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <p className="truncate font-serif-tc text-[13.5px] font-black text-brown">
-                    {zh}
-                  </p>
-                  {en && (
-                    <p className="truncate font-mono text-[10.5px] text-gold-dark">
-                      {en}
-                    </p>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+
+        {/* 城堡／堡壘模型圖：跟奇觴歷史側欄的圖片同一套語彙（置中標題直接寫名稱＋邊框） */}
+        <h3 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown">
+          {title}
+        </h3>
+        <div className="relative mb-5 h-[150px] overflow-hidden rounded border border-border-gold bg-white">
+          <DetailImageBox
+            src={modelSrc}
+            alt={`${civZh} ${civEn} ${buildingWord}模型`}
+            icon="🏰"
+            stretch
+          />
         </div>
+
+        {prototypes.length > 0 && (
+          <>
+            <p className="mb-3 flex items-center justify-center gap-2 font-serif-tc text-[15px] font-black text-brown">
+              原型建築
+              {prototypes.length > 1 && (
+                <span className="rounded-full bg-parchment-header px-2 py-0.5 font-sans-tc text-[11px] font-bold text-brown-soft">
+                  共 {prototypes.length} 處
+                </span>
+              )}
+            </p>
+            <div className="flex flex-col">
+              {prototypes.map((item, i) => {
+                const { zh, en } = splitName(item.name);
+                return (
+                  <div
+                    key={item.name}
+                    className={`flex items-baseline gap-2.5 py-2.5 ${
+                      i === prototypes.length - 1
+                        ? ""
+                        : "border-b border-dashed border-border-gold"
+                    }`}
+                  >
+                    {prototypes.length > 1 && (
+                      <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold-dark text-[10px] font-black text-white">
+                        {i + 1}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <p className="truncate font-serif-tc text-[13.5px] font-black text-brown">
+                        {zh}
+                      </p>
+                      {en && (
+                        <p className="truncate font-mono text-[10.5px] text-gold-dark">
+                          {en}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </aside>
   );
@@ -106,15 +139,16 @@ function ViewTabs({
 }) {
   const { setView } = useDetailView();
   return (
-    <div className="mb-4 hidden lg:inline-flex lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
-      <span className="rounded-lg bg-gold-dark px-5 py-2 font-serif-tc text-sm font-black text-white">
+    // 寬度跟左邊側欄同寬（280px），上下對齊；分頁平分寬度
+    <div className="mb-4 hidden lg:flex lg:w-[280px] lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
+      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-serif-tc text-sm font-black text-white">
         {buildingWord}考究
       </span>
       {hasWonderHistory && (
         <button
           type="button"
           onClick={() => setView("history")}
-          className="rounded-lg px-5 py-2 font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
+          className="flex-1 rounded-lg px-5 py-2 text-center font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
         >
           奇觀歷史
         </button>
@@ -282,7 +316,15 @@ export default function CastleResearch({
         hasWonderHistory={hasWonderHistory}
       />
       <div className="lg:flex lg:items-start lg:gap-4 2xl:h-full 2xl:min-h-0 2xl:items-stretch">
-        <PrototypeSidebar prototypes={prototypes} />
+        <PrototypeSidebar
+          prototypes={prototypes}
+          modelSrc={modelSrc}
+          civZh={civZh}
+          civEn={civEn}
+          title={title}
+          buildingWord={buildingWord}
+          buildingWordEn={buildingWordEn}
+        />
         <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:px-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col">
           <ScrollFadeBox className="2xl:h-full">
             <div className="lg:mx-auto lg:max-w-[680px]">
