@@ -491,7 +491,7 @@ export default async function CivDetailPage({
             </div>
           )}
           {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方。
-              桌機（2xl+）主圖搬去右邊正文卡片當主視覺，這裡只在手機／平板顯示 */}
+              桌機（2xl+）主圖換成下面加框線的版本，這裡只在手機／平板顯示 */}
           <div className="flex min-h-0 flex-1 items-center justify-center 2xl:hidden">
             <DetailImageBox
               src={heroImage}
@@ -499,6 +499,22 @@ export default async function CivDetailPage({
               icon={civ.icon}
               stretch
             />
+          </div>
+
+          {/* 桌機（2xl+）：奇觀圖留在側欄，標題跟邊框比照下面的「地圖」「現存奇觀樣貌」
+              同一套語彙，三個區塊變成同一套視覺語言 */}
+          <div className="hidden shrink-0 2xl:block">
+            <h2 className="mb-2 font-serif-tc text-sm font-bold text-brown">
+              遊戲模型
+            </h2>
+            <div className="relative h-[150px] overflow-hidden rounded border border-border-gold bg-white">
+              <DetailImageBox
+                src={heroImage}
+                alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
+                icon={civ.icon}
+                stretch
+              />
+            </div>
           </div>
 
           {/* 奇觀所在地／現存奇觀樣貌：手機/平板維持在大圖下方並排兩欄；
@@ -620,25 +636,8 @@ export default async function CivDetailPage({
 
         <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
           <div className="flex flex-col">
-            {/* 桌機（2xl+）：正文標題，圖／文中間有標題銜接，不會直接從圖跳到「一、基本資料」。
-                手機／平板的標題在左欄，這裡不重複顯示；沒有文章內容時交給下面的「文明特色」
-                標題，不重複顯示兩個標題 */}
-            {wonder?.worldWonder && wonderArticle && (
-              <h1 className="mb-6 hidden font-serif-tc text-[34px] font-black leading-tight tracking-tight text-brown 2xl:block">
-                {wonder.worldWonder}
-              </h1>
-            )}
-            {/* 桌機（2xl+）：奇觀圖搬到這裡當正文主視覺，沿用跟左欄原本同一顆 DetailImageBox
-                （燈箱、載入淡入、缺圖時退回圖示都不用重寫）。手機／平板的大圖留在左欄，
-                這裡不重複顯示 */}
-            <div className="mb-2 hidden shrink-0 2xl:block 2xl:h-[280px]">
-              <DetailImageBox
-                src={heroImage}
-                alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
-                icon={civ.icon}
-                stretch
-              />
-            </div>
+            {/* 標題跟主圖都搬回左欄側欄了，2xl+ 這裡不重複顯示、直接從內文開始；
+                沒有文章內容時交給下面的「文明特色」標題 */}
             {!wonderArticle && (
               <div className="mb-2 shrink-0">
                 <p className="mb-1.5 hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
