@@ -410,7 +410,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["巴姆古城城門 Arg-e Bam"],
     uniqueUnitDetails: [
       { name: "戰象", nameEn: "War Elephant", effect: "騎兵" },
-      { name: "薩瓦爾", effect: "騎兵" },
+      { name: "薩瓦爾", nameEn: "Savar", effect: "騎兵" },
     ],
     uniqueTechDetails: [
       {
@@ -1059,7 +1059,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["拉莫塔城堡 Castillo de La Mota"],
     uniqueUnitDetails: [
       { name: "西班牙征服者", nameEn: "Conquistador", effect: "騎馬火槍手" },
-      { name: "傳教士", effect: "騎馬僧侶" },
+      { name: "傳教士", nameEn: "Missionary", effect: "騎馬僧侶" },
     ],
     uniqueTechDetails: [
       {
@@ -1197,7 +1197,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["費尼斯城堡 Fénis Castle"],
     uniqueUnitDetails: [
       { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵" },
-      { name: "傭兵", effect: "步兵" },
+      { name: "傭兵", nameEn: "Condottiero", effect: "步兵" },
     ],
     uniqueTechDetails: [
       {
@@ -1298,7 +1298,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["馬拉喀什卡斯巴 Kasbah of Marrakesh"],
     uniqueUnitDetails: [
       { name: "駱駝弓兵", nameEn: "Camel Archer", effect: "騎馬弓兵" },
-      { name: "標槍騎兵", effect: "騎馬矛兵" },
+      { name: "標槍騎兵", nameEn: "Genitour", effect: "騎馬矛兵" },
     ],
     uniqueTechDetails: [
       {
@@ -1585,7 +1585,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["順化皇城", "Ngan Gate"],
     uniqueUnitDetails: [
       { name: "藤甲弓兵", nameEn: "Rattan Archer", effect: "步弓兵" },
-      { name: "帝王戰矛兵", effect: "矛兵" },
+      { name: "帝王散兵", nameEn: "Imperial Skirmisher", effect: "散兵" },
     ],
     uniqueTechDetails: [
       {
@@ -1679,7 +1679,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["本津城堡 Będzin Castle"],
     uniqueUnitDetails: [
       { name: "奧布奇戰錘兵", nameEn: "Obuch", effect: "步兵" },
-      { name: "波蘭翼騎兵", effect: "騎兵" },
+      { name: "波蘭翼騎兵", nameEn: "Winged Hussar", effect: "騎兵" },
     ],
     uniqueTechDetails: [
       {
@@ -1861,7 +1861,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["維爾紐斯城堡 Vilnius Castle"],
     uniqueUnitDetails: [
       { name: "烈堤司", nameEn: "Leitis", effect: "騎兵" },
-      { name: "波蘭翼騎兵", effect: "騎兵" },
+      { name: "波蘭翼騎兵", nameEn: "Winged Hussar", effect: "騎兵" },
     ],
     uniqueTechDetails: [
       {
@@ -1907,7 +1907,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["赫拉特城塞 Herat Citadel"],
     uniqueUnitDetails: [
       { name: "怯薛", nameEn: "Keshik", effect: "突擊騎兵系" },
-      { name: "火焰駱駝", effect: "攻城騎兵" },
+      { name: "火焰駱駝", nameEn: "Flaming Camel", effect: "攻城騎兵" },
     ],
     uniqueTechDetails: [
       {
@@ -2095,9 +2095,9 @@ const CIVS_DATA: Civ[] = [
       "蜀國的文明圖徽與蜀國戰役中玩家的代表色都是綠色，這也是《真・三國無雙》系列作品中蜀國陣營的慣用代表色。",
     watermarkTrivia: "蜀國的文明紋章描繪一條戰國時期（Warring States period）風格的玉龍。玉器雕琢在中國先秦貴族文化中地位崇高，玉龍造型常見於當時的佩飾與禮器，象徵尊貴身分與祥瑞寓意。",
     uniqueUnitDetails: [
-      { name: "白羽衛", effect: "步兵" },
+      { name: "白羽衛", nameEn: "White Feather Guard", effect: "步兵" },
       { name: "戰車", nameEn: "War Chariot", effect: "攻城武器" },
-      { name: "劉備", effect: "英雄" },
+      { name: "劉備", nameEn: "Liu Bei", effect: "英雄" },
     ],
     uniqueTechDetails: [
       {
@@ -2146,8 +2146,8 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["銅雀台"],
     uniqueUnitDetails: [
       { name: "虎賁騎", nameEn: "Tiger Cavalry", effect: "騎兵" },
-      { name: "鮮卑劫掠者", effect: "騎馬弓兵" },
-      { name: "曹操", effect: "英雄" },
+      { name: "鮮卑劫掠者", nameEn: "Xianbei Raider", effect: "騎馬弓兵" },
+      { name: "曹操", nameEn: "Cao Cao", effect: "英雄" },
     ],
     uniqueTechDetails: [
       {
@@ -2540,7 +2540,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["戈爾康達堡 Golconda Fort", "昆巴爾加爾堡 Kumbhalgarh Fort"],
     uniqueUnitDetails: [
       { name: "鞭劍兵", nameEn: "Urumi Swordsman", effect: "步兵" },
-      { name: "樓船", effect: "戰艦" },
+      { name: "樓船", nameEn: "Thirisadai", effect: "戰艦" },
     ],
     uniqueTechDetails: [
       {
@@ -2587,9 +2587,9 @@ const CIVS_DATA: Civ[] = [
       "瞿折羅人的城堡是以印度中央邦瓜廖爾市的瓜廖爾堡（Gwalior Fort）為原型，最早可追溯至西元6世紀，歷經匈納人、瞿折羅－普拉蒂哈拉王朝等多個王朝統治，素有「印度直布羅陀」之稱，是印度中北部最具代表性的山頂要塞之一。",
     castlePrototypeNames: ["瓜廖爾堡 Gwalior Fort"],
     uniqueUnitDetails: [
-      { name: "輪刃投擲兵", effect: "步兵" },
+      { name: "輪刃投擲兵", nameEn: "Chakram Thrower", effect: "步兵" },
       { name: "施里瓦姆沙騎兵", nameEn: "Shrivamsha Rider", effect: "騎兵" },
-      { name: "駱駝斥候", effect: "騎兵" },
+      { name: "駱駝斥候", nameEn: "Camel Scout", effect: "騎兵" },
     ],
     uniqueTechDetails: [
       {
@@ -2679,7 +2679,7 @@ const CIVS_DATA: Civ[] = [
     region: "古希臘",
     architecture: "地中海建築",
     expansion: "世紀帝國II：編年史－希臘之戰",
-    uniqueUnit: "波勒馬克（Polemarch）",
+    uniqueUnit: "波勒馬克（Polemarch）／希佩烏斯（Hippeus）",
     uniqueTechs: "古典二選一：希洛徵兵制（Helot Levies）／希臘短劍術（Xyphos）；帝國二選一：阿哥革（Agoge）／伯羅奔尼撒同盟（Peloponnesian League）",
     desc: "《編年史：希臘之戰》登場的古典時代文明，獨有單位波勒馬克在市政廳時代就能於城鎮中心訓練，玩法與傳統獨有單位截然不同。",
     historicalBasis: [
@@ -2691,6 +2691,10 @@ const CIVS_DATA: Civ[] = [
       "斯巴達人的文明紋章同樣以繪有「Λ」字母的阿斯庇斯圓盾為主題；阿斯庇斯是希臘重裝步兵方陣（Phalanx）戰術的核心裝備，士兵手持圓盾緊密排列、彼此掩護，正是斯巴達軍隊聞名於世的作戰方式。",
     castleReference:
       "斯巴達的堡壘並非取材自真實古蹟，其懸挑角樓與整體配置鬆散參考自開源即時戰略遊戲《0 A.D.》中的馬其頓要塞模型。編年史系列文明的城堡在遊戲中另稱為「堡壘」（Fort）。",
+    uniqueUnitDetails: [
+      { name: "波勒馬克", nameEn: "Polemarch", effect: "重步兵" },
+      { name: "希佩烏斯", nameEn: "Hippeus", effect: "步兵" },
+    ],
   },
   {
     icon: "🏺",
