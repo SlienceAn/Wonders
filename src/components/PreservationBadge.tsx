@@ -12,19 +12,25 @@ const STATUS_CONFIG: Record<
 export default function PreservationBadge({
   status,
   onParchment = false,
+  inline = false,
+  className = "",
 }: {
   status: PreservationStatus;
   onParchment?: boolean;
+  /** 不疊在圖片上、改成跟在標題文字旁邊的一般行內徽章（不設 absolute 定位） */
+  inline?: boolean;
+  className?: string;
 }) {
   const config = STATUS_CONFIG[status];
+  const position = inline ? "" : "absolute left-1.5 top-1.5 ";
 
   return (
     <div
-      className={
+      className={`${
         onParchment
-          ? "absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full border border-border-gold bg-white/85 px-1.5 py-1"
-          : "absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full bg-black/60 px-1.5 py-1 backdrop-blur-[1px]"
-      }
+          ? `${position}flex items-center gap-1 rounded-full border border-border-gold bg-white/85 px-1.5 py-1`
+          : `${position}flex items-center gap-1 rounded-full bg-black/60 px-1.5 py-1 backdrop-blur-[1px]`
+      } ${className}`}
     >
       <div className="flex gap-0.5">
         {[0, 1, 2].map((i) => (

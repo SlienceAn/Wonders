@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Lightbox from "@/components/Lightbox";
 
@@ -29,6 +32,17 @@ type Props = {
 // 1476px 寬的來源才不糊；何況 4K 螢幕多半開 150～200% 縮放，CSS 視窗其實是 1920 或 2560，
 // 那兩個尺寸已經完全沒有留白。
 export default function DetailImageBox({ src, alt, icon, stretch = false, priority = false }: Props) {
+  // 換文明／換奇觀城堡模式時 src 會變，但這個元件本身不會重新掛載（同一個位置只是換圖），
+  // 要靠 src 變化手動重置「這張圖是否已經載入完成」，不然舊圖的 loaded 狀態會被誤套用到新圖上。
+  // 用 render 期間比對＋setState 的寫法（React 官方建議的「依 prop 調整 state」模式），
+  // 不用 useEffect：src 一變下一輪 render 就已經是 loaded=false，不會多閃一次舊圖。
+  const [loaded, setLoaded] = useState(false);
+  const [trackedSrc, setTrackedSrc] = useState(src);
+  if (src !== trackedSrc) {
+    setTrackedSrc(src);
+    setLoaded(false);
+  }
+
   return (
     <div
       className={`relative flex aspect-[4/3] max-h-[320px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[380px] md:max-h-[460px] ${
@@ -41,13 +55,18 @@ export default function DetailImageBox({ src, alt, icon, stretch = false, priori
           triggerClassName="relative block h-full w-full"
           full={<Image src={src} alt={alt} fill className="object-contain" sizes="100vw" />}
         >
+          {/* 圖片下載期間先鋪一層跟骨架屏同款的底紋，取代原本的透明空白，載完後淡出交給圖片 */}
+          {!loaded && <div className="skeleton-shimmer absolute inset-0" aria-hidden />}
           <Image
             src={src}
             alt={alt}
             fill
-            className="object-contain object-center"
+            className={`object-contain object-center transition-opacity duration-300 ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
             sizes="(min-width: 1024px) 60vw, 100vw"
             priority={priority}
+            onLoad={() => setLoaded(true)}
           />
         </Lightbox>
       ) : (
