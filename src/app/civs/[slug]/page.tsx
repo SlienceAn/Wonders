@@ -20,6 +20,7 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
+import PreloadAdjacentCastle from "@/components/PreloadAdjacentCastle";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
 import Lightbox from "@/components/Lightbox";
@@ -354,15 +355,27 @@ export default async function CivDetailPage({
 
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
 
-  const [heroImage, castleImage, iconSrc, watermarkSrc, castlePrototypePhotos, realWonderPhoto] =
-    await Promise.all([
-      resolveCivImage(civ.nameEn),
-      resolveCivCastle(civ.nameEn),
-      resolveCivIcon(civ.nameEn),
-      resolveCivWatermark(civ.nameEn),
-      resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length),
-      resolveCivRealWonderPhoto(civ.nameEn),
-    ]);
+  const [
+    heroImage,
+    castleImage,
+    iconSrc,
+    watermarkSrc,
+    castlePrototypePhotos,
+    realWonderPhoto,
+    prevCastleImage,
+    nextCastleImage,
+  ] = await Promise.all([
+    resolveCivImage(civ.nameEn),
+    resolveCivCastle(civ.nameEn),
+    resolveCivIcon(civ.nameEn),
+    resolveCivWatermark(civ.nameEn),
+    resolveCivCastlePrototypes(civ.nameEn, castlePrototypeNames.length),
+    resolveCivRealWonderPhoto(civ.nameEn),
+    // 資訊頁預設顯示城堡圖，換文明時最容易感覺到「圖片閃一下」就是這張——
+    // 提前把上一個／下一個文明的城堡圖也預先載入，見 PreloadAdjacentCastle
+    resolveCivCastle(prevCiv.nameEn),
+    resolveCivCastle(nextCiv.nameEn),
+  ]);
 
   const castlePrototypes = castlePrototypeNames.map((name, i) => ({
     name,
@@ -625,6 +638,9 @@ export default async function CivDetailPage({
   return (
     <div className="min-h-screen bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
       <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
+        {/* 換文明時最容易「閃」的就是資訊頁預設顯示的城堡圖——提前把上一個／下一個文明的
+            城堡圖塞進瀏覽器快取，真的切過去時圖片多半已經在本機，不用重新跟伺服器要 */}
+        <PreloadAdjacentCastle prevSrc={prevCastleImage} nextSrc={nextCastleImage} />
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
         <KeyboardCivNav
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
