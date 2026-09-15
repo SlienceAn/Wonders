@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import MonasteryTopBar from "@/components/MonasteryTopBar";
 import { getMonasteryArticle, getMonasteryGroups } from "@/lib/monasteries";
-import { slugify } from "@/lib/civMeta";
 
 export async function generateStaticParams() {
   const groups = await getMonasteryGroups();
@@ -24,16 +23,23 @@ export async function generateMetadata({
   };
 }
 
-function Bar() {
-  return <span aria-hidden className="inline-block h-[17px] w-[4px] shrink-0 rounded-sm bg-gold-dark" />;
-}
-
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function WipIcon({ className }: { className?: string }) {
   return (
-    <h2 className="mb-2.5 flex items-center gap-2.5 font-serif-tc text-xl font-black text-brown">
-      <Bar />
-      {children}
-    </h2>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M3 21h18" />
+      <path d="M5 21V10l7-5 7 5v11" />
+      <path d="M9 21v-6h6v6" />
+      <path d="M3 10l9-6 9 6" />
+    </svg>
   );
 }
 
@@ -44,252 +50,166 @@ export default async function MonasteryArticlePage({
 }) {
   const article = await getMonasteryArticle((await params).slug);
   if (!article) notFound();
-  const { group, index, total, prev, next } = article;
+  const { group, index, total } = article;
   const allGroups = await getMonasteryGroups();
   const counter = `建築風格 ${String(index + 1).padStart(2, "0")} / ${total}`;
-  // 建築中文名稱已查證 AoE II Wiki 確認，但設計考據／現實原型建築科普／共用文明
-  // 清單還沒整理——三塊空狀態合併成一則附註。等對照表確認、任一塊資料補上後，
-  // 會自動變回原本逐節呈現的樣子。
-  const isPlaceholder = !group.description && !group.realBuilding && group.civs.length === 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="min-h-screen bg-white lg:bg-parchment-panel">
       <MonasteryTopBar counter={counter} />
 
-      {/* 單欄 720px：這一頁是拿來讀的，欄寬直接鎖在舒適的行長上，不隨螢幕變寬 */}
-      <main className="mx-auto w-full max-w-[720px] flex-1 px-4 pb-16 sm:px-6">
-        <header className="pt-8 sm:pt-9">
-          <p className="mb-2.5 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
-            修道院 · 建築風格
-          </p>
-          {/* 建築中文名已查證 AoE II Wiki 確認，即使設計考據／共用文明還沒整理，
-              標題也不用再用暫用檔名的樣式呈現 */}
-          <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[38px]">
-            {group.styleName}
-          </h1>
-          <p className="mt-1.5 font-mono text-sm text-brown-soft">{group.nameEn}</p>
-          {group.civs.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-sm text-brown-soft">
-              <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
-                {group.civs.length === 1 ? "文明限定" : `${group.civs.length} 個文明共用`}
-              </span>
-              <span>{group.civs.map((civ) => civ.nameZh).join("、")}</span>
+      <div className="mx-auto w-full max-w-[1180px] px-4 py-6 sm:px-6 lg:flex lg:items-start lg:gap-4 lg:py-8">
+        {/* 桌機（lg+）專用側欄：全部建築風格清單，取代原本頁尾的橫向縮圖列，
+            點任一篇直接切換過去，目前這篇會 highlight */}
+        <aside className="hidden shrink-0 lg:block lg:w-[280px]">
+          <div className="lg:sticky lg:top-20 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-4 lg:shadow-sm">
+            <p className="mb-3 text-center font-serif-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
+              全部建築風格 · {total}
+            </p>
+            <div className="flex max-h-[calc(100vh-180px)] flex-col overflow-y-auto">
+              {allGroups.map((item, i) => {
+                const current = item.slug === group.slug;
+                return (
+                  <Link
+                    key={item.id}
+                    href={`/monasteries/${item.slug}`}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors ${
+                      current
+                        ? "border border-border-gold bg-parchment"
+                        : "border border-transparent hover:bg-parchment-panel"
+                    }`}
+                  >
+                    <span className="w-5 shrink-0 font-mono text-[10.5px] font-bold text-gold-dark">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`min-w-0 truncate font-serif-tc text-[13px] ${
+                        current
+                          ? "font-black text-brown"
+                          : "font-bold text-brown-soft"
+                      }`}
+                    >
+                      {item.styleName}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
-          )}
-          {/* 手機看不到標題列裡的編號，補在標題下面，讀者才知道自己在 17 篇的哪裡 */}
-          <p className="mt-2 font-mono text-xs font-bold tracking-wider text-brown-soft md:hidden">
-            {counter}
-          </p>
-        </header>
+          </div>
+        </aside>
 
-        {/* 模型圖改成置中的展示卡：放射狀淡底色＋軟陰影，比硬邊框的規格表格更像插圖。
-            內容只剩標題跟這張圖時（isPlaceholder），它就是全頁唯一焦點 */}
-        <div className="mt-9 flex justify-center">
-          <div className="relative h-[300px] w-[280px] overflow-hidden rounded-[20px] bg-[radial-gradient(ellipse_at_50%_42%,_var(--parchment)_0%,_#ecdfc2_68%,_var(--parchment-header)_100%)] shadow-[0_16px_34px_-14px_rgba(74,53,32,0.4)] sm:h-[380px] sm:w-[340px]">
-            {group.imageSrc ? (
-              <Image
-                src={group.imageSrc}
-                alt={`${group.styleName}的修道院模型`}
-                fill
-                priority
-                className="object-contain p-6"
-                sizes="340px"
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-sm text-brown-soft">
-                尚無模型圖
+        {/* 正文卡片：標題＋共用文明小圖示列（有資料才顯示），下方主內容目前先換成施工中提示 */}
+        <article className="lg:min-w-0 lg:flex-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-9 lg:shadow-sm">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
+                修道院 · 建築風格
+              </p>
+              <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px]">
+                {group.styleName}
+              </h1>
+              <p className="mt-1.5 font-mono text-sm text-brown-soft">
+                {group.nameEn}
+              </p>
+              {/* 手機看不到標題列裡的編號，補在標題下面 */}
+              <p className="mt-2 font-mono text-xs font-bold tracking-wider text-brown-soft lg:hidden">
+                {counter}
+              </p>
+            </div>
+
+            {/* 共用文明小圖示列：右上角圓形頭像堆疊，沒有共用文明資料的風格不顯示 */}
+            {group.civs.length > 0 && (
+              <div className="shrink-0 text-right">
+                <p className="mb-1.5 font-serif-tc text-[10.5px] font-bold tracking-wide text-brown-soft">
+                  共用文明
+                </p>
+                <div className="flex">
+                  {group.civs.map((civ, i) => (
+                    <span
+                      key={civ.nameEn}
+                      title={civ.nameZh}
+                      className="relative block h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-white bg-parchment-header ring-1 ring-border-gold"
+                      style={{ marginLeft: i === 0 ? 0 : -9 }}
+                    >
+                      {civ.iconSrc ? (
+                        <Image
+                          src={civ.iconSrc}
+                          alt={civ.nameZh}
+                          fill
+                          className="object-contain p-1"
+                        />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center font-serif-tc text-xs font-bold text-brown-soft">
+                          {civ.nameZh.slice(0, 1)}
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
               </div>
             )}
           </div>
-        </div>
-        <p className="mt-3.5 text-center font-serif-tc text-xs font-bold tracking-wide text-brown-soft">
-          遊戲內模型 · Monastery
-        </p>
 
-        <div className="flex flex-col gap-8 pt-10">
-          {group.description && (
-            <section>
-              <SectionHeading>設計考據</SectionHeading>
-              <p className="font-sans-tc text-[17px] leading-[2] text-brown-soft">
-                {group.description}
+          {/* 施工中提示：取代原本的設計考據／現實原型建築／共用文明段落 */}
+          <div className="mt-6 flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center lg:mt-8">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment">
+              <WipIcon className="h-[26px] w-[26px] text-gold-dark" />
+            </div>
+            <div>
+              <p className="mb-2 font-serif-tc text-base font-black text-brown">
+                修道院文章頁面仍在施工中
               </p>
-            </section>
-          )}
-
-          {isPlaceholder ? (
-            /* 原本現實原型建築／共用文明各自獨立的「還沒整理」空狀態，合併成一塊
-               淡化附註，不再用兩張跟正文一樣重的卡片佔版面 */
-            <div className="mx-auto max-w-[520px] rounded-2xl border border-dashed border-border-gold px-5 py-4 text-center">
-              <p className="mb-1 font-serif-tc text-[13px] font-black text-brown-soft">
-                設計考據・實景照・共用文明　尚未整理
-              </p>
-              <p className="font-sans-tc text-xs leading-relaxed text-brown-soft/80">
-                建築中文名稱已查證 AoE II Wiki 確認，設計考據、實景照與共用文明清單還在對照中，補齊後會出現在這裡。
+              <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
+                這個建築風格的設計考據與現實原型建築說明還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
               </p>
             </div>
-          ) : (
-            <>
-              <section>
-                <SectionHeading>現實原型建築</SectionHeading>
-                {group.realBuilding ? (
-                  <>
-                    {group.realImageSrc && (
-                      <figure className="mb-4 overflow-hidden rounded-xl border border-border-gold">
-                        <div className="relative aspect-[16/9] bg-parchment-panel">
-                          <Image
-                            src={group.realImageSrc}
-                            alt={group.realBuilding.name}
-                            fill
-                            className="object-cover brightness-[1.02] contrast-[.97] saturate-[.82]"
-                            sizes="(min-width: 768px) 720px, 100vw"
-                          />
-                          {/* 實景照的色溫跟去背模型差一整級，罩一層羊皮紙 multiply 拉近 */}
-                          <span
-                            aria-hidden
-                            className="pointer-events-none absolute inset-0 bg-parchment-header opacity-[.18] mix-blend-multiply"
-                          />
-                        </div>
-                        <figcaption className="border-t border-border-gold bg-parchment-panel px-4 py-2 font-serif-tc text-xs font-bold tracking-wide text-brown-soft">
-                          {group.realBuilding.name.split(" ")[0]}　實景
-                        </figcaption>
-                      </figure>
-                    )}
-                    <p className="mb-2 font-serif-tc text-base font-black text-brown">
-                      {group.realBuilding.name}
-                    </p>
-                    <p className="font-sans-tc text-[17px] leading-[2] text-brown-soft">
-                      {group.realBuilding.note}
-                    </p>
-                  </>
-                ) : (
-                  /* 空狀態不留白：明講「還沒整理」，讀者才知道那裡之後會有東西，
-                     而不是以為這個風格沒有原型 */
-                  <div className="rounded-xl border border-dashed border-border-gold bg-parchment-panel px-5 py-4">
-                    <p className="mb-1.5 font-serif-tc text-sm font-bold text-brown">還沒整理</p>
-                    <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft">
-                      這個風格的現實原型建築與照片還沒補上。補齊之後，這裡會是一張實景照，加上那座建築本身的科普。
-                    </p>
-                  </div>
-                )}
-              </section>
-
-              <section>
-                <SectionHeading>
-                  {group.civs.length === 1 ? "使用這個風格的文明" : "共用這個風格的文明"}
-                </SectionHeading>
-                {group.civs.length > 0 ? (
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    {group.civs.map((civ) => (
-                      <Link
-                        key={civ.nameEn}
-                        href={`/civs/${slugify(civ.nameEn)}`}
-                        className="flex min-h-14 items-center gap-3 rounded-xl border border-border-gold bg-parchment-panel px-3.5 py-2.5 transition-colors hover:border-gold-dark hover:bg-parchment"
-                      >
-                        <span className="relative block h-[34px] w-[34px] shrink-0">
-                          {civ.iconSrc ? (
-                            <Image
-                              src={civ.iconSrc}
-                              alt=""
-                              width={34}
-                              height={34}
-                              className="h-full w-full object-contain"
-                            />
-                          ) : (
-                            <span className="flex h-full w-full items-center justify-center rounded-full bg-parchment-header text-xs font-bold text-brown-soft">
-                              {civ.nameEn.slice(0, 1)}
-                            </span>
-                          )}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-serif-tc text-[15px] font-bold leading-snug text-brown">
-                            {civ.nameZh}
-                            <span className="ml-1.5 text-xs font-normal text-brown-soft">
-                              {civ.nameEn}
-                            </span>
-                          </span>
-                          <span className="block text-xs leading-snug text-brown-soft">
-                            {civ.civType}
-                          </span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="font-sans-tc text-base text-brown-soft">所屬文明尚未整理</p>
-                )}
-              </section>
-            </>
-          )}
-        </div>
-
-        <nav className="mt-10 border-t border-border-gold pt-6">
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            <Link
-              href={`/monasteries/${prev.slug}`}
-              className="flex flex-col gap-0.5 rounded-xl border border-border-gold px-4 py-3 transition-colors hover:border-gold-dark"
-            >
-              <span className="font-serif-tc text-[11.5px] font-bold tracking-wider text-gold-dark">
-                ← 上一種
-              </span>
-              <span className="font-mono text-[15px] font-black text-brown">
-                {prev.styleName}
-              </span>
-            </Link>
-            <Link
-              href={`/monasteries/${next.slug}`}
-              className="flex flex-col gap-0.5 rounded-xl border border-border-gold px-4 py-3 transition-colors hover:border-gold-dark sm:text-right"
-            >
-              <span className="font-serif-tc text-[11.5px] font-bold tracking-wider text-gold-dark">
-                下一種 →
-              </span>
-              <span className="font-mono text-[15px] font-black text-brown">
-                {next.styleName}
-              </span>
-            </Link>
           </div>
 
-          <p className="mb-2.5 mt-6 font-serif-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
-            全部 {total} 種建築風格
-          </p>
-          {/* 橫向縮圖列：不用回索引頁也能直接跳到任何一篇，目前這一篇highlight */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-            {allGroups.map((item) => {
-              const current = item.slug === group.slug;
-              return (
-                <Link
-                  key={item.id}
-                  href={`/monasteries/${item.slug}`}
-                  aria-current={current ? "page" : undefined}
-                  className={`flex w-[92px] shrink-0 flex-col items-center rounded-lg border p-1.5 transition-colors ${
-                    current
-                      ? "border-gold-dark bg-parchment-header"
-                      : "border-border-gold bg-parchment-panel hover:border-gold-dark"
-                  }`}
-                >
-                  <span className="relative block h-14 w-full">
-                    {item.imageSrc && (
-                      <Image
-                        src={item.imageSrc}
-                        alt=""
-                        fill
-                        className="object-contain"
-                        sizes="92px"
-                      />
-                    )}
-                  </span>
-                  <span
-                    className={`mt-1 text-center font-mono text-[11px] font-bold leading-tight ${
-                      current ? "text-brown" : "text-brown-soft"
+          {/* 手機／平板專用導覽：桌機已經有側欄清單，這裡只在 lg 以下顯示 */}
+          <nav className="mt-8 border-t border-border-gold pt-5 lg:hidden">
+            <p className="mb-2.5 font-serif-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
+              全部 {total} 種建築風格
+            </p>
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+              {allGroups.map((item) => {
+                const current = item.slug === group.slug;
+                return (
+                  <Link
+                    key={item.id}
+                    href={`/monasteries/${item.slug}`}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex w-[92px] shrink-0 flex-col items-center rounded-lg border p-1.5 transition-colors ${
+                      current
+                        ? "border-gold-dark bg-parchment-header"
+                        : "border-border-gold bg-parchment-panel hover:border-gold-dark"
                     }`}
                   >
-                    {item.styleName}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
-      </main>
+                    <span className="relative block h-14 w-full">
+                      {item.imageSrc && (
+                        <Image
+                          src={item.imageSrc}
+                          alt=""
+                          fill
+                          className="object-contain"
+                          sizes="92px"
+                        />
+                      )}
+                    </span>
+                    <span
+                      className={`mt-1 text-center font-mono text-[11px] font-bold leading-tight ${
+                        current ? "text-brown" : "text-brown-soft"
+                      }`}
+                    >
+                      {item.styleName}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        </article>
+      </div>
     </div>
   );
 }

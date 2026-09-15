@@ -39,7 +39,6 @@ import NavLink from "@/components/NavLink";
 import DetailVisitedToggle from "@/components/DetailVisitedToggle";
 import DetailHomeLink from "@/components/DetailHomeLink";
 import DetailBottomBar from "@/components/DetailBottomBar";
-import DetailFooter from "@/components/DetailFooter";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
 import SwipeCivNav from "@/components/SwipeCivNav";
 import { articleMarkdownComponents } from "@/components/articleMarkdownComponents";
@@ -396,6 +395,19 @@ function TeamBonusSection({ teamBonus }: { teamBonus?: string }) {
   );
 }
 
+// 資訊卡收尾花飾：純裝飾，不是 <section>，放在 InfoSheet 最後一個 <section> 後面，
+// 讓團隊加成（原本因為 last-child 選到器被拿掉下邊框）重新變回有分隔線的一般小節，
+// 讀者看到這個菱形花飾才是「資料到這裡結束了」的訊號，不用再靠邊框消失來暗示。
+function InfoEndCap() {
+  return (
+    <div aria-hidden className="flex items-center justify-center gap-3 pt-1">
+      <span className="h-px w-full max-w-[100px] bg-gradient-to-l from-border-gold to-transparent" />
+      <span className="h-2 w-2 shrink-0 rotate-45 border-[1.5px] border-gold" />
+      <span className="h-px w-full max-w-[100px] bg-gradient-to-r from-border-gold to-transparent" />
+    </div>
+  );
+}
+
 export default async function CivDetailPage({
   params,
 }: {
@@ -749,6 +761,7 @@ export default async function CivDetailPage({
           <TeamBonusSection teamBonus={civ.teamBonus} />
           {/* 跟團行程（TourInfoPlaceholder）暫時隱藏：功能還沒上線，先不在頁面上露出。
               要恢復時把 <TourInfoPlaceholder /> 放回這裡即可，元件本身保留未刪。 */}
+          <InfoEndCap />
         </InfoSheet>
       </div>
     </div>
@@ -756,9 +769,8 @@ export default async function CivDetailPage({
 
   return (
     <DetailViewProvider defaultView="info">
-      <div className="bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-        <div className="min-h-screen 2xl:h-screen 2xl:overflow-hidden">
-          <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
+      <div className="min-h-screen bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat 2xl:h-screen 2xl:overflow-hidden">
+        <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
             {/* 換文明時最容易「閃」的就是資訊頁預設顯示的城堡圖——提前把上一個／下一個文明的
             城堡圖塞進瀏覽器快取，真的切過去時圖片多半已經在本機，不用重新跟伺服器要 */}
             <PreloadAdjacentCastle
@@ -861,8 +873,6 @@ export default async function CivDetailPage({
               <DetailBottomBar nameEn={civ.nameEn} civNames={civNames} />
             </div>
           </div>
-        </div>
-        <DetailFooter nameEn={civ.nameEn} civNames={civNames} />
       </div>
     </DetailViewProvider>
   );
