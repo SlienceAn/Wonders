@@ -57,11 +57,12 @@ function PrototypeSidebar({
   buildingWordEn: string;
 }) {
   return (
-    <aside className="hidden shrink-0 lg:block lg:w-[280px] 2xl:h-full">
-      {/* lg~xl：頁面本身會捲動，用 sticky 固定在視窗上緣。2xl+：外層改成固定高度、
-          由文章欄自己內部捲動，這裡沒有頁面捲動可以 sticky，改成清單自己捲（內容通常
-          很短，幾乎不會用到，純粹防止極端情況被裁掉） */}
-      <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm 2xl:static 2xl:h-full 2xl:overflow-y-auto">
+    <aside className="hidden shrink-0 lg:block lg:w-[280px] 2xl:max-h-full">
+      {/* lg~xl：頁面本身會捲動，用 sticky 固定在視窗上緣。2xl+：外層鎖固定高度、
+          由文章欄自己內部捲動，側欄改用 max-h-full 讓高度跟著自己的內容走（不再跟
+          右邊正文卡片強制同高），只有內容長到超過可用高度時才加 overflow-y-auto
+          自己捲，純粹防止極端情況被裁掉 */}
+      <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm 2xl:static 2xl:max-h-full 2xl:overflow-y-auto">
         <p className="mb-4 text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
           {buildingWord}參考 · {buildingWordEn.toUpperCase()}
         </p>
@@ -101,9 +102,16 @@ function PrototypeSidebar({
                         : "border-b border-dashed border-border-gold"
                     }`}
                   >
-                    {prototypes.length > 1 && (
+                    {prototypes.length > 1 ? (
                       <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold-dark text-[10px] font-black text-white">
                         {i + 1}
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="shrink-0 text-[6px] text-gold-dark"
+                      >
+                        ●
                       </span>
                     )}
                     <div className="min-w-0">
@@ -198,7 +206,7 @@ export default function CastleResearch({
         buildingWord={buildingWord}
         hasWonderHistory={hasWonderHistory}
       />
-      <div className="lg:flex lg:items-start lg:gap-4 2xl:h-full 2xl:min-h-0 2xl:items-stretch">
+      <div className="lg:flex lg:items-start lg:gap-4 2xl:h-full 2xl:min-h-0">
         <PrototypeSidebar
           prototypes={prototypes}
           modelSrc={modelSrc}
