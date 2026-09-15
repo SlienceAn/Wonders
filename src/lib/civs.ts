@@ -215,7 +215,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["萬里長城 Great Wall of China"],
     uniqueUnitDetails: [
       { name: "連弩兵", nameEn: "Chu Ko Nu", effect: "步弓兵" },
-      { name: "龍舟", nameEn: "Junk", effect: "戰艦" },
+      { name: "龍舟", nameEn: "Dragon Ship", effect: "戰艦" },
     ],
     uniqueTechDetails: [
       {
