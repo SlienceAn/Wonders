@@ -30,7 +30,6 @@ import ChroniclesBadge from "@/components/ChroniclesBadge";
 import DetailViewSwitch, {
   DetailViewProvider,
 } from "@/components/DetailViewSwitch";
-import DetailHeightLock from "@/components/DetailHeightLock";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
 import PreservationBadge from "@/components/PreservationBadge";
@@ -468,12 +467,12 @@ export default async function CivDetailPage({
 
   const historyContent = (
     // 2xl+：跟城堡考究同一套做法——鋪一層羊皮紙底、分頁列＋左右兩張獨立卡片。
-    // 正文不限制高度、文章多長就顯示多長，比一屏高就整頁自然往下捲（不用內部小捲動框），
-    // 所以這裡不用再鎖 h-full/min-h-0，側欄（items-start）也只依自己的內容收合，
-    // 不強制跟正文卡片等高。2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
-    <div className="2xl:flex 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
+    // 側欄（items-start）只依自己的內容高度收合，不強制跟正文卡片等高；正文卡片維持
+    // 原本鎖死視窗高度＋內部捲動軸（ScrollFadeBox），不會把整個頁面撐高。
+    // 2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
+    <div className="2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
       <HistoryViewTabs buildingWord={castleWord} />
-      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:items-start 2xl:gap-4">
+      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:min-h-0 2xl:flex-1 2xl:items-start 2xl:gap-4">
         <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
           {wonder?.worldWonder && (
             <div className="shrink-0">
@@ -481,12 +480,10 @@ export default async function CivDetailPage({
               <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown 2xl:hidden">
                 {wonder.worldWonder}
               </h2>
-              {/* 桌機（2xl+）：側欄只當索引用，標題縮小、靠左，主圖搬去右邊正文卡片當主視覺 */}
-              <p className="hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
+              {/* 桌機（2xl+）：側欄只當索引用，標籤置中；名稱不再重複顯示一次
+                  ——下面圖片的標題已經直接寫奇觀名稱了 */}
+              <p className="hidden text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
                 奇觀原型 · WONDER
-              </p>
-              <p className="hidden truncate font-serif-tc text-base font-black text-brown 2xl:block">
-                {wonder.worldWonder}
               </p>
             </div>
           )}
@@ -501,11 +498,11 @@ export default async function CivDetailPage({
             />
           </div>
 
-          {/* 桌機（2xl+）：奇觀圖留在側欄，標題跟邊框比照下面的「地圖」「現存奇觀樣貌」
-              同一套語彙，三個區塊變成同一套視覺語言 */}
+          {/* 桌機（2xl+）：奇觀圖留在側欄，標題直接寫奇觀名稱，跟邊框比照下面的「地圖」
+              「現存奇觀樣貌」同一套語彙（置中），三個區塊變成同一套視覺語言 */}
           <div className="hidden shrink-0 2xl:block">
-            <h2 className="mb-2 font-serif-tc text-sm font-bold text-brown">
-              遊戲模型
+            <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown">
+              {wonder?.worldWonder}
             </h2>
             <div className="relative h-[150px] overflow-hidden rounded border border-border-gold bg-white">
               <DetailImageBox
@@ -521,9 +518,9 @@ export default async function CivDetailPage({
               桌機（2xl+）沒有大圖，改成單欄上下堆疊，跟城堡考究的側欄同一套語彙 */}
           <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md 2xl:max-w-none 2xl:grid-cols-1 2xl:gap-5">
             <div>
-              {/* 桌機（2xl+）：跟城堡考究側欄同一套做法，純文字標題不加左側短豎條。
+              {/* 桌機（2xl+）：跟城堡考究側欄同一套做法，純文字標題不加左側短豎條，置中。
                   手機／平板維持置中純文字 */}
-              <h2 className="mb-2 hidden truncate font-serif-tc text-sm font-bold text-brown 2xl:block">
+              <h2 className="mb-2 hidden truncate text-center font-serif-tc text-sm font-bold text-brown 2xl:block">
                 {location}
               </h2>
               <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
@@ -543,9 +540,9 @@ export default async function CivDetailPage({
               </Lightbox>
             </div>
             <div>
-              {/* 桌機（2xl+）：標題不加左側短豎條，完整度徽章直接接在標題文字旁邊，
+              {/* 桌機（2xl+）：標題不加左側短豎條，置中，完整度徽章直接接在標題文字旁邊，
                   不再疊在照片左上角 */}
-              <h2 className="mb-2 hidden items-center gap-1.5 font-serif-tc text-sm font-bold text-brown 2xl:flex">
+              <h2 className="mb-2 hidden items-center justify-center gap-1.5 font-serif-tc text-sm font-bold text-brown 2xl:flex">
                 現存奇觀樣貌
                 {wonder?.preservationStatus && (
                   <PreservationBadge
@@ -634,8 +631,8 @@ export default async function CivDetailPage({
           </div>
         </div>
 
-        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
-          <div className="flex flex-col">
+        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:self-stretch 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
+          <div className="flex flex-col 2xl:h-full">
             {/* 標題跟主圖都搬回左欄側欄了，2xl+ 這裡不重複顯示、直接從內文開始；
                 沒有文章內容時交給下面的「文明特色」標題 */}
             {!wonderArticle && (
@@ -650,9 +647,8 @@ export default async function CivDetailPage({
             )}
             {articleSections ? (
               <>
-                {/* 桌機（2xl+）：正文不限制高度，文章多長就顯示多長，比一屏高就整頁自然
-                    往下捲，不用內部小捲動框 */}
-                <div className="hidden 2xl:block">
+                {/* 桌機（2xl+）：正文鎖死視窗高度，比一屏高就靠內部捲動軸捲動 */}
+                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
                   <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
@@ -661,7 +657,7 @@ export default async function CivDetailPage({
                       {wonderArticle}
                     </ReactMarkdown>
                   </div>
-                </div>
+                </ScrollFadeBox>
 
                 {/* 手機／平板（<2xl）：仿維基百科手機版的章節摺疊清單 */}
                 <div className="2xl:hidden">
@@ -672,7 +668,7 @@ export default async function CivDetailPage({
                 </div>
               </>
             ) : (
-              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-auto">
+              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
                 <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   {civ.desc}
                 </p>
@@ -761,7 +757,7 @@ export default async function CivDetailPage({
   return (
     <DetailViewProvider defaultView="info">
       <div className="bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-        <DetailHeightLock>
+        <div className="min-h-screen 2xl:h-screen 2xl:overflow-hidden">
           <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
             {/* 換文明時最容易「閃」的就是資訊頁預設顯示的城堡圖——提前把上一個／下一個文明的
             城堡圖塞進瀏覽器快取，真的切過去時圖片多半已經在本機，不用重新跟伺服器要 */}
@@ -865,7 +861,7 @@ export default async function CivDetailPage({
               <DetailBottomBar nameEn={civ.nameEn} civNames={civNames} />
             </div>
           </div>
-        </DetailHeightLock>
+        </div>
         <DetailFooter nameEn={civ.nameEn} civNames={civNames} />
       </div>
     </DetailViewProvider>

@@ -13,15 +13,16 @@ export default function HistoryViewTabs({
 }) {
   const { setView } = useDetailView();
   return (
-    <div className="mb-4 hidden 2xl:inline-flex 2xl:shrink-0 2xl:gap-1 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-1 2xl:shadow-sm">
+    // 寬度跟左邊側欄同寬（280px），上下對齊；兩個分頁平分寬度
+    <div className="mb-4 hidden 2xl:flex 2xl:w-[280px] 2xl:shrink-0 2xl:gap-1 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-1 2xl:shadow-sm">
       <button
         type="button"
         onClick={() => setView("castle")}
-        className="rounded-lg px-5 py-2 font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
+        className="flex-1 rounded-lg px-5 py-2 text-center font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
       >
         {buildingWord}考究
       </button>
-      <span className="rounded-lg bg-gold-dark px-5 py-2 font-serif-tc text-sm font-black text-white">
+      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-serif-tc text-sm font-black text-white">
         奇觀歷史
       </span>
     </div>
