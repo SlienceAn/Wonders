@@ -23,6 +23,7 @@ import DetailImageBox from "@/components/DetailImageBox";
 import PreloadAdjacentCastle from "@/components/PreloadAdjacentCastle";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import CastleResearch from "@/components/CastleResearch";
+import HistoryViewTabs from "@/components/HistoryViewTabs";
 import Lightbox from "@/components/Lightbox";
 import InfoPopover from "@/components/InfoPopover";
 import ChroniclesBadge from "@/components/ChroniclesBadge";
@@ -72,12 +73,21 @@ function InfoSheet({ children }: { children: React.ReactNode }) {
   );
 }
 
-function InfoSection({ heading, children }: { heading?: string; children: React.ReactNode }) {
+function InfoSection({
+  heading,
+  children,
+}: {
+  heading?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section>
       {heading && (
         <p className="mb-2 flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
-          <span aria-hidden className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark" />
+          <span
+            aria-hidden
+            className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+          />
           {heading}
         </p>
       )}
@@ -121,18 +131,34 @@ function WatermarkSection({
               <div className="flex h-full w-full items-center justify-center">
                 <div
                   className={`relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl p-10 ${
-                    thumbFramed ? "border border-border-gold bg-parchment-panel" : ""
+                    thumbFramed
+                      ? "border border-border-gold bg-parchment-panel"
+                      : ""
                   }`}
                 >
-                  <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="90vw" />
+                  <Image
+                    src={thumbSrc}
+                    alt={thumbAlt}
+                    fill
+                    className="object-contain"
+                    sizes="90vw"
+                  />
                 </div>
               </div>
             }
           >
-            <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-4" sizes="420px" />
+            <Image
+              src={thumbSrc}
+              alt={thumbAlt}
+              fill
+              className="object-contain p-4"
+              sizes="420px"
+            />
           </Lightbox>
         )}
-        <p className="text-justify text-base leading-relaxed text-brown-soft">{text}</p>
+        <p className="text-justify text-base leading-relaxed text-brown-soft">
+          {text}
+        </p>
       </div>
     </InfoSection>
   );
@@ -153,12 +179,20 @@ function HistoricalBasisSection({
         {entries.map((entry) => (
           <div key={entry.nameZh}>
             <p className="flex flex-wrap items-baseline gap-2 text-sm">
-              <span aria-hidden className="text-[6px] text-gold-dark">●</span>
-              <span className="font-serif-tc font-black text-brown">{entry.nameZh}</span>
-              <span className="font-mono text-xs text-gold-dark">{entry.nameEn}</span>
+              <span aria-hidden className="text-[6px] text-gold-dark">
+                ●
+              </span>
+              <span className="font-serif-tc font-black text-brown">
+                {entry.nameZh}
+              </span>
+              <span className="font-mono text-xs text-gold-dark">
+                {entry.nameEn}
+              </span>
               <span className="text-xs text-brown-soft">· {entry.period}</span>
             </p>
-            <p className="pl-[14px] text-base leading-relaxed text-brown-soft">{entry.note}</p>
+            <p className="pl-[14px] text-base leading-relaxed text-brown-soft">
+              {entry.note}
+            </p>
           </div>
         ))}
       </div>
@@ -189,7 +223,6 @@ function DescQuoteSection({ text }: { text: string }) {
   );
 }
 
-
 // 「中文名 English Name」格式的名稱拆成中英兩段，DetailEntryRow 的項目清單用
 function splitName(name: string): { zh: string; en: string } {
   const [zh, ...rest] = name.split(" ");
@@ -209,7 +242,13 @@ function renderHighlighted(text: string) {
   );
 }
 
-function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: UniqueEntry }) {
+function UniqueEntryRow({
+  icon,
+  entry,
+}: {
+  icon?: React.ReactNode;
+  entry: UniqueEntry;
+}) {
   return (
     <li className="flex items-center gap-2">
       {icon ? (
@@ -220,7 +259,10 @@ function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: Unique
           {icon}
         </span>
       ) : (
-        <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center text-[6px] text-gold-dark">
+        <span
+          aria-hidden
+          className="flex h-6 w-6 shrink-0 items-center justify-center text-[6px] text-gold-dark"
+        >
           ●
         </span>
       )}
@@ -236,7 +278,9 @@ function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: Unique
             trigger={
               <>
                 {entry.name}
-                {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+                {entry.nameEn && (
+                  <span className="text-brown-soft">（{entry.nameEn}）</span>
+                )}
               </>
             }
           >
@@ -245,7 +289,9 @@ function UniqueEntryRow({ icon, entry }: { icon?: React.ReactNode; entry: Unique
         ) : (
           <span className="font-bold text-brown">
             {entry.name}
-            {entry.nameEn && <span className="text-brown-soft">（{entry.nameEn}）</span>}
+            {entry.nameEn && (
+              <span className="text-brown-soft">（{entry.nameEn}）</span>
+            )}
           </span>
         )}
         ：{entry.effect}
@@ -293,7 +339,11 @@ function UniqueTechsSection({
               key={i}
               icon={
                 <Image
-                  src={i % 2 === 0 ? "/images/UniqueTechCastle-DE.webp" : "/images/UniqueTechImperialDE.webp"}
+                  src={
+                    i % 2 === 0
+                      ? "/images/UniqueTechCastle-DE.webp"
+                      : "/images/UniqueTechImperialDE.webp"
+                  }
                   alt={i % 2 === 0 ? "城堡時代科技" : "帝王時代科技"}
                   width={48}
                   height={48}
@@ -317,8 +367,13 @@ function CivBonusesSection({ civBonuses }: { civBonuses?: string[] }) {
     <InfoSection heading="文明加成">
       <ul className="flex flex-col gap-1.5">
         {civBonuses.map((bonus, i) => (
-          <li key={i} className="flex items-baseline gap-2 text-base leading-relaxed text-brown-soft">
-            <span aria-hidden className="text-[6px] text-gold-dark">●</span>
+          <li
+            key={i}
+            className="flex items-baseline gap-2 text-base leading-relaxed text-brown-soft"
+          >
+            <span aria-hidden className="text-[6px] text-gold-dark">
+              ●
+            </span>
             <span>{renderHighlighted(bonus)}</span>
           </li>
         ))}
@@ -331,7 +386,9 @@ function TeamBonusSection({ teamBonus }: { teamBonus?: string }) {
   if (!teamBonus) return null;
   return (
     <InfoSection heading="團隊加成">
-      <p className="text-base leading-relaxed text-brown-soft">{renderHighlighted(teamBonus)}</p>
+      <p className="text-base leading-relaxed text-brown-soft">
+        {renderHighlighted(teamBonus)}
+      </p>
     </InfoSection>
   );
 }
@@ -386,184 +443,215 @@ export default async function CivDetailPage({
     castlePrototypeNames.length > 1
       ? `${castlePrototypeNames.length} 處建築`
       : (castlePrototypeNames[0] ?? null);
-  const wonder = applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
+  const wonder = applyWonderOverride(
+    civ.nameEn,
+    getWonderByCivNameZh(civ.nameZh),
+  );
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
-  const articleSections = wonderArticle ? splitArticleSections(wonderArticle) : null;
+  const articleSections = wonderArticle
+    ? splitArticleSections(wonderArticle)
+    : null;
   // 所屬地區改顯示奇觀實際所在的現代國家／城市，沒有奇觀資料時退回文明的地區分類
   const location = wonder
     ? [wonder.modernCountry, wonder.modernCity].filter(Boolean).join("，")
     : civ.region;
 
-  const historyContent = (
-    <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] 2xl:min-h-0 2xl:flex-1">
-      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0">
-        {wonder?.worldWonder && (
-          <div className="shrink-0">
-            {/* 桌機（2xl+）套用修道院文章頁的做法：標題上方加一行小標籤。手機／平板不變 */}
-            <p className="mb-1.5 hidden text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
-              奇觀原型 · WONDER
-            </p>
-            <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown">
-              {wonder.worldWonder}
-            </h2>
-          </div>
-        )}
-        {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
-        <div className="flex min-h-0 flex-1 items-center justify-center">
-          <DetailImageBox
-            src={heroImage}
-            alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
-            icon={civ.icon}
-            stretch
-          />
-        </div>
+  // 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle），切換鈕、
+  // 標題、考究頁標籤都要跟著換。奇觀歷史的分頁列要用到，所以搬到 historyContent 前面。
+  const castleWord = civ.isChronicles ? "堡壘" : "城堡";
+  const castleWordEn = civ.isChronicles ? "Fort" : "Castle";
 
-        {/* 奇觀所在地／現存奇觀樣貌：固定在大圖下方，手機/平板/桌機都並排兩欄 */}
-        <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
-          <div>
-            {/* 桌機（2xl+）：跟奇觀歷史右欄的小標題同一套「金色短豎條」語彙，手機／平板維持置中純文字 */}
-            <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
-              <span aria-hidden className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark" />
-              <span className="truncate">{location}</span>
-            </h2>
-            <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
-              {location}
-            </h2>
-            <Lightbox
-              alt={`${location} 位置地圖`}
-              triggerClassName="block w-full"
-              full={
-                <div className="mx-auto w-full max-w-xl">
-                  <WonderMap coordinates={wonderLocation} />
-                </div>
-              }
-              fullMaxWidthClassName="max-w-xl"
-            >
-              <WonderMap coordinates={wonderLocation} />
-            </Lightbox>
+  const historyContent = (
+    // 2xl+：跟城堡考究同一套做法——鋪一層羊皮紙底、分頁列＋左右兩張獨立卡片。
+    // 2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
+    <div className="2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
+      <HistoryViewTabs buildingWord={castleWord} />
+      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:min-h-0 2xl:flex-1 2xl:items-stretch 2xl:gap-4">
+        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:overflow-y-auto 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
+          {wonder?.worldWonder && (
+            <div className="shrink-0">
+              {/* 桌機（2xl+）套用修道院文章頁的做法：標題上方加一行小標籤。手機／平板不變 */}
+              <p className="mb-1.5 hidden text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
+                奇觀原型 · WONDER
+              </p>
+              <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown">
+                {wonder.worldWonder}
+              </h2>
+            </div>
+          )}
+          {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
+          <div className="flex min-h-0 flex-1 items-center justify-center">
+            <DetailImageBox
+              src={heroImage}
+              alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
+              icon={civ.icon}
+              stretch
+            />
           </div>
-          <div>
-            <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
-              <span aria-hidden className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark" />
-              現存奇觀樣貌
-            </h2>
-            <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
-              現存奇觀樣貌
-            </h2>
-            {realWonderPhoto ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
-                <Lightbox
-                  alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
-                  triggerClassName="relative block h-full w-full"
-                  full={
-                    <Image
+
+          {/* 奇觀所在地／現存奇觀樣貌：固定在大圖下方，手機/平板/桌機都並排兩欄 */}
+          <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
+            <div>
+              {/* 桌機（2xl+）：跟奇觀歷史右欄的小標題同一套「金色短豎條」語彙，手機／平板維持置中純文字 */}
+              <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
+                <span
+                  aria-hidden
+                  className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark"
+                />
+                <span className="truncate">{location}</span>
+              </h2>
+              <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
+                {location}
+              </h2>
+              <Lightbox
+                alt={`${location} 位置地圖`}
+                triggerClassName="block w-full"
+                full={
+                  <div className="mx-auto w-full max-w-xl">
+                    <WonderMap coordinates={wonderLocation} />
+                  </div>
+                }
+                fullMaxWidthClassName="max-w-xl"
+              >
+                <WonderMap coordinates={wonderLocation} />
+              </Lightbox>
+            </div>
+            <div>
+              <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
+                <span
+                  aria-hidden
+                  className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark"
+                />
+                現存奇觀樣貌
+              </h2>
+              <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
+                現存奇觀樣貌
+              </h2>
+              {realWonderPhoto ? (
+                <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-gold bg-parchment-panel">
+                  <Lightbox
+                    alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                    triggerClassName="relative block h-full w-full"
+                    full={
+                      <Image
+                        src={realWonderPhoto}
+                        alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
+                        fill
+                        className="object-contain"
+                        sizes="100vw"
+                      />
+                    }
+                    fullMaxWidthClassName="max-w-2xl"
+                  >
+                    <FadeImage
                       src={realWonderPhoto}
                       alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
                       fill
-                      className="object-contain"
-                      sizes="100vw"
+                      className="object-cover"
+                      sizes="(min-width: 1024px) 256px, 45vw"
                     />
-                  }
-                  fullMaxWidthClassName="max-w-2xl"
-                >
-                  <FadeImage
-                    src={realWonderPhoto}
-                    alt={`${wonder?.worldWonder ?? civ.nameZh} 現存樣貌`}
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 256px, 45vw"
-                  />
-                </Lightbox>
-                {wonder?.preservationStatus && (
-                  <PreservationBadge status={wonder.preservationStatus} />
-                )}
-              </div>
-            ) : (
-              <>
-                {/* 手機／平板（<2xl）：維持原本的簡短佔位框 */}
-                <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center 2xl:hidden">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-6 w-6 text-brown-soft/50"
-                    aria-hidden
-                  >
-                    <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
-                    <circle cx="9" cy="10" r="1.6" />
-                    <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
-                    <path d="M4 20l16-15" />
-                  </svg>
-                  <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
-                    無現存樣貌影像可考
-                  </p>
+                  </Lightbox>
                   {wonder?.preservationStatus && (
-                    <PreservationBadge status={wonder.preservationStatus} onParchment />
+                    <PreservationBadge status={wonder.preservationStatus} />
                   )}
                 </div>
-                {/* 桌機（2xl+）：跟修道院文章頁「還沒整理」同一套做法，明講缺什麼，不是單純留白 */}
-                <div className="relative hidden rounded-xl border border-dashed border-border-gold bg-parchment-panel px-4 py-3.5 2xl:block">
-                  <p className="mb-1 font-serif-tc text-[13px] font-bold text-brown">還沒整理</p>
-                  <p className="font-sans-tc text-[12.5px] leading-relaxed text-brown-soft">
-                    這座奇觀的現存實景照片還在整理中，補齊之後會換成實景照。
-                  </p>
-                  {wonder?.preservationStatus && (
-                    <PreservationBadge status={wonder.preservationStatus} onParchment />
-                  )}
+              ) : (
+                <>
+                  {/* 手機／平板（<2xl）：維持原本的簡短佔位框 */}
+                  <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded border border-dashed border-border-gold bg-parchment-panel px-3 text-center 2xl:hidden">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-6 w-6 text-brown-soft/50"
+                      aria-hidden
+                    >
+                      <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+                      <circle cx="9" cy="10" r="1.6" />
+                      <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" />
+                      <path d="M4 20l16-15" />
+                    </svg>
+                    <p className="text-[11px] leading-snug text-brown-soft/70 sm:text-xs">
+                      無現存樣貌影像可考
+                    </p>
+                    {wonder?.preservationStatus && (
+                      <PreservationBadge
+                        status={wonder.preservationStatus}
+                        onParchment
+                      />
+                    )}
+                  </div>
+                  {/* 桌機（2xl+）：跟修道院文章頁「還沒整理」同一套做法，明講缺什麼，不是單純留白 */}
+                  <div className="relative hidden rounded-xl border border-dashed border-border-gold bg-parchment-panel px-4 py-3.5 2xl:block">
+                    <p className="mb-1 font-serif-tc text-[13px] font-bold text-brown">
+                      還沒整理
+                    </p>
+                    <p className="font-sans-tc text-[12.5px] leading-relaxed text-brown-soft">
+                      這座奇觀的現存實景照片還在整理中，補齊之後會換成實景照。
+                    </p>
+                    {wonder?.preservationStatus && (
+                      <PreservationBadge
+                        status={wonder.preservationStatus}
+                        onParchment
+                      />
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
+          <div className="flex min-h-0 flex-col 2xl:h-full">
+            {!wonderArticle && (
+              <div className="mb-2 shrink-0">
+                <p className="mb-1.5 hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
+                  奇觀歷史 · HISTORY
+                </p>
+                <h2 className="font-serif-tc text-lg font-bold text-brown">
+                  文明特色
+                </h2>
+              </div>
+            )}
+            {articleSections ? (
+              <>
+                {/* 桌機（2xl+）：維持原本可捲動的整篇文章 */}
+                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
+                  <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={articleMarkdownComponents}
+                    >
+                      {wonderArticle}
+                    </ReactMarkdown>
+                  </div>
+                </ScrollFadeBox>
+
+                {/* 手機／平板（<2xl）：仿維基百科手機版的章節摺疊清單 */}
+                <div className="2xl:hidden">
+                  <ArticleAccordion
+                    intro={articleSections.intro}
+                    sections={articleSections.sections}
+                  />
                 </div>
               </>
+            ) : (
+              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
+                <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+                  {civ.desc}
+                </p>
+              </ScrollFadeBox>
             )}
           </div>
         </div>
       </div>
-
-      <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
-        <div className="flex min-h-0 flex-col 2xl:flex-[5]">
-          {!wonderArticle && (
-            <div className="mb-2 shrink-0">
-              <p className="mb-1.5 hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
-                奇觀歷史 · HISTORY
-              </p>
-              <h2 className="font-serif-tc text-lg font-bold text-brown">文明特色</h2>
-            </div>
-          )}
-          {articleSections ? (
-            <>
-              {/* 桌機（2xl+）：維持原本可捲動的整篇文章 */}
-              <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
-                <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={articleMarkdownComponents}
-                  >
-                    {wonderArticle}
-                  </ReactMarkdown>
-                </div>
-              </ScrollFadeBox>
-
-              {/* 手機／平板（<2xl）：仿維基百科手機版的章節摺疊清單 */}
-              <div className="2xl:hidden">
-                <ArticleAccordion intro={articleSections.intro} sections={articleSections.sections} />
-              </div>
-            </>
-          ) : (
-            <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
-              <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">{civ.desc}</p>
-            </ScrollFadeBox>
-          )}
-        </div>
-      </div>
     </div>
   );
-
-  // 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle），切換鈕、
-  // 標題、考究頁標籤都要跟著換
-  const castleWord = civ.isChronicles ? "堡壘" : "城堡";
-  const castleWordEn = civ.isChronicles ? "Fort" : "Castle";
 
   const castleContent = (
     <CastleResearch
@@ -626,7 +714,10 @@ export default async function CivDetailPage({
             uniqueUnit={civ.uniqueUnit}
             uniqueUnitDetails={civ.uniqueUnitDetails}
           />
-          <UniqueTechsSection uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
+          <UniqueTechsSection
+            uniqueTechs={civ.uniqueTechs}
+            uniqueTechDetails={civ.uniqueTechDetails}
+          />
           <CivBonusesSection civBonuses={civ.civBonuses} />
           <TeamBonusSection teamBonus={civ.teamBonus} />
           {/* 跟團行程（TourInfoPlaceholder）暫時隱藏：功能還沒上線，先不在頁面上露出。
@@ -641,7 +732,10 @@ export default async function CivDetailPage({
       <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
         {/* 換文明時最容易「閃」的就是資訊頁預設顯示的城堡圖——提前把上一個／下一個文明的
             城堡圖塞進瀏覽器快取，真的切過去時圖片多半已經在本機，不用重新跟伺服器要 */}
-        <PreloadAdjacentCastle prevSrc={prevCastleImage} nextSrc={nextCastleImage} />
+        <PreloadAdjacentCastle
+          prevSrc={prevCastleImage}
+          nextSrc={nextCastleImage}
+        />
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
         <KeyboardCivNav
           prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
