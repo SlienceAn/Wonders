@@ -1011,8 +1011,8 @@ const CIVS_DATA: Civ[] = [
       "朝鮮的城堡外觀近似建於18世紀末、朝鮮正祖時期的水原華城；由於水原華城真正建成的年代其實晚於遊戲設定的中世紀，這項設計也被認為是刻意的時代錯置。",
     castlePrototypeNames: ["水原華城"],
     uniqueUnitDetails: [
-      { name: "馬戰車", effect: "馬弓騎兵" },
-      { name: "龜甲船", effect: "戰艦" },
+      { name: "馬戰車", nameEn: "War Wagon", effect: "馬弓騎兵" },
+      { name: "龜甲船", nameEn: "Turtle Ship", effect: "戰艦" },
     ],
     uniqueTechDetails: [
       {
@@ -1632,7 +1632,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["卡爾什特茵城堡 Karlštejn"],
     uniqueUnitDetails: [
       { name: "胡斯派馬車", nameEn: "Hussite Wagon", effect: "攻城火藥單位" },
-      { name: "榴彈砲", effect: "攻城火藥單位" },
+      { name: "榴彈砲", nameEn: "Houfnice", effect: "攻城火藥單位" },
     ],
     uniqueTechDetails: [
       {
@@ -2635,7 +2635,7 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "雅典人的專屬堡壘是以雅典衛城聖域為原型，牆內並置入一尊縮小版的「前衛雅典娜」青銅巨像——原像由雕刻家菲迪亞斯打造，約於西元前456年立於衛城山門與帕德嫩神殿之間，是雅典最著名的地標之一。堡壘中央的建築則採用羅馬式中庭天井（compluvium）的形制；自update 158041起雅典人擁有專屬的堡壘模型，在此之前與斯巴達人共用同一款。",
     castlePrototypeNames: ["雅典衛城堡壘 Acropolis Fort"],
-    uniqueUnitDetails: [{ name: "將軍", effect: "步兵" }],
+    uniqueUnitDetails: [{ name: "將軍", nameEn: "Strategos", effect: "步兵" }],
     uniqueTechDetails: [
       {
         name: "步兵旅指揮官",
@@ -2762,7 +2762,7 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "阿契美尼德的堡壘是波斯波利斯（Persepolis）多座建築的合成，而非特定單棟。四塔輪廓近似萬國門（Gate of All Nations）的重建想像圖，入口採阿契美尼德建築常見的折軸式動線，門面浮雕則取自大流士覲見廳（Apadana）東階梯的波斯與米底衛兵，以及其上的法拉瓦哈（Faravahar）神徽。",
     castlePrototypeNames: ["波斯波利斯 Persepolis"],
-    uniqueUnitDetails: [{ name: "不死軍團", effect: "步兵/弓兵" }],
+    uniqueUnitDetails: [{ name: "不死軍團", nameEn: "Immortal", effect: "步兵/弓兵" }],
     uniqueTechDetails: [
       {
         name: "波斯持盾步兵",
@@ -2844,8 +2844,8 @@ const CIVS_DATA: Civ[] = [
       "阿爾貝亞城門 Arbeia",
     ],
     uniqueUnitDetails: [
-      { name: "百夫長", effect: "騎兵" },
-      { name: "軍團兵", effect: "步兵" },
+      { name: "百夫長", nameEn: "Centurion", effect: "騎兵" },
+      { name: "軍團兵", nameEn: "Legionary", effect: "步兵" },
     ],
     uniqueTechDetails: [
       {
