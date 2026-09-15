@@ -1136,9 +1136,9 @@ const CIVS_DATA: Civ[] = [
     region: "南亞",
     architecture: "南亞建築",
     expansion: "世紀帝國II：遺忘帝國",
-    uniqueUnit: "象弓兵（Elephant Archer）",
+    uniqueUnit: "古拉姆（Ghulam）／帝王駱駝騎兵（Imperial Camel Rider）",
     uniqueTechs: "大幹道（Grand Trunk Road）、沙塔格尼（Shatagni）",
-    desc: "各項科技造價普遍較低，獨有單位象弓兵是生命值高、可持續升級的騎象弓箭手，後期戰力相當可觀。",
+    desc: "各項科技造價普遍較低，獨有單位古拉姆是能刺穿多個目標、專剋弓箭手的步兵，並可用帝王駱駝騎兵科技將重駱駝騎兵升級為生命值與攻擊力更高的版本。",
     historicalBasis: [
       { nameZh: "蒙兀兒帝國、德里蘇丹國與波斯化突厥王朝", nameEn: "Mughal Empire, Delhi Sultanate, Ghaznavid & Ghurid dynasties", period: "10–19 世紀", note: "原「印度人（Indians）」隨《Dynasties of India》資料片拆分出孟加拉、達羅毗荼、瞿折羅三個獨立文明後，剩餘部分改名為「印度斯坦（Hindustanis）」，代表印度北部與阿富汗、巴基斯坦一帶波斯化程度較高的穆斯林蘇丹國，包括蒙兀兒帝國、德里蘇丹國、馬木路克王朝、加茲尼王朝與古爾王朝，涵蓋旁遮普人、普什圖人等多個族群。由於代表的是採用草原遊牧戰術的波斯化突厥王朝，印度斯坦是唯一擁有騎射手（而非象弓手）的印度系文明；介面圖像是取材自蒙兀兒帝國旗幟的「獅子與太陽」圖案。" },
     ],
@@ -2192,7 +2192,7 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: ["赤壁城"],
     uniqueUnitDetails: [
       { name: "火弓兵", nameEn: "Fire Archer", effect: "步弓兵" },
-      { name: "劍士", nameEn: "Swordsman", effect: "步兵" },
+      { name: "劍士", nameEn: "Jian Swordsman", effect: "步兵" },
       { name: "孫堅", nameEn: "Sun Jian", effect: "英雄" },
     ],
     uniqueTechDetails: [
@@ -2272,9 +2272,9 @@ const CIVS_DATA: Civ[] = [
     region: "東亞",
     architecture: "東亞建築",
     expansion: "世紀帝國II：三國",
-    uniqueUnit: "遼刀兵（Liao Dao）／駱駝投石車（Mounted Trebuchet）",
+    uniqueUnit: "遼刀兵（Liao Dao）／機動投石機（Mounted Trebuchet）",
     uniqueTechs: "札甲（Lamellar Armor）、斡魯朵騎兵（Ordo Cavalry）",
-    desc: "以遼朝與西遼為原型，不需要耕種農地、改以牧場放牧取得食物，獨有單位遼刀兵能造成持續傷害，駱駝投石車則是能隨軍移動的攻城武器。",
+    desc: "以遼朝與西遼為原型，不需要耕種農地、改以牧場放牧取得食物，獨有單位遼刀兵能造成持續傷害，機動投石機則是能隨軍移動的攻城武器。",
     historicalBasis: [
       { nameZh: "遼朝與西遼（喀喇契丹）", nameEn: "Liao dynasty & Kara-Khitai (Western Liao)", period: "907–1218 年", note: "隨《The Three Kingdoms》前導更新加入，以遼朝與其西遷後建立的西遼（喀喇契丹）為核心原型，也旁及達斡爾族（契丹後裔之一）與党項人（Tanguts）的文化元素。遼朝由傑出軍事領袖 耶律阿保機（Abaoji Yelü）創建——他趁唐朝國力衰落之際南下擴張，將今日北京一帶納入版圖；遼朝滅亡後，一支皇族與追隨者西遷建立西遼，延續近一世紀（1120–1218 年）。遊戲主打步兵與騎兵，獨有單位「遼刀（Liao Dao）」是可於城堡建造的重步兵，獨有科技「札甲（Lamellar Armor）」可讓步兵與散兵反彈部分近戰傷害，呼應契丹人精湛的甲冑工藝。" },
     ],
@@ -2622,9 +2622,9 @@ const CIVS_DATA: Civ[] = [
     region: "古希臘",
     architecture: "地中海建築",
     expansion: "世紀帝國II：編年史－希臘之戰",
-    uniqueUnit: "投石弩兵（Gastraphetoros）",
+    uniqueUnit: "將軍（Strategos）",
     uniqueTechs: "古典二選一：塔克夏克斯制（Taxiarchs）／三列槳船指揮術（Trierarchies）；帝國二選一：提洛同盟（Delian League）／戰爭稅（Eisphora）",
-    desc: "《編年史：希臘之戰》登場的古典時代文明，擁有專屬的投石弩兵作為火藥單位的替代選擇。",
+    desc: "《編年史：希臘之戰》登場的古典時代文明，獨有單位將軍能為週遭步兵與騎兵提供攻擊加成光環。",
     historicalBasis: [
       { nameZh: "雅典城邦", nameEn: "City-state of Athens", period: "古典希臘時期", note: "隨《Chronicles: Battle for Greece》加入，對應古典希臘時期的雅典城邦。遊戲主打步兵與海軍，可在城鎮中心切換「經濟／海軍／軍事」三種政策風格；獨有單位「將軍（Strategos）」能為週遭單位提供攻擊加成。文明圖徽與象徵是雅典娜的貓頭鷹（Owl of Athena）——古典雅典最具代表性的城邦符號，常見於雅典銀幣（Tetradrachm）之上。" },
     ],
@@ -2745,9 +2745,9 @@ const CIVS_DATA: Civ[] = [
     region: "中東",
     architecture: "中東建築",
     expansion: "世紀帝國II：編年史－亞歷山大大帝",
-    uniqueUnit: "戰車（War Chariot）",
+    uniqueUnit: "不死軍團（Immortal）",
     uniqueTechs: "古典二選一：蘆葦箭（Reed Arrows）／持盾衛隊（Sparabaras）；帝國二選一：鐮刀戰車（Scythed Chariots）／薩加里斯戰斧（Sagaris）",
-    desc: "《編年史：亞歷山大大帝》登場的古波斯帝國文明，擁有專屬的戰車系列作為區域限定單位。",
+    desc: "《編年史：亞歷山大大帝》登場的古波斯帝國文明，獨有單位不死軍團能在近戰步兵與遠程弓兵兩種攻擊模式間切換。",
     historicalBasis: [
       { nameZh: "阿契美尼德波斯帝國", nameEn: "Achaemenid Persian Empire", period: "西元前 6–4 世紀", note: "隨《Chronicles: Battle for Greece》加入，對應以今日伊朗與美索不達米亞為核心的阿契美尼德波斯帝國。帝國於西元前 6 世紀中葉由居魯士大帝（Cyrus）崛起奠基——他反叛米底人並征服巴比倫帝國與富庶的呂底亞王國。阿契美尼德帝國將領土劃分為「總督省（satrapies）」分區治理，並修築貫穿全境的「御道（Royal Road）」。遊戲中的獨有單位「不死軍（Immortal）」與「斯帕拉巴拉（Sparabara）」都直接取材自波斯宮廷精銳步兵與盾牌長矛兵的歷史形象，是《決定版》中歷來最古老的可玩文明之一，也是後續《The Age of Kings》波斯人的前身。" },
     ],
