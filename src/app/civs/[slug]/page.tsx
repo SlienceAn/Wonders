@@ -472,17 +472,22 @@ export default async function CivDetailPage({
         <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:overflow-y-auto 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
           {wonder?.worldWonder && (
             <div className="shrink-0">
-              {/* 桌機（2xl+）套用修道院文章頁的做法：標題上方加一行小標籤。手機／平板不變 */}
-              <p className="mb-1.5 hidden text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
-                奇觀原型 · WONDER
-              </p>
-              <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown">
+              {/* 手機／平板（<2xl）：維持原本置中大標題＋主圖的排法，不顯示小標籤 */}
+              <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown 2xl:hidden">
                 {wonder.worldWonder}
               </h2>
+              {/* 桌機（2xl+）：側欄只當索引用，標題縮小、靠左，主圖搬去右邊正文卡片當主視覺 */}
+              <p className="hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
+                奇觀原型 · WONDER
+              </p>
+              <p className="hidden truncate font-serif-tc text-base font-black text-brown 2xl:block">
+                {wonder.worldWonder}
+              </p>
             </div>
           )}
-          {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方 */}
-          <div className="flex min-h-0 flex-1 items-center justify-center">
+          {/* 置中：圖框有高度上限，欄位比它高時剩餘空間平均分到上下，不會全部堆在圖片下方。
+              桌機（2xl+）主圖搬去右邊正文卡片當主視覺，這裡只在手機／平板顯示 */}
+          <div className="flex min-h-0 flex-1 items-center justify-center 2xl:hidden">
             <DetailImageBox
               src={heroImage}
               alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
@@ -491,16 +496,14 @@ export default async function CivDetailPage({
             />
           </div>
 
-          {/* 奇觀所在地／現存奇觀樣貌：固定在大圖下方，手機/平板/桌機都並排兩欄 */}
-          <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
+          {/* 奇觀所在地／現存奇觀樣貌：手機/平板維持在大圖下方並排兩欄；
+              桌機（2xl+）沒有大圖，改成單欄上下堆疊，跟城堡考究的側欄同一套語彙 */}
+          <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md 2xl:max-w-none 2xl:grid-cols-1 2xl:gap-5">
             <div>
-              {/* 桌機（2xl+）：跟奇觀歷史右欄的小標題同一套「金色短豎條」語彙，手機／平板維持置中純文字 */}
-              <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
-                <span
-                  aria-hidden
-                  className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark"
-                />
-                <span className="truncate">{location}</span>
+              {/* 桌機（2xl+）：跟城堡考究側欄同一套做法，純文字標題不加左側短豎條。
+                  手機／平板維持置中純文字 */}
+              <h2 className="mb-2 hidden truncate font-serif-tc text-sm font-bold text-brown 2xl:block">
+                {location}
               </h2>
               <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
                 {location}
@@ -519,12 +522,17 @@ export default async function CivDetailPage({
               </Lightbox>
             </div>
             <div>
-              <h2 className="mb-2 hidden items-center gap-2 font-serif-tc text-sm font-bold text-brown 2xl:flex">
-                <span
-                  aria-hidden
-                  className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark"
-                />
+              {/* 桌機（2xl+）：標題不加左側短豎條，完整度徽章直接接在標題文字旁邊，
+                  不再疊在照片左上角 */}
+              <h2 className="mb-2 hidden items-center gap-1.5 font-serif-tc text-sm font-bold text-brown 2xl:flex">
                 現存奇觀樣貌
+                {wonder?.preservationStatus && (
+                  <PreservationBadge
+                    status={wonder.preservationStatus}
+                    onParchment
+                    inline
+                  />
+                )}
               </h2>
               <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base 2xl:hidden">
                 現存奇觀樣貌
@@ -554,7 +562,10 @@ export default async function CivDetailPage({
                     />
                   </Lightbox>
                   {wonder?.preservationStatus && (
-                    <PreservationBadge status={wonder.preservationStatus} />
+                    <PreservationBadge
+                      status={wonder.preservationStatus}
+                      className="2xl:hidden"
+                    />
                   )}
                 </div>
               ) : (
@@ -586,7 +597,8 @@ export default async function CivDetailPage({
                       />
                     )}
                   </div>
-                  {/* 桌機（2xl+）：跟修道院文章頁「還沒整理」同一套做法，明講缺什麼，不是單純留白 */}
+                  {/* 桌機（2xl+）：跟修道院文章頁「還沒整理」同一套做法，明講缺什麼，不是單純留白。
+                      完整度徽章已經接在上面的標題旁邊，這裡不用再顯示一次 */}
                   <div className="relative hidden rounded-xl border border-dashed border-border-gold bg-parchment-panel px-4 py-3.5 2xl:block">
                     <p className="mb-1 font-serif-tc text-[13px] font-bold text-brown">
                       還沒整理
@@ -594,12 +606,6 @@ export default async function CivDetailPage({
                     <p className="font-sans-tc text-[12.5px] leading-relaxed text-brown-soft">
                       這座奇觀的現存實景照片還在整理中，補齊之後會換成實景照。
                     </p>
-                    {wonder?.preservationStatus && (
-                      <PreservationBadge
-                        status={wonder.preservationStatus}
-                        onParchment
-                      />
-                    )}
                   </div>
                 </>
               )}
@@ -609,6 +615,19 @@ export default async function CivDetailPage({
 
         <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
           <div className="flex min-h-0 flex-col 2xl:h-full">
+            {/* 桌機（2xl+）：奇觀圖搬到這裡當正文主視覺，沿用跟左欄原本同一顆 DetailImageBox
+                （燈箱、載入淡入、缺圖時退回圖示都不用重寫）。固定 220px 高度（用 stretch
+                模式讓 DetailImageBox 貼著這個外層走，不用自己的 aspect-ratio 撐高）——
+                不設固定高度的話，極端矮的 2xl 視窗下圖片會吃光可捲動區的空間，
+                下面的文章擠到剩不到能捲動看到內容。手機／平板的大圖留在左欄，這裡不重複顯示 */}
+            <div className="mb-2 hidden shrink-0 2xl:block 2xl:h-[220px]">
+              <DetailImageBox
+                src={heroImage}
+                alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
+                icon={civ.icon}
+                stretch
+              />
+            </div>
             {!wonderArticle && (
               <div className="mb-2 shrink-0">
                 <p className="mb-1.5 hidden font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark 2xl:block">
