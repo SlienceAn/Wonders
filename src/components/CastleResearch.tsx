@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Lightbox from "@/components/Lightbox";
+import { useDetailView } from "@/components/DetailViewSwitch";
 
 export type CastlePrototype = { name: string; src: string | null };
 
@@ -29,15 +32,21 @@ function splitName(name: string): { zh: string; en: string } {
 
 // 桌機（lg+）專用的固定原型清單：貼在視窗上緣，捲動右側正文時不跟著移動，讀者隨時能看到
 // 「現在講的城堡到底參考了哪些建築」，取代原本要穿插在文章裡的浮貼圖／底部圖列。
+// 純文字條列、不放縮圖——這份清單只是索引，實際照片留給讀者點正文裡的連結／圖列看原尺寸。
+// 高度只跟著自己的內容走（不設 max-height/overflow-y-auto），內容比正文短就矮、比正文長
+// 也不會被裁切，捲動交給整個頁面，不用在側欄裡面再包一層獨立捲動。
 // 手機／平板沒有側欄空間，維持原本的浮貼／圖列排法（見下面 gallery、PrototypeFigure 的
 // lg:hidden）。
 function PrototypeSidebar({ prototypes }: { prototypes: CastlePrototype[] }) {
   if (prototypes.length === 0) return null;
   return (
-    <aside className="hidden shrink-0 border-r border-border-gold bg-parchment-panel lg:block lg:w-[260px]">
-      <div className="lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto lg:px-5 lg:py-7">
+    <aside className="hidden shrink-0 lg:block lg:w-[260px]">
+      <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm">
         <p className="flex items-center gap-2 font-serif-tc text-[15px] font-black text-brown">
-          <span aria-hidden className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark" />
+          <span
+            aria-hidden
+            className="inline-block h-[13px] w-[3px] shrink-0 rounded-sm bg-gold-dark"
+          />
           原型建築
           {prototypes.length > 1 && (
             <span className="rounded-full bg-parchment-header px-2 py-0.5 font-sans-tc text-[11px] font-bold text-brown-soft">
@@ -45,28 +54,32 @@ function PrototypeSidebar({ prototypes }: { prototypes: CastlePrototype[] }) {
             </span>
           )}
         </p>
-        <div className="mt-4 flex flex-col gap-1">
+        <div className="mt-3 flex flex-col">
           {prototypes.map((item, i) => {
             const { zh, en } = splitName(item.name);
             return (
-              <div key={item.name} className="flex items-center gap-2.5 rounded-lg p-1.5">
-                <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-md bg-white">
-                  {item.src ? (
-                    <Image src={item.src} alt={item.name} fill className="object-cover" sizes="64px" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <PhotoPlaceholderIcon className="h-4 w-4 text-brown-soft/40" />
-                    </div>
-                  )}
-                  {prototypes.length > 1 && (
-                    <span className="absolute left-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold-dark text-[9px] font-black text-white">
-                      {i + 1}
-                    </span>
-                  )}
-                </div>
+              <div
+                key={item.name}
+                className={`flex items-baseline gap-2.5 py-2.5 ${
+                  i === prototypes.length - 1
+                    ? ""
+                    : "border-b border-dashed border-border-gold"
+                }`}
+              >
+                {prototypes.length > 1 && (
+                  <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold-dark text-[10px] font-black text-white">
+                    {i + 1}
+                  </span>
+                )}
                 <div className="min-w-0">
-                  <p className="truncate font-serif-tc text-[13px] font-black text-brown">{zh}</p>
-                  {en && <p className="truncate font-mono text-[10.5px] text-gold-dark">{en}</p>}
+                  <p className="truncate font-serif-tc text-[13.5px] font-black text-brown">
+                    {zh}
+                  </p>
+                  {en && (
+                    <p className="truncate font-mono text-[10.5px] text-gold-dark">
+                      {en}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -74,6 +87,35 @@ function PrototypeSidebar({ prototypes }: { prototypes: CastlePrototype[] }) {
         </div>
       </div>
     </aside>
+  );
+}
+
+// 「城堡考究／奇觀歷史」分頁：獨立一張卡片，不跟標題列或下面的清單／正文共邊——這是部落格
+// 版面的分類切換，不是資料狀態，直接沿用 DetailViewSwitch 既有的 view 狀態切換，資料早就在
+// 同一個頁面準備好，不用整頁重新載入。沒有奇觀資料的文明只顯示「OO考究」一個分頁。
+function ViewTabs({
+  buildingWord,
+  hasWonderHistory,
+}: {
+  buildingWord: string;
+  hasWonderHistory: boolean;
+}) {
+  const { setView } = useDetailView();
+  return (
+    <div className="mb-4 hidden lg:inline-flex lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
+      <span className="rounded-lg bg-gold-dark px-5 py-2 font-serif-tc text-sm font-black text-white">
+        {buildingWord}考究
+      </span>
+      {hasWonderHistory && (
+        <button
+          type="button"
+          onClick={() => setView("history")}
+          className="rounded-lg px-5 py-2 font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
+        >
+          奇觀歷史
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -104,7 +146,15 @@ function PrototypeFigure({
         <Lightbox
           alt={item.name}
           triggerClassName="relative block aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-parchment-panel"
-          full={<Image src={item.src} alt={item.name} fill className="object-contain" sizes="100vw" />}
+          full={
+            <Image
+              src={item.src}
+              alt={item.name}
+              fill
+              className="object-contain"
+              sizes="100vw"
+            />
+          }
           fullMaxWidthClassName="max-w-3xl"
         >
           {badge}
@@ -130,8 +180,14 @@ function PrototypeFigure({
         </div>
       )}
       <figcaption className="px-0.5 pt-2 leading-snug">
-        <span className="font-serif-tc text-[13.5px] font-black text-brown">{zh}</span>
-        {en && <span className="ml-1.5 font-mono text-[11.5px] text-gold-dark">{en}</span>}
+        <span className="font-serif-tc text-[13.5px] font-black text-brown">
+          {zh}
+        </span>
+        {en && (
+          <span className="ml-1.5 font-mono text-[11.5px] text-gold-dark">
+            {en}
+          </span>
+        )}
       </figcaption>
     </figure>
   );
@@ -151,6 +207,7 @@ export default function CastleResearch({
   source,
   buildingWord = "城堡",
   buildingWordEn = "Castle",
+  hasWonderHistory = false,
 }: {
   civZh: string;
   civEn: string;
@@ -161,6 +218,8 @@ export default function CastleResearch({
   /** 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle） */
   buildingWord?: string;
   buildingWordEn?: string;
+  /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
+  hasWonderHistory?: boolean;
 }) {
   const paragraphs = (reference ?? "")
     .split(/\n\s*\n/)
@@ -168,7 +227,8 @@ export default function CastleResearch({
     .filter(Boolean);
   const chars = paragraphs.join("").length;
   const count = prototypes.length;
-  const wrap = count > 0 && count <= 2 && chars >= 250 && paragraphs.length >= count;
+  const wrap =
+    count > 0 && count <= 2 && chars >= 250 && paragraphs.length >= count;
   const title = `${civZh.replace(/人$/, "")}${buildingWord}`;
 
   const galleryCols =
@@ -178,9 +238,14 @@ export default function CastleResearch({
     <div className="clear-both my-1 mb-5 lg:hidden">
       {count > 1 && (
         <p className="mb-2.5 flex items-center gap-2 font-serif-tc text-[15px] font-black text-brown">
-          <span aria-hidden className="inline-block h-[15px] w-[4px] rounded-sm bg-gold-dark" />
+          <span
+            aria-hidden
+            className="inline-block h-[15px] w-[4px] rounded-sm bg-gold-dark"
+          />
           原型建築
-          <span className="text-xs font-medium text-brown-soft">· 共 {count} 處</span>
+          <span className="text-xs font-medium text-brown-soft">
+            · 共 {count} 處
+          </span>
         </p>
       )}
       <div className={`grid gap-3 ${galleryCols}`}>
@@ -190,7 +255,11 @@ export default function CastleResearch({
             item={item}
             index={i}
             numbered={count > 1}
-            sizes={count <= 2 ? "(min-width: 640px) 350px, 90vw" : "(min-width: 640px) 170px, 45vw"}
+            sizes={
+              count <= 2
+                ? "(min-width: 640px) 350px, 90vw"
+                : "(min-width: 640px) 170px, 45vw"
+            }
           />
         ))}
       </div>
@@ -198,87 +267,108 @@ export default function CastleResearch({
   );
 
   return (
-    <div className="lg:flex lg:items-start">
-      <PrototypeSidebar prototypes={prototypes} />
-      <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:px-10 lg:py-10">
-        <div className="lg:mx-auto lg:max-w-[680px]">
-          <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
-            {buildingWord}考究 · {buildingWordEn}
-          </p>
-          <h2 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px]">
-            {title}
-          </h2>
-          {/* lg+ 已經有左側固定清單顯示原型數量與名稱，這裡不用再重複一次 */}
-          <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-2 text-[14.5px] text-brown-soft lg:hidden">
-            <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
-              {count === 0 ? "無特定原型建築" : `原型 ${count} 處`}
-            </span>
-            {count > 0 && <span>{prototypes.map((p) => splitName(p.name).zh).join("、")}</span>}
-          </p>
-
-          {/* 主圖：去背模型直接浮在白底上，不加框、不加底色、下面不放字——它就是焦點 */}
-          <figure className="relative mb-6 h-[240px] sm:h-[380px] lg:mt-1">
-            {modelSrc ? (
-              <Image
-                src={modelSrc}
-                alt={`${civZh} ${civEn} ${buildingWord}模型`}
-                fill
-                className="object-contain"
-                sizes="(min-width: 768px) 760px, 100vw"
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-4xl">🏰</div>
-            )}
-          </figure>
-
-          {paragraphs.length === 0 ? (
-            <>
-              {gallery}
-              <p className="font-sans-tc text-[17px] leading-[2] text-brown-soft">原型建築資料尚待考證。</p>
-            </>
-          ) : (
-            paragraphs.map((text, i) => {
-              const item = wrap ? prototypes[i] : undefined;
-              return (
-                <div key={i} className={i === 0 && !wrap ? "contents" : undefined}>
-                  {item && (
-                    <PrototypeFigure
-                      item={item}
-                      index={i}
-                      numbered={count > 1}
-                      className={`lg:hidden ${
-                        i % 2 === 0
-                          ? "mb-3 w-full sm:float-right sm:mb-2 sm:ml-7 sm:w-[280px]"
-                          : "mb-3 w-full sm:float-left sm:mb-2 sm:mr-7 sm:w-[260px]"
-                      }`}
-                      sizes="(min-width: 640px) 280px, 90vw"
-                    />
-                  )}
-                  <p className="mb-4 text-justify font-sans-tc text-[17px] leading-[2] text-brown-soft">
-                    {text}
-                  </p>
-                  {i === 0 && gallery}
-                </div>
-              );
-            })
-          )}
-
-          {source && (
-            <p className="clear-both mt-2 flex flex-wrap items-center gap-x-3 border-t border-border-gold pt-3.5 text-[13px] text-brown-soft">
-              <span className="font-serif-tc text-[11.5px] font-bold tracking-wider text-gold-dark">來源</span>
-              <a
-                href={source}
-                target="_blank"
-                rel="noreferrer"
-                className="text-gold-dark underline decoration-border-gold underline-offset-4 hover:decoration-gold-dark"
-              >
-                AoE II Wiki · Castle → Design
-              </a>
+    // lg+ 鋪一層跟卡片本身不同色的羊皮紙底，底下三張獨立卡片（分頁／清單／正文）才襯得出來，
+    // 不然大家都是白底、卡片邊界會糊在一起分不出層次
+    <div className="lg:bg-parchment-panel lg:p-6">
+      <ViewTabs
+        buildingWord={buildingWord}
+        hasWonderHistory={hasWonderHistory}
+      />
+      <div className="lg:flex lg:items-start lg:gap-4">
+        <PrototypeSidebar prototypes={prototypes} />
+        <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:px-10 lg:py-10 lg:shadow-sm">
+          <div className="lg:mx-auto lg:max-w-[680px]">
+            <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
+              {buildingWord}考究 · {buildingWordEn}
             </p>
-          )}
-          <div className="clear-both" aria-hidden />
-        </div>
-      </article>
+            <h2 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px]">
+              {title}
+            </h2>
+            {/* lg+ 已經有左側固定清單顯示原型數量與名稱，這裡不用再重複一次 */}
+            <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-2 text-[14.5px] text-brown-soft lg:hidden">
+              <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
+                {count === 0 ? "無特定原型建築" : `原型 ${count} 處`}
+              </span>
+              {count > 0 && (
+                <span>
+                  {prototypes.map((p) => splitName(p.name).zh).join("、")}
+                </span>
+              )}
+            </p>
+
+            {/* 主圖：去背模型直接浮在白底上，不加框、不加底色、下面不放字——它就是焦點 */}
+            <figure className="relative mb-6 h-[240px] sm:h-[380px] lg:mt-1">
+              {modelSrc ? (
+                <Image
+                  src={modelSrc}
+                  alt={`${civZh} ${civEn} ${buildingWord}模型`}
+                  fill
+                  className="object-contain"
+                  sizes="(min-width: 768px) 760px, 100vw"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center text-4xl">
+                  🏰
+                </div>
+              )}
+            </figure>
+
+            {paragraphs.length === 0 ? (
+              <>
+                {gallery}
+                <p className="font-sans-tc text-[17px] leading-[2] text-brown-soft">
+                  原型建築資料尚待考證。
+                </p>
+              </>
+            ) : (
+              paragraphs.map((text, i) => {
+                const item = wrap ? prototypes[i] : undefined;
+                return (
+                  <div
+                    key={i}
+                    className={i === 0 && !wrap ? "contents" : undefined}
+                  >
+                    {item && (
+                      <PrototypeFigure
+                        item={item}
+                        index={i}
+                        numbered={count > 1}
+                        className={`lg:hidden ${
+                          i % 2 === 0
+                            ? "mb-3 w-full sm:float-right sm:mb-2 sm:ml-7 sm:w-[280px]"
+                            : "mb-3 w-full sm:float-left sm:mb-2 sm:mr-7 sm:w-[260px]"
+                        }`}
+                        sizes="(min-width: 640px) 280px, 90vw"
+                      />
+                    )}
+                    <p className="mb-4 text-justify font-sans-tc text-[17px] leading-[2] text-brown-soft">
+                      {text}
+                    </p>
+                    {i === 0 && gallery}
+                  </div>
+                );
+              })
+            )}
+
+            {source && (
+              <p className="clear-both mt-2 flex flex-wrap items-center gap-x-3 border-t border-border-gold pt-3.5 text-[13px] text-brown-soft">
+                <span className="font-serif-tc text-[11.5px] font-bold tracking-wider text-gold-dark">
+                  來源
+                </span>
+                <a
+                  href={source}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-gold-dark underline decoration-border-gold underline-offset-4 hover:decoration-gold-dark"
+                >
+                  AoE II Wiki · Castle → Design
+                </a>
+              </p>
+            )}
+            <div className="clear-both" aria-hidden />
+          </div>
+        </article>
+      </div>
     </div>
   );
 }

@@ -575,6 +575,7 @@ export default async function CivDetailPage({
       source={civ.castleSource ?? null}
       buildingWord={castleWord}
       buildingWordEn={castleWordEn}
+      hasWonderHistory={!!wonder?.worldWonder}
     />
   );
 
