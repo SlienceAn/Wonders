@@ -3,16 +3,38 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import PageTransition from "@/components/PageTransition";
 
-type View = "info" | "castle" | "history";
+export type View = "info" | "castle" | "history";
 
 // 讓內容區裡的按鈕（遊戲資訊分頁的「閱讀考究」「閱讀歷史」入口列）也能切分頁，不用把
 // setView 一路往下傳
-const DetailViewContext = createContext<{ view: View; setView: (v: View) => void } | null>(null);
+const DetailViewContext = createContext<{
+  view: View;
+  setView: (v: View) => void;
+} | null>(null);
 
 export function useDetailView() {
   const ctx = useContext(DetailViewContext);
-  if (!ctx) throw new Error("useDetailView 必須在 DetailViewSwitch 底下使用");
+  if (!ctx) throw new Error("useDetailView 必須在 DetailViewProvider 底下使用");
   return ctx;
+}
+
+// view 狀態搬到這裡獨立持有（不再包在 DetailViewSwitch 內部），讓 page.tsx 最外層的
+// 高度鎖定容器（DetailHeightLock）也能讀到目前是哪個分頁——奇觀歷史頁的正文不再限制
+// 高度、需要整頁自然捲動，外層的 2xl:h-screen 鎖定必須跟著這個狀態拿掉，但那層容器
+// 在 DetailViewSwitch 外面，得靠共同的 Provider 往上提一層才讀得到。
+export function DetailViewProvider({
+  defaultView,
+  children,
+}: {
+  defaultView: View;
+  children: ReactNode;
+}) {
+  const [view, setView] = useState<View>(defaultView);
+  return (
+    <DetailViewContext.Provider value={{ view, setView }}>
+      {children}
+    </DetailViewContext.Provider>
+  );
 }
 
 function BackArrowIcon({ className }: { className?: string }) {
@@ -43,7 +65,6 @@ function BackArrowIcon({ className }: { className?: string }) {
 // 才能返回。只把 PageTransition（靠 overflow-hidden 裁切的進場動畫）包在內容區，不含
 // 標題列，因為 overflow-hidden 的祖先元素會讓內部的 sticky 完全失效。
 export default function DetailViewSwitch({
-  defaultView,
   headerBack,
   headerLeft,
   headerToolbar,
@@ -51,7 +72,6 @@ export default function DetailViewSwitch({
   infoContent,
   castleContent,
 }: {
-  defaultView: View;
   /** 最左側的返回動線（回首頁），md 以上才顯示；以下由底部固定列承接 */
   headerBack: ReactNode;
   headerLeft: ReactNode;
@@ -61,19 +81,21 @@ export default function DetailViewSwitch({
   infoContent: ReactNode;
   castleContent: ReactNode;
 }) {
-  const [view, setView] = useState<View>(defaultView);
+  const { view, setView } = useDetailView();
   const backToInfo = () => {
     setView("info");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <DetailViewContext.Provider value={{ view, setView }}>
+    <>
       <div className="sticky top-0 z-20 border-b border-border-gold bg-white">
         {/* 手機版：名稱／類型跟右側鈕同一行。在遊戲資訊頁右側留空（已到訪鈕在底部固定列），
             離開遊戲資訊時右側換成返回鈕，44px 維持觸控規則。 */}
         <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:hidden">
-          <div className="flex min-w-0 flex-1 items-center gap-2">{headerLeft}</div>
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            {headerLeft}
+          </div>
           {view !== "info" && (
             <button
               type="button"
@@ -92,7 +114,10 @@ export default function DetailViewSwitch({
           <div className="flex min-w-0 items-center gap-3">
             <div className="hidden shrink-0 items-center gap-3 md:flex">
               {headerBack}
-              <div className="h-[26px] w-px shrink-0 bg-border-gold" aria-hidden />
+              <div
+                className="h-[26px] w-px shrink-0 bg-border-gold"
+                aria-hidden
+              />
             </div>
             {headerLeft}
           </div>
@@ -113,10 +138,16 @@ export default function DetailViewSwitch({
       </div>
 
       <PageTransition>
-        <div className={view === "history" ? "contents" : "hidden"}>{historyContent}</div>
-        <div className={view === "info" ? "contents" : "hidden"}>{infoContent}</div>
-        <div className={view === "castle" ? "contents" : "hidden"}>{castleContent}</div>
+        <div className={view === "history" ? "contents" : "hidden"}>
+          {historyContent}
+        </div>
+        <div className={view === "info" ? "contents" : "hidden"}>
+          {infoContent}
+        </div>
+        <div className={view === "castle" ? "contents" : "hidden"}>
+          {castleContent}
+        </div>
       </PageTransition>
-    </DetailViewContext.Provider>
+    </>
   );
 }

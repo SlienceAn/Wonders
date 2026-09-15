@@ -27,7 +27,10 @@ import HistoryViewTabs from "@/components/HistoryViewTabs";
 import Lightbox from "@/components/Lightbox";
 import InfoPopover from "@/components/InfoPopover";
 import ChroniclesBadge from "@/components/ChroniclesBadge";
-import DetailViewSwitch from "@/components/DetailViewSwitch";
+import DetailViewSwitch, {
+  DetailViewProvider,
+} from "@/components/DetailViewSwitch";
+import DetailHeightLock from "@/components/DetailHeightLock";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
 import PreservationBadge from "@/components/PreservationBadge";
@@ -465,11 +468,13 @@ export default async function CivDetailPage({
 
   const historyContent = (
     // 2xl+：跟城堡考究同一套做法——鋪一層羊皮紙底、分頁列＋左右兩張獨立卡片。
-    // 2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
-    <div className="2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
+    // 正文不限制高度、文章多長就顯示多長，比一屏高就整頁自然往下捲（不用內部小捲動框），
+    // 所以這裡不用再鎖 h-full/min-h-0，側欄（items-start）也只依自己的內容收合，
+    // 不強制跟正文卡片等高。2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
+    <div className="2xl:flex 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
       <HistoryViewTabs buildingWord={castleWord} />
-      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:min-h-0 2xl:flex-1 2xl:items-stretch 2xl:gap-4">
-        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:overflow-y-auto 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
+      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:items-start 2xl:gap-4">
+        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
           {wonder?.worldWonder && (
             <div className="shrink-0">
               {/* 手機／平板（<2xl）：維持原本置中大標題＋主圖的排法，不顯示小標籤 */}
@@ -613,14 +618,20 @@ export default async function CivDetailPage({
           </div>
         </div>
 
-        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
-          <div className="flex min-h-0 flex-col 2xl:h-full">
+        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
+          <div className="flex flex-col">
+            {/* 桌機（2xl+）：正文標題，圖／文中間有標題銜接，不會直接從圖跳到「一、基本資料」。
+                手機／平板的標題在左欄，這裡不重複顯示；沒有文章內容時交給下面的「文明特色」
+                標題，不重複顯示兩個標題 */}
+            {wonder?.worldWonder && wonderArticle && (
+              <h1 className="mb-6 hidden font-serif-tc text-[34px] font-black leading-tight tracking-tight text-brown 2xl:block">
+                {wonder.worldWonder}
+              </h1>
+            )}
             {/* 桌機（2xl+）：奇觀圖搬到這裡當正文主視覺，沿用跟左欄原本同一顆 DetailImageBox
-                （燈箱、載入淡入、缺圖時退回圖示都不用重寫）。固定 220px 高度（用 stretch
-                模式讓 DetailImageBox 貼著這個外層走，不用自己的 aspect-ratio 撐高）——
-                不設固定高度的話，極端矮的 2xl 視窗下圖片會吃光可捲動區的空間，
-                下面的文章擠到剩不到能捲動看到內容。手機／平板的大圖留在左欄，這裡不重複顯示 */}
-            <div className="mb-2 hidden shrink-0 2xl:block 2xl:h-[220px]">
+                （燈箱、載入淡入、缺圖時退回圖示都不用重寫）。手機／平板的大圖留在左欄，
+                這裡不重複顯示 */}
+            <div className="mb-2 hidden shrink-0 2xl:block 2xl:h-[280px]">
               <DetailImageBox
                 src={heroImage}
                 alt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
@@ -640,8 +651,9 @@ export default async function CivDetailPage({
             )}
             {articleSections ? (
               <>
-                {/* 桌機（2xl+）：維持原本可捲動的整篇文章 */}
-                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
+                {/* 桌機（2xl+）：正文不限制高度，文章多長就顯示多長，比一屏高就整頁自然
+                    往下捲，不用內部小捲動框 */}
+                <div className="hidden 2xl:block">
                   <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
@@ -650,7 +662,7 @@ export default async function CivDetailPage({
                       {wonderArticle}
                     </ReactMarkdown>
                   </div>
-                </ScrollFadeBox>
+                </div>
 
                 {/* 手機／平板（<2xl）：仿維基百科手機版的章節摺疊清單 */}
                 <div className="2xl:hidden">
@@ -661,7 +673,7 @@ export default async function CivDetailPage({
                 </div>
               </>
             ) : (
-              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
+              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-auto">
                 <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   {civ.desc}
                 </p>
@@ -748,114 +760,115 @@ export default async function CivDetailPage({
   );
 
   return (
-    <div className="bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
-      <div className="min-h-screen 2xl:h-screen 2xl:overflow-hidden">
-        <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
-          {/* 換文明時最容易「閃」的就是資訊頁預設顯示的城堡圖——提前把上一個／下一個文明的
+    <DetailViewProvider defaultView="info">
+      <div className="bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
+        <DetailHeightLock>
+          <div className="relative mx-auto w-full md:w-[80%] 2xl:h-full 2xl:w-[80%]">
+            {/* 換文明時最容易「閃」的就是資訊頁預設顯示的城堡圖——提前把上一個／下一個文明的
             城堡圖塞進瀏覽器快取，真的切過去時圖片多半已經在本機，不用重新跟伺服器要 */}
-          <PreloadAdjacentCastle
-            prevSrc={prevCastleImage}
-            nextSrc={nextCastleImage}
-          />
-          {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
-          <KeyboardCivNav
-            prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
-            nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
-          />
-          {/* 手機／平板：左右滑動切換上一個／下一個文明 */}
-          <SwipeCivNav
-            prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
-            nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
-          />
-          {/* 上/下一個文明：卡片外側翻頁箭頭。只在桌機（md+，滑鼠操作、沒有滑動手勢）顯示，
+            <PreloadAdjacentCastle
+              prevSrc={prevCastleImage}
+              nextSrc={nextCastleImage}
+            />
+            {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
+            <KeyboardCivNav
+              prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
+              nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
+            />
+            {/* 手機／平板：左右滑動切換上一個／下一個文明 */}
+            <SwipeCivNav
+              prevHref={`/civs/${slugify(prevCiv.nameEn)}`}
+              nextHref={`/civs/${slugify(nextCiv.nameEn)}`}
+            />
+            {/* 上/下一個文明：卡片外側翻頁箭頭。只在桌機（md+，滑鼠操作、沒有滑動手勢）顯示，
             是實際導覽入口；手機／平板改用左右滑動（SwipeCivNav）切換，兩者功能重複，
             箭頭不用再當「這裡可以滑動」的提示，直接隱藏 */}
-          <NavLink
-            direction="prev"
-            href={`/civs/${slugify(prevCiv.nameEn)}`}
-            replace
-            aria-label="上一個文明"
-            title={`上一個文明：${prevCiv.nameZh}`}
-            className="hidden md:absolute md:left-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-[18px] w-[18px]"
-              aria-hidden
+            <NavLink
+              direction="prev"
+              href={`/civs/${slugify(prevCiv.nameEn)}`}
+              replace
+              aria-label="上一個文明"
+              title={`上一個文明：${prevCiv.nameZh}`}
+              className="hidden md:absolute md:left-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
             >
-              <path d="M12.5 4 7 10l5.5 6" />
-            </svg>
-          </NavLink>
-          <NavLink
-            direction="next"
-            href={`/civs/${slugify(nextCiv.nameEn)}`}
-            replace
-            aria-label="下一個文明"
-            title={`下一個文明：${nextCiv.nameZh}`}
-            className="hidden md:absolute md:right-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-[18px] w-[18px]"
-              aria-hidden
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-[18px] w-[18px]"
+                aria-hidden
+              >
+                <path d="M12.5 4 7 10l5.5 6" />
+              </svg>
+            </NavLink>
+            <NavLink
+              direction="next"
+              href={`/civs/${slugify(nextCiv.nameEn)}`}
+              replace
+              aria-label="下一個文明"
+              title={`下一個文明：${nextCiv.nameZh}`}
+              className="hidden md:absolute md:right-[-20px] md:top-1/2 md:z-10 md:flex md:h-[46px] md:w-[46px] md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border-[1.5px] md:border-border-gold md:bg-parchment-panel md:text-gold-dark md:opacity-100 md:shadow-[0_4px_10px_rgba(74,53,32,0.14)] md:transition-all md:hover:scale-[1.06] md:hover:border-gold-dark md:hover:bg-gold-dark md:hover:text-white md:hover:shadow-[0_6px_14px_rgba(74,53,32,0.3)]"
             >
-              <path d="M7.5 4 13 10l-5.5 6" />
-            </svg>
-          </NavLink>
-          {/* 卡片外框（邊框／白底／陰影）從 PageTransition 移到這裡：PageTransition 內部的
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-[18px] w-[18px]"
+                aria-hidden
+              >
+                <path d="M7.5 4 13 10l-5.5 6" />
+              </svg>
+            </NavLink>
+            {/* 卡片外框（邊框／白底／陰影）從 PageTransition 移到這裡：PageTransition 內部的
             overflow-hidden 只用來裁切內容區的進場滑動動畫，不能再包住標題列，否則標題列
             的 sticky 定位會失效（sticky 的捲動基準是最近一個有 overflow 設定的祖先元素） */}
-          <div className="relative flex flex-col border border-border-gold bg-white shadow-sm xl:h-full">
-            <DetailViewSwitch
-              defaultView="info"
-              headerLeft={
-                // 圖徽圖片已經移到右欄「文明圖徽」小節顯示，標題列不再重複放一次
-                <div className="flex min-w-0 flex-col gap-0.5">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
-                      {civ.nameZh}
-                      <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
-                        {civ.nameEn}
-                      </span>
-                    </h1>
-                    {civ.isChronicles && <ChroniclesBadge />}
+            <div className="relative flex flex-col border border-border-gold bg-white shadow-sm xl:h-full">
+              <DetailViewSwitch
+                headerLeft={
+                  // 圖徽圖片已經移到右欄「文明圖徽」小節顯示，標題列不再重複放一次
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
+                        {civ.nameZh}
+                        <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
+                          {civ.nameEn}
+                        </span>
+                      </h1>
+                      {civ.isChronicles && <ChroniclesBadge />}
+                    </div>
+                    <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
+                      {civ.civType}
+                    </span>
                   </div>
-                  <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
-                    {civ.civType}
-                  </span>
-                </div>
-              }
-              headerBack={<DetailHomeLink />}
-              headerToolbar={<DetailVisitedToggle nameEn={civ.nameEn} />}
-              historyContent={historyContent}
-              infoContent={infoContent}
-              castleContent={castleContent}
-            />
-          </div>
+                }
+                headerBack={<DetailHomeLink />}
+                headerToolbar={<DetailVisitedToggle nameEn={civ.nameEn} />}
+                historyContent={historyContent}
+                infoContent={infoContent}
+                castleContent={castleContent}
+              />
+            </div>
 
-          {/* 手機版底部留白：避開下方固定翻頁列的高度，避免遮住最後內容 */}
-          <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
+            {/* 手機版底部留白：避開下方固定翻頁列的高度，避免遮住最後內容 */}
+            <div className="h-[76px] shrink-0 md:hidden" aria-hidden />
 
-          {/* 手機版底部固定列：貼在螢幕底部，不管捲到哪一段都能操作。原本左右兩格的
+            {/* 手機版底部固定列：貼在螢幕底部，不管捲到哪一段都能操作。原本左右兩格的
             「上一個／下一個文明」已經跟內容區的左右滑動重複，拿掉後改用畫面邊緣的箭頭
             （見上方 NavLink）當提示，5 個功能圖示平分寬度。刻意放在卡片外層，
             避免受內容區的進場位移動畫影響 fixed 定位 */}
-          <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-parchment-header shadow-[0_-4px_14px_rgba(74,53,32,0.15)] md:hidden">
-            <DetailBottomBar nameEn={civ.nameEn} civNames={civNames} />
+            <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border-gold bg-parchment-header shadow-[0_-4px_14px_rgba(74,53,32,0.15)] md:hidden">
+              <DetailBottomBar nameEn={civ.nameEn} civNames={civNames} />
+            </div>
           </div>
-        </div>
+        </DetailHeightLock>
+        <DetailFooter nameEn={civ.nameEn} civNames={civNames} />
       </div>
-      <DetailFooter nameEn={civ.nameEn} civNames={civNames} />
-    </div>
+    </DetailViewProvider>
   );
 }
