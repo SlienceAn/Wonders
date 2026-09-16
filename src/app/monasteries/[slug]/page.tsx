@@ -120,43 +120,46 @@ export default async function MonasteryArticlePage({
 
         {/* 正文卡片：標題＋共用文明小圖示列（有資料才顯示），下方主內容目前先換成施工中提示 */}
         <article className="lg:min-w-0 lg:flex-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-9 lg:shadow-sm">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="min-w-0">
               <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
                 修道院 · 建築風格
               </p>
-              <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px]">
-                {group.styleName}
-              </h1>
-              <p className="mt-1.5 font-mono text-sm text-brown-soft">
-                {group.nameEn}
-              </p>
+              {/* 中文名／英文檔名同一行齊底線並排——英文名不是附註，是跟中文名並重的資訊 */}
+              <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+                <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[34px]">
+                  {group.styleName}
+                </h1>
+                <p className="font-serif-tc text-lg font-black tracking-wide text-gold-dark">
+                  {group.nameEn}
+                </p>
+              </div>
               {/* 手機看不到標題列裡的編號，補在標題下面 */}
               <p className="mt-2 font-mono text-xs font-bold tracking-wider text-brown-soft lg:hidden">
                 {counter}
               </p>
             </div>
 
-            {/* 共用文明小圖示列：右上角圓形頭像堆疊，沒有共用文明資料的風格不顯示 */}
+            {/* 共用文明圖徽列：右上角單排不換行，圖徽本身沒有框線／底色，
+                沒有共用文明資料的風格不顯示 */}
             {group.civs.length > 0 && (
-              <div className="shrink-0 text-right">
+              <div className="shrink-0 sm:text-right">
                 <p className="mb-1.5 font-serif-tc text-[10.5px] font-bold tracking-wide text-brown-soft">
                   共用文明
                 </p>
-                <div className="flex">
-                  {group.civs.map((civ, i) => (
+                <div className="flex flex-nowrap gap-1.5 overflow-x-auto sm:justify-end sm:overflow-visible">
+                  {group.civs.map((civ) => (
                     <span
                       key={civ.nameEn}
                       title={civ.nameZh}
-                      className="relative block h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-white bg-parchment-header ring-1 ring-border-gold"
-                      style={{ marginLeft: i === 0 ? 0 : -9 }}
+                      className="relative block h-8 w-8 shrink-0"
                     >
                       {civ.iconSrc ? (
                         <Image
                           src={civ.iconSrc}
                           alt={civ.nameZh}
                           fill
-                          className="object-contain p-1"
+                          className="object-contain"
                         />
                       ) : (
                         <span className="flex h-full w-full items-center justify-center font-serif-tc text-xs font-bold text-brown-soft">
@@ -170,20 +173,50 @@ export default async function MonasteryArticlePage({
             )}
           </div>
 
-          {/* 施工中提示：取代原本的設計考據／現實原型建築／共用文明段落 */}
-          <div className="mt-6 flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center lg:mt-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment">
-              <WipIcon className="h-[26px] w-[26px] text-gold-dark" />
+          {group.description ? (
+            // 設計考據已經查證好的風格：左邊固定模型圖卡片，右邊接設計考據文字
+            <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:gap-7 lg:mt-8">
+              <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
+                <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
+                  {group.imageSrc && (
+                    <Image
+                      src={group.imageSrc}
+                      alt={`${group.styleName} 修道院模型`}
+                      fill
+                      className="object-contain p-2.5"
+                      sizes="200px"
+                    />
+                  )}
+                </div>
+                <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                  遊戲內模型
+                </p>
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="mb-2 font-serif-tc text-sm font-black text-brown">
+                  設計考據
+                </h2>
+                <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                  {group.description}
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="mb-2 font-serif-tc text-base font-black text-brown">
-                修道院文章頁面仍在施工中
-              </p>
-              <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
-                這個建築風格的設計考據與現實原型建築說明還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
-              </p>
+          ) : (
+            // 施工中提示：設計考據還沒查證好的風格先顯示這個，取代真正的內容
+            <div className="mt-6 flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center lg:mt-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment">
+                <WipIcon className="h-[26px] w-[26px] text-gold-dark" />
+              </div>
+              <div>
+                <p className="mb-2 font-serif-tc text-base font-black text-brown">
+                  修道院文章頁面仍在施工中
+                </p>
+                <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
+                  這個建築風格的設計考據與現實原型建築說明還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 手機／平板專用導覽：桌機已經有側欄清單，這裡只在 lg 以下顯示 */}
           <nav className="mt-8 border-t border-border-gold pt-5 lg:hidden">
