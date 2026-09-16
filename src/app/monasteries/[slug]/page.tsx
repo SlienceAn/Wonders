@@ -55,6 +55,11 @@ export default async function MonasteryArticlePage({
   const counter = `建築風格 ${String(index + 1).padStart(2, "0")} / ${total}`;
   const uniqueCount = allGroups.filter((item) => item.kind === "unique").length;
   const styleCount = total - uniqueCount;
+  // 地區風格底下再依洲別分組用的計數，只計 style 項目
+  const continentCounts = allGroups.reduce<Record<string, number>>((acc, item) => {
+    if (item.continent) acc[item.continent] = (acc[item.continent] ?? 0) + 1;
+    return acc;
+  }, {});
 
   return (
     <div className="min-h-screen bg-white lg:bg-parchment-panel">
@@ -71,7 +76,13 @@ export default async function MonasteryArticlePage({
             <div className="flex max-h-[calc(100vh-180px)] flex-col overflow-y-auto">
               {allGroups.map((item, i) => {
                 const current = item.slug === group.slug;
-                const showHeader = i === 0 || allGroups[i - 1].kind !== item.kind;
+                const prev = i > 0 ? allGroups[i - 1] : null;
+                const showHeader = i === 0 || prev?.kind !== item.kind;
+                // 地區風格底下再依洲別分一層小標籤：換洲別、或剛從「文明專屬」接進來時顯示
+                const showSubHeader =
+                  item.kind === "style" &&
+                  item.continent !== null &&
+                  (showHeader || prev?.continent !== item.continent);
                 return (
                   <div key={item.id}>
                     {showHeader && (
@@ -84,10 +95,21 @@ export default async function MonasteryArticlePage({
                         {item.kind === "unique" ? uniqueCount : styleCount}
                       </p>
                     )}
+                    {showSubHeader && (
+                      <p className="mb-1 mt-2.5 pl-5 pr-2 font-serif-tc text-[10px] font-bold text-gold-light">
+                        {item.continent}
+                        <span className="text-[10px] font-normal">
+                          {" "}
+                          · {continentCounts[item.continent ?? ""] ?? 0}
+                        </span>
+                      </p>
+                    )}
                     <Link
                       href={`/monasteries/${item.slug}`}
                       aria-current={current ? "page" : undefined}
-                      className={`flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors ${
+                      className={`flex items-center gap-2.5 rounded-lg py-2 pr-2 transition-colors ${
+                        item.kind === "style" ? "pl-5" : "pl-2"
+                      } ${
                         current
                           ? "border border-border-gold bg-parchment"
                           : "border border-transparent hover:bg-parchment-panel"

@@ -36,6 +36,8 @@ export type MonasteryGroup = {
   civs: MonasteryCiv[];
   /** unique：只有單一文明在用、不與其他文明共用；style：多個文明共用同一款地區風格模型 */
   kind: "unique" | "style";
+  /** style 才有值（亞洲／歐洲／美洲），用來在側欄清單裡再分一層洲別子群組；unique 一律 null */
+  continent: string | null;
 };
 
 // 現實原型建築的照片對照（REAL_BUILDINGS／resolveRealImage）還沒有接進版面，
@@ -140,7 +142,7 @@ const STYLE_DESCRIPTIONS: Record<string, string> = {
   保加利亞: "決定版版本以莫斯科安德羅尼科夫修道院的救世主主教座堂為原型。",
   哥德: "哥德式風格，近似英國的熙篤會修道院，如阿伯康威（Aberconwy）、梅德門翰（Medmenham）與噴泉修道院（Fountains Abbey）。",
   契丹: "以蒙古地區傳統石堆「敖包」為原型，更新前原本是神龕建築的造型。",
-  印度: "以印度科納拉克太陽神廟（Konark Sun Temple）為原型。",
+  印度: "以印度奧里薩邦科納拉克太陽神廟（Konark Sun Temple）為原型：這座13世紀中葉由東恆伽王朝納羅辛哈提婆一世興建的神廟供奉太陽神蘇利耶，整座建築被設計成祂的座車，基座兩側嵌有24個巨型石輪、前方由石馬牽引。這款修道院取材自「羯陵伽建築」（Kalinga architecture）——羯陵伽是奧里薩地區的古代王國，並未以獨立文明的身分登場於遊戲中，修道院模型也因此成為南亞建築組裡少數點名對應單一具名真實建築的例外。",
   印加: "格局近似秘魯馬丘比丘的太陽神廟。",
   斯巴達: "假周柱式的古典希臘神廟，採愛奧尼柱式與回紋飾帶；屋角的勝利女神尼刻雕像、彩繪山牆與外側的女神崇拜像取自初代《世紀帝國》的希臘、羅馬建築。編年史系列文明的這座建築在遊戲中名為「神廟」（Temple）而非修道院。",
   拜占庭: "自 update 141935 起拜占庭、羅馬與西西里改用新模型，一般認為以希臘的奧西奧斯·魯卡斯修道院（Hosios Loukas）為原型；亞美尼亞與喬治亞若透過情境編輯器取得修道院也是這一款。",
@@ -213,6 +215,24 @@ const STYLE_KIND: Record<string, "unique"> = {
   "Larabanga Mosque": "unique",
 };
 
+// 「地區風格」（非文明專屬）13 筆再依洲別分組，只有這 13 筆才有值；文明專屬的 4 筆不分洲別。
+// 中東只有一筆，先併進「亞洲」，沒有獨立成一組
+const STYLE_CONTINENT: Record<string, string> = {
+  Bayon: "亞洲",
+  KonarkSunTemple: "亞洲",
+  ToriiAndBonsho: "亞洲",
+  Ovoo: "亞洲",
+  MiddleEastern: "亞洲",
+  FortifiedChurch: "歐洲",
+  GelatiMonastery: "歐洲",
+  HosiosLoukas: "歐洲",
+  PiatnytskaChurch: "歐洲",
+  SantaMariaNovella: "歐洲",
+  Sparta: "歐洲",
+  Inca: "美洲",
+  PalenqueSunTemple: "美洲",
+};
+
 // label（檔名）→ 舊版中文 key 的反查表，取 OLD_KEY_TO_LABEL 的鏡射
 const LABEL_TO_OLD_KEY: Record<string, string> = Object.fromEntries(
   Object.entries(OLD_KEY_TO_LABEL).map(([oldKey, label]) => [label, oldKey]),
@@ -233,12 +253,18 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
     return [];
   }
 
-  // 文明專屬排在最前面、地區風格接在後面；sort 穩定排序，同一組內仍維持原本的檔名字母序
+  // 文明專屬排在最前面、地區風格接在後面；地區風格再依洲別排序（亞洲→歐洲→美洲），
+  // 同一組內最後仍以檔名字母序穩定排序
+  const CONTINENT_ORDER = ["亞洲", "歐洲", "美洲"];
   const ordered = [...filenames].sort((a, b) => {
-    const kindA = STYLE_KIND[labelFromFilename(a)] ?? "style";
-    const kindB = STYLE_KIND[labelFromFilename(b)] ?? "style";
-    if (kindA === kindB) return 0;
-    return kindA === "unique" ? -1 : 1;
+    const labelA = labelFromFilename(a);
+    const labelB = labelFromFilename(b);
+    const kindA = STYLE_KIND[labelA] ?? "style";
+    const kindB = STYLE_KIND[labelB] ?? "style";
+    if (kindA !== kindB) return kindA === "unique" ? -1 : 1;
+    const continentA = CONTINENT_ORDER.indexOf(STYLE_CONTINENT[labelA] ?? "");
+    const continentB = CONTINENT_ORDER.indexOf(STYLE_CONTINENT[labelB] ?? "");
+    return continentA - continentB;
   });
 
   return Promise.all(
@@ -251,6 +277,7 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
         styleName: STYLE_NAMES_ZH[label] ?? label,
         nameEn: label,
         kind: STYLE_KIND[label] ?? "style",
+        continent: STYLE_CONTINENT[label] ?? null,
         description: oldKey ? (STYLE_DESCRIPTIONS[oldKey] ?? null) : null,
         imageSrc: `/images/monastery/${filename}`,
         realImageSrc: null,
