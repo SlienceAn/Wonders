@@ -34,6 +34,8 @@ export type MonasteryGroup = {
   realImageSrc: string | null;
   /** 共用此修道院模組的文明，資料尚待整理時留空 */
   civs: MonasteryCiv[];
+  /** unique：只有單一文明在用、不與其他文明共用；style：多個文明共用同一款地區風格模型 */
+  kind: "unique" | "style";
 };
 
 // 以下到 civsByNameEn 這段都是舊版（中文 key）資料，對照表確認前先保留不刪，
@@ -200,28 +202,37 @@ async function resolveGroupCivs(nameEnList: string[]): Promise<MonasteryCiv[]> {
 /* eslint-enable @typescript-eslint/no-unused-vars */
 
 // 中文名稱對照表，key 為檔名（labelFromFilename 的結果，也就是現實原型建築的英文名，
-// 或風格分類的英文標籤）。逐一查證 AoE II Wiki「Monastery」條目的 Design → Architecture
-// sets／Civilizations 兩段（update 141935 後的最新版本）取得，個別建築的翻譯僅代表遊戲
-// 模型取材的真實建築，不代表該建築與 AoE II 歷史背景有其他關聯。設計考據／現實原型建築
-// 科普／共用文明清單仍待整理，先留空，不用猜的。
+// 或風格分類的英文標籤）。統一改用地區名：多個文明共用同一款模型的，標地區名（如「東亞」）；
+// 只有單一文明在用、不與其他文明共用的，直接標文明名（如「韃靼」）。查證依據為 AoE II Wiki
+// 「Monastery」條目的 Design → Architecture sets／Civilizations 兩段（update 141935 後的
+// 最新版本），並與 src/lib/civs.ts 各文明的 architecture／region 欄位交叉核對。
 const STYLE_NAMES_ZH: Record<string, string> = {
-  Achaemenid: "阿契美尼德神廟",
-  Bayon: "巴戎寺",
-  "Bibi-KhanymMosque": "中亞建築",
-  "Church of SaintGeorge": "聖喬治教堂",
-  FortifiedChurch: "要塞教堂",
-  GelatiMonastery: "哥拉季修道院",
-  HosiosLoukas: "奧西奧斯·魯卡斯修道院",
-  Inca: "南美建築",
-  KonarkSunTemple: "科納拉克太陽神廟",
-  "Larabanga Mosque": "拉拉班加清真寺",
-  MiddleEastern: "中東建築",
-  Ovoo: "敖包",
-  PalenqueSunTemple: "帕倫克太陽神廟",
-  PiatnytskaChurch: "聖帕拉斯克維教堂",
-  SantaMariaNovella: "新聖母大殿",
-  Sparta: "希臘神廟",
-  ToriiAndBonsho: "東亞建築",
+  Achaemenid: "阿契美尼德",
+  Bayon: "東南亞",
+  "Bibi-KhanymMosque": "韃靼",
+  "Church of SaintGeorge": "衣索比亞",
+  FortifiedChurch: "高加索",
+  GelatiMonastery: "中歐",
+  HosiosLoukas: "拜占庭",
+  Inca: "南美洲",
+  KonarkSunTemple: "南亞",
+  "Larabanga Mosque": "馬利",
+  MiddleEastern: "中東",
+  Ovoo: "草原",
+  PalenqueSunTemple: "中美洲",
+  PiatnytskaChurch: "東歐",
+  SantaMariaNovella: "南歐",
+  Sparta: "古希臘",
+  ToriiAndBonsho: "東亞",
+};
+
+// 只有單一文明在用、不跟其他文明共用模型的四款（韃靼／衣索比亞／馬利／阿契美尼德）；
+// 沒列在這裡的一律視為多文明共用的地區風格（style）
+const STYLE_KIND: Record<string, "unique"> = {
+  Achaemenid: "unique",
+  "Bibi-KhanymMosque": "unique",
+  "Church of SaintGeorge": "unique",
+  "Larabanga Mosque": "unique",
 };
 
 // 讀取 public/images/monastery/ 底下的所有圖片，動態組成模組清單。styleName 用上面查證過
@@ -238,13 +249,22 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
     return [];
   }
 
-  return filenames.map((filename, i) => {
+  // 文明專屬排在最前面、地區風格接在後面；sort 穩定排序，同一組內仍維持原本的檔名字母序
+  const ordered = [...filenames].sort((a, b) => {
+    const kindA = STYLE_KIND[labelFromFilename(a)] ?? "style";
+    const kindB = STYLE_KIND[labelFromFilename(b)] ?? "style";
+    if (kindA === kindB) return 0;
+    return kindA === "unique" ? -1 : 1;
+  });
+
+  return ordered.map((filename, i) => {
     const label = labelFromFilename(filename);
     return {
       id: `group-${i + 1}`,
       slug: slugFromLabel(label),
       styleName: STYLE_NAMES_ZH[label] ?? label,
       nameEn: label,
+      kind: STYLE_KIND[label] ?? "style",
       description: null,
       imageSrc: `/images/monastery/${filename}`,
       realImageSrc: null,

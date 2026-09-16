@@ -53,6 +53,8 @@ export default async function MonasteryArticlePage({
   const { group, index, total } = article;
   const allGroups = await getMonasteryGroups();
   const counter = `建築風格 ${String(index + 1).padStart(2, "0")} / ${total}`;
+  const uniqueCount = allGroups.filter((item) => item.kind === "unique").length;
+  const styleCount = total - uniqueCount;
 
   return (
     <div className="min-h-screen bg-white lg:bg-parchment-panel">
@@ -69,30 +71,47 @@ export default async function MonasteryArticlePage({
             <div className="flex max-h-[calc(100vh-180px)] flex-col overflow-y-auto">
               {allGroups.map((item, i) => {
                 const current = item.slug === group.slug;
+                const showHeader = i === 0 || allGroups[i - 1].kind !== item.kind;
                 return (
-                  <Link
-                    key={item.id}
-                    href={`/monasteries/${item.slug}`}
-                    aria-current={current ? "page" : undefined}
-                    className={`flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors ${
-                      current
-                        ? "border border-border-gold bg-parchment"
-                        : "border border-transparent hover:bg-parchment-panel"
-                    }`}
-                  >
-                    <span className="w-5 shrink-0 font-mono text-[10.5px] font-bold text-gold-dark">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`min-w-0 truncate font-serif-tc text-[13px] ${
+                  <div key={item.id}>
+                    {showHeader && (
+                      <p
+                        className={`mb-1.5 px-2 font-serif-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark ${
+                          i === 0 ? "mt-0" : "mt-3.5"
+                        }`}
+                      >
+                        {item.kind === "unique" ? "文明專屬" : "地區風格"} ·{" "}
+                        {item.kind === "unique" ? uniqueCount : styleCount}
+                      </p>
+                    )}
+                    <Link
+                      href={`/monasteries/${item.slug}`}
+                      aria-current={current ? "page" : undefined}
+                      className={`flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors ${
                         current
-                          ? "font-black text-brown"
-                          : "font-bold text-brown-soft"
+                          ? "border border-border-gold bg-parchment"
+                          : "border border-transparent hover:bg-parchment-panel"
                       }`}
                     >
-                      {item.styleName}
-                    </span>
-                  </Link>
+                      <span className="w-5 shrink-0 font-mono text-[10.5px] font-bold text-gold-dark">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`min-w-0 truncate font-serif-tc text-[13px] ${
+                          current
+                            ? "font-black text-brown"
+                            : "font-bold text-brown-soft"
+                        }`}
+                      >
+                        {item.styleName}
+                      </span>
+                      {item.kind === "unique" && (
+                        <span className="ml-auto shrink-0 rounded-full bg-brown px-1.5 py-0.5 font-serif-tc text-[10px] font-black tracking-wide text-white">
+                          專屬
+                        </span>
+                      )}
+                    </Link>
+                  </div>
                 );
               })}
             </div>
