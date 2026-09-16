@@ -213,7 +213,7 @@ const STYLE_NAMES_ZH: Record<string, string> = {
   "Church of SaintGeorge": "衣索比亞",
   FortifiedChurch: "高加索",
   GelatiMonastery: "中歐",
-  HosiosLoukas: "拜占庭",
+  HosiosLoukas: "東地中海",
   Inca: "南美洲",
   KonarkSunTemple: "南亞",
   "Larabanga Mosque": "馬利",
@@ -221,7 +221,7 @@ const STYLE_NAMES_ZH: Record<string, string> = {
   Ovoo: "游牧民族",
   PalenqueSunTemple: "中美洲",
   PiatnytskaChurch: "東歐",
-  SantaMariaNovella: "南歐",
+  SantaMariaNovella: "西地中海",
   Sparta: "古希臘",
   ToriiAndBonsho: "東亞",
 };
