@@ -218,7 +218,7 @@ const STYLE_NAMES_ZH: Record<string, string> = {
   KonarkSunTemple: "南亞",
   "Larabanga Mosque": "馬利",
   MiddleEastern: "中東",
-  Ovoo: "草原",
+  Ovoo: "游牧民族",
   PalenqueSunTemple: "中美洲",
   PiatnytskaChurch: "東歐",
   SantaMariaNovella: "南歐",
