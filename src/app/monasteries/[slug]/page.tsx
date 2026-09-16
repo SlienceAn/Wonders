@@ -67,13 +67,14 @@ export default async function MonasteryArticlePage({
 
       <div className="mx-auto w-full max-w-[1180px] px-4 py-6 sm:px-6 lg:flex lg:items-start lg:gap-4 lg:py-8">
         {/* 桌機（lg+）專用側欄：全部建築風格清單，取代原本頁尾的橫向縮圖列，
-            點任一篇直接切換過去，目前這篇會 highlight */}
+            點任一篇直接切換過去，目前這篇會 highlight。洲別分組加進來後清單變長，不再用
+            sticky＋內部捲動（矮視窗會被裁切出捲動軸），改成跟著頁面一起往下捲、不設高度上限 */}
         <aside className="hidden shrink-0 lg:block lg:w-[280px]">
-          <div className="lg:sticky lg:top-20 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-4 lg:shadow-sm">
+          <div className="lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-4 lg:shadow-sm">
             <p className="mb-3 text-center font-serif-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
               全部建築風格 · {total}
             </p>
-            <div className="flex max-h-[calc(100vh-180px)] flex-col overflow-y-auto">
+            <div className="flex flex-col">
               {allGroups.map((item, i) => {
                 const current = item.slug === group.slug;
                 const prev = i > 0 ? allGroups[i - 1] : null;
