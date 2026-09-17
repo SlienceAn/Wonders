@@ -643,7 +643,7 @@ export default async function CivDetailPage({
           </div>
         </div>
 
-        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:self-stretch 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
+        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:self-stretch 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:pl-10 2xl:pr-0 2xl:py-10 2xl:shadow-sm">
           <div className="flex flex-col 2xl:h-full">
             {/* 標題跟主圖都搬回左欄側欄了，2xl+ 這裡不重複顯示、直接從內文開始；
                 沒有文章內容時交給下面的「文明特色」標題 */}
@@ -660,7 +660,7 @@ export default async function CivDetailPage({
             {articleSections ? (
               <>
                 {/* 桌機（2xl+）：正文鎖死視窗高度，比一屏高就靠內部捲動軸捲動 */}
-                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
+                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full 2xl:pr-10">
                   <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
@@ -680,7 +680,7 @@ export default async function CivDetailPage({
                 </div>
               </>
             ) : (
-              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
+              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full 2xl:pr-10">
                 <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   {civ.desc}
                 </p>

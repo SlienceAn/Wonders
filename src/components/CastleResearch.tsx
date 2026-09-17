@@ -227,8 +227,11 @@ export default function CastleResearch({
           buildingWord={buildingWord}
           buildingWordEn={buildingWordEn}
         />
-        <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:px-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col">
-          <ScrollFadeBox className="2xl:h-full">
+        <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:pl-10 lg:pr-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:pr-0">
+          {/* 2xl+ 內容改用內部捲動軸，卡片右側 padding 挪到 ScrollFadeBox 自己的 pr-10，
+              讓捲軸貼齊卡片右邊框，不再跟框線之間空出一大段（卡片右側 padding 歸零，
+              捲軸右邊沒有東西可以再空） */}
+          <ScrollFadeBox className="2xl:h-full 2xl:pr-10">
             {/* 不設 max-width：這張卡片本身寬度就是版面（外層容器 80% 寬扣掉側欄）決定好的，
                 內容直接吃滿卡片可用寬度，不用再疊一層更窄的欄寬，避免兩側留白過多 */}
             <div>
