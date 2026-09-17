@@ -427,6 +427,7 @@ export default async function CivDetailPage({
   const civNames = civs.map((c) => c.nameEn);
 
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
+  const realBuildingDescriptors = civ.castleRealBuildings ?? [];
 
   const [
     heroImage,
@@ -437,7 +438,7 @@ export default async function CivDetailPage({
     realWonderPhoto,
     prevCastleImage,
     nextCastleImage,
-    realBuildingArticle,
+    realBuildingArticles,
   ] = await Promise.all([
     resolveCivImage(civ.nameEn),
     resolveCivCastle(civ.nameEn),
@@ -449,22 +450,25 @@ export default async function CivDetailPage({
     // 提前把上一個／下一個文明的城堡圖也預先載入，見 PreloadAdjacentCastle
     resolveCivCastle(prevCiv.nameEn),
     resolveCivCastle(nextCiv.nameEn),
-    civ.castleRealBuilding
-      ? fetchWikiArticle(civ.castleRealBuilding.wikiTitle)
-      : Promise.resolve(null),
+    Promise.all(
+      realBuildingDescriptors.map((b) => fetchWikiArticle(b.wikiTitle)),
+    ),
   ]);
 
-  // 抓不到（維基條目改名、網路問題……）就退回 null，CastleResearch 會顯示施工中提示，
-  // 不會因為這筆資料抓失敗就讓整頁掛掉
-  const realBuilding =
-    civ.castleRealBuilding && realBuildingArticle
-      ? {
-          nameZh: civ.castleRealBuilding.nameZh,
-          nameEn: civ.castleRealBuilding.nameEn,
-          note: realBuildingArticle.paragraphs,
-          photoSrc: realBuildingArticle.photoSrc ?? undefined,
-        }
-      : null;
+  // 逐筆抓，個別抓不到（維基條目改名、網路問題……）就跳過那一筆，不會因為其中一筆失敗
+  // 就讓整組原型建築都不顯示——例如蒙古三筆裡只有一筆暫時抓不到，另外兩筆照常顯示
+  const realBuildings = realBuildingDescriptors
+    .map((descriptor, i) => {
+      const article = realBuildingArticles[i];
+      if (!article) return null;
+      return {
+        nameZh: descriptor.nameZh,
+        nameEn: descriptor.nameEn,
+        note: article.paragraphs,
+        photoSrc: article.photoSrc ?? undefined,
+      };
+    })
+    .filter((b) => b !== null);
 
   const castlePrototypes = castlePrototypeNames.map((name, i) => ({
     name,
@@ -717,7 +721,7 @@ export default async function CivDetailPage({
       prototypes={castlePrototypes}
       reference={civ.castleReference ?? null}
       source={civ.castleSource ?? null}
-      realBuilding={realBuilding}
+      realBuildings={realBuildings}
       buildingWord={castleWord}
       buildingWordEn={castleWordEn}
       hasWonderHistory={!!wonder?.worldWonder}

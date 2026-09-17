@@ -175,8 +175,8 @@ function ViewTabs({
 }
 
 // 城堡考究分頁：側欄（模型圖＋原型清單）維持既有版面。正文卡片預設仍顯示「施工中」提示——
-// 大多數文明的考據文字（reference）雖然已經有了，但「現實原型建築」科普（realBuilding）還沒有，
-// 只有補齊 realBuilding 的文明才會換成「設計考據／現實原型建築」兩段式正文，其餘維持施工中，
+// 大多數文明的考據文字（reference）雖然已經有了，但「現實原型建築」科普（realBuildings）還沒有，
+// 只有補齊 realBuildings 的文明才會換成「設計考據／現實原型建築」正文，其餘維持施工中，
 // 避免 reference 一填好就整批文明同時切換、還沒查證的部分跟著曝光。
 export default function CastleResearch({
   civZh,
@@ -187,7 +187,7 @@ export default function CastleResearch({
   buildingWord = "城堡",
   buildingWordEn = "Castle",
   hasWonderHistory = false,
-  realBuilding = null,
+  realBuildings = [],
 }: {
   civZh: string;
   civEn: string;
@@ -201,8 +201,9 @@ export default function CastleResearch({
   buildingWordEn?: string;
   /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
   hasWonderHistory?: boolean;
-  /** 原型建築本身的現實科普；有值時正文卡片才會換成正式內容，沒有的話維持施工中提示 */
-  realBuilding?: CastleRealBuilding | null;
+  /** 原型建築本身的現實科普，可能不只一座（如蒙古）；非空陣列時正文卡片才會換成正式內容，
+   * 每座建築各自一個標題＋照片＋段落區塊，中間用分隔線隔開，空陣列時維持施工中提示 */
+  realBuildings?: CastleRealBuilding[];
 }) {
   const count = prototypes.length;
   const title = `${civZh.replace(/人$/, "")}${buildingWord}`;
@@ -262,9 +263,11 @@ export default function CastleResearch({
                 )}
               </p>
 
-              {realBuilding ? (
+              {realBuildings.length > 0 ? (
                 // 正式內容：遊戲模型圖側欄已經有了，這裡不重複放；現實原型建築小節才放照片
-                // （這是讀者還沒看過的東西），照片跟文字在這個小節內左右並排
+                // （這是讀者還沒看過的東西），照片跟文字在這個小節內左右並排。原型建築可能不只
+                // 一座（如蒙古的哈拉和林／元大都／索永布），每座各自一個標題＋照片＋段落區塊，
+                // 中間用一條細分隔線隔開；只有一座時看起來跟單篇完全一樣，不會多一條線
                 <>
                   {reference && (
                     <>
@@ -282,43 +285,50 @@ export default function CastleResearch({
                       <div className="mb-6 h-px bg-border-gold/60" />
                     </>
                   )}
-                  {/* 「現實原型建築」這個分類字樣不重複講，直接用建築本身的名稱當標題 */}
-                  <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <h3 className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
-                      <span
-                        aria-hidden
-                        className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
-                      />
-                      {realBuilding.nameZh}
-                    </h3>
-                    <span className="font-mono text-xs font-bold text-gold-dark">
-                      {realBuilding.nameEn}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
-                    {realBuilding.photoSrc && (
-                      <div className="mx-auto w-[220px] shrink-0 sm:mx-0">
-                        {/* 照片來自維基百科（外部網域），用一般 img 而不是 next/image，
-                            不用另外把維基的圖片網域加進 next.config 的白名單 */}
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={realBuilding.photoSrc}
-                          alt={`${realBuilding.nameZh} ${realBuilding.nameEn}`}
-                          className="h-[150px] w-full rounded-lg border border-border-gold object-cover"
-                        />
+                  {realBuildings.map((building, buildingIndex) => (
+                    <div key={building.nameZh}>
+                      {buildingIndex > 0 && (
+                        <div className="my-6 h-px bg-border-gold/60" />
+                      )}
+                      {/* 「現實原型建築」這個分類字樣不重複講，直接用建築本身的名稱當標題 */}
+                      <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                        <h3 className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                          <span
+                            aria-hidden
+                            className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                          />
+                          {building.nameZh}
+                        </h3>
+                        <span className="font-mono text-xs font-bold text-gold-dark">
+                          {building.nameEn}
+                        </span>
                       </div>
-                    )}
-                    <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
-                      {realBuilding.note[0]}
-                    </p>
-                  </div>
-                  {realBuilding.note.slice(1).map((paragraph, i) => (
-                    <p
-                      key={i}
-                      className="mt-4 font-sans-tc text-[14.5px] leading-relaxed text-brown"
-                    >
-                      {paragraph}
-                    </p>
+                      <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
+                        {building.photoSrc && (
+                          <div className="mx-auto w-[220px] shrink-0 sm:mx-0">
+                            {/* 照片來自維基百科（外部網域），用一般 img 而不是 next/image，
+                                不用另外把維基的圖片網域加進 next.config 的白名單 */}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={building.photoSrc}
+                              alt={`${building.nameZh} ${building.nameEn}`}
+                              className="h-[150px] w-full rounded-lg border border-border-gold object-cover"
+                            />
+                          </div>
+                        )}
+                        <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                          {building.note[0]}
+                        </p>
+                      </div>
+                      {building.note.slice(1).map((paragraph, i) => (
+                        <p
+                          key={i}
+                          className="mt-4 font-sans-tc text-[14.5px] leading-relaxed text-brown"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
                   ))}
                 </>
               ) : (

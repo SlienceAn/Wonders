@@ -67,6 +67,8 @@ export async function fetchWikiArticle(title: string): Promise<WikiArticle | nul
   url.searchParams.set("redirects", "1");
   url.searchParams.set("titles", title);
   url.searchParams.set("format", "json");
+  // 條目原始文字有些是簡體編輯過的，統一轉繁體輸出，跟站上其他內容一致
+  url.searchParams.set("variant", "zh-tw");
 
   try {
     const res = await fetch(url.toString(), {

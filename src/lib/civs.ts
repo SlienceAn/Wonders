@@ -109,16 +109,17 @@ export type Civ = {
   /** 城堡考據的出處連結（AoE II Wiki 的 Castle → Design 表），選填；有填才在考究頁尾顯示「來源」 */
   castleSource?: string;
   /** 城堡原型建築本身的現實科普（跟 castleReference 分開——castleReference 講遊戲怎麼把它改造成
-   * 城堡，這裡講建築本身）。這裡只存查證過的中文維基條目標題，正文段落跟縮圖在 request／
-   * build time 用 resolveCivRealBuilding 即時打維基百科 API 抓，不整篇存進這個檔案——條目一多，
-   * 手動謄寫維護的 JSON 會越滾越大，而且維基條目更新了這裡也不會自動跟著換。
-   * nameZh／nameEn 是正文標題顯示用的名稱，不一定等於 wikiTitle（wikiTitle 只用來查條目）。
-   * 資料尚待逐一查證補齊，目前只有馬來這一筆 */
-  castleRealBuilding?: {
+   * 城堡，這裡講建築本身）。陣列是因為部分文明的城堡原型不只一座、無法確定單一原型（如蒙古），
+   * 每一座都各自寫一篇完整介紹，正文用分隔線隔開依序顯示，只有一座時看起來跟單篇一樣。
+   * 這裡只存查證過的中文維基條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle
+   * 即時打維基百科 API 抓，不整篇存進這個檔案——條目一多，手動謄寫維護的 JSON 會越滾越大，而且
+   * 維基條目更新了這裡也不會自動跟著換。nameZh／nameEn 是正文標題顯示用的名稱，不一定等於
+   * wikiTitle（wikiTitle 只用來查條目）。資料尚待逐一查證補齊，目前只有馬來、蒙古這兩筆 */
+  castleRealBuildings?: {
     nameZh: string;
     nameEn: string;
     wikiTitle: string;
-  };
+  }[];
   /** 文明對應的真實歷史帝國／王朝，遊戲資訊頁「文明原型」小節用；單一文明可能對應多個政權（如孟加拉、緬甸），
    * 依時間先後排列，每個政權各自帶自己的說明（note），不再共用一段整合文字——讀者看完
    * 名稱／年代能直接接著讀該政權的說明，不用回頭比對一整段文字裡哪句在講哪個政權 */
@@ -507,11 +508,13 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "馬來的城堡並非取材自傳統城堡，而是以蘇門答臘米南佳保族傳統高腳屋「水牛角屋」（Rumah Gadang）為藍本，額外加上石造地基則是美術上的自由發揮——中世紀馬來人實際上只建造木造或竹造柵欄，並未興建石造城堡。",
     castlePrototypeNames: ["水牛角屋 Rumah Gadang"],
-    castleRealBuilding: {
-      nameZh: "水牛角屋",
-      nameEn: "Rumah Gadang",
-      wikiTitle: "水牛角屋",
-    },
+    castleRealBuildings: [
+      {
+        nameZh: "水牛角屋",
+        nameEn: "Rumah Gadang",
+        wikiTitle: "水牛角屋",
+      },
+    ],
     desc: "以滿者伯夷、室利佛逝等東南亞海上王國為原型，升級時代速度加快66%，步兵護甲升級全部免費。獨有單位克里士短劍兵造價低廉、只佔半人口空間，適合大量生產打人海戰術；碼頭可升級為能連射箭矢的港口建築，海軍戰力同樣不容小覷。",
     historicalBasis: [
       {
@@ -946,11 +949,23 @@ const CIVS_DATA: Civ[] = [
       "元大都（汗八里）宮殿 Yuan Dadu (Khanbaliq) Palaces",
       "索永布 Soyombo",
     ],
-    castleRealBuilding: {
-      nameZh: "哈拉和林",
-      nameEn: "Karakorum",
-      wikiTitle: "哈拉和林",
-    },
+    castleRealBuildings: [
+      {
+        nameZh: "哈拉和林",
+        nameEn: "Karakorum",
+        wikiTitle: "哈拉和林",
+      },
+      {
+        nameZh: "元大都（汗八里）宮殿",
+        nameEn: "Yuan Dadu (Khanbaliq) Palaces",
+        wikiTitle: "元大都",
+      },
+      {
+        nameZh: "索永布",
+        nameEn: "Soyombo",
+        wikiTitle: "索永布",
+      },
+    ],
     uniqueUnitDetails: [{ name: "蒙古突騎", nameEn: "Mangudai", effect: "馬騎弓兵", note: "「蒙古突騎」(Mangudai)取名自蒙古語「忙兀惕」(Manghud)，指與成吉思汗所屬乞顏部(Kiyad)關係密切的一支蒙古部族，歷史上的蒙兀台正是蒙古大軍中擔任先鋒的精銳騎射部隊。成吉思汗統一蒙古諸部後率軍西征，戰線遠達地中海與中歐，其軍隊之所以所向披靡，關鍵便在於能在馬背上開弓射箭的騎射戰術：蒙兀台擅長以佯退誘敵、消耗敵方騎兵體力後再回身放箭殲滅，讓行動較慢的敵軍在幾乎零風險的距離外被逐步消滅、瓦解士氣。不過蒙古大軍高度仰賴強勢領袖維繫向心力，成吉思汗與後繼可汗相繼辭世後，帝國便因內部派系傾軋而逐漸分裂。" }],
     uniqueTechDetails: [
       {
