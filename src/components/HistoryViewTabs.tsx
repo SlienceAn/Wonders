@@ -13,8 +13,9 @@ export default function HistoryViewTabs({
 }) {
   const { setView } = useDetailView();
   return (
-    // 寬度跟左邊側欄同寬（280px），上下對齊；兩個分頁平分寬度
-    <div className="mb-4 hidden 2xl:flex 2xl:w-[280px] 2xl:shrink-0 2xl:gap-1 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-1 2xl:shadow-sm">
+    // 寬度跟左邊側欄同寬（280px）；兩個分頁平分寬度。上下間距交給外層 leftCol 的 gap-4，
+    // 這裡不再自己留 mb-4（否則跟 gap 疊加變兩倍）
+    <div className="hidden 2xl:flex 2xl:w-[280px] 2xl:shrink-0 2xl:gap-1 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-1 2xl:shadow-sm">
       <button
         type="button"
         onClick={() => setView("castle")}

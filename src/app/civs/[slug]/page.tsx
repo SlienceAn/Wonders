@@ -504,9 +504,13 @@ export default async function CivDetailPage({
     // 原本鎖死視窗高度＋內部捲動軸（ScrollFadeBox），不會把整個頁面撐高。
     // 2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
     <div className="2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
-      <HistoryViewTabs buildingWord={castleWord} />
+      {/* 分頁列＋側欄收進同一個左欄直向堆疊，這個左欄再跟正文卡片並排（items-start）——
+          正文卡片的頂端因此直接對齊分頁列的頂端，不是對齊側欄的頂端（側欄比分頁列矮一截）。
+          跟 CastleResearch.tsx 同一套修法 */}
       <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:min-h-0 2xl:flex-1 2xl:items-start 2xl:gap-4">
-        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
+        <div className="2xl:flex 2xl:flex-col 2xl:gap-4">
+          <HistoryViewTabs buildingWord={castleWord} />
+          <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
           {wonder?.worldWonder && (
             <div className="shrink-0">
               {/* 手機／平板（<2xl）：維持原本置中大標題＋主圖的排法，不顯示小標籤 */}
@@ -661,6 +665,7 @@ export default async function CivDetailPage({
                 </>
               )}
             </div>
+          </div>
           </div>
         </div>
 
