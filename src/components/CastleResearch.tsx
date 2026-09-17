@@ -228,11 +228,13 @@ export default function CastleResearch({
         />
         <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:px-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col">
           <ScrollFadeBox className="2xl:h-full">
-            <div className="lg:mx-auto lg:max-w-[680px]">
+            <div className="lg:mx-auto lg:max-w-[680px] 2xl:max-w-[900px]">
               <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
                 {buildingWord}考究 · {buildingWordEn}
               </p>
-              <h2 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px]">
+              {/* lg+ 側欄（PrototypeSidebar）已經有同一個標題了，這裡只在手機／平板
+                  （沒有側欄可看）顯示，避免兩邊重複 */}
+              <h2 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px] lg:hidden">
                 {title}
               </h2>
               {/* lg+ 已經有左側固定清單顯示原型數量與名稱，這裡不用再重複一次 */}
