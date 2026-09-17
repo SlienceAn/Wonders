@@ -866,6 +866,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "土耳其的專屬城堡是以魯梅利堡壘（Rumelihisarı）為原型，這座要塞由鄂圖曼蘇丹穆罕默德二世於1452年在博斯普魯斯海峽歐洲側興建，用以封鎖海峽航道，為隔年攻取君士坦丁堡預作準備。",
     castlePrototypeNames: ["魯梅利堡壘 Rumelihisarı"],
+    castleRealBuildings: [
+      {
+        nameZh: "魯梅利堡壘",
+        nameEn: "Rumelihisarı",
+        wikiTitle: "Rumelihisarı",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [{ name: "土耳其火槍兵", nameEn: "Janissary", effect: "火槍步兵", note: "「土耳其火槍兵」(Janissary，即新軍)是鄂圖曼土耳其(Ottoman Turks)著名的精銳部隊，最初多由童年即被擄走、依伊斯蘭教規訓練而成的奴隸兵組成，以頭戴白色特殊冠飾、隨軍樂行進聞名，曾參與攻陷君士坦丁堡的戰役，也曾兩度進逼馬爾他與維也納未果。新軍被視為歐洲史上第一支近代常備軍，其隨軍樂隊「梅赫特」(Mehter)更是現存最古老的軍樂傳統之一，深深影響了後世西方軍樂與莫札特、貝多芬等古典樂作曲家的創作。值得一提的是，遊戲中土耳其文明其實同時涵蓋歷史上的鄂圖曼與塞爾柱土耳其(Seljuk Turks)，而新軍蓄鬍的造型雖具識別度，卻與早期新軍禁止蓄鬍的史實不符，直到十六世紀末才逐漸改變。" }],
     uniqueTechDetails: [
       {
