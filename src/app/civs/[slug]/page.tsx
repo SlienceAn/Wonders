@@ -700,6 +700,7 @@ export default async function CivDetailPage({
       prototypes={castlePrototypes}
       reference={civ.castleReference ?? null}
       source={civ.castleSource ?? null}
+      realBuilding={civ.castleRealBuilding ?? null}
       buildingWord={castleWord}
       buildingWordEn={castleWordEn}
       hasWonderHistory={!!wonder?.worldWonder}

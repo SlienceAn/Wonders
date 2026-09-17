@@ -5,6 +5,7 @@ import ScrollFadeBox from "@/components/ScrollFadeBox";
 import { useDetailView } from "@/components/DetailViewSwitch";
 
 export type CastlePrototype = { name: string; src: string | null };
+export type CastleRealBuilding = { nameZh: string; nameEn: string; note: string };
 
 // 正文卡片目前用「施工中」提示取代真正的考據內容（見下面 CastleResearchWipIcon 與
 // return 裡的施工中區塊），這裡先畫個屋頂輪廓，跟其他佔位圖示一樣走 stroke-based 簡筆風格。
@@ -165,25 +166,26 @@ function ViewTabs({
   );
 }
 
-// 城堡考究分頁：側欄（模型圖＋原型清單）維持既有版面，正文卡片目前先用「施工中」提示
-// 取代真正的考據內容——原型照片、部分文明的考據文字還在陸續查證與補齊，資料本身
-// （reference／source／prototypes 的照片）都還留在資料層，之後補齊時直接把正文卡片
-// 換回真正的圖文排版即可，不影響資料流。
+// 城堡考究分頁：側欄（模型圖＋原型清單）維持既有版面。正文卡片預設仍顯示「施工中」提示——
+// 大多數文明的考據文字（reference）雖然已經有了，但「現實原型建築」科普（realBuilding）還沒有，
+// 只有補齊 realBuilding 的文明才會換成「設計考據／現實原型建築」兩段式正文，其餘維持施工中，
+// 避免 reference 一填好就整批文明同時切換、還沒查證的部分跟著曝光。
 export default function CastleResearch({
   civZh,
   civEn,
   modelSrc,
   prototypes,
+  reference,
   buildingWord = "城堡",
   buildingWordEn = "Castle",
   hasWonderHistory = false,
+  realBuilding = null,
 }: {
   civZh: string;
   civEn: string;
   modelSrc: string | null;
   prototypes: CastlePrototype[];
-  /** 考據正文與出處——正文卡片目前顯示「施工中」提示，暫不用這兩個欄位，
-   * 資料仍照常從呼叫端傳入，補齊排版後即可直接接回來 */
+  /** 考據正文與出處 */
   reference: string | null;
   source?: string | null;
   /** 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle） */
@@ -191,6 +193,8 @@ export default function CastleResearch({
   buildingWordEn?: string;
   /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
   hasWonderHistory?: boolean;
+  /** 原型建築本身的現實科普；有值時正文卡片才會換成正式內容，沒有的話維持施工中提示 */
+  realBuilding?: CastleRealBuilding | null;
 }) {
   const count = prototypes.length;
   const title = `${civZh.replace(/人$/, "")}${buildingWord}`;
@@ -237,21 +241,68 @@ export default function CastleResearch({
                 )}
               </p>
 
-              {/* 施工中提示：取代原本的主圖＋考據段落，填滿正文卡片剩餘空間。
-                  標題列、手機版原型徽章維持原樣不受影響 */}
-              <div className="flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment">
-                  <CastleResearchWipIcon className="h-[26px] w-[26px] text-gold-dark" />
+              {realBuilding ? (
+                // 正式內容：手機／平板（沒有側欄模型圖可看）額外放一張模型圖跟文字並排，
+                // 桌機側欄已經有模型圖了，這裡維持同一排版不用另外切版
+                <div className="flex flex-col gap-5 sm:flex-row sm:gap-7">
+                  <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
+                    <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
+                      <DetailImageBox
+                        src={modelSrc}
+                        alt={`${civZh} ${civEn} ${buildingWord}模型`}
+                        icon="🏰"
+                        stretch
+                      />
+                    </div>
+                    <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                      遊戲內模型
+                    </p>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    {reference && (
+                      <>
+                        <h3 className="mb-2 font-serif-tc text-sm font-black text-brown">
+                          設計考據
+                        </h3>
+                        <p className="mb-6 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                          {reference}
+                        </p>
+                        <div className="mb-6 h-px bg-border-gold/60" />
+                      </>
+                    )}
+                    <div className="mb-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                      <h3 className="font-serif-tc text-sm font-black text-brown">
+                        現實原型建築
+                      </h3>
+                      <span className="font-serif-tc text-[13px] font-black text-brown">
+                        {realBuilding.nameZh}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-gold-dark">
+                        {realBuilding.nameEn}
+                      </span>
+                    </div>
+                    <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      {realBuilding.note}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="mb-2 font-serif-tc text-base font-black text-brown">
-                    {buildingWord}考究頁面仍在施工中
-                  </p>
-                  <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
-                    這座{buildingWord}的考據內容還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
-                  </p>
+              ) : (
+                // 施工中提示：取代原本的主圖＋考據段落，填滿正文卡片剩餘空間。
+                // 標題列、手機版原型徽章維持原樣不受影響
+                <div className="flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment">
+                    <CastleResearchWipIcon className="h-[26px] w-[26px] text-gold-dark" />
+                  </div>
+                  <div>
+                    <p className="mb-2 font-serif-tc text-base font-black text-brown">
+                      {buildingWord}考究頁面仍在施工中
+                    </p>
+                    <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
+                      這座{buildingWord}的考據內容還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </ScrollFadeBox>
         </article>
