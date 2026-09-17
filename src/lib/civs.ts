@@ -1472,6 +1472,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "衣索比亞的城堡是以衣索比亞貢德爾的法西爾蓋比城堡群（Fasil Ghebbi）為原型，由17世紀的法西利德斯皇帝下令興建，是貢德爾王朝的皇城核心；由於實際建造年代晚於遊戲設定時代，同樣屬於時代錯置的設計。",
     castlePrototypeNames: ["法西爾蓋比城堡群 Fasil Ghebbi"],
+    castleRealBuildings: [
+      { nameZh: "法西爾蓋比城堡群", nameEn: "Fasil Ghebbi", wikiTitle: "Fasil Ghebbi", wikiLang: "en" },
+    ],
   },
   {
     icon: "🗡️",
@@ -1895,6 +1898,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "西西里的城堡是以義大利卡塔尼亞的烏爾西諾城堡（Castello Ursino）為原型，由神聖羅馬帝國皇帝腓特烈二世於1239至1250年間興建，後來成為「西西里晚禱」事件中西西里議會的所在地。",
     castlePrototypeNames: ["烏爾西諾城堡 Castello Ursino"],
+    castleRealBuildings: [
+      { nameZh: "烏爾西諾城堡", nameEn: "Castello Ursino", wikiTitle: "Castello Ursino", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [{ name: "薩金特衛兵", nameEn: "Serjeant", effect: "步兵", note: "「薩金特衛兵」(Serjeant)之名源自中世紀英法封建制度中的「serjeanty」（扈從役）身分：領主授予土地予某人，交換條件並非典型的騎士義務，而是其他形式的服務，範圍可以從裝備較簡陋的軍役，到僅需繳納鵝隻等實物的輕微勞役都有；其字源為法語sergent，再往上可追溯至拉丁文serviens（服務者）。遊戲中薩金特衛兵的盾牌繪有歐特維爾家族（Hauteville）紋章，即西西里文明的圖示，精銳版頭盔更直接取材自諾曼征服者羅傑一世（Roger Bosso，即Roger I of Sicily）的形象，呼應了西西里王國由諾曼騎士家族一手建立的史實。" }],
     uniqueTechDetails: [
       {
