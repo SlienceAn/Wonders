@@ -504,7 +504,12 @@ const CIVS_DATA: Civ[] = [
       "阿茲特克的文明紋章取自阿茲特克太陽石（俗稱「阿茲特克曆法石」）；決定版推出前的版本則是同一件文物的臉部特寫。",
     castleReference:
       "阿茲特克的專屬城堡是一座泛中美洲式的階梯金字塔，頂部神廟的屋頂形制近似馬雅古城帕連克（Palenque）的神廟，牆面帶有馬雅普克式（Puuc）的格紋浮雕，入口兩側則立有源自奇琴伊察的羽蛇神（Kukulcán）石柱。",
-    castlePrototypeNames: ["中美洲金字塔 Mesoamerican Pyramid"],
+    castlePrototypeNames: [
+      "中美洲金字塔 Mesoamerican Pyramid",
+      "帕連克神廟屋頂 Mayan Temples, Palenque",
+      "馬雅普克式格紋浮雕 Puuc-style Lattice Reliefs",
+      "羽蛇神石柱（奇琴伊察） Kukulcán Serpent Columns, Chichen Itza",
+    ],
     uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵", note: "「豹勇士」（那瓦特語 ōcēlōtl）與鷹勇士（cuāuhtli）同屬阿茲特克軍隊中地位對等的精英戰士階級，合稱「cuāuhocēlōtl」，須捕獲至少四名戰俘才能晉身此列；不同之處在於豹勇士出身可以是平民或貴族，鷹勇士則僅限貴族子弟擔任。豹勇士頭戴代表美洲叢林中最兇猛掠食者「美洲豹」的頭盔與豹紋戰袍作為部隊圖騰，作戰時使用鑲有黑曜石刃的木劍「馬卡納」(macana)，雖不如鋼鐵武器具穿透力，卻能長時間維持鋒利刃緣。遊戲中豹勇士「每擊殺一名敵方軍事單位可疊加攻擊力、上限四次」的能力，正呼應了阿茲特克戰士需累積四次捕俘功績才能晉升精英的傳統制度。" }],
     uniqueTechDetails: [
       {
