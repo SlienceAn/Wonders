@@ -2662,6 +2662,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "瞿折羅人的城堡是以印度中央邦瓜廖爾市的瓜廖爾堡（Gwalior Fort）為原型，最早可追溯至西元6世紀，歷經匈納人、瞿折羅－普拉蒂哈拉王朝等多個王朝統治，素有「印度直布羅陀」之稱，是印度中北部最具代表性的山頂要塞之一。",
     castlePrototypeNames: ["瓜廖爾堡 Gwalior Fort"],
+    castleRealBuildings: [
+      {
+        nameZh: "瓜廖爾堡",
+        nameEn: "Gwalior Fort",
+        wikiTitle: "Gwalior Fort",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "輪刃投擲兵", nameEn: "Chakram Thrower", effect: "步兵", note: "「查克拉姆」(Chakram)是源自印度次大陸的投擲武器，呈環狀、外緣磨利，直徑約12至30公分。16世紀初造訪印度的葡萄牙紀行作家杜阿爾特·巴博薩（Duarte Barbosa）曾描述德里蘇丹國的戰士會在左臂上配戴七、八枚這種鋼環，作戰時取一枚套於右手手指快速旋轉後擲出，命中敵人手臂、腿部或頸部即可將其割裂，是相當熟練且致命的戰鬥技巧。遊戲中輪刃投擲兵能造成貫穿一整列敵人的傷害，正呼應了查克拉姆這種可連續投擲、以量取勝的實戰用法。" },
       { name: "施里瓦姆沙騎兵", nameEn: "Shrivamsha Rider", effect: "騎兵", note: "據維基記載，「施里瓦姆沙」(Shrivamsha)是一種特殊良種馬，由瞿折羅酋長獻給瞿折羅－普拉蒂哈拉（Gurjara-Pratihara）王朝的君主米希拉·波阇（Mihira Bhoja），據稱能輕易橫越茫茫沙海。米希拉·波阇在位期間將普拉蒂哈拉王朝的疆域擴展至整個古吉拉特地區以外，多項史料都特別提及他麾下一支以速度、耐力與靈活著稱的施里瓦姆沙騎兵部隊，這正是遊戲中施里瓦姆沙騎兵兵種命名，以及其高速移動、閃避傷害等設定的歷史依據。" },
