@@ -1652,8 +1652,11 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "高棉的文明紋章描繪的是迦樓羅（Garuda），一種人身鳥首的神話生物，常見於吳哥窟等高棉建築的浮雕之中，象徵力量；這個形象也與現代泰國國徽上的迦樓羅（Phra Khrut Pha）相近。",
     castleReference:
-      "高棉的專屬城堡是以吳哥城（Angkor Thom）內的空中宮殿（Phimeanakas）為原型，這座階梯式的須彌山式神廟是高棉王宮的核心建築。其所屬的東南亞建築風格則另以吳哥窟式為城堡時代主調，帝王時代轉為飾有巨大人面塔的巴戎寺風格。",
+      "根據官方設定「Based on Phimeanakas temple in Angkor Thom」，高棉的專屬城堡是以吳哥城（Angkor Thom）內的空中宮殿神廟（Phimeanakas）為原型，這座階梯式的須彌山式神廟是高棉王宮的核心建築。其所屬的東南亞建築風格則另以吳哥窟式為城堡時代主調，帝王時代轉為飾有巨大人面塔的巴戎寺風格。",
     castlePrototypeNames: ["空中宮殿 Phimeanakas"],
+    castleRealBuildings: [
+      { nameZh: "空中宮殿", nameEn: "Phimeanakas", wikiTitle: "Phimeanakas", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [{ name: "弩砲象", nameEn: "Ballista Elephant", effect: "攻城騎兵", note: "「弩砲象」(Ballista Elephant)反映的是高棉帝國以戰象為核心戰力的軍事傳統：中國文獻作者馬端臨曾記載，蘇利耶跋摩二世(Suryavarman II，1113–1150年在位)麾下戰象部隊多達二十萬頭之譜。現存高棉王朝12世紀末至13世紀初的多處浮雕，也顯示當時軍隊確實曾嘗試將弩砲或弓弩架設在象背上作戰。" }],
     uniqueTechDetails: [
       {
