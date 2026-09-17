@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import MonasteryTopBar from "@/components/MonasteryTopBar";
 import { getMonasteryArticle, getMonasteryGroups } from "@/lib/monasteries";
 import { fetchWikiArticle } from "@/lib/wikipedia";
+import { slugify } from "@/lib/civs";
 
 export async function generateStaticParams() {
   const groups = await getMonasteryGroups();
@@ -152,17 +153,20 @@ export default async function MonasteryArticlePage({
         <article className="lg:min-w-0 lg:flex-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-9 lg:shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="min-w-0">
-              <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
-                修道院 · 建築風格
-              </p>
-              {/* 中文名／英文檔名同一行齊底線並排——英文名不是附註，是跟中文名並重的資訊 */}
+              {/* 中文名／英文名同一行齊底線並排：只有「文明專屬」分類（styleName 本身就是
+                  該文明名稱）才顯示英文，英文是同一個詞的音譯，跟中文並重。「地區風格」分類
+                  （南亞、東南亞……）的 nameEn 其實是內部檔名，不是地區名稱的翻譯，容易讓人誤會
+                  成同一件事，而且下面「現實原型建築」小節已經完整寫出真正的建築英文名，這裡
+                  不用重複，直接不顯示 */}
               <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                 <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[34px]">
                   {group.styleName}
                 </h1>
-                <p className="font-serif-tc text-lg font-black tracking-wide text-gold-dark">
-                  {group.nameEn}
-                </p>
+                {group.kind === "unique" && (
+                  <p className="font-serif-tc text-lg font-black tracking-wide text-gold-dark">
+                    {group.nameEn}
+                  </p>
+                )}
               </div>
               {/* 手機看不到標題列裡的編號，補在標題下面 */}
               <p className="mt-2 font-mono text-xs font-bold tracking-wider text-brown-soft lg:hidden">
@@ -171,7 +175,9 @@ export default async function MonasteryArticlePage({
             </div>
 
             {/* 共用文明圖徽列：右上角單排不換行，圖徽本身沒有框線／底色，
-                沒有共用文明資料的風格不顯示 */}
+                沒有共用文明資料的風格不顯示。每個圖徽是可點擊連結（跳到該文明詳細頁），
+                滑鼠移過去會浮出自訂樣式的提示框顯示文明中英文名稱（手機沒有 hover，
+                點下去直接跳轉，等同一般連結行為） */}
             {group.civs.length > 0 && (
               <div className="shrink-0 sm:text-right">
                 <p className="mb-1.5 font-serif-tc text-[10.5px] font-bold tracking-wide text-brown-soft">
@@ -179,10 +185,10 @@ export default async function MonasteryArticlePage({
                 </p>
                 <div className="flex flex-nowrap gap-1.5 overflow-x-auto sm:justify-end sm:overflow-visible">
                   {group.civs.map((civ) => (
-                    <span
+                    <Link
                       key={civ.nameEn}
-                      title={civ.nameZh}
-                      className="relative block h-8 w-8 shrink-0"
+                      href={`/civs/${slugify(civ.nameEn)}`}
+                      className="group/civicon relative block h-8 w-8 shrink-0"
                     >
                       {civ.iconSrc ? (
                         <Image
@@ -196,7 +202,17 @@ export default async function MonasteryArticlePage({
                           {civ.nameZh.slice(0, 1)}
                         </span>
                       )}
-                    </span>
+                      <span
+                        role="tooltip"
+                        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-brown px-2 py-1 font-serif-tc text-[11px] font-bold text-white opacity-0 shadow-lg transition-opacity duration-100 group-hover/civicon:opacity-100"
+                      >
+                        {civ.nameZh} {civ.nameEn}
+                        <span
+                          aria-hidden
+                          className="absolute left-1/2 top-full h-0 w-0 -translate-x-1/2 border-4 border-transparent border-t-brown"
+                        />
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -204,40 +220,96 @@ export default async function MonasteryArticlePage({
           </div>
 
           {group.description ? (
-            // 設計考據已經查證好的風格：左邊固定模型圖卡片，右邊接設計考據文字。
-            // 標題樣式對齊 CastleResearch.tsx／遊戲資訊頁 InfoSection 的標準寫法：
-            // 金色短豎條＋文字，跟城堡考究同一套視覺語言
+            // 設計考據已經查證好的風格：標題樣式對齊 CastleResearch.tsx／遊戲資訊頁
+            // InfoSection 的標準寫法：金色短豎條＋文字，跟城堡考究同一套視覺語言
             <>
-              <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:gap-7 lg:mt-8">
-                <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
-                  <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
-                    {group.imageSrc && (
-                      <Image
-                        src={group.imageSrc}
-                        alt={`${group.styleName} 修道院模型`}
-                        fill
-                        className="object-contain p-2.5"
-                        sizes="200px"
-                      />
-                    )}
-                  </div>
-                  <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
-                    遊戲內模型
-                  </p>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+              {realBuilding?.photoSrc ? (
+                // 有現實建築照片：標題下方先放一組「遊戲模型 vs 現實建築」小型對照，
+                // 設計考據文字改成獨立一整行寬度（模型圖已經在對照列裡了，不用再並排放一次）
+                <>
+                  <div className="mt-6 flex items-center gap-3 sm:gap-4 lg:mt-8">
+                    <div className="min-w-0 flex-1">
+                      <div className="relative aspect-square overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
+                        {group.imageSrc && (
+                          <Image
+                            src={group.imageSrc}
+                            alt={`${group.styleName} 修道院模型`}
+                            fill
+                            className="object-contain p-2.5"
+                            sizes="(min-width: 640px) 200px, 40vw"
+                          />
+                        )}
+                      </div>
+                      <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                        遊戲內模型
+                      </p>
+                    </div>
                     <span
                       aria-hidden
-                      className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
-                    />
-                    設計考據
-                  </h2>
-                  <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
-                    {group.description}
-                  </p>
+                      className="shrink-0 font-serif-tc text-lg font-black text-gold-dark"
+                    >
+                      →
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="relative aspect-square overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={realBuilding.photoSrc}
+                          alt={`${realBuilding.nameZh} ${realBuilding.nameEn}`}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                        現實建築
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-6">
+                    <h2 className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                      <span
+                        aria-hidden
+                        className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                      />
+                      設計考據
+                    </h2>
+                    <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      {group.description}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                // 還沒有現實建築照片：維持原本遊戲模型圖＋設計考據左右並排的版面
+                <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:gap-7 lg:mt-8">
+                  <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
+                    <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
+                      {group.imageSrc && (
+                        <Image
+                          src={group.imageSrc}
+                          alt={`${group.styleName} 修道院模型`}
+                          fill
+                          className="object-contain p-2.5"
+                          sizes="200px"
+                        />
+                      )}
+                    </div>
+                    <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                      遊戲內模型
+                    </p>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                      <span
+                        aria-hidden
+                        className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                      />
+                      設計考據
+                    </h2>
+                    <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      {group.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {realBuilding && (
                 // 現實原型建築：跟城堡考究的 realBuildings 同一套版面——標題（金色短豎條）
