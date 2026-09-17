@@ -279,7 +279,7 @@ export default function CastleResearch({
                         />
                         設計考據
                       </h3>
-                      <p className="mb-6 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      <p className="mb-6 text-justify font-sans-tc text-[14.5px] leading-relaxed text-brown">
                         {reference}
                       </p>
                       <div className="mb-6 h-px bg-border-gold/60" />
@@ -316,14 +316,14 @@ export default function CastleResearch({
                             />
                           </div>
                         )}
-                        <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                        <p className="min-w-0 flex-1 text-justify font-sans-tc text-[14.5px] leading-relaxed text-brown">
                           {building.note[0]}
                         </p>
                       </div>
                       {building.note.slice(1).map((paragraph, i) => (
                         <p
                           key={i}
-                          className="mt-4 font-sans-tc text-[14.5px] leading-relaxed text-brown"
+                          className="mt-4 text-justify font-sans-tc text-[14.5px] leading-relaxed text-brown"
                         >
                           {paragraph}
                         </p>
