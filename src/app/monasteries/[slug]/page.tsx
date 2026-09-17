@@ -113,9 +113,6 @@ export default async function MonasteryArticlePage({
                           : "border border-transparent hover:bg-parchment-panel"
                       }`}
                     >
-                      <span className="w-5 shrink-0 font-mono text-[10.5px] font-bold text-gold-dark">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       <span
                         className={`min-w-0 truncate font-serif-tc text-[13px] ${
                           current
