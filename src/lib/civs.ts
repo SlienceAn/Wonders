@@ -1202,7 +1202,11 @@ const CIVS_DATA: Civ[] = [
       "印加的文明紋章取自印加神話中的創世神「維拉科查」（Viracocha），祂在安地斯地區的印加信仰中被視為創造天地萬物與人類的至高神祇，與圖徽所用的瓦爾坎卡盾牌是完全不同的圖像。",
     castleReference:
       "印加的專屬城堡以太陽神殿為主體，並結合馬丘比丘的因蒂瓦塔納（Intihuatana）日晷祭壇，以及喬克基勞（Choquequirao）遺址的白石駱馬鑲嵌。",
-    castlePrototypeNames: ["太陽神殿 Temple of the Sun"],
+    castlePrototypeNames: [
+      "太陽神殿 Temple of the Sun",
+      "因蒂瓦塔納祭壇（馬丘比丘） Intihuatana, Machu Picchu",
+      "白石駱馬鑲嵌（喬克基勞） White Stone Llamas, Choquequirao",
+    ],
     uniqueUnitDetails: [{ name: "槍隊長", nameEn: "Kamayuk", effect: "步兵", note: "「槍隊長」(Kamayuk)取自印加語「kamayuq」，指印加軍隊中統率投石兵、弓箭手等基層士兵的下級軍官；地位較低的卡馬尤克通常吹奏海螺號角或擊鼓助陣，並依階級冠上「Choru」、「Pachac」等頭銜前綴，唯有最高階者才單純以「卡馬尤克」稱之，中文譯名「槍隊長」即呼應其軍中指揮官的身分。遊戲中槍隊長雖以近戰姿態揮舞長矛，實際造成的卻是遠距離傷害，且與同樣具備此特性的其他單位不同，它並未使用任何實體投射物來表現這項效果，是遊戲機制上頗為特殊的一項設計。" }],
     uniqueTechDetails: [
       {
