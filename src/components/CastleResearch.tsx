@@ -257,7 +257,12 @@ export default function CastleResearch({
                 <>
                   {reference && (
                     <>
-                      <h3 className="mb-2 font-serif-tc text-sm font-black text-brown">
+                      {/* 標題樣式對齊遊戲資訊頁 InfoSection 的標準寫法：金色短豎條＋文字 */}
+                      <h3 className="mb-2 flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                        <span
+                          aria-hidden
+                          className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                        />
                         設計考據
                       </h3>
                       <p className="mb-6 font-sans-tc text-[14.5px] leading-relaxed text-brown">
@@ -266,13 +271,15 @@ export default function CastleResearch({
                       <div className="mb-6 h-px bg-border-gold/60" />
                     </>
                   )}
+                  {/* 「現實原型建築」這個分類字樣不重複講，直接用建築本身的名稱當標題 */}
                   <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <h3 className="font-serif-tc text-sm font-black text-brown">
-                      現實原型建築
-                    </h3>
-                    <span className="font-serif-tc text-[13px] font-black text-brown">
+                    <h3 className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                      <span
+                        aria-hidden
+                        className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                      />
                       {realBuilding.nameZh}
-                    </span>
+                    </h3>
                     <span className="font-mono text-xs font-bold text-gold-dark">
                       {realBuilding.nameEn}
                     </span>
