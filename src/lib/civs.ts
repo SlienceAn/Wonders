@@ -111,14 +111,17 @@ export type Civ = {
   /** 城堡原型建築本身的現實科普（跟 castleReference 分開——castleReference 講遊戲怎麼把它改造成
    * 城堡，這裡講建築本身）。陣列是因為部分文明的城堡原型不只一座、無法確定單一原型（如蒙古），
    * 每一座都各自寫一篇完整介紹，正文用分隔線隔開依序顯示，只有一座時看起來跟單篇一樣。
-   * 這裡只存查證過的中文維基條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle
+   * 這裡只存查證過的維基條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle
    * 即時打維基百科 API 抓，不整篇存進這個檔案——條目一多，手動謄寫維護的 JSON 會越滾越大，而且
    * 維基條目更新了這裡也不會自動跟著換。nameZh／nameEn 是正文標題顯示用的名稱，不一定等於
-   * wikiTitle（wikiTitle 只用來查條目）。資料尚待逐一查證補齊，目前只有馬來、蒙古這兩筆 */
+   * wikiTitle（wikiTitle 只用來查條目）。wikiLang 預設中文維基；中文維基沒有條目、只有英文的
+   * 建築（如保加利亞的巴巴維達城堡）改標 "en"，正文段落就會直接顯示英文原文，不是自動翻譯。
+   * 資料尚待逐一查證補齊，目前只有馬來、蒙古、中國、保加利亞這幾筆 */
   castleRealBuildings?: {
     nameZh: string;
     nameEn: string;
     wikiTitle: string;
+    wikiLang?: "zh" | "en";
   }[];
   /** 文明對應的真實歷史帝國／王朝，遊戲資訊頁「文明原型」小節用；單一文明可能對應多個政權（如孟加拉、緬甸），
    * 依時間先後排列，每個政權各自帶自己的說明（note），不再共用一段整合文字——讀者看完
@@ -2012,6 +2015,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "保加利亞的專屬城堡（2025年4月更新後採用）是以保加利亞維丁市的巴巴維達城堡（Baba Vida）為設計原型，這是保加利亞現存最完整的中世紀要塞。",
     castlePrototypeNames: ["巴巴維達城堡 Baba Vida"],
+    castleRealBuildings: [
+      {
+        nameZh: "巴巴維達城堡",
+        nameEn: "Baba Vida",
+        wikiTitle: "Baba Vida",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [{ name: "保加利亞騎兵", nameEn: "Konnik", effect: "騎兵", note: "「保加利亞騎兵」(Konnik)在保加利亞語、俄語等斯拉夫語言中意即單純的「騎士／騎手」。自7世紀阿斯帕魯赫(Asparukh)率原保加爾人南下多瑙河三角洲建國以來，全副武裝、配備多樣兵器的重裝騎兵便一直是保加利亞軍隊的核心戰力，令拜占庭帝國屢屢受挫，也讓保加利亞軍隊在整個中世紀的巴爾幹半島上都令人聞風喪膽。遊戲中Konnik的造型設計參考了保加利亞著名的「馬達拉騎士浮雕」(Madara Rider)，這座鑿刻於懸崖峭壁上的巨型騎士石像，是保加利亞第一帝國時期遺留至今最具代表性的歷史遺跡之一。" }],
     uniqueTechDetails: [
       {

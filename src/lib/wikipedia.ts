@@ -10,24 +10,39 @@ export type WikiArticle = {
   photoSrc: string | null;
 };
 
-// 條目最後常見的後設章節（參考資料、外部連結⋯⋯），不是介紹建築本身的內容，過濾掉
-const SKIP_SECTIONS = new Set([
-  "參見",
-  "參考資料",
-  "參考文獻",
-  "註釋",
-  "腳注",
-  "外部連結",
-  "延伸閱讀",
-  "資料來源",
-  "相關條目",
-]);
+// 條目最後常見的後設章節（參考資料、外部連結⋯⋯），不是介紹建築本身的內容，過濾掉；
+// 中英文各自一份，依 lang 選對應的清單
+const SKIP_SECTIONS: Record<"zh" | "en", Set<string>> = {
+  zh: new Set([
+    "參見",
+    "參考資料",
+    "參考文獻",
+    "註釋",
+    "腳注",
+    "外部連結",
+    "延伸閱讀",
+    "資料來源",
+    "相關條目",
+  ]),
+  en: new Set([
+    "See also",
+    "References",
+    "Citations",
+    "Notes",
+    "Footnotes",
+    "External links",
+    "Further reading",
+    "Bibliography",
+    "Sources",
+  ]),
+};
 
 // 維基文章的 extract（explaintext=1）長這樣：「導言\n\n\n== 標題 ==\n\n內文」，章節標題前後
 // 用 2、3 個換行＋一或多個等號包住，用同一個 regex 切開就能同時吃到 == 跟 === 兩種層級。
-function parseExtract(extract: string): string[] {
+function parseExtract(extract: string, lang: "zh" | "en"): string[] {
   const parts = extract.split(/\n+=+\s*(.+?)\s*=+\n+/);
   const paragraphs: string[] = [];
+  const skipSections = SKIP_SECTIONS[lang];
 
   const intro = parts[0]?.trim();
   if (intro) paragraphs.push(intro);
@@ -35,7 +50,7 @@ function parseExtract(extract: string): string[] {
   for (let i = 1; i < parts.length; i += 2) {
     const heading = parts[i]?.trim();
     const body = parts[i + 1]?.trim();
-    if (!body || (heading && SKIP_SECTIONS.has(heading))) continue;
+    if (!body || (heading && skipSections.has(heading))) continue;
     paragraphs.push(body);
   }
 
@@ -56,9 +71,14 @@ type WikiQueryResponse = {
 };
 
 // 抓不到（條目改名、網路問題、維基暫時掛掉……）一律回傳 null，讓呼叫端退回「施工中」提示，
-// 不要讓單一文明的資料問題把整個 build 打掛
-export async function fetchWikiArticle(title: string): Promise<WikiArticle | null> {
-  const url = new URL("https://zh.wikipedia.org/w/api.php");
+// 不要讓單一文明的資料問題把整個 build 打掛。
+// lang 預設中文維基；有些建築中文維基沒有條目、只有英文（如保加利亞的巴巴維達城堡），
+// 這種情況改查英文維基，正文段落就會是英文——這是資料本身的限制，不是自動翻譯成中文。
+export async function fetchWikiArticle(
+  title: string,
+  lang: "zh" | "en" = "zh",
+): Promise<WikiArticle | null> {
+  const url = new URL(`https://${lang}.wikipedia.org/w/api.php`);
   url.searchParams.set("action", "query");
   url.searchParams.set("prop", "extracts|pageimages");
   url.searchParams.set("explaintext", "1");
@@ -67,8 +87,10 @@ export async function fetchWikiArticle(title: string): Promise<WikiArticle | nul
   url.searchParams.set("redirects", "1");
   url.searchParams.set("titles", title);
   url.searchParams.set("format", "json");
-  // 條目原始文字有些是簡體編輯過的，統一轉繁體輸出，跟站上其他內容一致
-  url.searchParams.set("variant", "zh-tw");
+  if (lang === "zh") {
+    // 條目原始文字有些是簡體編輯過的，統一轉繁體輸出，跟站上其他內容一致
+    url.searchParams.set("variant", "zh-tw");
+  }
 
   try {
     const res = await fetch(url.toString(), {
@@ -87,7 +109,7 @@ export async function fetchWikiArticle(title: string): Promise<WikiArticle | nul
       return null;
     }
 
-    const paragraphs = parseExtract(page.extract);
+    const paragraphs = parseExtract(page.extract, lang);
     if (paragraphs.length === 0) return null;
 
     return { paragraphs, photoSrc: page.thumbnail?.source ?? null };

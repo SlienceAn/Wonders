@@ -451,7 +451,9 @@ export default async function CivDetailPage({
     resolveCivCastle(prevCiv.nameEn),
     resolveCivCastle(nextCiv.nameEn),
     Promise.all(
-      realBuildingDescriptors.map((b) => fetchWikiArticle(b.wikiTitle)),
+      realBuildingDescriptors.map((b) =>
+        fetchWikiArticle(b.wikiTitle, b.wikiLang),
+      ),
     ),
   ]);
 
