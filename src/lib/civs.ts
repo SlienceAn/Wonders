@@ -185,7 +185,12 @@ const CIVS_DATA: Civ[] = [
       "決定版中法蘭克的文明紋章取自「富爾達加洛林十字」（Fulda Carolingian Cross），源於加洛林王朝時期富爾達修道院的十字紋樣；決定版推出前，此處原本是一頂王冠搭配交叉雙劍與垂旗的圖案。",
     castleReference:
       "法蘭克的專屬城堡取材自法國羅亞爾河谷的城堡群，其中以香波爾城堡（Château de Chambord）最為顯著，另含肖蒙（Chaumont）、干塞（Ussé）與敘利（Sully-sur-Loire）等城堡的元素；香波爾城堡由法王法蘭索瓦一世於1519年起興建，是法國文藝復興建築的代表作。",
-    castlePrototypeNames: ["香波爾城堡 Château de Chambord"],
+    castlePrototypeNames: [
+      "香波爾城堡 Château de Chambord",
+      "肖蒙城堡 Château de Chaumont",
+      "干塞城堡 Château d'Ussé",
+      "敘利城堡 Château de Sully-sur-Loire",
+    ],
     uniqueUnitDetails: [{ name: "擲斧兵", nameEn: "Throwing Axeman", effect: "步兵", note: "「擲斧兵」對應的兵器是法蘭克人（Franks）代表性的投擲斧「法蘭西斯卡」(Francisca)。中世紀傳說常說法蘭克人因慣用此斧而得名，但據語言學考證，其實方向相反：法蘭克人之名本意近於「長矛」，「法蘭西斯卡」其實是後來以「法蘭克式（的）」來命名的武器。戰場上法蘭克戰士會隨身攜帶數把投擲斧，先以投擲擾亂敵陣、削弱輕裝敵軍士氣，再與敵近身以劍肉搏，斧頭也常用於拆毀防禦工事。遊戲中擲斧兵能在遠距離造成近戰傷害的設計，正呼應了這種「先擲後砍」的戰術。" }],
     uniqueTechDetails: [
       {
