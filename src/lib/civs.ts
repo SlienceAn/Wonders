@@ -1690,6 +1690,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "波希米亞人的專屬城堡是以捷克的卡爾什特茵城堡（Karlštejn）為原型，該城堡由神聖羅馬帝國皇帝暨波希米亞國王查理四世於1348年下令興建，是波希米亞王國最具代表性的哥德式城堡之一。",
     castlePrototypeNames: ["卡爾什特茵城堡 Karlštejn"],
+    castleRealBuildings: [
+      {
+        nameZh: "卡爾什特茵城堡",
+        nameEn: "Karlštejn",
+        wikiTitle: "Karlštejn",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "胡斯派馬車", nameEn: "Hussite Wagon", effect: "攻城火藥單位", note: "「胡斯派馬車」(Hussite Wagon)重現的是1420年代波希米亞胡斯戰爭中，起義的胡斯教派軍隊所發展出的戰爭馬車戰術：這種馬車車身加裝護板與射擊孔，車上配置火砲或手槍兵、弓弩手，並由持長矛與連枷的步兵掩護，可多輛編組成防禦工事，也可作為陣形支點或鉗形攻勢的火力點。憑藉這種結合早期火藥武器與創新戰術的裝備，多為農民組成的胡斯軍隊得以屢次擊退神聖羅馬帝國規模更大的重騎兵部隊；戰爭結束後，這種戰爭馬車仍持續被波希米亞傭兵作為剋制騎士與步兵的特殊戰術兵器沿用。" },
       { name: "榴彈砲", nameEn: "Houfnice", effect: "攻城火藥單位", note: "「榴彈砲」(Houfnice)之名源自捷克文「houfnice」，此字根「houf」意為「群眾」，而houfnice一詞後來也演變成德文與英文的「榴彈砲」(howitzer)。根據維基記載，這種短管火砲最早在1420至1430年代的胡斯戰爭中被捷克人使用，專門用於近距離朝密集步兵或衝鋒中的重騎兵齊射，藉由猛烈砲火驚嚇敵方戰馬、瓦解隊形。" },
