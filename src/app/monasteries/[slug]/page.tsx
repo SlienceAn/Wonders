@@ -71,9 +71,6 @@ export default async function MonasteryArticlePage({
             sticky＋內部捲動（矮視窗會被裁切出捲動軸），改成跟著頁面一起往下捲、不設高度上限 */}
         <aside className="hidden shrink-0 lg:block lg:w-[280px]">
           <div className="lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-4 lg:shadow-sm">
-            <p className="mb-3 text-center font-serif-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
-              全部建築風格 · {total}
-            </p>
             <div className="flex flex-col">
               {allGroups.map((item, i) => {
                 const current = item.slug === group.slug;
