@@ -1109,6 +1109,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "西班牙的專屬城堡是以卡斯提亞梅迪納德爾坎波的拉莫塔城堡（Castillo de La Mota）為原型，這座紅磚砌成的要塞以高聳的主堡塔樓與雙重城牆聞名，是伊比利半島晚期中世紀軍事建築的代表。",
     castlePrototypeNames: ["拉莫塔城堡 Castillo de La Mota"],
+    castleRealBuildings: [
+      {
+        nameZh: "拉莫塔城堡",
+        nameEn: "La Mota Castle",
+        wikiTitle: "La Mota Castle (Medina del Campo)",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "西班牙征服者", nameEn: "Conquistador", effect: "騎馬火槍手", note: "「西班牙征服者」(Conquistador)一詞泛指前往新大陸尋求財富與功名的西班牙冒險家，成員多半是失勢貴族子弟或無業軍人，憑藉鋼鐵刀劍、火器與騎兵優勢，在裝備懸殊的情況下屢屢壓制當地原住民；對從未見過馬匹的原住民而言，人馬合一的騎兵甚至一度被誤認為某種半人半獸的異形生物。在歐洲傳入的疫病大幅削弱原住民人口，加上善用當地部族之間的敵對關係結盟借力，區區數百人的西班牙遠征軍便相繼征服了阿茲特克(Aztec)與印加(Inca)兩大美洲文明，寫下史上以寡擊眾的著名征服史例。" },
       { name: "傳教士", nameEn: "Missionary", effect: "騎馬僧侶", note: "「傳教士」(Missionary)呼應了哥倫布發現新大陸後，西班牙、葡萄牙等歐洲國家陸續派遣修士深入美洲，企圖將龐大的原住民人口帶入基督教信仰的歷史。傳教工作要求極強的信仰、體魄與毅力，修士們經常獨自深入語言、文化截然不同的異域，許多人最終因遭原住民視為疾病與征服者的一部分而受盡折磨甚至喪命。遊戲中「傳教士」相較於一般「僧侶」(Monk)其實更貼近史實命名——傳教士的本義正是「被派往異地宣揚基督信仰之人」，恰如其在遊戲中負責策反敵方單位的角色定位；成就「意料之外」(Unexpected，以西班牙傳教士策反滿100個單位解鎖)則是向英國喜劇團體「蒙提·派森」(Monty Python)著名短劇《西班牙宗教裁判所》致敬的彩蛋。" },
