@@ -8,7 +8,8 @@ export type CastlePrototype = { name: string; src: string | null };
 export type CastleRealBuilding = {
   nameZh: string;
   nameEn: string;
-  note: string;
+  /** 一則一段，對應維基條目原本的分節，照原順序逐段顯示，不合併成一大段 */
+  note: string[];
   /** 維基百科提供的縮圖網址（外部網域），沒有照片時留空 */
   photoSrc?: string;
 };
@@ -298,9 +299,17 @@ export default function CastleResearch({
                       </div>
                     )}
                     <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
-                      {realBuilding.note}
+                      {realBuilding.note[0]}
                     </p>
                   </div>
+                  {realBuilding.note.slice(1).map((paragraph, i) => (
+                    <p
+                      key={i}
+                      className="mt-4 font-sans-tc text-[14.5px] leading-relaxed text-brown"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
                 </>
               ) : (
                 // 施工中提示：取代原本的主圖＋考據段落，填滿正文卡片剩餘空間。
