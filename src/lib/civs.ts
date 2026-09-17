@@ -1708,6 +1708,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "越南的城堡是以19世紀阮朝於順化興建的順化皇城為藍本，並融入 Ngan Gate 的元素；由於順化皇城的興建年代明顯晚於遊戲設定的中世紀，這是遊戲中著名的時代錯置案例之一。",
     castlePrototypeNames: ["順化皇城", "Ngan Gate"],
+    castleRealBuildings: [
+      { nameZh: "順化皇城", nameEn: "Imperial City of Huế", wikiTitle: "順化皇城", wikiLang: "zh" },
+    ],
     uniqueUnitDetails: [
       { name: "藤甲弓兵", nameEn: "Rattan Archer", effect: "步弓兵", note: "「藤甲弓兵」(Rattan Archer)是越南文明的獨有兵種，名稱中的「藤」指的是可編製成護甲或盾牌的藤條材質，遊戲中也據此設定其擁有全遊戲步弓兵中數一數二的穿刺護甲值。維基目前對此單位並未收錄專屬的歷史考據段落，僅能由其裝備設定與越南文明長於步兵、弓箭手作戰的整體形象推知其設計脈絡。" },
       { name: "帝王散兵", nameEn: "Imperial Skirmisher", effect: "散兵", note: "「帝王散兵」(Imperial Skirmisher)承襲了中世紀「散兵」(Skirmisher)的傳統定位：這類輕裝步兵通常部署在主力部隊前方，以弓、投石索或標槍騷擾敵陣、打亂隊形，待雙方主力交鋒前便撤至側翼，也常用於追擊潰散的敵軍，但一旦被重裝步兵正面纏鬥便難以招架。越南文明將其散兵升級為「帝王散兵」，強化其剋制弓箭手的能力，並作為越南文明的團隊加成，分享給除突厥人以外的所有盟友使用。" },
