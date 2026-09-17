@@ -257,9 +257,15 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
     return [];
   }
 
-  // 文明專屬排在最前面、地區風格接在後面；地區風格再依洲別排序（亞洲→歐洲→美洲），
-  // 同一組內最後仍以檔名字母序穩定排序
+  // 文明專屬排在最前面、地區風格接在後面；地區風格再依洲別排序（亞洲→歐洲→美洲）。
+  // 同一個洲別底下依 UIUX 排序慣例排：先比字數（短的在前，清單視覺上由齊到不齊，
+  // 符合格式塔心理學的相似性原則），字數相同再比首字（繁中排序，等同字典／通訊錄的
+  // 排法，順序才是穩定、可預期的，不是隨檔名剛好排到哪裡）
   const CONTINENT_ORDER = ["亞洲", "歐洲", "美洲"];
+  function compareStyleName(a: string, b: string): number {
+    if (a.length !== b.length) return a.length - b.length;
+    return a.localeCompare(b, "zh-Hant");
+  }
   const ordered = [...filenames].sort((a, b) => {
     const labelA = labelFromFilename(a);
     const labelB = labelFromFilename(b);
@@ -268,7 +274,12 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
     if (kindA !== kindB) return kindA === "unique" ? -1 : 1;
     const continentA = CONTINENT_ORDER.indexOf(STYLE_CONTINENT[labelA] ?? "");
     const continentB = CONTINENT_ORDER.indexOf(STYLE_CONTINENT[labelB] ?? "");
-    return continentA - continentB;
+    if (continentA !== continentB) return continentA - continentB;
+    if (kindA === "unique") return 0; // 文明專屬清單順序不動，維持既有排法
+    return compareStyleName(
+      STYLE_NAMES_ZH[labelA] ?? labelA,
+      STYLE_NAMES_ZH[labelB] ?? labelB,
+    );
   });
 
   return Promise.all(

@@ -69,7 +69,6 @@ export default async function MonasteryArticlePage({
         }
       : null;
   const uniqueCount = allGroups.filter((item) => item.kind === "unique").length;
-  const styleCount = total - uniqueCount;
   // 地區風格底下再依洲別分組用的計數，只計 style 項目
   const continentCounts = allGroups.reduce<Record<string, number>>((acc, item) => {
     if (item.continent) acc[item.continent] = (acc[item.continent] ?? 0) + 1;
@@ -90,28 +89,27 @@ export default async function MonasteryArticlePage({
               {allGroups.map((item, i) => {
                 const current = item.slug === group.slug;
                 const prev = i > 0 ? allGroups[i - 1] : null;
-                const showHeader = i === 0 || prev?.kind !== item.kind;
-                // 地區風格底下再依洲別分一層小標籤：換洲別、或剛從「文明專屬」接進來時顯示
-                const showSubHeader =
+                // 「地區風格」那一行拿掉了，只剩「文明專屬」還有自己的分類標題；
+                // 地區風格改由下面的洲別標題（亞洲／歐洲／美洲）直接當作分類標題
+                const showKindHeader =
+                  item.kind === "unique" && (i === 0 || prev?.kind !== item.kind);
+                // 洲別標題：換洲別、或剛從「文明專屬」接進來時顯示，樣式升級成跟
+                // 「文明專屬」同一個量級（金色、加粗、大寫字距），不再是淡色小字
+                const showContinentHeader =
                   item.kind === "style" &&
                   item.continent !== null &&
-                  (showHeader || prev?.continent !== item.continent);
+                  (prev?.kind !== item.kind || prev?.continent !== item.continent);
                 return (
                   <div key={item.id}>
-                    {showHeader && (
-                      <p
-                        className={`mb-1.5 px-2 font-serif-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark ${
-                          i === 0 ? "mt-0" : "mt-3.5"
-                        }`}
-                      >
-                        {item.kind === "unique" ? "文明專屬" : "地區風格"} ·{" "}
-                        {item.kind === "unique" ? uniqueCount : styleCount}
+                    {showKindHeader && (
+                      <p className="mb-1.5 mt-0 px-2 font-serif-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark">
+                        文明專屬 · {uniqueCount}
                       </p>
                     )}
-                    {showSubHeader && (
-                      <p className="mb-1 mt-2.5 pl-5 pr-2 font-serif-tc text-[10px] font-bold text-gold-light">
+                    {showContinentHeader && (
+                      <p className="mb-1.5 mt-3.5 px-2 font-serif-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark">
                         {item.continent}
-                        <span className="text-[10px] font-normal">
+                        <span className="font-sans-tc text-[10.5px] font-bold normal-case tracking-normal text-brown-soft">
                           {" "}
                           · {continentCounts[item.continent ?? ""] ?? 0}
                         </span>
