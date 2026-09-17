@@ -336,6 +336,17 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "拜占庭的專屬城堡外觀近似君士坦丁堡的狄奧多西城牆（Theodosian Walls）城防形制。這道陸牆始建於狄奧多西二世在位的5世紀初，由護城河、外牆與內牆構成三重防線，是中世紀歐洲最堅固的城防工事，直到1453年才被鄂圖曼的火砲攻破。",
     castlePrototypeNames: ["狄奧多西城牆 Theodosian Walls"],
+    // 狄奧多西城牆本身的維基條目併在「君士坦丁堡城牆」（Walls of Constantinople）這篇
+    // 大條目底下，沒有獨立成一篇，wikiTitle 用整篇的標題查，標題顯示仍用狄奧多西城牆
+    // （castlePrototypeNames 指名的精確結構）
+    castleRealBuildings: [
+      {
+        nameZh: "狄奧多西城牆",
+        nameEn: "Theodosian Walls",
+        wikiTitle: "Walls of Constantinople",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [{ name: "拜占庭聖騎兵", nameEn: "Cataphract", effect: "騎兵", note: "「Cataphract」源自希臘文，意為「全副武裝、包覆嚴實」，指人馬皆披掛重甲的重裝騎兵，是拜占庭承襲羅馬軍事傳統下培養出的菁英兵種，兼用弓箭與長劍作戰，特別適合在小亞細亞等開闊平原上對抗周邊的輕裝騎兵民族。拜占庭帝國後來喪失小亞細亞這片盛產戰馬與騎兵兵源的土地，也被視為其軍事力量衰退的原因之一。遊戲最初的聖騎兵模型其實較接近西歐全身板甲騎士，《決定版》才改為更符合史實的札甲搭配鎖甲裝扮；現實中重騎兵面對輕騎兵的騷擾戰術未必佔優，但如鄂圖一世於萊希費爾德會戰擊敗馬扎爾輕騎兵一役，證明只要戰術得宜，重騎兵仍能獲勝。" }],
     uniqueTechDetails: [
       {
