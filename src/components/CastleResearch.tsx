@@ -5,7 +5,13 @@ import ScrollFadeBox from "@/components/ScrollFadeBox";
 import { useDetailView } from "@/components/DetailViewSwitch";
 
 export type CastlePrototype = { name: string; src: string | null };
-export type CastleRealBuilding = { nameZh: string; nameEn: string; note: string };
+export type CastleRealBuilding = {
+  nameZh: string;
+  nameEn: string;
+  note: string;
+  /** 維基百科提供的縮圖網址（外部網域），沒有照片時留空 */
+  photoSrc?: string;
+};
 
 // 正文卡片目前用「施工中」提示取代真正的考據內容（見下面 CastleResearchWipIcon 與
 // return 裡的施工中區塊），這裡先畫個屋頂輪廓，跟其他佔位圖示一樣走 stroke-based 簡筆風格。
@@ -242,50 +248,49 @@ export default function CastleResearch({
               </p>
 
               {realBuilding ? (
-                // 正式內容：手機／平板（沒有側欄模型圖可看）額外放一張模型圖跟文字並排，
-                // 桌機側欄已經有模型圖了，這裡維持同一排版不用另外切版
-                <div className="flex flex-col gap-5 sm:flex-row sm:gap-7">
-                  <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
-                    <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
-                      <DetailImageBox
-                        src={modelSrc}
-                        alt={`${civZh} ${civEn} ${buildingWord}模型`}
-                        icon="🏰"
-                        stretch
-                      />
-                    </div>
-                    <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
-                      遊戲內模型
-                    </p>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    {reference && (
-                      <>
-                        <h3 className="mb-2 font-serif-tc text-sm font-black text-brown">
-                          設計考據
-                        </h3>
-                        <p className="mb-6 font-sans-tc text-[14.5px] leading-relaxed text-brown">
-                          {reference}
-                        </p>
-                        <div className="mb-6 h-px bg-border-gold/60" />
-                      </>
-                    )}
-                    <div className="mb-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                      <h3 className="font-serif-tc text-sm font-black text-brown">
-                        現實原型建築
+                // 正式內容：遊戲模型圖側欄已經有了，這裡不重複放；現實原型建築小節才放照片
+                // （這是讀者還沒看過的東西），照片跟文字在這個小節內左右並排
+                <>
+                  {reference && (
+                    <>
+                      <h3 className="mb-2 font-serif-tc text-sm font-black text-brown">
+                        設計考據
                       </h3>
-                      <span className="font-serif-tc text-[13px] font-black text-brown">
-                        {realBuilding.nameZh}
-                      </span>
-                      <span className="font-mono text-xs font-bold text-gold-dark">
-                        {realBuilding.nameEn}
-                      </span>
-                    </div>
-                    <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      <p className="mb-6 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                        {reference}
+                      </p>
+                      <div className="mb-6 h-px bg-border-gold/60" />
+                    </>
+                  )}
+                  <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                    <h3 className="font-serif-tc text-sm font-black text-brown">
+                      現實原型建築
+                    </h3>
+                    <span className="font-serif-tc text-[13px] font-black text-brown">
+                      {realBuilding.nameZh}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-gold-dark">
+                      {realBuilding.nameEn}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
+                    {realBuilding.photoSrc && (
+                      <div className="mx-auto w-[220px] shrink-0 sm:mx-0">
+                        {/* 照片來自維基百科（外部網域），用一般 img 而不是 next/image，
+                            不用另外把維基的圖片網域加進 next.config 的白名單 */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={realBuilding.photoSrc}
+                          alt={`${realBuilding.nameZh} ${realBuilding.nameEn}`}
+                          className="h-[150px] w-full rounded-lg border border-border-gold object-cover"
+                        />
+                      </div>
+                    )}
+                    <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
                       {realBuilding.note}
                     </p>
                   </div>
-                </div>
+                </>
               ) : (
                 // 施工中提示：取代原本的主圖＋考據段落，填滿正文卡片剩餘空間。
                 // 標題列、手機版原型徽章維持原樣不受影響
