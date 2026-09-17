@@ -10,9 +10,11 @@ export type WikiArticle = {
   photoSrc: string | null;
 };
 
+export type WikiLang = "zh" | "en" | "hu";
+
 // 條目最後常見的後設章節（參考資料、外部連結⋯⋯），不是介紹建築本身的內容，過濾掉；
-// 中英文各自一份，依 lang 選對應的清單
-const SKIP_SECTIONS: Record<"zh" | "en", Set<string>> = {
+// 每種語言各自一份，依 lang 選對應的清單
+const SKIP_SECTIONS: Record<WikiLang, Set<string>> = {
   zh: new Set([
     "參見",
     "參考資料",
@@ -35,11 +37,21 @@ const SKIP_SECTIONS: Record<"zh" | "en", Set<string>> = {
     "Bibliography",
     "Sources",
   ]),
+  hu: new Set([
+    "Jegyzetek",
+    "Források",
+    "Hivatkozások",
+    "Kapcsolódó szócikkek",
+    "Lásd még",
+    "További információk",
+    "Külső hivatkozások",
+    "Irodalom",
+  ]),
 };
 
 // 維基文章的 extract（explaintext=1）長這樣：「導言\n\n\n== 標題 ==\n\n內文」，章節標題前後
 // 用 2、3 個換行＋一或多個等號包住，用同一個 regex 切開就能同時吃到 == 跟 === 兩種層級。
-function parseExtract(extract: string, lang: "zh" | "en"): string[] {
+function parseExtract(extract: string, lang: WikiLang): string[] {
   const parts = extract.split(/\n+=+\s*(.+?)\s*=+\n+/);
   const paragraphs: string[] = [];
   const skipSections = SKIP_SECTIONS[lang];
@@ -72,11 +84,12 @@ type WikiQueryResponse = {
 
 // 抓不到（條目改名、網路問題、維基暫時掛掉……）一律回傳 null，讓呼叫端退回「施工中」提示，
 // 不要讓單一文明的資料問題把整個 build 打掛。
-// lang 預設中文維基；有些建築中文維基沒有條目、只有英文（如保加利亞的巴巴維達城堡），
-// 這種情況改查英文維基，正文段落就會是英文——這是資料本身的限制，不是自動翻譯成中文。
+// lang 預設中文維基；有些建築中文維基沒有條目、只有其他語言版本（如保加利亞的巴巴維達城堡
+// 只有英文、馬扎爾的沙爾瓦爾城堡只有匈牙利文），這種情況改查對應語言的維基，正文段落就會是
+// 該語言的原文——這是資料本身的限制，不是自動翻譯成中文。
 export async function fetchWikiArticle(
   title: string,
-  lang: "zh" | "en" = "zh",
+  lang: WikiLang = "zh",
 ): Promise<WikiArticle | null> {
   const url = new URL(`https://${lang}.wikipedia.org/w/api.php`);
   url.searchParams.set("action", "query");

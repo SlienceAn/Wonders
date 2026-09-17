@@ -3,6 +3,7 @@ import path from "node:path";
 import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
 import type { Continent } from "@/lib/civMeta";
 import { applyCivOverrides } from "@/lib/civOverrides";
+import type { WikiLang } from "@/lib/wikipedia";
 
 export { slugify, CONTINENTS, getCivContinent };
 export type { Continent };
@@ -114,14 +115,15 @@ export type Civ = {
    * 這裡只存查證過的維基條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle
    * 即時打維基百科 API 抓，不整篇存進這個檔案——條目一多，手動謄寫維護的 JSON 會越滾越大，而且
    * 維基條目更新了這裡也不會自動跟著換。nameZh／nameEn 是正文標題顯示用的名稱，不一定等於
-   * wikiTitle（wikiTitle 只用來查條目）。wikiLang 預設中文維基；中文維基沒有條目、只有英文的
-   * 建築（如保加利亞的巴巴維達城堡）改標 "en"，正文段落就會直接顯示英文原文，不是自動翻譯。
+   * wikiTitle（wikiTitle 只用來查條目）。wikiLang 預設中文維基；中文維基沒有條目、只有其他
+   * 語言版本的建築（如保加利亞的巴巴維達城堡只有英文、馬扎爾的沙爾瓦爾城堡只有匈牙利文）
+   * 改標對應語言，正文段落就會直接顯示該語言原文，不是自動翻譯。
    * 資料尚待逐一查證補齊，目前只有馬來、蒙古、中國、保加利亞這幾筆 */
   castleRealBuildings?: {
     nameZh: string;
     nameEn: string;
     wikiTitle: string;
-    wikiLang?: "zh" | "en";
+    wikiLang?: WikiLang;
   }[];
   /** 文明對應的真實歷史帝國／王朝，遊戲資訊頁「文明原型」小節用；單一文明可能對應多個政權（如孟加拉、緬甸），
    * 依時間先後排列，每個政權各自帶自己的說明（note），不再共用一段整合文字——讀者看完
@@ -1315,6 +1317,20 @@ const CIVS_DATA: Civ[] = [
       "沃伊達奇城堡 Vajdahunyad Castle",
       "沙爾瓦爾城堡 Sárvár",
     ],
+    castleRealBuildings: [
+      {
+        nameZh: "沃伊達奇城堡",
+        nameEn: "Vajdahunyad Castle",
+        wikiTitle: "Vajdahunyad Castle",
+        wikiLang: "en",
+      },
+      {
+        nameZh: "沙爾瓦爾城堡",
+        nameEn: "Sárvári vár",
+        wikiTitle: "Sárvári vár",
+        wikiLang: "hu",
+      },
+    ],
     uniqueUnitDetails: [{ name: "馬扎爾驃騎", nameEn: "Magyar Huszar", effect: "騎兵", note: "「馬扎爾驃騎」(Magyar Huszar)的稱呼源自「驃騎兵」(Hussar)一詞，根據維基記載，此一兵種專指15世紀由匈牙利人組建的輕騎兵部隊，士兵自小便在匈牙利平原上習於騎術，擅長偵查與突襲，但因裝備輕便而不適合正面迎戰重騎兵或步兵方陣。「驃騎兵」一詞原本專屬於馬扎爾人、波蘭人、塞爾維亞人等中東歐民族，其後才被歐洲各國軍隊廣泛採用並延續至拿破崙時代。這也呼應了馬扎爾人自9、10世紀起慣以輕騎兵搭配反曲弓四處劫掠的傳統，直到955年萊希費爾德之戰落敗後，才逐漸轉向以步騎混合為主的西歐式戰術。" }],
     uniqueTechDetails: [
       {
@@ -1754,6 +1770,13 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "波蘭的城堡是以波蘭南部本津市的本津城堡（Będzin Castle）為原型，始建於13世紀，由卡齊米日三世大帝於1348年完工，曾是波蘭王國、後來波蘭立陶宛聯邦的重要邊防要塞。",
     castlePrototypeNames: ["本津城堡 Będzin Castle"],
+    castleRealBuildings: [
+      {
+        nameZh: "本津城堡",
+        nameEn: "Będzin Castle",
+        wikiTitle: "本津城堡",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "奧布奇戰錘兵", nameEn: "Obuch", effect: "步兵", note: "「奧布奇戰錘兵」(Obuch)所持的武器「奧布奇」是一種一端如馬上鎬般尖銳、另一端呈鎚狀的近戰武器，16至18世紀間常為波蘭貴族所使用，握柄長約80至100公分，平時可如手杖般隨身攜帶，除了戰場之外也常被用作決鬥或鬥毆的武器。值得一提的是，根據維基記載，遊戲中單位實際手持的武器造型其實更接近另一種尖端朝外的「納齊亞克」(nadziak)，而非尖端向內彎曲的真正奧布奇，且尺寸也遠大於史實的80至100公分；此外，奧布奇本是貴族專屬武器，遊戲中卻是由造型平凡的普通士兵所持。" },
       { name: "波蘭翼騎兵", nameEn: "Winged Hussar", effect: "騎兵", note: "「波蘭翼騎兵」(Winged Hussar)源自1503年隨巴爾幹流亡戰士移居波蘭、擔任傭兵的輕騎兵部隊，其編制仿效匈牙利驃騎兵(Hussar)；在波蘭國王暨立陶宛大公斯特凡·巴托里(Stephen Báthory，1576–1586年在位)推行軍事改革後，翼騎兵才轉型為裝備精良的重型衝擊騎兵。翼騎兵部隊(husaria)曾在1683年的維也納之戰中發動史上規模最大的騎兵衝鋒，正面衝垮鄂圖曼帝國的火槍部隊，這也是遊戲中翼騎兵對火藥單位擁有攻擊加成的由來；此後翼騎兵持續作為波蘭菁英騎兵的象徵，直到1770年代才正式解編。" },
