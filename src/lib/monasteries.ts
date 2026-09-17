@@ -11,11 +11,15 @@ export type MonasteryCiv = {
   iconSrc: string | null;
 };
 
-export type MonasteryRealBuilding = {
-  /** 現實建築的名稱（中／英），也用來當對照圖位的圖說 */
-  name: string;
-  /** 這座建築本身的科普，接在修道院設計考據之後 */
-  note: string;
+// 現實原型建築本身的現實科普（跟 description／設計考據分開——那邊講遊戲模型怎麼取材，
+// 這裡講建築本身），做法跟 civs.ts 的 castleRealBuildings 同一套：這裡只存查證過的維基
+// 條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle 即時打維基百科 API
+// 抓，不整篇存進這個檔案。wikiLang 預設中文維基，沒有中文條目的可以標 "en" 改查英文維基。
+export type MonasteryRealBuildingRef = {
+  nameZh: string;
+  nameEn: string;
+  wikiTitle: string;
+  wikiLang?: "zh" | "en";
 };
 
 export type MonasteryGroup = {
@@ -26,8 +30,8 @@ export type MonasteryGroup = {
   /** 檔名本身（現實原型建築的英文名，或風格分類的英文標籤），中文名旁做對照用 */
   nameEn: string;
   description: string | null;
-  /** 對應的現實原型建築；尚未整理的風格為 null */
-  realBuilding: MonasteryRealBuilding | null;
+  /** 對應的現實原型建築查詢資料；尚未整理的風格為 null */
+  realBuilding: MonasteryRealBuildingRef | null;
   /** 遊戲內的修道院模型去背圖 */
   imageSrc: string | null;
   /** 對應的現實建築照片，與遊戲模型並排對照；尚未補齊的風格為 null */
@@ -157,14 +161,14 @@ const STYLE_DESCRIPTIONS: Record<string, string> = {
   韃靼: "清真寺造型：入口近似赫拉特大清真寺與撒馬爾罕比比哈努姆清真寺等帖木兒式建築，宣禮塔則近似布哈拉的卡揚宣禮塔（Po-i-Kalyan）。",
 };
 
-// 各風格對應的現實原型建築：名稱用在對照圖位的圖說，說明則是這座建築本身的科普
-// （跟 STYLE_DESCRIPTIONS 分開——那一欄講的是遊戲模型怎麼取材，這一欄講的是建築本身）。
-// key 為舊版中文 key。目前正文還沒有現實原型建築的版位，先保留不刪，標成允許 unused
-/* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-const REAL_BUILDINGS: Record<string, MonasteryRealBuilding> = {
+// 各風格對應的現實原型建築查詢資料：key 為舊版中文 key，透過 OLD_KEY_TO_LABEL 接到新的
+// 檔名式標籤。正文段落跟縮圖在頁面 request／build time 即時打維基 API 抓，資料尚待逐一
+// 查證補齊，目前只有南亞（科納拉克太陽神廟）這一筆
+const REAL_BUILDING_REFS: Record<string, MonasteryRealBuildingRef> = {
   印度: {
-    name: "科納拉克太陽神廟 Konark Sun Temple",
-    note: "位於印度奧里薩邦（Odisha）海濱的科納拉克，由東恆伽王朝的納羅辛哈提婆一世於13世紀中葉興建，供奉太陽神蘇利耶。整座神廟被設計成蘇利耶的戰車：基座兩側嵌有24個直徑近三公尺的巨型石輪，前方由七匹石馬牽引，輪上的輻條與輪緣刻度還能當日晷判讀時辰。主殿的高塔早已崩塌，如今矗立的是前方的集會堂（jagamohana）；因外牆石材呈深色、又長年是航海者辨位的地標，歐洲水手稱它為「黑塔」（Black Pagoda）。1984年列入UNESCO世界文化遺產。",
+    nameZh: "科納克太陽神廟",
+    nameEn: "Konark Sun Temple",
+    wikiTitle: "科納克太陽神廟",
   },
 };
 
@@ -281,7 +285,7 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
         description: oldKey ? (STYLE_DESCRIPTIONS[oldKey] ?? null) : null,
         imageSrc: `/images/monastery/${filename}`,
         realImageSrc: null,
-        realBuilding: null,
+        realBuilding: oldKey ? (REAL_BUILDING_REFS[oldKey] ?? null) : null,
         civs: oldKey ? await resolveGroupCivs(CIV_GROUPS[oldKey] ?? []) : [],
       };
     }),

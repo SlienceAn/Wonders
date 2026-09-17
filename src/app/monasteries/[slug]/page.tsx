@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import MonasteryTopBar from "@/components/MonasteryTopBar";
 import { getMonasteryArticle, getMonasteryGroups } from "@/lib/monasteries";
+import { fetchWikiArticle } from "@/lib/wikipedia";
 
 export async function generateStaticParams() {
   const groups = await getMonasteryGroups();
@@ -53,6 +54,20 @@ export default async function MonasteryArticlePage({
   const { group, index, total } = article;
   const allGroups = await getMonasteryGroups();
   const counter = `建築風格 ${String(index + 1).padStart(2, "0")} / ${total}`;
+
+  // 抓不到（維基條目改名、網路問題……）就退回 null，正文只顯示設計考據，不會讓整頁掛掉
+  const realBuildingArticle = group.realBuilding
+    ? await fetchWikiArticle(group.realBuilding.wikiTitle, group.realBuilding.wikiLang)
+    : null;
+  const realBuilding =
+    group.realBuilding && realBuildingArticle
+      ? {
+          nameZh: group.realBuilding.nameZh,
+          nameEn: group.realBuilding.nameEn,
+          note: realBuildingArticle.paragraphs,
+          photoSrc: realBuildingArticle.photoSrc ?? undefined,
+        }
+      : null;
   const uniqueCount = allGroups.filter((item) => item.kind === "unique").length;
   const styleCount = total - uniqueCount;
   // 地區風格底下再依洲別分組用的計數，只計 style 項目
@@ -191,33 +206,86 @@ export default async function MonasteryArticlePage({
           </div>
 
           {group.description ? (
-            // 設計考據已經查證好的風格：左邊固定模型圖卡片，右邊接設計考據文字
-            <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:gap-7 lg:mt-8">
-              <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
-                <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
-                  {group.imageSrc && (
-                    <Image
-                      src={group.imageSrc}
-                      alt={`${group.styleName} 修道院模型`}
-                      fill
-                      className="object-contain p-2.5"
-                      sizes="200px"
-                    />
-                  )}
+            // 設計考據已經查證好的風格：左邊固定模型圖卡片，右邊接設計考據文字。
+            // 標題樣式對齊 CastleResearch.tsx／遊戲資訊頁 InfoSection 的標準寫法：
+            // 金色短豎條＋文字，跟城堡考究同一套視覺語言
+            <>
+              <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:gap-7 lg:mt-8">
+                <div className="mx-auto w-[200px] shrink-0 sm:mx-0">
+                  <div className="relative h-[200px] w-[200px] overflow-hidden rounded-lg border border-border-gold bg-parchment-panel">
+                    {group.imageSrc && (
+                      <Image
+                        src={group.imageSrc}
+                        alt={`${group.styleName} 修道院模型`}
+                        fill
+                        className="object-contain p-2.5"
+                        sizes="200px"
+                      />
+                    )}
+                  </div>
+                  <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                    遊戲內模型
+                  </p>
                 </div>
-                <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
-                  遊戲內模型
-                </p>
+                <div className="min-w-0 flex-1">
+                  <h2 className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                    <span
+                      aria-hidden
+                      className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                    />
+                    設計考據
+                  </h2>
+                  <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                    {group.description}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="mb-2 font-serif-tc text-sm font-black text-brown">
-                  設計考據
-                </h2>
-                <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
-                  {group.description}
-                </p>
-              </div>
-            </div>
+
+              {realBuilding && (
+                // 現實原型建築：跟城堡考究的 realBuildings 同一套版面——標題（金色短豎條）
+                // ＋照片＋維基百科抓來的文字段落，照片跟第一段並排，其餘段落在下方各自成段
+                <>
+                  <div className="my-6 h-px bg-border-gold/60" />
+                  <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                    <h2 className="flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                      <span
+                        aria-hidden
+                        className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
+                      />
+                      {realBuilding.nameZh}
+                    </h2>
+                    <span className="font-mono text-xs font-bold text-gold-dark">
+                      {realBuilding.nameEn}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
+                    {realBuilding.photoSrc && (
+                      <div className="mx-auto w-[220px] shrink-0 sm:mx-0">
+                        {/* 照片來自維基百科（外部網域），用一般 img 而不是 next/image，
+                            不用另外把維基的圖片網域加進 next.config 的白名單 */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={realBuilding.photoSrc}
+                          alt={`${realBuilding.nameZh} ${realBuilding.nameEn}`}
+                          className="h-[150px] w-full rounded-lg border border-border-gold object-cover"
+                        />
+                      </div>
+                    )}
+                    <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      {realBuilding.note[0]}
+                    </p>
+                  </div>
+                  {realBuilding.note.slice(1).map((paragraph, i) => (
+                    <p
+                      key={i}
+                      className="mt-4 font-sans-tc text-[14.5px] leading-relaxed text-brown"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </>
+              )}
+            </>
           ) : (
             // 施工中提示：設計考據還沒查證好的風格先顯示這個，取代真正的內容
             <div className="mt-6 flex min-h-[420px] flex-col items-center justify-center gap-3.5 rounded-xl border-[1.5px] border-dashed border-border-gold bg-parchment-panel px-8 py-12 text-center lg:mt-8">
