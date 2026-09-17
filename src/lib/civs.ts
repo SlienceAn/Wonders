@@ -1548,6 +1548,10 @@ const CIVS_DATA: Civ[] = [
       "聖瑪利亞達費拉城堡 Castle of Santa Maria da Feira",
       "布拉干薩城堡 Castle of Bragança",
     ],
+    castleRealBuildings: [
+      { nameZh: "聖瑪利亞達費拉城堡", nameEn: "Castle of Santa Maria da Feira", wikiTitle: "Castle of Santa Maria da Feira", wikiLang: "en" },
+      { nameZh: "布拉干薩城堡", nameEn: "Castle of Bragança", wikiTitle: "Castle of Bragança", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "風琴砲", nameEn: "Organ Gun", effect: "攻城火藥單位", note: "「風琴砲」(Organ Gun)在歷史上稱為「排砲」(ribauldequin)，是文藝復興時期一種將多支小口徑鐵管並排固定於木製砲架上的齊射武器，開火時如齊射般噴出大量鐵彈，主要用於對付密集步兵；其外型因酷似管風琴而得名。根據維基記載，已知最早的排砲於1339年由英王愛德華三世的軍隊在英法百年戰爭中使用，其後米蘭等勢力也曾在15世紀末的義大利戰爭中使用九管排砲。" },
       { name: "卡拉維爾帆船", nameEn: "Caravel", effect: "戰艦", note: "「卡拉維爾帆船」(Caravel)是葡萄牙人在大航海時代廣泛使用的輕型帆船，據信是葡萄牙人為探索非洲海岸而研發，其最大優點在於航速快、且擅長逆風航行。1492年哥倫布航向新大陸所用的三艘船中，「尼娜號」與「平塔號」皆為卡拉維爾帆船，可見其在大航海時代的代表性地位。" },
