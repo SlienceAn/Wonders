@@ -2173,6 +2173,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "亞美尼亞的城堡是以西里西亞亞美尼亞王國的雷翁城堡（土耳其語稱Yılankale，意為「蛇堡」）為原型，該城堡位於今土耳其境內，是亞美尼亞王國在西里西亞時期保存最完整的要塞之一。",
     castlePrototypeNames: ["雷翁城堡 Yılankale"],
+    castleRealBuildings: [
+      { nameZh: "雷翁城堡", nameEn: "Yılankale", wikiTitle: "Yılankale", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "複合弓箭手", nameEn: "Composite Bowman", effect: "弓兵", note: "歷史上亞美尼亞軍隊其實以精銳的貴族重裝騎兵「艾魯茲」(Ayrudzi)聞名，但由於同盟文明喬治亞人已擁有獨有騎兵「莫納斯帕」(Monaspa)，遊戲設計便改以「複合弓箭手」(Composite Bowman)做為亞美尼亞的獨有步兵。據記載，11世紀塞爾柱突厥人大舉入侵時，亞美尼亞人開始大量編入複合弓部隊以對抗游牧騎兵；複合弓箭手也可能是向後世鄂圖曼軍隊中亞美尼亞裔弓箭兵致敬。相傳9世紀的塞凡湖之戰(Battle of Sevan)中，亞美尼亞國王阿肖特二世（Ashot II）僅憑70名弓箭手便擊潰千人規模的薩吉德(Sajid)軍隊，這場以寡擊眾的戰役也可能是此單位的靈感來源之一。" },
       { name: "戰鬥祭司", nameEn: "Warrior Priest", effect: "步兵", note: "中世紀東正教與天主教教規皆嚴禁神職人員親自參戰，至多僅能持棍棒自衛，但歷史上仍留下東正教教士挺身作戰、保衛家園的記載，最著名的例子是俄羅斯教士佩列斯維特(Alexander Peresvet)；遊戲中「戰鬥祭司」(Warrior Priest)的設定即呼應了這類為信仰而戰的僧侶形象。此外，451年的阿瓦拉伊爾之戰(Battle of Avarayr)中，亞美尼亞貴族瓦爾丹·馬米科尼揚(Vardan Mamikonian)為捍衛基督信仰、抵抗薩珊波斯帝國強迫改宗瑣羅亞斯德教的政策而戰死沙場，至今仍是亞美尼亞民族精神的重要象徵，也呼應了戰鬥祭司做為信仰守護者的形象。值得一提的是，戰鬥祭司的造型其實取材自喬治亞赫夫蘇列季(Khevsureti)地區傳統男性服飾「samkhedroni」，而非亞美尼亞本地服飾。" },
