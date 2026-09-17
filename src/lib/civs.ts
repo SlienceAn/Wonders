@@ -791,6 +791,7 @@ const CIVS_DATA: Civ[] = [
       "聖若翰洗者教堂 Church of San Juan Bautista",
       "納蘭科聖瑪利亞教堂 Santa María del Naranco",
       "普拉德納達爾宮殿 Pla de Nadal",
+      "曼古普要塞（入口） Mangup Fortress",
     ],
     uniqueUnitDetails: [{ name: "哥德衛隊", nameEn: "Huskarl", effect: "步兵", note: "「哥德衛隊」(Huskarl) 一詞其實並非哥德語，而是源自古諾斯語(Old Norse)，字面意思是「家臣、家中之人」；哥德人所屬的日耳曼部族在中世紀早期衝擊西羅馬帝國、開啟「黑暗時代」之際，部落首領普遍豢養一批親信衛隊，以分享戰利品為條件換取其誓死效忠、隨時待命作戰。隨著時代演進，這類扈從逐漸被納入封建體系，成為領主的世襲家臣，改以領主賞賜的土地維生，取代早期單純依靠戰利品分潤的模式。有趣的是，「Huskarl」一詞後來也被古英語借用為「housecarl」，例如末代盎格魯撒克遜英王哈羅德二世麾下的親衛部隊，便曾於1066年的黑斯廷斯戰役中奮戰；遊戲中哥德衛隊配備的長劍與盾牌，倒確實是史實中哥德人的主要武裝。" }],
     uniqueTechDetails: [
