@@ -155,8 +155,9 @@ function ViewTabs({
 }) {
   const { setView } = useDetailView();
   return (
-    // 寬度跟左邊側欄同寬（280px），上下對齊；分頁平分寬度
-    <div className="mb-4 hidden lg:flex lg:w-[280px] lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
+    // 寬度跟左邊側欄同寬（280px）；分頁平分寬度。上下間距交給外層 leftCol 的 gap-4，
+    // 這裡不再自己留 mb-4（否則跟 gap 疊加變兩倍）
+    <div className="hidden lg:flex lg:w-[280px] lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
       <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-serif-tc text-sm font-black text-white">
         {buildingWord}考究
       </span>
@@ -213,20 +214,24 @@ export default function CastleResearch({
     // 卡片內部自己捲，不然內容會被裁掉又捲不到——ScrollFadeBox 是既有做法（InfoSheet 同一套），
     // 沒有捲動祖先時會自動退回原本 auto-height 排版，2xl 以下不受影響
     <div className="lg:bg-parchment-panel lg:p-6 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col">
-      <ViewTabs
-        buildingWord={buildingWord}
-        hasWonderHistory={hasWonderHistory}
-      />
+      {/* 分頁列＋側欄收進同一個左欄直向堆疊，這個左欄再跟正文卡片並排（items-start）——
+          正文卡片的頂端因此直接對齊分頁列的頂端，不是對齊側欄的頂端（側欄比分頁列矮一截） */}
       <div className="lg:flex lg:items-start lg:gap-4 2xl:h-full 2xl:min-h-0">
-        <PrototypeSidebar
-          prototypes={prototypes}
-          modelSrc={modelSrc}
-          civZh={civZh}
-          civEn={civEn}
-          title={title}
-          buildingWord={buildingWord}
-          buildingWordEn={buildingWordEn}
-        />
+        <div className="lg:flex lg:w-[280px] lg:shrink-0 lg:flex-col lg:gap-4">
+          <ViewTabs
+            buildingWord={buildingWord}
+            hasWonderHistory={hasWonderHistory}
+          />
+          <PrototypeSidebar
+            prototypes={prototypes}
+            modelSrc={modelSrc}
+            civZh={civZh}
+            civEn={civEn}
+            title={title}
+            buildingWord={buildingWord}
+            buildingWordEn={buildingWordEn}
+          />
+        </div>
         <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:pl-10 lg:pr-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:pr-0">
           {/* 2xl+ 內容改用內部捲動軸，卡片右側 padding 挪到 ScrollFadeBox 自己的 pr-10，
               讓捲軸貼齊卡片右邊框，不再跟框線之間空出一大段（卡片右側 padding 歸零，
@@ -235,7 +240,9 @@ export default function CastleResearch({
             {/* 不設 max-width：這張卡片本身寬度就是版面（外層容器 80% 寬扣掉側欄）決定好的，
                 內容直接吃滿卡片可用寬度，不用再疊一層更窄的欄寬，避免兩側留白過多 */}
             <div>
-              <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
+              {/* lg+ 分頁列本身就寫著「OO考究」了，這行是重複資訊，只在手機／平板
+                  （沒有分頁列可看）顯示，當標題上方的小標 */}
+              <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark lg:hidden">
                 {buildingWord}考究 · {buildingWordEn}
               </p>
               {/* lg+ 側欄（PrototypeSidebar）已經有同一個標題了，這裡只在手機／平板
