@@ -2005,6 +2005,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "立陶宛的專屬城堡外觀近似維爾紐斯城堡（Vilnius Castle），這組城堡建築群坐落於立陶宛首都維爾紐斯，曾是立陶宛大公國的政治核心，其中上城堡的蓋迪米納斯塔至今仍是立陶宛的國家象徵。",
     castlePrototypeNames: ["維爾紐斯城堡 Vilnius Castle"],
+    castleRealBuildings: [
+      { nameZh: "維爾紐斯城堡群", nameEn: "Vilnius Castle Complex", wikiTitle: "Vilnius Castle Complex", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "烈堤司", nameEn: "Leitis", effect: "騎兵", note: "「烈堤司」(Leitis)一詞其實源自拉脫維亞人對立陶宛人的他稱「Leitis」（複數Leičiai）；立陶宛人後來借用這個名稱，轉指一群只效忠立陶宛國家與君主、而非效忠各地貴族的特殊士兵階層。遊戲中烈堤司「無視護甲」的攻擊，呼應中世紀晚期士兵以釘頭錘、戰鎚等鈍器擊碎敵方裝甲的戰術，其戰勝條頓騎士團(Teutonic Knight)、俄羅斯波雅爾(Boyar)等重裝敵人的能力，也象徵了1410年波蘭立陶宛聯軍於格倫瓦德之戰(Battle of Grunwald)擊敗條頓騎士團，以及立陶宛人對莫斯科公國的多次勝績；不過史實上格倫瓦德之戰的立陶宛騎兵其實裝備較輕，反倒是盟友波蘭人才是真正的重裝騎兵。烈堤司頭戴的高聳圓錐形盔甲，是中世紀東歐羅斯、拜占庭、波蘭等地繪畫與出土文物中常見的樣式。" },
       { name: "波蘭翼騎兵", nameEn: "Winged Hussar", effect: "騎兵", note: "「波蘭翼騎兵」(Winged Hussar)重現了16至18世紀波蘭與波蘭立陶宛聯邦最具代表性的騎兵兵種。其雛形源自1503年來自巴爾幹的流亡傭兵所組成的匈牙利式輕騎兵，經波蘭國王暨立陶宛大公斯特凡·巴托里(Stephen Báthory，1576–1586在位)的軍事改革後，蛻變為身披重甲的衝擊騎兵，並以背後裝飾性的羽翼聞名。1683年的維也納之戰(Battle of Vienna)中，翼騎兵發動了歷史上規模最大的一次騎兵衝鋒，協助擊潰圍城的鄂圖曼火槍部隊，成為波蘭騎兵史上最輝煌的一頁；遊戲中翼騎兵對火藥單位的額外傷害加成，正是向這場戰役致敬。翼騎兵直到1770年代才正式解散，始終是波蘭騎兵中地位最崇高的精銳。" },
