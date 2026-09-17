@@ -19,6 +19,7 @@ import { applyWonderOverride } from "@/lib/wonderOverrides";
 import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
+import { fetchWikiArticle } from "@/lib/wikipedia";
 import DetailImageBox from "@/components/DetailImageBox";
 import PreloadAdjacentCastle from "@/components/PreloadAdjacentCastle";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
@@ -436,6 +437,7 @@ export default async function CivDetailPage({
     realWonderPhoto,
     prevCastleImage,
     nextCastleImage,
+    realBuildingArticle,
   ] = await Promise.all([
     resolveCivImage(civ.nameEn),
     resolveCivCastle(civ.nameEn),
@@ -447,7 +449,22 @@ export default async function CivDetailPage({
     // 提前把上一個／下一個文明的城堡圖也預先載入，見 PreloadAdjacentCastle
     resolveCivCastle(prevCiv.nameEn),
     resolveCivCastle(nextCiv.nameEn),
+    civ.castleRealBuilding
+      ? fetchWikiArticle(civ.castleRealBuilding.wikiTitle)
+      : Promise.resolve(null),
   ]);
+
+  // 抓不到（維基條目改名、網路問題……）就退回 null，CastleResearch 會顯示施工中提示，
+  // 不會因為這筆資料抓失敗就讓整頁掛掉
+  const realBuilding =
+    civ.castleRealBuilding && realBuildingArticle
+      ? {
+          nameZh: civ.castleRealBuilding.nameZh,
+          nameEn: civ.castleRealBuilding.nameEn,
+          note: realBuildingArticle.paragraphs,
+          photoSrc: realBuildingArticle.photoSrc ?? undefined,
+        }
+      : null;
 
   const castlePrototypes = castlePrototypeNames.map((name, i) => ({
     name,
@@ -700,7 +717,7 @@ export default async function CivDetailPage({
       prototypes={castlePrototypes}
       reference={civ.castleReference ?? null}
       source={civ.castleSource ?? null}
-      realBuilding={civ.castleRealBuilding ?? null}
+      realBuilding={realBuilding}
       buildingWord={castleWord}
       buildingWordEn={castleWordEn}
       hasWonderHistory={!!wonder?.worldWonder}
