@@ -78,7 +78,7 @@ function PrototypeSidebar({
         <h3 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown">
           {title}
         </h3>
-        <div className="relative mb-5 h-[150px] overflow-hidden rounded border border-border-gold bg-white">
+        <div className="relative mb-5 h-[150px] overflow-hidden rounded border border-border-gold bg-white p-3">
           <DetailImageBox
             src={modelSrc}
             alt={`${civZh} ${civEn} ${buildingWord}模型`}
@@ -228,7 +228,9 @@ export default function CastleResearch({
         />
         <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:px-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col">
           <ScrollFadeBox className="2xl:h-full">
-            <div className="lg:mx-auto lg:max-w-[680px] 2xl:max-w-[900px]">
+            {/* 不設 max-width：這張卡片本身寬度就是版面（外層容器 80% 寬扣掉側欄）決定好的，
+                內容直接吃滿卡片可用寬度，不用再疊一層更窄的欄寬，避免兩側留白過多 */}
+            <div>
               <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
                 {buildingWord}考究 · {buildingWordEn}
               </p>
