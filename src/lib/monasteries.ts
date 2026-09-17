@@ -11,11 +11,15 @@ export type MonasteryCiv = {
   iconSrc: string | null;
 };
 
-export type MonasteryRealBuilding = {
-  /** 現實建築的名稱（中／英），也用來當對照圖位的圖說 */
-  name: string;
-  /** 這座建築本身的科普，接在修道院設計考據之後 */
-  note: string;
+// 現實原型建築本身的現實科普（跟 description／設計考據分開——那邊講遊戲模型怎麼取材，
+// 這裡講建築本身），做法跟 civs.ts 的 castleRealBuildings 同一套：這裡只存查證過的維基
+// 條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle 即時打維基百科 API
+// 抓，不整篇存進這個檔案。wikiLang 預設中文維基，沒有中文條目的可以標 "en" 改查英文維基。
+export type MonasteryRealBuildingRef = {
+  nameZh: string;
+  nameEn: string;
+  wikiTitle: string;
+  wikiLang?: "zh" | "en";
 };
 
 export type MonasteryGroup = {
@@ -26,18 +30,22 @@ export type MonasteryGroup = {
   /** 檔名本身（現實原型建築的英文名，或風格分類的英文標籤），中文名旁做對照用 */
   nameEn: string;
   description: string | null;
-  /** 對應的現實原型建築；尚未整理的風格為 null */
-  realBuilding: MonasteryRealBuilding | null;
+  /** 對應的現實原型建築查詢資料；尚未整理的風格為 null */
+  realBuilding: MonasteryRealBuildingRef | null;
   /** 遊戲內的修道院模型去背圖 */
   imageSrc: string | null;
   /** 對應的現實建築照片，與遊戲模型並排對照；尚未補齊的風格為 null */
   realImageSrc: string | null;
   /** 共用此修道院模組的文明，資料尚待整理時留空 */
   civs: MonasteryCiv[];
+  /** unique：只有單一文明在用、不與其他文明共用；style：多個文明共用同一款地區風格模型 */
+  kind: "unique" | "style";
+  /** style 才有值（亞洲／歐洲／美洲），用來在側欄清單裡再分一層洲別子群組；unique 一律 null */
+  continent: string | null;
 };
 
-// 以下到 civsByNameEn 這段都是舊版（中文 key）資料，對照表確認前先保留不刪，
-// 目前 getMonasteryGroups 還沒接回來，故一律標成允許 unused
+// 現實原型建築的照片對照（REAL_BUILDINGS／resolveRealImage）還沒有接進版面，
+// 先保留不刪，一律標成允許 unused
 /* eslint-disable @typescript-eslint/no-unused-vars */
 const MONASTERY_DIR = path.join(
   process.cwd(),
@@ -46,12 +54,6 @@ const MONASTERY_DIR = path.join(
   "civs",
   "monastery",
 );
-
-// 新一批修道院模型圖，檔名直接是現實原型建築的英文名（例如 KonarkSunTemple.webp），
-// 畫質／裁切比舊版 monastery/ 底下的去背圖更好。檔名跟現有的中文風格 key
-// （STYLE_DISPLAY_NAMES 等字典）還沒有確認過的對照表，先以檔名本身列出每一篇，
-// 設計考據／現實原型建築／共用文明都留空，等對照表確認後再接上舊字典。
-const MONASTERY_DIR_V2 = path.join(process.cwd(), "public", "images", "monastery");
 
 // 現實建築對照片：檔名沿用修道院模型圖的 key（中國、哥德、拜占庭⋯⋯），
 // 放進資料夾就會自動出現在對照圖位，不需要改版面
@@ -73,6 +75,11 @@ function resolveRealImage(key: string): string | null {
   }
   return null;
 }
+/* eslint-enable @typescript-eslint/no-unused-vars */
+
+// 新一批修道院模型圖，檔名直接是現實原型建築的英文名（例如 KonarkSunTemple.webp），
+// 畫質／裁切比舊版 monastery/ 底下的去背圖更好
+const MONASTERY_DIR_V2 = path.join(process.cwd(), "public", "images", "monastery");
 
 function labelFromFilename(filename: string): string {
   const withoutExt = filename.replace(/\.[^.]+$/, "");
@@ -87,17 +94,19 @@ function slugFromLabel(label: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-// 各修道院模組（以代表圖片檔名為 key）實際共用該建築模組的文明（nameEn），資料由使用者逐一確認後填入
+// 各修道院模組（以舊版中文 key 表示）實際共用該建築模組的文明（nameEn），資料由使用者逐一確認後填入。
+// 印度：Indians 是已從遊戲移除的舊文明，civs.ts 已無資料，故不列入；Inca／Berber 修正為
+// civs.ts 實際的 nameEn 拼法（Incas／Berbers）
 const CIV_GROUPS: Record<string, string[]> = {
   中國: ["Chinese", "Jurchens", "Wu", "Japanese", "Koreans", "Vietnamese", "Wei", "Shu"],
   保加利亞: ["Bulgarians", "Slavs", "Bohemians", "Poles", "Lithuanians", "Magyars"],
   哥德: ["Celts", "Britons", "Burgundians", "Franks", "Goths", "Teutons", "Vikings"],
   契丹: ["Khitans", "Cumans", "Huns", "Mongols"],
-  印度: ["Indians", "Bengalis", "Gurjaras", "Dravidians"],
-  印加: ["Inca", "Mapuche", "Tupi", "Muisca"],
+  印度: ["Bengalis", "Gurjaras", "Dravidians"],
+  印加: ["Incas", "Mapuche", "Tupi", "Muisca"],
   斯巴達: ["Spartans", "Athenians", "Macedonians"],
   拜占庭: ["Byzantines", "Romans", "Sicilians"],
-  波斯人: ["Persians", "Berber", "Turks", "Saracens"],
+  波斯人: ["Persians", "Berbers", "Turks", "Saracens"],
   緬甸人: ["Burmese", "Malay", "Khmer"],
   義大利人: ["Italians", "Portuguese", "Spanish"],
   亞美尼亞: ["Armenians", "Georgians"],
@@ -108,59 +117,36 @@ const CIV_GROUPS: Record<string, string[]> = {
   韃靼: ["Tatars"],
 };
 
-// 卡片顯示用的建築風格名稱，依 AoE II Wiki 的 architecture set 分類查證後填入，
-// key 對應代表圖片檔名（與 CIV_GROUPS 相同）
-const STYLE_DISPLAY_NAMES: Record<string, string> = {
-  中國: "東亞建築",
-  保加利亞: "東歐建築",
-  哥德: "西歐建築",
-  契丹: "草原建築",
-  印度: "印度建築",
-  印加: "南美建築",
-  斯巴達: "古希臘建築",
-  拜占庭: "拜占庭建築",
-  波斯人: "中東建築",
-  緬甸人: "東南亞建築",
-  義大利人: "南歐建築",
-  亞美尼亞: "高加索建築",
-  瑪雅: "中美建築",
-  瑪利人: "馬利建築",
-  衣索比亞: "衣索比亞建築",
-  阿氣美妮德: "阿契美尼德建築",
-  韃靼: "韃靼建築",
-};
-
-// 文章頁的網址片段。手寫而不是從中文名轉：中文轉出來的 slug 不是一串 unicode escape
-// 就是要另外裝套件，而且風格名之後若微調（「東亞建築」改成「東亞風格」）網址就會跟著變，
-// 舊連結全部失效。寫死一份對照表，名稱怎麼改網址都不動。
-const STYLE_SLUGS: Record<string, string> = {
-  中國: "east-asian",
-  保加利亞: "east-european",
-  哥德: "west-european",
-  契丹: "steppe",
-  印度: "indian",
-  印加: "south-american",
-  斯巴達: "hellenic",
-  拜占庭: "byzantine",
-  波斯人: "middle-eastern",
-  緬甸人: "southeast-asian",
-  義大利人: "south-european",
-  亞美尼亞: "caucasian",
-  瑪雅: "mesoamerican",
-  瑪利人: "malian",
-  衣索比亞: "ethiopian",
-  阿氣美妮德: "achaemenid",
-  韃靼: "tatar",
+// 舊版中文 key → 現在檔名式風格標籤（STYLE_NAMES_ZH 的 key）對照表，讓上面 CIV_GROUPS／
+// STYLE_DESCRIPTIONS 這兩份用舊 key 整理好的資料，能接到新的 getMonasteryGroups() 清單上
+const OLD_KEY_TO_LABEL: Record<string, string> = {
+  中國: "ToriiAndBonsho",
+  保加利亞: "PiatnytskaChurch",
+  哥德: "GelatiMonastery",
+  契丹: "Ovoo",
+  印度: "KonarkSunTemple",
+  印加: "Inca",
+  斯巴達: "Sparta",
+  拜占庭: "HosiosLoukas",
+  波斯人: "MiddleEastern",
+  緬甸人: "Bayon",
+  義大利人: "SantaMariaNovella",
+  亞美尼亞: "FortifiedChurch",
+  瑪雅: "PalenqueSunTemple",
+  瑪利人: "Larabanga Mosque",
+  衣索比亞: "Church of SaintGeorge",
+  阿氣美妮德: "Achaemenid",
+  韃靼: "Bibi-KhanymMosque",
 };
 
 // 建築風格的真實考據，翻譯整理自 AoE II Wiki「Monastery」條目，
-// key 對應代表圖片檔名（與 CIV_GROUPS、STYLE_DISPLAY_NAMES 相同）
+// key 為舊版中文 key，透過 OLD_KEY_TO_LABEL 接到新的檔名式標籤
 const STYLE_DESCRIPTIONS: Record<string, string> = {
   中國: "通用日式神社造型，融合神道鳥居與佛寺梵鐘元素；東亞建築組中僅蒙古、契丹不適用此風格。",
   保加利亞: "決定版版本以莫斯科安德羅尼科夫修道院的救世主主教座堂為原型。",
   哥德: "哥德式風格，近似英國的熙篤會修道院，如阿伯康威（Aberconwy）、梅德門翰（Medmenham）與噴泉修道院（Fountains Abbey）。",
   契丹: "以蒙古地區傳統石堆「敖包」為原型，更新前原本是神龕建築的造型。",
-  印度: "以印度科納拉克太陽神廟（Konark Sun Temple）為原型。",
+  印度: "以印度奧里薩邦科納拉克太陽神廟（Konark Sun Temple）為原型：這座13世紀中葉由東恆伽王朝納羅辛哈提婆一世興建的神廟供奉太陽神蘇利耶，整座建築被設計成祂的座車，基座兩側嵌有24個巨型石輪、前方由石馬牽引。這款修道院取材自「羯陵伽建築」（Kalinga architecture）——羯陵伽是奧里薩地區的古代王國，並未以獨立文明的身分登場於遊戲中，修道院模型也因此成為南亞建築組裡少數點名對應單一具名真實建築的例外。",
   印加: "格局近似秘魯馬丘比丘的太陽神廟。",
   斯巴達: "假周柱式的古典希臘神廟，採愛奧尼柱式與回紋飾帶；屋角的勝利女神尼刻雕像、彩繪山牆與外側的女神崇拜像取自初代《世紀帝國》的希臘、羅馬建築。編年史系列文明的這座建築在遊戲中名為「神廟」（Temple）而非修道院。",
   拜占庭: "自 update 141935 起拜占庭、羅馬與西西里改用新模型，一般認為以希臘的奧西奧斯·魯卡斯修道院（Hosios Loukas）為原型；亞美尼亞與喬治亞若透過情境編輯器取得修道院也是這一款。",
@@ -175,13 +161,14 @@ const STYLE_DESCRIPTIONS: Record<string, string> = {
   韃靼: "清真寺造型：入口近似赫拉特大清真寺與撒馬爾罕比比哈努姆清真寺等帖木兒式建築，宣禮塔則近似布哈拉的卡揚宣禮塔（Po-i-Kalyan）。",
 };
 
-// 各風格對應的現實原型建築：名稱用在對照圖位的圖說，說明則是這座建築本身的科普
-// （跟 STYLE_DESCRIPTIONS 分開——那一欄講的是遊戲模型怎麼取材，這一欄講的是建築本身）。
-// key 對應代表圖片檔名，與 CIV_GROUPS、STYLE_DISPLAY_NAMES 相同。
-const REAL_BUILDINGS: Record<string, MonasteryRealBuilding> = {
+// 各風格對應的現實原型建築查詢資料：key 為舊版中文 key，透過 OLD_KEY_TO_LABEL 接到新的
+// 檔名式標籤。正文段落跟縮圖在頁面 request／build time 即時打維基 API 抓，資料尚待逐一
+// 查證補齊，目前只有南亞（科納拉克太陽神廟）這一筆
+const REAL_BUILDING_REFS: Record<string, MonasteryRealBuildingRef> = {
   印度: {
-    name: "科納拉克太陽神廟 Konark Sun Temple",
-    note: "位於印度奧里薩邦（Odisha）海濱的科納拉克，由東恆伽王朝的納羅辛哈提婆一世於13世紀中葉興建，供奉太陽神蘇利耶。整座神廟被設計成蘇利耶的戰車：基座兩側嵌有24個直徑近三公尺的巨型石輪，前方由七匹石馬牽引，輪上的輻條與輪緣刻度還能當日晷判讀時辰。主殿的高塔早已崩塌，如今矗立的是前方的集會堂（jagamohana）；因外牆石材呈深色、又長年是航海者辨位的地標，歐洲水手稱它為「黑塔」（Black Pagoda）。1984年列入UNESCO世界文化遺產。",
+    nameZh: "科納克太陽神廟",
+    nameEn: "Konark Sun Temple",
+    wikiTitle: "科納克太陽神廟",
   },
 };
 
@@ -197,36 +184,68 @@ async function resolveGroupCivs(nameEnList: string[]): Promise<MonasteryCiv[]> {
     })),
   );
 }
-/* eslint-enable @typescript-eslint/no-unused-vars */
 
 // 中文名稱對照表，key 為檔名（labelFromFilename 的結果，也就是現實原型建築的英文名，
-// 或風格分類的英文標籤）。逐一查證 AoE II Wiki「Monastery」條目的 Design → Architecture
-// sets／Civilizations 兩段（update 141935 後的最新版本）取得，個別建築的翻譯僅代表遊戲
-// 模型取材的真實建築，不代表該建築與 AoE II 歷史背景有其他關聯。設計考據／現實原型建築
-// 科普／共用文明清單仍待整理，先留空，不用猜的。
+// 或風格分類的英文標籤）。統一改用地區名：多個文明共用同一款模型的，標地區名（如「東亞」）；
+// 只有單一文明在用、不與其他文明共用的，直接標文明名（如「韃靼」）。查證依據為 AoE II Wiki
+// 「Monastery」條目的 Design → Architecture sets／Civilizations 兩段（update 141935 後的
+// 最新版本），並與 src/lib/civs.ts 各文明的 architecture／region 欄位交叉核對。
 const STYLE_NAMES_ZH: Record<string, string> = {
-  Achaemenid: "阿契美尼德神廟",
-  Bayon: "巴戎寺",
-  "Bibi-KhanymMosque": "中亞建築",
-  "Church of SaintGeorge": "聖喬治教堂",
-  FortifiedChurch: "要塞教堂",
-  GelatiMonastery: "哥拉季修道院",
-  HosiosLoukas: "奧西奧斯·魯卡斯修道院",
-  Inca: "南美建築",
-  KonarkSunTemple: "科納拉克太陽神廟",
-  "Larabanga Mosque": "拉拉班加清真寺",
-  MiddleEastern: "中東建築",
-  Ovoo: "敖包",
-  PalenqueSunTemple: "帕倫克太陽神廟",
-  PiatnytskaChurch: "聖帕拉斯克維教堂",
-  SantaMariaNovella: "新聖母大殿",
-  Sparta: "希臘神廟",
-  ToriiAndBonsho: "東亞建築",
+  Achaemenid: "阿契美尼德",
+  Bayon: "東南亞",
+  "Bibi-KhanymMosque": "韃靼",
+  "Church of SaintGeorge": "衣索比亞",
+  FortifiedChurch: "高加索",
+  GelatiMonastery: "中歐",
+  HosiosLoukas: "東地中海",
+  Inca: "南美洲",
+  KonarkSunTemple: "南亞",
+  "Larabanga Mosque": "馬利",
+  MiddleEastern: "中東",
+  Ovoo: "游牧民族",
+  PalenqueSunTemple: "中美洲",
+  PiatnytskaChurch: "東歐",
+  SantaMariaNovella: "西地中海",
+  Sparta: "古希臘",
+  ToriiAndBonsho: "東亞",
 };
 
+// 只有單一文明在用、不跟其他文明共用模型的四款（韃靼／衣索比亞／馬利／阿契美尼德）；
+// 沒列在這裡的一律視為多文明共用的地區風格（style）
+const STYLE_KIND: Record<string, "unique"> = {
+  Achaemenid: "unique",
+  "Bibi-KhanymMosque": "unique",
+  "Church of SaintGeorge": "unique",
+  "Larabanga Mosque": "unique",
+};
+
+// 「地區風格」（非文明專屬）13 筆再依洲別分組，只有這 13 筆才有值；文明專屬的 4 筆不分洲別。
+// 中東只有一筆，先併進「亞洲」，沒有獨立成一組
+const STYLE_CONTINENT: Record<string, string> = {
+  Bayon: "亞洲",
+  KonarkSunTemple: "亞洲",
+  ToriiAndBonsho: "亞洲",
+  Ovoo: "亞洲",
+  MiddleEastern: "亞洲",
+  FortifiedChurch: "歐洲",
+  GelatiMonastery: "歐洲",
+  HosiosLoukas: "歐洲",
+  PiatnytskaChurch: "歐洲",
+  SantaMariaNovella: "歐洲",
+  Sparta: "歐洲",
+  Inca: "美洲",
+  PalenqueSunTemple: "美洲",
+};
+
+// label（檔名）→ 舊版中文 key 的反查表，取 OLD_KEY_TO_LABEL 的鏡射
+const LABEL_TO_OLD_KEY: Record<string, string> = Object.fromEntries(
+  Object.entries(OLD_KEY_TO_LABEL).map(([oldKey, label]) => [label, oldKey]),
+);
+
 // 讀取 public/images/monastery/ 底下的所有圖片，動態組成模組清單。styleName 用上面查證過
-// 的中文名，nameEn 保留檔名本身供對照；設計考據／現實原型建築／共用文明的對照表還沒確認，
-// 先留空，不用猜的。
+// 的中文名，nameEn 保留檔名本身供對照；設計考據（STYLE_DESCRIPTIONS）與共用文明
+// （CIV_GROUPS）透過 LABEL_TO_OLD_KEY 接上舊版整理好的資料，現實原型建築照片還沒有版位，
+// 先留空。
 export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
   let filenames: string[] = [];
   try {
@@ -238,20 +257,50 @@ export async function getMonasteryGroups(): Promise<MonasteryGroup[]> {
     return [];
   }
 
-  return filenames.map((filename, i) => {
-    const label = labelFromFilename(filename);
-    return {
-      id: `group-${i + 1}`,
-      slug: slugFromLabel(label),
-      styleName: STYLE_NAMES_ZH[label] ?? label,
-      nameEn: label,
-      description: null,
-      imageSrc: `/images/monastery/${filename}`,
-      realImageSrc: null,
-      realBuilding: null,
-      civs: [],
-    };
+  // 文明專屬排在最前面、地區風格接在後面；地區風格再依洲別排序（亞洲→歐洲→美洲）。
+  // 同一個洲別底下依 UIUX 排序慣例排：先比字數（短的在前，清單視覺上由齊到不齊，
+  // 符合格式塔心理學的相似性原則），字數相同再比首字（繁中排序，等同字典／通訊錄的
+  // 排法，順序才是穩定、可預期的，不是隨檔名剛好排到哪裡）
+  const CONTINENT_ORDER = ["亞洲", "歐洲", "美洲"];
+  function compareStyleName(a: string, b: string): number {
+    if (a.length !== b.length) return a.length - b.length;
+    return a.localeCompare(b, "zh-Hant");
+  }
+  const ordered = [...filenames].sort((a, b) => {
+    const labelA = labelFromFilename(a);
+    const labelB = labelFromFilename(b);
+    const kindA = STYLE_KIND[labelA] ?? "style";
+    const kindB = STYLE_KIND[labelB] ?? "style";
+    if (kindA !== kindB) return kindA === "unique" ? -1 : 1;
+    const continentA = CONTINENT_ORDER.indexOf(STYLE_CONTINENT[labelA] ?? "");
+    const continentB = CONTINENT_ORDER.indexOf(STYLE_CONTINENT[labelB] ?? "");
+    if (continentA !== continentB) return continentA - continentB;
+    if (kindA === "unique") return 0; // 文明專屬清單順序不動，維持既有排法
+    return compareStyleName(
+      STYLE_NAMES_ZH[labelA] ?? labelA,
+      STYLE_NAMES_ZH[labelB] ?? labelB,
+    );
   });
+
+  return Promise.all(
+    ordered.map(async (filename, i) => {
+      const label = labelFromFilename(filename);
+      const oldKey = LABEL_TO_OLD_KEY[label];
+      return {
+        id: `group-${i + 1}`,
+        slug: slugFromLabel(label),
+        styleName: STYLE_NAMES_ZH[label] ?? label,
+        nameEn: label,
+        kind: STYLE_KIND[label] ?? "style",
+        continent: STYLE_CONTINENT[label] ?? null,
+        description: oldKey ? (STYLE_DESCRIPTIONS[oldKey] ?? null) : null,
+        imageSrc: `/images/monastery/${filename}`,
+        realImageSrc: null,
+        realBuilding: oldKey ? (REAL_BUILDING_REFS[oldKey] ?? null) : null,
+        civs: oldKey ? await resolveGroupCivs(CIV_GROUPS[oldKey] ?? []) : [],
+      };
+    }),
+  );
 }
 
 /** 文章頁用：依總覽的排序找出某一篇，順便給出前後篇與它在序列中的位置 */

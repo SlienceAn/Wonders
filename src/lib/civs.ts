@@ -3,6 +3,7 @@ import path from "node:path";
 import { slugify, CONTINENTS, getCivContinent } from "@/lib/civMeta";
 import type { Continent } from "@/lib/civMeta";
 import { applyCivOverrides } from "@/lib/civOverrides";
+import type { WikiLang } from "@/lib/wikipedia";
 
 export { slugify, CONTINENTS, getCivContinent };
 export type { Continent };
@@ -108,6 +109,22 @@ export type Civ = {
   castlePrototypeNames?: string[];
   /** 城堡考據的出處連結（AoE II Wiki 的 Castle → Design 表），選填；有填才在考究頁尾顯示「來源」 */
   castleSource?: string;
+  /** 城堡原型建築本身的現實科普（跟 castleReference 分開——castleReference 講遊戲怎麼把它改造成
+   * 城堡，這裡講建築本身）。陣列是因為部分文明的城堡原型不只一座、無法確定單一原型（如蒙古），
+   * 每一座都各自寫一篇完整介紹，正文用分隔線隔開依序顯示，只有一座時看起來跟單篇一樣。
+   * 這裡只存查證過的維基條目標題，正文段落跟縮圖在 request／build time 用 fetchWikiArticle
+   * 即時打維基百科 API 抓，不整篇存進這個檔案——條目一多，手動謄寫維護的 JSON 會越滾越大，而且
+   * 維基條目更新了這裡也不會自動跟著換。nameZh／nameEn 是正文標題顯示用的名稱，不一定等於
+   * wikiTitle（wikiTitle 只用來查條目）。wikiLang 預設中文維基；中文維基沒有條目、只有其他
+   * 語言版本的建築（如保加利亞的巴巴維達城堡只有英文、馬扎爾的沙爾瓦爾城堡只有匈牙利文）
+   * 改標對應語言，正文段落就會直接顯示該語言原文，不是自動翻譯。
+   * 資料尚待逐一查證補齊，目前只有馬來、蒙古、中國、保加利亞這幾筆 */
+  castleRealBuildings?: {
+    nameZh: string;
+    nameEn: string;
+    wikiTitle: string;
+    wikiLang?: WikiLang;
+  }[];
   /** 文明對應的真實歷史帝國／王朝，遊戲資訊頁「文明原型」小節用；單一文明可能對應多個政權（如孟加拉、緬甸），
    * 依時間先後排列，每個政權各自帶自己的說明（note），不再共用一段整合文字——讀者看完
    * 名稱／年代能直接接著讀該政權的說明，不用回頭比對一整段文字裡哪句在講哪個政權 */
@@ -168,7 +185,12 @@ const CIVS_DATA: Civ[] = [
       "決定版中法蘭克的文明紋章取自「富爾達加洛林十字」（Fulda Carolingian Cross），源於加洛林王朝時期富爾達修道院的十字紋樣；決定版推出前，此處原本是一頂王冠搭配交叉雙劍與垂旗的圖案。",
     castleReference:
       "法蘭克的專屬城堡取材自法國羅亞爾河谷的城堡群，其中以香波爾城堡（Château de Chambord）最為顯著，另含肖蒙（Chaumont）、干塞（Ussé）與敘利（Sully-sur-Loire）等城堡的元素；香波爾城堡由法王法蘭索瓦一世於1519年起興建，是法國文藝復興建築的代表作。",
-    castlePrototypeNames: ["香波爾城堡 Château de Chambord"],
+    castlePrototypeNames: [
+      "香波爾城堡 Château de Chambord",
+      "肖蒙城堡 Château de Chaumont",
+      "干塞城堡 Château d'Ussé",
+      "敘利城堡 Château de Sully-sur-Loire",
+    ],
     uniqueUnitDetails: [{ name: "擲斧兵", nameEn: "Throwing Axeman", effect: "步兵", note: "「擲斧兵」對應的兵器是法蘭克人（Franks）代表性的投擲斧「法蘭西斯卡」(Francisca)。中世紀傳說常說法蘭克人因慣用此斧而得名，但據語言學考證，其實方向相反：法蘭克人之名本意近於「長矛」，「法蘭西斯卡」其實是後來以「法蘭克式（的）」來命名的武器。戰場上法蘭克戰士會隨身攜帶數把投擲斧，先以投擲擾亂敵陣、削弱輕裝敵軍士氣，再與敵近身以劍肉搏，斧頭也常用於拆毀防禦工事。遊戲中擲斧兵能在遠距離造成近戰傷害的設計，正呼應了這種「先擲後砍」的戰術。" }],
     uniqueTechDetails: [
       {
@@ -213,6 +235,13 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "中國的專屬城堡是以萬里長城（Great Wall of China）為原型，取其磚砌城牆、垛口與城樓的形制；長城歷代皆有修築，現存最完整的磚石段落多為明代所建。",
     castlePrototypeNames: ["萬里長城 Great Wall of China"],
+    castleRealBuildings: [
+      {
+        nameZh: "萬里長城",
+        nameEn: "Great Wall of China",
+        wikiTitle: "長城",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "連弩兵", nameEn: "Chu Ko Nu", effect: "步弓兵", note: "「連弩兵」的英文名稱「Chu Ko Nu」音譯自「諸葛弩」，相傳與三國時代蜀漢軍師諸葛亮有關，但中文文獻其實更常稱其為「連弩」，意指可連續上弦發射的「重複弩」。考古與文獻證據顯示，此類弩機的出現其實早於諸葛亮兩百年左右，他很可能只是加以改良而非發明；操作時使用者裝填箭匣，只需反覆拉弦即可自動上箭連發，射速約三秒兩箭，在近兩千年後加特林機槍問世前堪稱射速最快的武器之一，但射程與威力遠不及大型單發弩。古代中國軍事家其實多認為此弩火力太弱、難堪大用，反而較常用作居家防身之用。" },
       { name: "龍舟", nameEn: "Dragon Ship", effect: "戰艦", note: "「龍舟」是中國文明在《決定版》新增的獨有升級單位，屬於「縱火船」(Fire Ship) 系列的進階型態。縱火船的原型源自拜占庭人承襲自古代地中海的造船傳統，以船首噴射黏稠易燃的祕密武器「希臘火」(Greek Fire) 攻擊敵船，是中世紀最令敵軍聞風喪膽的海戰兵器之一，其確切配方至今已失傳。中國版本以龍首裝飾船身，呼應龍在中國文化中與水、船隻的緊密連結，藉此凸顯其獨有單位的視覺辨識度（此設定的直接史料記載較少，此段主要依單位頁面描述整理）。" },
@@ -258,7 +287,16 @@ const CIVS_DATA: Civ[] = [
       "日本的文明紋章分別取自德川、豐臣與織田三大家族的家紋，呈現決定版中日本戰國時代具代表性的大名勢力紋章。",
     castleReference:
       "日本的專屬城堡是以大阪城（Osaka Castle）的主天守為原型，這座城郭由豐臣秀吉於1583年起興建，以高聳的多層天守與巨石壘砌的石垣著稱，是日本近世城郭建築的代表作之一。",
-    castlePrototypeNames: ["大阪城 Osaka Castle"],
+    // 遊戲模型對應的其實是大阪城的「天守閣」（主天守樓閣本身），不是整座城郭，
+    // 原本只寫「大阪城」不夠精確，改成明確點出天守閣
+    castlePrototypeNames: ["大阪城天守閣 Osaka Castle Tenshu"],
+    castleRealBuildings: [
+      {
+        nameZh: "大阪城",
+        nameEn: "Osaka Castle",
+        wikiTitle: "大阪城",
+      },
+    ],
     uniqueUnitDetails: [{ name: "日本武士", nameEn: "Samurai", effect: "步兵", note: "「武士」（侍，原意為「侍奉者」）最初主要是騎馬弓箭手，日本平安末期至鎌倉初期的武士奉行「弓馬之道」，作戰時先以弓箭遠射，箭矢用盡才下馬拔刀近戰決勝負。隨著武士人數增加、財富分散，加上戰國時代動輒數萬人的步兵混戰逐漸取代小規模武士單挑，騎射訓練成本過高，武士才逐漸轉型為後世熟悉的持刀步戰形象。遊戲中武士對其他「獨有單位」享有額外攻擊加成，呼應其講究以寡擊眾、專挑強敵單挑決勝負的傳統精神；其死亡動畫曾一度呈現切腹（せっぷく）自盡的姿態，象徵武士寧死不受辱的武士道精神，《決定版》之後才改為較常規的倒地動畫。" }],
     uniqueTechDetails: [
       {
@@ -303,6 +341,17 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "拜占庭的專屬城堡外觀近似君士坦丁堡的狄奧多西城牆（Theodosian Walls）城防形制。這道陸牆始建於狄奧多西二世在位的5世紀初，由護城河、外牆與內牆構成三重防線，是中世紀歐洲最堅固的城防工事，直到1453年才被鄂圖曼的火砲攻破。",
     castlePrototypeNames: ["狄奧多西城牆 Theodosian Walls"],
+    // 狄奧多西城牆本身的維基條目併在「君士坦丁堡城牆」（Walls of Constantinople）這篇
+    // 大條目底下，沒有獨立成一篇，wikiTitle 用整篇的標題查，標題顯示仍用狄奧多西城牆
+    // （castlePrototypeNames 指名的精確結構）
+    castleRealBuildings: [
+      {
+        nameZh: "狄奧多西城牆",
+        nameEn: "Theodosian Walls",
+        wikiTitle: "Walls of Constantinople",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [{ name: "拜占庭聖騎兵", nameEn: "Cataphract", effect: "騎兵", note: "「Cataphract」源自希臘文，意為「全副武裝、包覆嚴實」，指人馬皆披掛重甲的重裝騎兵，是拜占庭承襲羅馬軍事傳統下培養出的菁英兵種，兼用弓箭與長劍作戰，特別適合在小亞細亞等開闊平原上對抗周邊的輕裝騎兵民族。拜占庭帝國後來喪失小亞細亞這片盛產戰馬與騎兵兵源的土地，也被視為其軍事力量衰退的原因之一。遊戲最初的聖騎兵模型其實較接近西歐全身板甲騎士，《決定版》才改為更符合史實的札甲搭配鎖甲裝扮；現實中重騎兵面對輕騎兵的騷擾戰術未必佔優，但如鄂圖一世於萊希費爾德會戰擊敗馬扎爾輕騎兵一役，證明只要戰術得宜，重騎兵仍能獲勝。" }],
     uniqueTechDetails: [
       {
@@ -455,7 +504,12 @@ const CIVS_DATA: Civ[] = [
       "阿茲特克的文明紋章取自阿茲特克太陽石（俗稱「阿茲特克曆法石」）；決定版推出前的版本則是同一件文物的臉部特寫。",
     castleReference:
       "阿茲特克的專屬城堡是一座泛中美洲式的階梯金字塔，頂部神廟的屋頂形制近似馬雅古城帕連克（Palenque）的神廟，牆面帶有馬雅普克式（Puuc）的格紋浮雕，入口兩側則立有源自奇琴伊察的羽蛇神（Kukulcán）石柱。",
-    castlePrototypeNames: ["中美洲金字塔 Mesoamerican Pyramid"],
+    castlePrototypeNames: [
+      "中美洲金字塔 Mesoamerican Pyramid",
+      "帕連克神廟屋頂 Mayan Temples, Palenque",
+      "馬雅普克式格紋浮雕 Puuc-style Lattice Reliefs",
+      "羽蛇神石柱（奇琴伊察） Kukulcán Serpent Columns, Chichen Itza",
+    ],
     uniqueUnitDetails: [{ name: "豹勇士", nameEn: "Jaguar Warrior", effect: "步兵", note: "「豹勇士」（那瓦特語 ōcēlōtl）與鷹勇士（cuāuhtli）同屬阿茲特克軍隊中地位對等的精英戰士階級，合稱「cuāuhocēlōtl」，須捕獲至少四名戰俘才能晉身此列；不同之處在於豹勇士出身可以是平民或貴族，鷹勇士則僅限貴族子弟擔任。豹勇士頭戴代表美洲叢林中最兇猛掠食者「美洲豹」的頭盔與豹紋戰袍作為部隊圖騰，作戰時使用鑲有黑曜石刃的木劍「馬卡納」(macana)，雖不如鋼鐵武器具穿透力，卻能長時間維持鋒利刃緣。遊戲中豹勇士「每擊殺一名敵方軍事單位可疊加攻擊力、上限四次」的能力，正呼應了阿茲特克戰士需累積四次捕俘功績才能晉升精英的傳統制度。" }],
     uniqueTechDetails: [
       {
@@ -494,8 +548,15 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "馬來的文明紋章（置於導覽列中央）取材自婆羅浮屠（Borobudur）浮雕中的帆船圖像；決定版推出前，導覽列左下角另有取自「滿者伯夷太陽」（Surya Majapahit）圖騰的日徽圖案。",
     castleReference:
-      "馬來的城堡並非取材自傳統城堡，而是以蘇門答臘米南佳保族傳統高腳屋「岡姜屋」（Rumah Gadang）為藍本，額外加上石造地基則是美術上的自由發揮——中世紀馬來人實際上只建造木造或竹造柵欄，並未興建石造城堡。",
-    castlePrototypeNames: ["岡姜屋 Rumah Gadang"],
+      "馬來的城堡並非取材自傳統城堡，而是以蘇門答臘米南佳保族傳統高腳屋「水牛角屋」（Rumah Gadang）為藍本，額外加上石造地基則是美術上的自由發揮——中世紀馬來人實際上只建造木造或竹造柵欄，並未興建石造城堡。",
+    castlePrototypeNames: ["水牛角屋 Rumah Gadang"],
+    castleRealBuildings: [
+      {
+        nameZh: "水牛角屋",
+        nameEn: "Rumah Gadang",
+        wikiTitle: "水牛角屋",
+      },
+    ],
     desc: "以滿者伯夷、室利佛逝等東南亞海上王國為原型，升級時代速度加快66%，步兵護甲升級全部免費。獨有單位克里士短劍兵造價低廉、只佔半人口空間，適合大量生產打人海戰術；碼頭可升級為能連射箭矢的港口建築，海軍戰力同樣不容小覷。",
     historicalBasis: [
       {
@@ -735,6 +796,7 @@ const CIVS_DATA: Civ[] = [
       "聖若翰洗者教堂 Church of San Juan Bautista",
       "納蘭科聖瑪利亞教堂 Santa María del Naranco",
       "普拉德納達爾宮殿 Pla de Nadal",
+      "曼古普要塞（入口） Mangup Fortress",
     ],
     uniqueUnitDetails: [{ name: "哥德衛隊", nameEn: "Huskarl", effect: "步兵", note: "「哥德衛隊」(Huskarl) 一詞其實並非哥德語，而是源自古諾斯語(Old Norse)，字面意思是「家臣、家中之人」；哥德人所屬的日耳曼部族在中世紀早期衝擊西羅馬帝國、開啟「黑暗時代」之際，部落首領普遍豢養一批親信衛隊，以分享戰利品為條件換取其誓死效忠、隨時待命作戰。隨著時代演進，這類扈從逐漸被納入封建體系，成為領主的世襲家臣，改以領主賞賜的土地維生，取代早期單純依靠戰利品分潤的模式。有趣的是，「Huskarl」一詞後來也被古英語借用為「housecarl」，例如末代盎格魯撒克遜英王哈羅德二世麾下的親衛部隊，便曾於1066年的黑斯廷斯戰役中奮戰；遊戲中哥德衛隊配備的長劍與盾牌，倒確實是史實中哥德人的主要武裝。" }],
     uniqueTechDetails: [
@@ -826,6 +888,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "土耳其的專屬城堡是以魯梅利堡壘（Rumelihisarı）為原型，這座要塞由鄂圖曼蘇丹穆罕默德二世於1452年在博斯普魯斯海峽歐洲側興建，用以封鎖海峽航道，為隔年攻取君士坦丁堡預作準備。",
     castlePrototypeNames: ["魯梅利堡壘 Rumelihisarı"],
+    castleRealBuildings: [
+      {
+        nameZh: "魯梅利堡壘",
+        nameEn: "Rumelihisarı",
+        wikiTitle: "Rumelihisarı",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [{ name: "土耳其火槍兵", nameEn: "Janissary", effect: "火槍步兵", note: "「土耳其火槍兵」(Janissary，即新軍)是鄂圖曼土耳其(Ottoman Turks)著名的精銳部隊，最初多由童年即被擄走、依伊斯蘭教規訓練而成的奴隸兵組成，以頭戴白色特殊冠飾、隨軍樂行進聞名，曾參與攻陷君士坦丁堡的戰役，也曾兩度進逼馬爾他與維也納未果。新軍被視為歐洲史上第一支近代常備軍，其隨軍樂隊「梅赫特」(Mehter)更是現存最古老的軍樂傳統之一，深深影響了後世西方軍樂與莫札特、貝多芬等古典樂作曲家的創作。值得一提的是，遊戲中土耳其文明其實同時涵蓋歷史上的鄂圖曼與塞爾柱土耳其(Seljuk Turks)，而新軍蓄鬍的造型雖具識別度，卻與早期新軍禁止蓄鬍的史實不符，直到十六世紀末才逐漸改變。" }],
     uniqueTechDetails: [
       {
@@ -925,6 +995,28 @@ const CIVS_DATA: Civ[] = [
       "蒙古的文明紋章取材自「纛」（tug，又稱sulde），是頂端環繞馬尾毛的旗桿，為蒙古帝國及其他草原游牧民族的軍旗，黑纛用於戰時、白纛用於承平時期；在《帝王世紀》版本中，此處圖案原為刻有阿拉伯文書法的印璽。",
     castleReference:
       "蒙古的專屬城堡取材自蒙古帝國的都城宮殿，但確切原型尚無定論——可能是窩闊台於1235年營建的哈拉和林（Karakorum），也可能是元朝大都（汗八里）的宮殿。兩者相隔約一個世代、建築風格差異不小，因此此處不指定單一原型。",
+    castlePrototypeNames: [
+      "哈拉和林 Karakorum",
+      "元大都（汗八里）宮殿 Yuan Dadu (Khanbaliq) Palaces",
+      "索永布 Soyombo",
+    ],
+    castleRealBuildings: [
+      {
+        nameZh: "哈拉和林",
+        nameEn: "Karakorum",
+        wikiTitle: "哈拉和林",
+      },
+      {
+        nameZh: "元大都（汗八里）宮殿",
+        nameEn: "Yuan Dadu (Khanbaliq) Palaces",
+        wikiTitle: "元大都",
+      },
+      {
+        nameZh: "索永布",
+        nameEn: "Soyombo",
+        wikiTitle: "索永布",
+      },
+    ],
     uniqueUnitDetails: [{ name: "蒙古突騎", nameEn: "Mangudai", effect: "馬騎弓兵", note: "「蒙古突騎」(Mangudai)取名自蒙古語「忙兀惕」(Manghud)，指與成吉思汗所屬乞顏部(Kiyad)關係密切的一支蒙古部族，歷史上的蒙兀台正是蒙古大軍中擔任先鋒的精銳騎射部隊。成吉思汗統一蒙古諸部後率軍西征，戰線遠達地中海與中歐，其軍隊之所以所向披靡，關鍵便在於能在馬背上開弓射箭的騎射戰術：蒙兀台擅長以佯退誘敵、消耗敵方騎兵體力後再回身放箭殲滅，讓行動較慢的敵軍在幾乎零風險的距離外被逐步消滅、瓦解士氣。不過蒙古大軍高度仰賴強勢領袖維繫向心力，成吉思汗與後繼可汗相繼辭世後，帝國便因內部派系傾軋而逐漸分裂。" }],
     uniqueTechDetails: [
       {
@@ -1011,6 +1103,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "朝鮮的城堡外觀近似建於18世紀末、朝鮮正祖時期的水原華城；由於水原華城真正建成的年代其實晚於遊戲設定的中世紀，這項設計也被認為是刻意的時代錯置。",
     castlePrototypeNames: ["水原華城"],
+    castleRealBuildings: [
+      { nameZh: "水原華城", nameEn: "Hwaseong Fortress", wikiTitle: "水原華城", wikiLang: "zh" },
+    ],
     uniqueUnitDetails: [
       { name: "馬戰車", nameEn: "War Wagon", effect: "馬弓騎兵", note: "「馬戰車」(War Wagon)靈感取材自高麗王朝——當時高麗四面受敵，北有蒙古等游牧民族、西有中國、又常遭海盜侵擾，史料透露高麗人可能是最早在戰場上運用火箭與某種戰車的民族之一，能將成列的戰車佈署成臨時防禦工事，抵禦騎兵衝鋒，弓兵則可藏身車後掩護射擊。根據遊戲設計師Sandy Petersen的說法，他當年查閱資料時看到「朝鮮軍隊用馬車拖曳會發射箭矢的火砲」的零星記載，便直接借用西部片《The War Wagon》為其命名，團隊也未深究其史實根據；他事後對這段來歷感到心虛，因而刻意賦予馬戰車「馬弓騎兵」的科技分類，使其升級成本偏高以限制過度使用。遊戲中馬戰車的造型其實更接近設計靈感來源「火車」(Hwacha，火箭砲車)，但史實中的火車必須固定不動操作，與遊戲中機動性極高的馬戰車有所出入，Definitive Edition後來另外加入「火箭砲車」(Rocket Cart)一單位來還原這項武器。" },
       { name: "龜甲船", nameEn: "Turtle Ship", effect: "戰艦", note: "「龜甲船」(Turtle Ship／거북선)是朝鮮名將李舜臣(Yi Sun-shin)麾下的傳奇戰艦，被視為史上最早的裝甲軍艦之一。1592年日本發動侵朝戰爭（壬辰倭亂），朝鮮與明朝的存亡繫於能否截斷日軍海上補給線，李舜臣憑藉龜甲船在朝鮮南部海域兩度重創日軍水師：船身以槳推進、船頂與船舷覆蓋圓弧形裝甲，形似烏龜背甲，兩側開有砲口，箭矢多半直接滑開，也讓日軍難以強行登船，未裝甲的敵艦則會被艦砲逐一擊毀。史實中的龜甲船其實兼用槳與帆，速度並不遲緩，李舜臣更曾發展出「衝撞戰術」，先以速度優勢逼近敵艦近距離開砲削弱船體結構，再乘勢撞擊要害處將其擊沉；船首的龍頭裝置則設計用來噴出硫磺煙霧，兼具偽裝、恫嚇與毒煙攻擊敵方船員的功能，可惜受限於當時技術，僅能在順風時發揮效果。" },
@@ -1058,6 +1153,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "西班牙的專屬城堡是以卡斯提亞梅迪納德爾坎波的拉莫塔城堡（Castillo de La Mota）為原型，這座紅磚砌成的要塞以高聳的主堡塔樓與雙重城牆聞名，是伊比利半島晚期中世紀軍事建築的代表。",
     castlePrototypeNames: ["拉莫塔城堡 Castillo de La Mota"],
+    castleRealBuildings: [
+      {
+        nameZh: "拉莫塔城堡",
+        nameEn: "La Mota Castle",
+        wikiTitle: "La Mota Castle (Medina del Campo)",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "西班牙征服者", nameEn: "Conquistador", effect: "騎馬火槍手", note: "「西班牙征服者」(Conquistador)一詞泛指前往新大陸尋求財富與功名的西班牙冒險家，成員多半是失勢貴族子弟或無業軍人，憑藉鋼鐵刀劍、火器與騎兵優勢，在裝備懸殊的情況下屢屢壓制當地原住民；對從未見過馬匹的原住民而言，人馬合一的騎兵甚至一度被誤認為某種半人半獸的異形生物。在歐洲傳入的疫病大幅削弱原住民人口，加上善用當地部族之間的敵對關係結盟借力，區區數百人的西班牙遠征軍便相繼征服了阿茲特克(Aztec)與印加(Inca)兩大美洲文明，寫下史上以寡擊眾的著名征服史例。" },
       { name: "傳教士", nameEn: "Missionary", effect: "騎馬僧侶", note: "「傳教士」(Missionary)呼應了哥倫布發現新大陸後，西班牙、葡萄牙等歐洲國家陸續派遣修士深入美洲，企圖將龐大的原住民人口帶入基督教信仰的歷史。傳教工作要求極強的信仰、體魄與毅力，修士們經常獨自深入語言、文化截然不同的異域，許多人最終因遭原住民視為疾病與征服者的一部分而受盡折磨甚至喪命。遊戲中「傳教士」相較於一般「僧侶」(Monk)其實更貼近史實命名——傳教士的本義正是「被派往異地宣揚基督信仰之人」，恰如其在遊戲中負責策反敵方單位的角色定位；成就「意料之外」(Unexpected，以西班牙傳教士策反滿100個單位解鎖)則是向英國喜劇團體「蒙提·派森」(Monty Python)著名短劇《西班牙宗教裁判所》致敬的彩蛋。" },
@@ -1105,7 +1208,11 @@ const CIVS_DATA: Civ[] = [
       "印加的文明紋章取自印加神話中的創世神「維拉科查」（Viracocha），祂在安地斯地區的印加信仰中被視為創造天地萬物與人類的至高神祇，與圖徽所用的瓦爾坎卡盾牌是完全不同的圖像。",
     castleReference:
       "印加的專屬城堡以太陽神殿為主體，並結合馬丘比丘的因蒂瓦塔納（Intihuatana）日晷祭壇，以及喬克基勞（Choquequirao）遺址的白石駱馬鑲嵌。",
-    castlePrototypeNames: ["太陽神殿 Temple of the Sun"],
+    castlePrototypeNames: [
+      "太陽神殿 Temple of the Sun",
+      "因蒂瓦塔納祭壇（馬丘比丘） Intihuatana, Machu Picchu",
+      "白石駱馬鑲嵌（喬克基勞） White Stone Llamas, Choquequirao",
+    ],
     uniqueUnitDetails: [{ name: "槍隊長", nameEn: "Kamayuk", effect: "步兵", note: "「槍隊長」(Kamayuk)取自印加語「kamayuq」，指印加軍隊中統率投石兵、弓箭手等基層士兵的下級軍官；地位較低的卡馬尤克通常吹奏海螺號角或擊鼓助陣，並依階級冠上「Choru」、「Pachac」等頭銜前綴，唯有最高階者才單純以「卡馬尤克」稱之，中文譯名「槍隊長」即呼應其軍中指揮官的身分。遊戲中槍隊長雖以近戰姿態揮舞長矛，實際造成的卻是遠距離傷害，且與同樣具備此特性的其他單位不同，它並未使用任何實體投射物來表現這項效果，是遊戲機制上頗為特殊的一項設計。" }],
     uniqueTechDetails: [
       {
@@ -1196,6 +1303,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "義大利的專屬城堡外觀近似奧斯塔谷的費尼斯城堡（Fénis Castle）——這座由沙隆家族於14世紀擴建的城堡以雙重同心城牆與密集的塔樓群著稱。決定版之前，HD版的「地中海」共用城堡則是以帕爾馬省的托雷基亞拉城堡（Torrechiara Castle）為藍本。",
     castlePrototypeNames: ["費尼斯城堡 Fénis Castle"],
+    castleRealBuildings: [
+      { nameZh: "費尼斯城堡", nameEn: "Fénis Castle", wikiTitle: "Fénis Castle", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵", note: "「熱那亞弩手」(Genoese Crossbowman)重現了中世紀熱那亞(Genoa)著名的傭兵部隊，這批弩手曾受雇保衛熱那亞及其他義大利與歐洲城市，隨身攜帶匕首、弩弓、鎖子甲與稱為「大盾牌」(Pavise)的巨型立盾，射擊後便躲到盾牌後方重新上弦，藉此避開敵方遠程攻擊；他們最特別之處在於以三人為一組作戰——一人負責架設並固定大盾，一人射擊，另一人則負責為第二把弩弓上弦並隨時遞補，等於將射速提升近一倍。熱那亞弩手也曾參與十字軍東征。遊戲中賦予其對騎兵的額外傷害加成，很可能呼應了1096年羅馬教宗曾一度下令禁用弩弓的史實——因為只需簡單訓練的平民弩手，就能輕易擊殺耗費數年培養的重裝騎士，讓弩弓被視為威脅統治階級地位的危險武器。" },
       { name: "傭兵", nameEn: "Condottiero", effect: "步兵", note: "「傭兵」(Condottiero)一詞源自文藝復興時期義大利語，原意為「承包者」，相當於現代英文中的「傭兵隊長」(Mercenary Captain)。史實中的義大利康多提耶利(Condottieri)是中世紀晚期至文藝復興時代，受義大利各城邦與教廷雇用、統率職業傭兵團的軍事領袖；儘管遊戲中的傭兵是以步兵形式呈現，但歷史上的康多提耶利本人多半騎馬作戰，其麾下部隊也以身著重甲的騎乘武裝扈從(Men-at-arms)為主力。傭兵在遊戲中作為義大利文明的獨有單位，體現了當時義大利城邦普遍仰賴雇傭軍事力量、而非常備軍隊維持戰事的時代特色。" },
@@ -1246,6 +1356,20 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: [
       "沃伊達奇城堡 Vajdahunyad Castle",
       "沙爾瓦爾城堡 Sárvár",
+    ],
+    castleRealBuildings: [
+      {
+        nameZh: "沃伊達奇城堡",
+        nameEn: "Vajdahunyad Castle",
+        wikiTitle: "Vajdahunyad Castle",
+        wikiLang: "en",
+      },
+      {
+        nameZh: "沙爾瓦爾城堡",
+        nameEn: "Sárvári vár",
+        wikiTitle: "Sárvári vár",
+        wikiLang: "hu",
+      },
     ],
     uniqueUnitDetails: [{ name: "馬扎爾驃騎", nameEn: "Magyar Huszar", effect: "騎兵", note: "「馬扎爾驃騎」(Magyar Huszar)的稱呼源自「驃騎兵」(Hussar)一詞，根據維基記載，此一兵種專指15世紀由匈牙利人組建的輕騎兵部隊，士兵自小便在匈牙利平原上習於騎術，擅長偵查與突襲，但因裝備輕便而不適合正面迎戰重騎兵或步兵方陣。「驃騎兵」一詞原本專屬於馬扎爾人、波蘭人、塞爾維亞人等中東歐民族，其後才被歐洲各國軍隊廣泛採用並延續至拿破崙時代。這也呼應了馬扎爾人自9、10世紀起慣以輕騎兵搭配反曲弓四處劫掠的傳統，直到955年萊希費爾德之戰落敗後，才逐漸轉向以步騎混合為主的西歐式戰術。" }],
     uniqueTechDetails: [
@@ -1364,6 +1488,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "衣索比亞的城堡是以衣索比亞貢德爾的法西爾蓋比城堡群（Fasil Ghebbi）為原型，由17世紀的法西利德斯皇帝下令興建，是貢德爾王朝的皇城核心；由於實際建造年代晚於遊戲設定時代，同樣屬於時代錯置的設計。",
     castlePrototypeNames: ["法西爾蓋比城堡群 Fasil Ghebbi"],
+    castleRealBuildings: [
+      { nameZh: "法西爾蓋比城堡群", nameEn: "Fasil Ghebbi", wikiTitle: "Fasil Ghebbi", wikiLang: "en" },
+    ],
   },
   {
     icon: "🗡️",
@@ -1430,6 +1557,10 @@ const CIVS_DATA: Civ[] = [
     castlePrototypeNames: [
       "聖瑪利亞達費拉城堡 Castle of Santa Maria da Feira",
       "布拉干薩城堡 Castle of Bragança",
+    ],
+    castleRealBuildings: [
+      { nameZh: "聖瑪利亞達費拉城堡", nameEn: "Castle of Santa Maria da Feira", wikiTitle: "Castle of Santa Maria da Feira", wikiLang: "en" },
+      { nameZh: "布拉干薩城堡", nameEn: "Castle of Bragança", wikiTitle: "Castle of Bragança", wikiLang: "en" },
     ],
     uniqueUnitDetails: [
       { name: "風琴砲", nameEn: "Organ Gun", effect: "攻城火藥單位", note: "「風琴砲」(Organ Gun)在歷史上稱為「排砲」(ribauldequin)，是文藝復興時期一種將多支小口徑鐵管並排固定於木製砲架上的齊射武器，開火時如齊射般噴出大量鐵彈，主要用於對付密集步兵；其外型因酷似管風琴而得名。根據維基記載，已知最早的排砲於1339年由英王愛德華三世的軍隊在英法百年戰爭中使用，其後米蘭等勢力也曾在15世紀末的義大利戰爭中使用九管排砲。" },
@@ -1538,8 +1669,11 @@ const CIVS_DATA: Civ[] = [
     watermarkTrivia:
       "高棉的文明紋章描繪的是迦樓羅（Garuda），一種人身鳥首的神話生物，常見於吳哥窟等高棉建築的浮雕之中，象徵力量；這個形象也與現代泰國國徽上的迦樓羅（Phra Khrut Pha）相近。",
     castleReference:
-      "高棉的專屬城堡是以吳哥城（Angkor Thom）內的空中宮殿（Phimeanakas）為原型，這座階梯式的須彌山式神廟是高棉王宮的核心建築。其所屬的東南亞建築風格則另以吳哥窟式為城堡時代主調，帝王時代轉為飾有巨大人面塔的巴戎寺風格。",
+      "根據官方設定「Based on Phimeanakas temple in Angkor Thom」，高棉的專屬城堡是以吳哥城（Angkor Thom）內的空中宮殿神廟（Phimeanakas）為原型，這座階梯式的須彌山式神廟是高棉王宮的核心建築。其所屬的東南亞建築風格則另以吳哥窟式為城堡時代主調，帝王時代轉為飾有巨大人面塔的巴戎寺風格。",
     castlePrototypeNames: ["空中宮殿 Phimeanakas"],
+    castleRealBuildings: [
+      { nameZh: "空中宮殿", nameEn: "Phimeanakas", wikiTitle: "Phimeanakas", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [{ name: "弩砲象", nameEn: "Ballista Elephant", effect: "攻城騎兵", note: "「弩砲象」(Ballista Elephant)反映的是高棉帝國以戰象為核心戰力的軍事傳統：中國文獻作者馬端臨曾記載，蘇利耶跋摩二世(Suryavarman II，1113–1150年在位)麾下戰象部隊多達二十萬頭之譜。現存高棉王朝12世紀末至13世紀初的多處浮雕，也顯示當時軍隊確實曾嘗試將弩砲或弓弩架設在象背上作戰。" }],
     uniqueTechDetails: [
       {
@@ -1584,6 +1718,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "越南的城堡是以19世紀阮朝於順化興建的順化皇城為藍本，並融入 Ngan Gate 的元素；由於順化皇城的興建年代明顯晚於遊戲設定的中世紀，這是遊戲中著名的時代錯置案例之一。",
     castlePrototypeNames: ["順化皇城", "Ngan Gate"],
+    castleRealBuildings: [
+      { nameZh: "順化皇城", nameEn: "Imperial City of Huế", wikiTitle: "順化皇城", wikiLang: "zh" },
+    ],
     uniqueUnitDetails: [
       { name: "藤甲弓兵", nameEn: "Rattan Archer", effect: "步弓兵", note: "「藤甲弓兵」(Rattan Archer)是越南文明的獨有兵種，名稱中的「藤」指的是可編製成護甲或盾牌的藤條材質，遊戲中也據此設定其擁有全遊戲步弓兵中數一數二的穿刺護甲值。維基目前對此單位並未收錄專屬的歷史考據段落，僅能由其裝備設定與越南文明長於步兵、弓箭手作戰的整體形象推知其設計脈絡。" },
       { name: "帝王散兵", nameEn: "Imperial Skirmisher", effect: "散兵", note: "「帝王散兵」(Imperial Skirmisher)承襲了中世紀「散兵」(Skirmisher)的傳統定位：這類輕裝步兵通常部署在主力部隊前方，以弓、投石索或標槍騷擾敵陣、打亂隊形，待雙方主力交鋒前便撤至側翼，也常用於追擊潰散的敵軍，但一旦被重裝步兵正面纏鬥便難以招架。越南文明將其散兵升級為「帝王散兵」，強化其剋制弓箭手的能力，並作為越南文明的團隊加成，分享給除突厥人以外的所有盟友使用。" },
@@ -1631,6 +1768,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "波希米亞人的專屬城堡是以捷克的卡爾什特茵城堡（Karlštejn）為原型，該城堡由神聖羅馬帝國皇帝暨波希米亞國王查理四世於1348年下令興建，是波希米亞王國最具代表性的哥德式城堡之一。",
     castlePrototypeNames: ["卡爾什特茵城堡 Karlštejn"],
+    castleRealBuildings: [
+      {
+        nameZh: "卡爾什特茵城堡",
+        nameEn: "Karlštejn",
+        wikiTitle: "Karlštejn",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "胡斯派馬車", nameEn: "Hussite Wagon", effect: "攻城火藥單位", note: "「胡斯派馬車」(Hussite Wagon)重現的是1420年代波希米亞胡斯戰爭中，起義的胡斯教派軍隊所發展出的戰爭馬車戰術：這種馬車車身加裝護板與射擊孔，車上配置火砲或手槍兵、弓弩手，並由持長矛與連枷的步兵掩護，可多輛編組成防禦工事，也可作為陣形支點或鉗形攻勢的火力點。憑藉這種結合早期火藥武器與創新戰術的裝備，多為農民組成的胡斯軍隊得以屢次擊退神聖羅馬帝國規模更大的重騎兵部隊；戰爭結束後，這種戰爭馬車仍持續被波希米亞傭兵作為剋制騎士與步兵的特殊戰術兵器沿用。" },
       { name: "榴彈砲", nameEn: "Houfnice", effect: "攻城火藥單位", note: "「榴彈砲」(Houfnice)之名源自捷克文「houfnice」，此字根「houf」意為「群眾」，而houfnice一詞後來也演變成德文與英文的「榴彈砲」(howitzer)。根據維基記載，這種短管火砲最早在1420至1430年代的胡斯戰爭中被捷克人使用，專門用於近距離朝密集步兵或衝鋒中的重騎兵齊射，藉由猛烈砲火驚嚇敵方戰馬、瓦解隊形。" },
@@ -1678,6 +1823,13 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "波蘭的城堡是以波蘭南部本津市的本津城堡（Będzin Castle）為原型，始建於13世紀，由卡齊米日三世大帝於1348年完工，曾是波蘭王國、後來波蘭立陶宛聯邦的重要邊防要塞。",
     castlePrototypeNames: ["本津城堡 Będzin Castle"],
+    castleRealBuildings: [
+      {
+        nameZh: "本津城堡",
+        nameEn: "Będzin Castle",
+        wikiTitle: "本津城堡",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "奧布奇戰錘兵", nameEn: "Obuch", effect: "步兵", note: "「奧布奇戰錘兵」(Obuch)所持的武器「奧布奇」是一種一端如馬上鎬般尖銳、另一端呈鎚狀的近戰武器，16至18世紀間常為波蘭貴族所使用，握柄長約80至100公分，平時可如手杖般隨身攜帶，除了戰場之外也常被用作決鬥或鬥毆的武器。值得一提的是，根據維基記載，遊戲中單位實際手持的武器造型其實更接近另一種尖端朝外的「納齊亞克」(nadziak)，而非尖端向內彎曲的真正奧布奇，且尺寸也遠大於史實的80至100公分；此外，奧布奇本是貴族專屬武器，遊戲中卻是由造型平凡的普通士兵所持。" },
       { name: "波蘭翼騎兵", nameEn: "Winged Hussar", effect: "騎兵", note: "「波蘭翼騎兵」(Winged Hussar)源自1503年隨巴爾幹流亡戰士移居波蘭、擔任傭兵的輕騎兵部隊，其編制仿效匈牙利驃騎兵(Hussar)；在波蘭國王暨立陶宛大公斯特凡·巴托里(Stephen Báthory，1576–1586年在位)推行軍事改革後，翼騎兵才轉型為裝備精良的重型衝擊騎兵。翼騎兵部隊(husaria)曾在1683年的維也納之戰中發動史上規模最大的騎兵衝鋒，正面衝垮鄂圖曼帝國的火槍部隊，這也是遊戲中翼騎兵對火藥單位擁有攻擊加成的由來；此後翼騎兵持續作為波蘭菁英騎兵的象徵，直到1770年代才正式解編。" },
@@ -1772,6 +1924,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "西西里的城堡是以義大利卡塔尼亞的烏爾西諾城堡（Castello Ursino）為原型，由神聖羅馬帝國皇帝腓特烈二世於1239至1250年間興建，後來成為「西西里晚禱」事件中西西里議會的所在地。",
     castlePrototypeNames: ["烏爾西諾城堡 Castello Ursino"],
+    castleRealBuildings: [
+      { nameZh: "烏爾西諾城堡", nameEn: "Castello Ursino", wikiTitle: "Castello Ursino", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [{ name: "薩金特衛兵", nameEn: "Serjeant", effect: "步兵", note: "「薩金特衛兵」(Serjeant)之名源自中世紀英法封建制度中的「serjeanty」（扈從役）身分：領主授予土地予某人，交換條件並非典型的騎士義務，而是其他形式的服務，範圍可以從裝備較簡陋的軍役，到僅需繳納鵝隻等實物的輕微勞役都有；其字源為法語sergent，再往上可追溯至拉丁文serviens（服務者）。遊戲中薩金特衛兵的盾牌繪有歐特維爾家族（Hauteville）紋章，即西西里文明的圖示，精銳版頭盔更直接取材自諾曼征服者羅傑一世（Roger Bosso，即Roger I of Sicily）的形象，呼應了西西里王國由諾曼騎士家族一手建立的史實。" }],
     uniqueTechDetails: [
       {
@@ -1860,6 +2015,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "立陶宛的專屬城堡外觀近似維爾紐斯城堡（Vilnius Castle），這組城堡建築群坐落於立陶宛首都維爾紐斯，曾是立陶宛大公國的政治核心，其中上城堡的蓋迪米納斯塔至今仍是立陶宛的國家象徵。",
     castlePrototypeNames: ["維爾紐斯城堡 Vilnius Castle"],
+    castleRealBuildings: [
+      { nameZh: "維爾紐斯城堡群", nameEn: "Vilnius Castle Complex", wikiTitle: "Vilnius Castle Complex", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "烈堤司", nameEn: "Leitis", effect: "騎兵", note: "「烈堤司」(Leitis)一詞其實源自拉脫維亞人對立陶宛人的他稱「Leitis」（複數Leičiai）；立陶宛人後來借用這個名稱，轉指一群只效忠立陶宛國家與君主、而非效忠各地貴族的特殊士兵階層。遊戲中烈堤司「無視護甲」的攻擊，呼應中世紀晚期士兵以釘頭錘、戰鎚等鈍器擊碎敵方裝甲的戰術，其戰勝條頓騎士團(Teutonic Knight)、俄羅斯波雅爾(Boyar)等重裝敵人的能力，也象徵了1410年波蘭立陶宛聯軍於格倫瓦德之戰(Battle of Grunwald)擊敗條頓騎士團，以及立陶宛人對莫斯科公國的多次勝績；不過史實上格倫瓦德之戰的立陶宛騎兵其實裝備較輕，反倒是盟友波蘭人才是真正的重裝騎兵。烈堤司頭戴的高聳圓錐形盔甲，是中世紀東歐羅斯、拜占庭、波蘭等地繪畫與出土文物中常見的樣式。" },
       { name: "波蘭翼騎兵", nameEn: "Winged Hussar", effect: "騎兵", note: "「波蘭翼騎兵」(Winged Hussar)重現了16至18世紀波蘭與波蘭立陶宛聯邦最具代表性的騎兵兵種。其雛形源自1503年來自巴爾幹的流亡傭兵所組成的匈牙利式輕騎兵，經波蘭國王暨立陶宛大公斯特凡·巴托里(Stephen Báthory，1576–1586在位)的軍事改革後，蛻變為身披重甲的衝擊騎兵，並以背後裝飾性的羽翼聞名。1683年的維也納之戰(Battle of Vienna)中，翼騎兵發動了歷史上規模最大的一次騎兵衝鋒，協助擊潰圍城的鄂圖曼火槍部隊，成為波蘭騎兵史上最輝煌的一頁；遊戲中翼騎兵對火藥單位的額外傷害加成，正是向這場戰役致敬。翼騎兵直到1770年代才正式解散，始終是波蘭騎兵中地位最崇高的精銳。" },
@@ -1964,6 +2122,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "保加利亞的專屬城堡（2025年4月更新後採用）是以保加利亞維丁市的巴巴維達城堡（Baba Vida）為設計原型，這是保加利亞現存最完整的中世紀要塞。",
     castlePrototypeNames: ["巴巴維達城堡 Baba Vida"],
+    castleRealBuildings: [
+      {
+        nameZh: "巴巴維達城堡",
+        nameEn: "Baba Vida",
+        wikiTitle: "Baba Vida",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [{ name: "保加利亞騎兵", nameEn: "Konnik", effect: "騎兵", note: "「保加利亞騎兵」(Konnik)在保加利亞語、俄語等斯拉夫語言中意即單純的「騎士／騎手」。自7世紀阿斯帕魯赫(Asparukh)率原保加爾人南下多瑙河三角洲建國以來，全副武裝、配備多樣兵器的重裝騎兵便一直是保加利亞軍隊的核心戰力，令拜占庭帝國屢屢受挫，也讓保加利亞軍隊在整個中世紀的巴爾幹半島上都令人聞風喪膽。遊戲中Konnik的造型設計參考了保加利亞著名的「馬達拉騎士浮雕」(Madara Rider)，這座鑿刻於懸崖峭壁上的巨型騎士石像，是保加利亞第一帝國時期遺留至今最具代表性的歷史遺跡之一。" }],
     uniqueTechDetails: [
       {
@@ -2007,6 +2173,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "亞美尼亞的城堡是以西里西亞亞美尼亞王國的雷翁城堡（土耳其語稱Yılankale，意為「蛇堡」）為原型，該城堡位於今土耳其境內，是亞美尼亞王國在西里西亞時期保存最完整的要塞之一。",
     castlePrototypeNames: ["雷翁城堡 Yılankale"],
+    castleRealBuildings: [
+      { nameZh: "雷翁城堡", nameEn: "Yılankale", wikiTitle: "Yılankale", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "複合弓箭手", nameEn: "Composite Bowman", effect: "弓兵", note: "歷史上亞美尼亞軍隊其實以精銳的貴族重裝騎兵「艾魯茲」(Ayrudzi)聞名，但由於同盟文明喬治亞人已擁有獨有騎兵「莫納斯帕」(Monaspa)，遊戲設計便改以「複合弓箭手」(Composite Bowman)做為亞美尼亞的獨有步兵。據記載，11世紀塞爾柱突厥人大舉入侵時，亞美尼亞人開始大量編入複合弓部隊以對抗游牧騎兵；複合弓箭手也可能是向後世鄂圖曼軍隊中亞美尼亞裔弓箭兵致敬。相傳9世紀的塞凡湖之戰(Battle of Sevan)中，亞美尼亞國王阿肖特二世（Ashot II）僅憑70名弓箭手便擊潰千人規模的薩吉德(Sajid)軍隊，這場以寡擊眾的戰役也可能是此單位的靈感來源之一。" },
       { name: "戰鬥祭司", nameEn: "Warrior Priest", effect: "步兵", note: "中世紀東正教與天主教教規皆嚴禁神職人員親自參戰，至多僅能持棍棒自衛，但歷史上仍留下東正教教士挺身作戰、保衛家園的記載，最著名的例子是俄羅斯教士佩列斯維特(Alexander Peresvet)；遊戲中「戰鬥祭司」(Warrior Priest)的設定即呼應了這類為信仰而戰的僧侶形象。此外，451年的阿瓦拉伊爾之戰(Battle of Avarayr)中，亞美尼亞貴族瓦爾丹·馬米科尼揚(Vardan Mamikonian)為捍衛基督信仰、抵抗薩珊波斯帝國強迫改宗瑣羅亞斯德教的政策而戰死沙場，至今仍是亞美尼亞民族精神的重要象徵，也呼應了戰鬥祭司做為信仰守護者的形象。值得一提的是，戰鬥祭司的造型其實取材自喬治亞赫夫蘇列季(Khevsureti)地區傳統男性服飾「samkhedroni」，而非亞美尼亞本地服飾。" },
@@ -2282,8 +2451,11 @@ const CIVS_DATA: Civ[] = [
     iconTrivia: "決定版中契丹的文明圖徽疑似取材自朱雀（Vermilion Bird）圖案。朱雀是中國傳統天文與神話中「四象」之一，代表南方與夏季，形象常與火焰及祥瑞相連。",
     watermarkTrivia: "決定版中契丹的文明紋章取自遼代龍冠（Liao dragon crown）。此類鎏金龍紋冠飾曾見於遼代貴族墓葬出土文物，融合契丹族與漢式服飾元素，象徵佩戴者的尊貴身分與皇室權威。",
     castleReference:
-      "契丹的城堡沿用自遊戲原先「西夏」文明的城堡樣式，外觀近似西夏都城黑水城（哈拉浩特）的城防；後因西夏文明的多項元素（含此城堡與投石戰車）被整併進契丹，該文明才更名為契丹。",
+      "根據官方設定「Resembles the fortifications of the Xi Xia capital of Khara-Khoto」，契丹的城堡沿用自遊戲原先「西夏」文明的城堡樣式，外觀近似西夏都城黑水城（哈拉浩特，Khara-Khoto）的城防；後因西夏文明的多項元素（含此城堡與投石戰車）被整併進契丹，該文明才更名為契丹。",
     castlePrototypeNames: ["黑水城（哈拉浩特）"],
+    castleRealBuildings: [
+      { nameZh: "黑水城", nameEn: "Khara-Khoto", wikiTitle: "Khara-Khoto", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "遼刀兵", nameEn: "Liao Dao", effect: "步兵", note: "「遼刀兵」之名結合契丹人所建立的「遼」朝（907–1125年）與中國傳統刀類兵器「刀」（dao），根據維基記載，是遊戲中少數以「武器本身」而非使用者或坐騎命名的非攻城單位之一。遼朝由耶律阿保機所建，其軍隊以精銳的重裝「斡魯朵」騎兵聞名，配備長槍、弓、劍與骨朵等多種武器；遊戲中的遼刀兵則以步兵形態呈現，善用重刀近戰、造成流血持續傷害，象徵遼軍步戰時的兇悍戰力。" },
       { name: "機動投石機", nameEn: "Mounted Trebuchet", effect: "攻城騎兵", note: "「機動投石機」的原型並非契丹本族兵種，而是取材自西夏（党項）軍隊中稱為「潑喜軍」的特殊部隊——根據維基記載，潑喜軍讓士兵騎乘駱駝，背負小型投石機或長柄投石索進行遠程攻擊。這是遊戲中契丹文明所吸收的兩項党項族元素之一，另一項則是契丹獨有建築「城堡」的造型設計靈感。遊戲中機動投石機的拋射物落地後會留下持續燃燒的範圍造成傷害，呈現其作為機動火力支援單位的定位。" },
@@ -2587,6 +2759,14 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "瞿折羅人的城堡是以印度中央邦瓜廖爾市的瓜廖爾堡（Gwalior Fort）為原型，最早可追溯至西元6世紀，歷經匈納人、瞿折羅－普拉蒂哈拉王朝等多個王朝統治，素有「印度直布羅陀」之稱，是印度中北部最具代表性的山頂要塞之一。",
     castlePrototypeNames: ["瓜廖爾堡 Gwalior Fort"],
+    castleRealBuildings: [
+      {
+        nameZh: "瓜廖爾堡",
+        nameEn: "Gwalior Fort",
+        wikiTitle: "Gwalior Fort",
+        wikiLang: "en",
+      },
+    ],
     uniqueUnitDetails: [
       { name: "輪刃投擲兵", nameEn: "Chakram Thrower", effect: "步兵", note: "「查克拉姆」(Chakram)是源自印度次大陸的投擲武器，呈環狀、外緣磨利，直徑約12至30公分。16世紀初造訪印度的葡萄牙紀行作家杜阿爾特·巴博薩（Duarte Barbosa）曾描述德里蘇丹國的戰士會在左臂上配戴七、八枚這種鋼環，作戰時取一枚套於右手手指快速旋轉後擲出，命中敵人手臂、腿部或頸部即可將其割裂，是相當熟練且致命的戰鬥技巧。遊戲中輪刃投擲兵能造成貫穿一整列敵人的傷害，正呼應了查克拉姆這種可連續投擲、以量取勝的實戰用法。" },
       { name: "施里瓦姆沙騎兵", nameEn: "Shrivamsha Rider", effect: "騎兵", note: "據維基記載，「施里瓦姆沙」(Shrivamsha)是一種特殊良種馬，由瞿折羅酋長獻給瞿折羅－普拉蒂哈拉（Gurjara-Pratihara）王朝的君主米希拉·波阇（Mihira Bhoja），據稱能輕易橫越茫茫沙海。米希拉·波阇在位期間將普拉蒂哈拉王朝的疆域擴展至整個古吉拉特地區以外，多項史料都特別提及他麾下一支以速度、耐力與靈活著稱的施里瓦姆沙騎兵部隊，這正是遊戲中施里瓦姆沙騎兵兵種命名，以及其高速移動、閃避傷害等設定的歷史依據。" },

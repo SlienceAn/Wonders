@@ -19,6 +19,7 @@ import { applyWonderOverride } from "@/lib/wonderOverrides";
 import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
+import { fetchWikiArticle } from "@/lib/wikipedia";
 import DetailImageBox from "@/components/DetailImageBox";
 import PreloadAdjacentCastle from "@/components/PreloadAdjacentCastle";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
@@ -426,6 +427,7 @@ export default async function CivDetailPage({
   const civNames = civs.map((c) => c.nameEn);
 
   const castlePrototypeNames = civ.castlePrototypeNames ?? [];
+  const realBuildingDescriptors = civ.castleRealBuildings ?? [];
 
   const [
     heroImage,
@@ -436,6 +438,7 @@ export default async function CivDetailPage({
     realWonderPhoto,
     prevCastleImage,
     nextCastleImage,
+    realBuildingArticles,
   ] = await Promise.all([
     resolveCivImage(civ.nameEn),
     resolveCivCastle(civ.nameEn),
@@ -447,7 +450,27 @@ export default async function CivDetailPage({
     // 提前把上一個／下一個文明的城堡圖也預先載入，見 PreloadAdjacentCastle
     resolveCivCastle(prevCiv.nameEn),
     resolveCivCastle(nextCiv.nameEn),
+    Promise.all(
+      realBuildingDescriptors.map((b) =>
+        fetchWikiArticle(b.wikiTitle, b.wikiLang),
+      ),
+    ),
   ]);
+
+  // 逐筆抓，個別抓不到（維基條目改名、網路問題……）就跳過那一筆，不會因為其中一筆失敗
+  // 就讓整組原型建築都不顯示——例如蒙古三筆裡只有一筆暫時抓不到，另外兩筆照常顯示
+  const realBuildings = realBuildingDescriptors
+    .map((descriptor, i) => {
+      const article = realBuildingArticles[i];
+      if (!article) return null;
+      return {
+        nameZh: descriptor.nameZh,
+        nameEn: descriptor.nameEn,
+        note: article.paragraphs,
+        photoSrc: article.photoSrc ?? undefined,
+      };
+    })
+    .filter((b) => b !== null);
 
   const castlePrototypes = castlePrototypeNames.map((name, i) => ({
     name,
@@ -483,9 +506,13 @@ export default async function CivDetailPage({
     // 原本鎖死視窗高度＋內部捲動軸（ScrollFadeBox），不會把整個頁面撐高。
     // 2xl 以下維持原本的單欄堆疊（手機/平板沒有側欄空間），不受影響。
     <div className="2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:bg-parchment-panel 2xl:p-6">
-      <HistoryViewTabs buildingWord={castleWord} />
+      {/* 分頁列＋側欄收進同一個左欄直向堆疊，這個左欄再跟正文卡片並排（items-start）——
+          正文卡片的頂端因此直接對齊分頁列的頂端，不是對齊側欄的頂端（側欄比分頁列矮一截）。
+          跟 CastleResearch.tsx 同一套修法 */}
       <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] 2xl:min-h-0 2xl:flex-1 2xl:items-start 2xl:gap-4">
-        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
+        <div className="2xl:flex 2xl:flex-col 2xl:gap-4">
+          <HistoryViewTabs buildingWord={castleWord} />
+          <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:p-6 2xl:shadow-sm">
           {wonder?.worldWonder && (
             <div className="shrink-0">
               {/* 手機／平板（<2xl）：維持原本置中大標題＋主圖的排法，不顯示小標籤 */}
@@ -641,9 +668,10 @@ export default async function CivDetailPage({
               )}
             </div>
           </div>
+          </div>
         </div>
 
-        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:self-stretch 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:px-10 2xl:py-10 2xl:shadow-sm">
+        <div className="relative flex min-w-0 flex-col gap-3 border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:self-stretch 2xl:rounded-xl 2xl:border 2xl:border-border-gold 2xl:bg-white 2xl:pl-10 2xl:pr-0 2xl:py-10 2xl:shadow-sm">
           <div className="flex flex-col 2xl:h-full">
             {/* 標題跟主圖都搬回左欄側欄了，2xl+ 這裡不重複顯示、直接從內文開始；
                 沒有文章內容時交給下面的「文明特色」標題 */}
@@ -660,7 +688,7 @@ export default async function CivDetailPage({
             {articleSections ? (
               <>
                 {/* 桌機（2xl+）：正文鎖死視窗高度，比一屏高就靠內部捲動軸捲動 */}
-                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full">
+                <ScrollFadeBox className="hidden 2xl:block 2xl:h-full 2xl:pr-10">
                   <div className="prose-wonder max-w-none font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
@@ -680,7 +708,7 @@ export default async function CivDetailPage({
                 </div>
               </>
             ) : (
-              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full">
+              <ScrollFadeBox className="h-[220px] sm:h-[260px] 2xl:h-full 2xl:pr-10">
                 <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   {civ.desc}
                 </p>
@@ -700,6 +728,7 @@ export default async function CivDetailPage({
       prototypes={castlePrototypes}
       reference={civ.castleReference ?? null}
       source={civ.castleSource ?? null}
+      realBuildings={realBuildings}
       buildingWord={castleWord}
       buildingWordEn={castleWordEn}
       hasWonderHistory={!!wonder?.worldWonder}
