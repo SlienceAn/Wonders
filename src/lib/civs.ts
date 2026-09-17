@@ -1293,6 +1293,9 @@ const CIVS_DATA: Civ[] = [
     castleReference:
       "義大利的專屬城堡外觀近似奧斯塔谷的費尼斯城堡（Fénis Castle）——這座由沙隆家族於14世紀擴建的城堡以雙重同心城牆與密集的塔樓群著稱。決定版之前，HD版的「地中海」共用城堡則是以帕爾馬省的托雷基亞拉城堡（Torrechiara Castle）為藍本。",
     castlePrototypeNames: ["費尼斯城堡 Fénis Castle"],
+    castleRealBuildings: [
+      { nameZh: "費尼斯城堡", nameEn: "Fénis Castle", wikiTitle: "Fénis Castle", wikiLang: "en" },
+    ],
     uniqueUnitDetails: [
       { name: "熱那亞弩手", nameEn: "Genoese Crossbowman", effect: "步弓兵", note: "「熱那亞弩手」(Genoese Crossbowman)重現了中世紀熱那亞(Genoa)著名的傭兵部隊，這批弩手曾受雇保衛熱那亞及其他義大利與歐洲城市，隨身攜帶匕首、弩弓、鎖子甲與稱為「大盾牌」(Pavise)的巨型立盾，射擊後便躲到盾牌後方重新上弦，藉此避開敵方遠程攻擊；他們最特別之處在於以三人為一組作戰——一人負責架設並固定大盾，一人射擊，另一人則負責為第二把弩弓上弦並隨時遞補，等於將射速提升近一倍。熱那亞弩手也曾參與十字軍東征。遊戲中賦予其對騎兵的額外傷害加成，很可能呼應了1096年羅馬教宗曾一度下令禁用弩弓的史實——因為只需簡單訓練的平民弩手，就能輕易擊殺耗費數年培養的重裝騎士，讓弩弓被視為威脅統治階級地位的危險武器。" },
       { name: "傭兵", nameEn: "Condottiero", effect: "步兵", note: "「傭兵」(Condottiero)一詞源自文藝復興時期義大利語，原意為「承包者」，相當於現代英文中的「傭兵隊長」(Mercenary Captain)。史實中的義大利康多提耶利(Condottieri)是中世紀晚期至文藝復興時代，受義大利各城邦與教廷雇用、統率職業傭兵團的軍事領袖；儘管遊戲中的傭兵是以步兵形式呈現，但歷史上的康多提耶利本人多半騎馬作戰，其麾下部隊也以身著重甲的騎乘武裝扈從(Men-at-arms)為主力。傭兵在遊戲中作為義大利文明的獨有單位，體現了當時義大利城邦普遍仰賴雇傭軍事力量、而非常備軍隊維持戰事的時代特色。" },
