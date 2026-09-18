@@ -66,14 +66,33 @@ body {
   display: none;
 }
 
+/* 桌機／平板正文（page.tsx 的 lg+ 版型）用得到這層 h2；手機/平板摺疊清單
+   （ArticleAccordion）本身不會渲染 markdown 的 h2 節點——標題文字是切好後直接當
+   <summary> 純文字顯示，不會走 ReactMarkdown，所以這裡改樣式不影響手機版。
+   靠左對齊＋金色短豎條，跟 h3、InfoSection 標題同一套視覺語言；scroll-margin-top
+   留出章節導覽列的高度，用錨點跳轉時標題不會被導覽列蓋住。 */
 .prose-wonder h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
   margin-top: 2em;
   margin-bottom: 0.6em;
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 900;
   color: var(--brown);
   font-family: var(--font-noto-sans-tc);
-  text-align: center;
+  text-align: left;
+  scroll-margin-top: 64px;
+}
+
+.prose-wonder h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--gold-dark);
+  flex-shrink: 0;
 }
 
 .prose-wonder h2:first-child,

@@ -14,9 +14,11 @@ const ZOOM = 9;
 
 type Props = {
   coordinates: [number, number] | null;
+  /** 紅點旁直接標示的建築名稱，不用另外 hover 或看圖說故事才知道點的是哪裡 */
+  label?: string;
 };
 
-export default function WonderMap({ coordinates }: Props) {
+export default function WonderMap({ coordinates, label }: Props) {
   return (
     <div className="overflow-hidden rounded border border-border-gold" style={{ background: "#b7d1d8" }}>
       <div className="relative aspect-[4/3]">
@@ -57,6 +59,20 @@ export default function WonderMap({ coordinates }: Props) {
                   stroke="#fbf7ec"
                   strokeWidth={2.5 / ZOOM}
                 />
+                {label && (
+                  <text
+                    x={16 / ZOOM}
+                    y={4 / ZOOM}
+                    fontSize={12 / ZOOM}
+                    fontWeight={700}
+                    fill="#3a2a18"
+                    stroke="#fbf7ec"
+                    strokeWidth={3 / ZOOM}
+                    paintOrder="stroke"
+                  >
+                    {label}
+                  </text>
+                )}
               </Marker>
             )}
           </ZoomableGroup>
