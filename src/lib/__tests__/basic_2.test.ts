@@ -64,3 +64,32 @@ describe("Once 串接，讓假函式每次回傳不同結果", () => {
         expect(request).toHaveBeenCalledTimes(3)
     })
 })
+// 4.mockImplementation，讓假函式依參數決定回傳值
+function calcTotal(items: { id: string; qty: number }[], getPrice: (id: string) => number,) {
+    return items.reduce((sum, item) => sum + getPrice(item.id) * item.qty, 0);
+}
+describe("mockImplementation，讓假函式依參數決定回傳值", () => {
+    test("蘋果 2 個、香蕉 1 個，總價 110", () => {
+        const getPrice = jest.fn().mockImplementation((id: string) => {
+            if (id === "apple") return 30
+            if (id === "banana") return 50
+            return 0
+        })
+        const total = calcTotal(
+            [
+                { id: "apple", qty: 2 },
+                { id: "banana", qty: 1 },
+            ],
+            getPrice,
+        );
+        expect(total).toBe(110)
+        expect(getPrice).toHaveBeenCalledWith("apple")
+        expect(getPrice).toHaveBeenCalledWith("banana")
+    })
+    test("購物車是空的，總價 0，而且 getPrice 一次都沒被呼叫", () => {
+        const getPrice = jest.fn()
+        const total = calcTotal([], getPrice)
+        expect(total).toBe(0)
+        expect(getPrice).not.toHaveBeenCalled()
+    })
+})
