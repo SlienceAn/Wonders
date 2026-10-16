@@ -224,3 +224,93 @@ describe("jest exam 8", () => {
         expect(onTick.mock.calls).toEqual([[2], [1], [0]])
     })
 })
+
+// 9.beforEach
+class TodoList {
+    items: { text: string, done: boolean }[] = []
+    add(text: string) {
+        this.items.push({ text, done: false })
+    }
+    toggle(index: number) {
+        this.items[index].done = !this.items[index].done;
+    }
+    get remaining() {
+        return this.items.filter((i) => !i.done).length;
+    }
+}
+describe("jest exam 9", () => {
+    // 用 beforeEach 讓每個測試拿到新的 TodoList，而且「已經先加好 2 筆」
+    let list: TodoList
+    beforeEach(() => {
+        list = new TodoList()
+        list.add("1")
+        list.add("2")
+    })
+    test.todo("一開始有 2 筆未完成")
+    test("一開始有 2 筆未完成", () => {
+        expect(list.remaining).toBe(2)
+    })
+    test.todo("toggle 第 1 筆後，remaining 變成 1")
+    test("toggle 第 1 筆後，remaining 變成 1", () => {
+        list.toggle(0)
+        expect(list.remaining).toBe(1)
+    })
+    test.todo("再加一筆後，remaining 是 3（證明不受上一個測試影響）")
+    test("再加一筆後，remaining 是 3（證明不受上一個測試影響）", () => {
+        list.add("3")
+        expect(list.remaining).toBe(3)
+    })
+})
+
+// 10.綜合(1~9)
+type RegisterDeps = {
+    findUser: (email: string) => Promise<{ id: number } | null>;
+    createUser: (email: string) => Promise<{ id: number }>;
+    sendWelcome: (id: number) => Promise<void>;
+}
+async function register(email: string, deps: RegisterDeps) {
+    if (!email.includes("@")) throw new Error("信箱格式錯誤")
+    const exists = await deps.findUser(email)
+    if (exists) throw new Error("帳號已存在")
+    const user = await deps.createUser(email)
+    await deps.sendWelcome(user.id)
+    return user.id
+}
+
+describe("jest exam 10 (註冊流程)", () => {
+    let deps: RegisterDeps
+    beforeEach(() => {
+        deps = {
+            findUser: jest.fn().mockResolvedValue(null),
+            createUser: jest.fn().mockResolvedValue({ id: 7 }),
+            sendWelcome: jest.fn().mockResolvedValue(undefined)
+        }
+    })
+    test.todo("成功註冊：用 createUser 回傳的 id 寄歡迎信，並回傳 id")
+    test("成功註冊：用 createUser 回傳的 id 寄歡迎信，並回傳 id", async () => {
+        const id = await register("BFF@gmail.com", deps)
+        expect(id).toBe(7)
+        expect(deps.sendWelcome).toHaveBeenCalledWith(7)
+    })
+    test.todo("Email 格式錯誤：三個依賴都不會被呼叫")
+    test("Email 格式錯誤：三個依賴都不會被呼叫", async () => {
+        await expect(register("ffff", deps)).rejects.toThrow("信箱格式錯誤")
+        expect(deps.findUser).not.toHaveBeenCalled()
+        expect(deps.createUser).not.toHaveBeenCalled()
+        expect(deps.sendWelcome).not.toHaveBeenCalled()
+    })
+    test.todo("帳號已存在：不會 createUser，也不會寄信")
+    test("帳號已存在：不會 createUser，也不會寄信", async () => {
+        deps.findUser = jest.fn().mockResolvedValue({ id: 1 })
+        await expect(register("BFF@gmail.com", deps)).rejects.toThrow("帳號已存在")
+        expect(deps.createUser).not.toHaveBeenCalled()
+        expect(deps.sendWelcome).not.toHaveBeenCalled()
+    })
+    test.todo("createUser 失敗：錯誤往外丟，不會寄信")
+    test("createUser 失敗：錯誤往外丟，不會寄信", async () => {
+        deps.createUser = jest.fn().mockRejectedValue(new Error("DB掛了"))
+        await expect(register("BFF@gmail.com", deps)).rejects.toThrow("DB掛了")
+        expect(deps.findUser).toHaveBeenCalledWith("BFF@gmail.com")
+        expect(deps.sendWelcome).not.toHaveBeenCalled()
+    })
+})

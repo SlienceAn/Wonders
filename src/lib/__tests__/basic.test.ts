@@ -1,7 +1,18 @@
+describe("Jest Basic", () => {
+    test("Number", () => {
+        const value = 2 + 3
+        expect(value).toBeLessThan(6)
+    })
+    test("object assignment", () => {
+        const obj: any = { one: '1' }
+        obj['two'] = '2'
+        expect(obj).toEqual({ one: '1', two: '2' })
+    })
+})
+
 function add(a: number, b: number) {
     return a + b
 }
-
 test("1+2=3", () => {
     expect(add(1, 2)).toBe(3)
 })
