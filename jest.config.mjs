@@ -9,6 +9,8 @@ const config = {
   // 目前只測 src/lib 的純函式，用 Node 環境就好；之後測 React 元件時再改成 jsdom。
   testEnvironment: "node",
   coverageProvider: "v8",
+  // 載入 jest-dom 的畫面 matcher（toBeInTheDocument 等）
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   // 對應 tsconfig.json 的 "@/*": ["./src/*"]
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
