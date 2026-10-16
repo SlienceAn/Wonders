@@ -158,7 +158,7 @@ function debounce(fn: (text: string) => void, ms: number) {
 }
 describe("fn涵式測試4", () => {
     beforeEach(() => jest.useFakeTimers())
-    afterEach(() => jest.useFakeTimers())
+    afterEach(() => jest.useRealTimers())
 
     test("連續輸入只會在停下來 300ms 後搜尋一次", () => {
         const search = jest.fn()
@@ -203,9 +203,32 @@ describe("fn涵式測試6", () => {
             saveOrder: jest.fn().mockRejectedValue(new Error("資料庫掛了")),
             sendEmail: jest.fn()
         }
-        await expect(placeOrder("ffff","ferfer",deps)).rejects.toThrow("資料庫掛了")
+        await expect(placeOrder("ffff", "ferfer", deps)).rejects.toThrow("資料庫掛了")
         expect(deps.sendEmail).not.toHaveBeenCalled()
     })
 })
+// beforeEach：在同一個 describe 裡，每個測試執行前都先跑一次
+// - 用來準備乾淨的初始狀態，讓每個測試互不影響
+// - 共用同一個物件時，前一個測試改的東西會汙染下一個
+// - 相關的還有 afterEach（每個測試後）、beforeAll / afterAll（整組只跑一次）
+class Cart {
+    items: string[] = [];
+    add(item: string) {
+        this.items.push(item);
+    }
+}
+describe("Cart", () => {
+    let cart: Cart
+    beforeEach(() => {
+        cart = new Cart()
+    })
 
+    test("加一個商品", () => {
+        cart.add("貧果")
+        expect(cart.items).toHaveLength(1)
+    })
+    test("一開始是空的", () => {
+        expect(cart.items).toEqual([])
+    })
+})
 
