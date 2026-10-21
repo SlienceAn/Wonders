@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import useEvent from '@testing-library/user-event'
 import LoginForm from '@/practice/LoginForm'
 import UserProfile from '@/practice/UserProfile'
+import Bookings, { type Booking } from '@/practice/Bookings'
 
 describe("Login Form", () => {
     test("1.No data , button disabled", () => {
@@ -82,7 +83,6 @@ describe("Login Form", () => {
         expect(onSubmit).toHaveBeenCalledWith({ "email": "abc@gmail.com", "password": "123456" })
     })
 })
-
 describe("API UserProfile", () => {
     let user: ReturnType<typeof useEvent.setup>
     let fetchUser: jest.Mock
@@ -114,11 +114,51 @@ describe("API UserProfile", () => {
         fetchUser.mockReturnValue(promise)
         render(<UserProfile fetchUser={fetchUser} />)
         await user.click(screen.getByRole("button", { name: "載入使用者" }))
-        screen.debug()
+        // screen.debug()
         expect(screen.getByText("載入中...")).toBeInTheDocument()
         resolve({ name: "Pig" })
         expect(await screen.findByText("使用者：Pig")).toBeInTheDocument()
-        screen.debug()
+        // screen.debug()
         expect(screen.queryByText("載入中...")).not.toBeInTheDocument()
+    })
+})
+// 故意「不照時間順序」排，才測得出元件有沒有排序
+const data: Booking[] = [
+    { id: "1", title: "週會", start: 14, end: 15 },
+    { id: "2", title: "面試", start: 10, end: 11 },
+    { id: "3", title: "專案週會", start: 16, end: 17 },
+]
+describe("Use Bookings Components", () => {
+    let user: ReturnType<typeof useEvent.setup>
+    let fetchBookings: jest.Mock
+    let cancelBooking: jest.Mock
+    beforeEach(() => {
+        user = useEvent.setup()
+        fetchBookings = jest.fn().mockResolvedValue(data)
+        cancelBooking = jest.fn().mockResolvedValue(undefined)
+    })
+    test("1. Shows a loading message,then the bookings sorted by start time", async () => {
+        render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
+        expect(screen.getByText("載入中...")).toBeInTheDocument()
+        // 列表
+        const items = await screen.findAllByRole("listitem")
+        expect(items).toHaveLength(3)
+        expect(items[0]).toHaveTextContent("10:00–11:00 面")
+
+        expect(screen.getByText("共 3 筆")).toBeInTheDocument()
+        expect(fetchBookings).toHaveBeenCalledWith("A")
+    })
+    test("2.focuses the screen box and load", async () => {
+        render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
+        expect(screen.getByLabelText("搜尋")).toHaveFocus()
+        await screen.findAllByRole("listitem")
+    })
+    test("3.___", async () => {
+        fetchBookings.mockResolvedValue([])
+        render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
+        expect(await screen.findByText("沒有預約")).toBeInTheDocument()
+        screen.debug()
+        expect(screen.getByText("共 0 筆")).toBeInTheDocument()
+        expect(screen.queryAllByRole("listitem")).toHaveLength(0)
     })
 })
