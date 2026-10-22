@@ -153,12 +153,282 @@ describe("Use Bookings Components", () => {
         expect(screen.getByLabelText("搜尋")).toHaveFocus()
         await screen.findAllByRole("listitem")
     })
-    test("3.___", async () => {
+    test("3.shows an empty message when there are no bookings", async () => {
         fetchBookings.mockResolvedValue([])
         render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
         expect(await screen.findByText("沒有預約")).toBeInTheDocument()
-        screen.debug()
+        // screen.debug()
         expect(screen.getByText("共 0 筆")).toBeInTheDocument()
         expect(screen.queryAllByRole("listitem")).toHaveLength(0)
     })
+    test("4. shows an error message when loading fails" , async () => {
+        fetchBookings.mockRejectedValue(new Error("失敗~"))
+        render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
+        expect(await screen.findByRole("alert")).toHaveTextContent("載入失敗")
+        expect(screen.queryByText(/共/)).not.toBeInTheDocument()
+        screen.debug()
+    })
 })
+//-------------------------------------------
+// // 1.
+// const items = [
+//     { code: 'A001', name: '螺絲 M3', qty: 120 },
+//     { code: 'A002', name: '螺絲 M5', qty: 8 },
+//     { code: 'B001', name: '紙箱 大', qty: 45 },
+//     { code: 'B003', name: '保麗龍', qty: 65 },
+//     { code: 'C001', name: '壓克力', qty: 89 }
+// ];
+// console.log(items.reduce((sum, item) => sum + item.qty, 0))
+// // 2.
+// const getLowStock = (items: any[], threshold: number) => {
+//     return items.filter((idx) => idx.qty < threshold).map(a => a.name)
+// }
+// console.log(getLowStock(items, 50))
+// console.log(getLowStock(items, 10))
+// console.log(getLowStock(items, 2))
+// // 3.
+// const groupByCategory = (data: any[]) => {
+//     return data.reduce((groups, item) => {
+//         const key = item.code[0]
+//         if (!groups[key]) {
+//             groups[key] = []
+//         }
+//         groups[key].push(item)
+//         return groups
+//     }, {})
+// }
+// console.log(groupByCategory(items))
+// // 4,
+// type Stock = Record<string, number>
+// type Inbound = { code: string; qty: number };
+// const stock = { A001: 120, A002: 8 };
+// const inbound = [
+//     { code: 'A002', qty: 50 },
+//     { code: 'C001', qty: 30 },
+//     { code: 'A001', qty: 10 },
+// ];
+// const applyInbound = (stock: Stock, inbound: Inbound[]) => {
+//     return inbound.reduce((result, items) => {
+//         const current = result[items.code] ?? 0
+//         result[items.code] = current + items.qty
+//         return result
+//     }, { ...stock })
+// }
+// console.log("apply", applyInbound(stock, inbound))
+// reduce
+// type Order = {
+//     id: string;
+//     warehouse: string;
+//     code: string;
+//     qty: number;
+//     status: 'pending' | 'shipped' | 'cancelled';
+// };
+
+// const orders: Order[] = [
+//     { id: 'O1', warehouse: 'W1', code: 'A001', qty: 10, status: 'shipped' },
+//     { id: 'O2', warehouse: 'W2', code: 'A002', qty: 5, status: 'pending' },
+//     { id: 'O3', warehouse: 'W1', code: 'A001', qty: 3, status: 'pending' },
+//     { id: 'O4', warehouse: 'W1', code: 'B001', qty: 8, status: 'cancelled' },
+//     { id: 'O5', warehouse: 'W2', code: 'A001', qty: 7, status: 'shipped' },
+// ];
+// const shippedTotal = (orders: Order[]) => {
+//     return orders.reduce((result, items) => {
+//         if (items.status === 'shipped') {
+//             return result + items.qty
+//         }
+//         return result
+//     }, 0)
+// }
+// console.log("1. total => ", shippedTotal(orders))
+// const countByStatus = (orders: Order[]) => {
+//     return orders.reduce((result, items) => {
+//         const key = items.status
+//         if (result[key] === undefined) {
+//             result[key] = 1
+//         } else {
+//             result[key] += 1
+//         }
+//         return result
+//     }, {} as Record<string, number>)
+// }
+// console.log("2. count => ", countByStatus(orders))
+// const qtyByWarehouse = (orders: Order[]) => {
+//     return orders.reduce((result, items) => {
+//         if (items.status === "cancelled") {
+//             return result
+//         }
+//         const key = items.warehouse
+//         if (!result[key]) {
+//             result[key] = items.qty
+//         } else {
+//             result[key] += items.qty
+//         }
+//         return result
+//     }, {} as Record<string, number>)
+// }
+// console.log("3. w => ", qtyByWarehouse(orders))
+// const indexById = (orders: Order[]) => {
+//     return orders.reduce((result, items) => {
+//         const key = items.id
+//         result[key] = items
+//         return result
+//     }, {} as Record<string, Order>)
+// }
+// console.log("4. index => ", indexById(orders))
+// const pendingByCodeAndWarehouse = (orders: Order[]) => {
+//     return orders.reduce((result, items) => {
+//         if (items.status !== "pending") {
+//             return result
+//         }
+//         const code = items.code
+//         const wh = items.warehouse
+//         if (!result[code]) {
+//             result[code] = {}
+//         }
+//         if (!result[code][wh]) {
+//             result[code][wh] = items.qty
+//         } else {
+//             result[code][wh] += items.qty
+//         }
+//         return result
+//     }, {} as Record<string, Record<string, number>>)
+// }
+// console.log("5. =>", pendingByCodeAndWarehouse(orders))
+// const createOrderNo = (prefix: string) => {
+//     let count = 0
+//     return () => {
+//         count++
+//         const num = String(count).padStart(4, '0')
+//         return `${prefix} - ${num}`
+//     }
+// }
+
+// const nextIn = createOrderNo("In")
+// const nextOut = createOrderNo("Out")
+// console.log(nextIn())
+// console.log(nextIn())
+// console.log(nextOut())
+// console.log(nextIn())
+
+// const fetchStock = (code: string): Promise<number> =>
+//     new Promise(resolve =>
+//         setTimeout(() => resolve(Math.floor(Math.random() * 100)), 500)
+//     );
+// fetchStock("AAA").then(res => console.log("AAA", res))
+// fetchStock("BBB").then(res => console.log("BBB", res))
+// fetchStock("CCC").then(res => console.log("CCC", res))
+// const nums = [5, 3, 10, 3, 1, 5, 20, 1]
+// const fog = nums.reduce((acc, list) => {
+//     if (!acc.includes(list)) {
+//         acc.push(list)
+//     }
+//     return acc
+// }, [] as number[]).sort((a, b) => a - b)
+// console.log("fog", fog)
+
+// const findMinMax = (arr: number[]) => {
+//     let min = arr[0];
+//     let max = arr[0];
+//     for (let i = 1; i < arr.length; i++) {
+//         if (arr[i] < min) {
+//             min = arr[i]
+//         }
+//         if (arr[i] > max) {
+//             max = arr[i]
+//         }
+//     }
+//     return { min, max }
+// }
+// console.log(findMinMax([1, 3, 5, 6, 2, 67, 2, 3]))
+
+// const secondLargest = (arr: number[]) => {
+//     if (arr.length === 0) return null
+//     let firstMax: number = arr[0]
+//     let secondMax: number | null = null
+//     for (let i = 1; i < arr.length; i++) {
+//         if (arr[i] > firstMax) {
+//             secondMax = firstMax
+//             firstMax = arr[i]
+//         } else if (arr[i] < firstMax && (secondMax === null || arr[i] > secondMax)) {
+//             secondMax = arr[i]
+//         }
+//     }
+//     return { firstMax, secondMax }
+// }
+// console.log("Second => ", secondLargest([45, 76, 76, 76, 76]))
+
+// const reverse = (str: string) => {
+//     let result = ''
+//     for (let i = str.length - 1; i >= 0; i--) {
+//         result += str[i]
+//     }
+//     return result
+//     // return str.split("").reverse().join("")
+// }
+// console.log("反轉", reverse("Fuck"))
+
+// const fizzBuzz = (n: number) => {
+//     let str = ''
+//     for (let i = 1; i < n; i++) {
+//         if (i % 3 === 0 && i % 5 === 0) {
+//             str += 'fizzBuzz'
+//         } else if (i % 3 === 0) {
+//             str += 'fizz'
+//         } else if (i % 5 === 0) {
+//             str += 'buzz'
+//         } else {
+//             str += i
+//         }
+//     }
+//     return str
+// }
+// console.log("fizzBuzz => ", fizzBuzz(39))
+
+// const mostFrequest = (arr: string[]) => {
+//     const count: Record<string, number> = {}
+//     for (const item of arr) {
+//         if (count[item] === undefined) {
+//             count[item] = 1
+//         } else {
+//             count[item] += 1
+//         }
+//     }
+//     let winner = ''
+//     let maxCount = 0
+//     for (const key in count) {
+//         if (count[key] > maxCount) {
+//             maxCount = count[key]
+//             winner = key
+//         }
+//     }
+//     return { count, winner }
+// }
+// console.log("mostFrequest => ", mostFrequest(['A001', 'B001', 'A001', 'C001', 'A001', 'B001']))
+// const twoSum = (arr: number[], target: number) => {
+//     for (let i = 0; i < arr.length; i++) {
+//         for (let j = i + 1; j < arr.length; j++) {
+//             if (arr[i] + arr[j] === target) {
+//                 return [arr[i], arr[j]]
+//             }
+//         }
+//     }
+// }
+// console.log("twoSum => ", twoSum([3, 2, 4], 6))
+// const intersection = (arr: number[], list: number[]) => {
+//     const result: number[] = []
+//     for (let i = 0; i < arr.length; i++) {
+//         if (list.includes(arr[i]) && !result.includes(arr[i])) {
+//             result.push(arr[i])
+//         }
+//     }
+//     return result
+// }
+// console.log("intersection => ", intersection([1, 2, 2, 3, 3], [1, 2, 2, 3, 4, 5, 6]))
+// const chunks = (arr: number[], size: number) => {
+//     const result: number[][] = []
+//     for (let i = 0; i < arr.length; i += size) {
+//         result.push(arr.slice(i, i + size))
+//     }
+//     return result
+// }
+// console.log("chunks =>", chunks([1, 3, 5, 6, 7, 8], 3))
