@@ -1,5 +1,5 @@
 /** @jest-environment jsdom */
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import useEvent from '@testing-library/user-event'
 import LoginForm from '@/practice/LoginForm'
 import UserProfile from '@/practice/UserProfile'
@@ -161,11 +161,28 @@ describe("Use Bookings Components", () => {
         expect(screen.getByText("共 0 筆")).toBeInTheDocument()
         expect(screen.queryAllByRole("listitem")).toHaveLength(0)
     })
-    test("4. shows an error message when loading fails" , async () => {
+    test("4. shows an error message when loading fails", async () => {
         fetchBookings.mockRejectedValue(new Error("失敗~"))
         render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
         expect(await screen.findByRole("alert")).toHaveTextContent("載入失敗")
         expect(screen.queryByText(/共/)).not.toBeInTheDocument()
+        screen.debug()
+    })
+    test("5. filters the bookings by the search keyword", async () => {
+        render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
+        expect(await screen.findAllByRole("listitem")).toHaveLength(3)
+        await user.type(screen.getByLabelText("搜尋"), "週會")
+        expect(screen.getAllByRole("listitem")).toHaveLength(2)
+        expect(fetchBookings).toHaveBeenCalledTimes(1)
+    })
+    test("6.", async () => {
+        render(<Bookings fetchBookings={fetchBookings} cancelBooking={cancelBooking} />)
+        const item = await screen.findAllByRole("listitem")
+        expect(item).toHaveLength(3)
+
+        await user.click(within(item[0]).getByRole("button"))
+        expect(cancelBooking).toHaveBeenCalledTimes(1)
+        expect(screen.getAllByRole("listitem")).toHaveLength(2) // 少了一筆
         screen.debug()
     })
 })
