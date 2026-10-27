@@ -10,6 +10,7 @@
     "lint": "eslint",
     "test": "jest",
     "test:watch": "jest --watch",
+    "test:e2e": "playwright test",
     "optimize-images": "node scripts/optimize-images.mjs",
     "migrate-images-to-blob": "node scripts/migrate-images-to-blob.mjs"
   },
@@ -28,6 +29,7 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
