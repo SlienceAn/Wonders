@@ -54,6 +54,17 @@ body {
   font-family: var(--font-noto-sans-tc), Arial, Helvetica, sans-serif;
 }
 
+/* 點章節導覽的錨點連結時平滑捲動，不是瞬間跳過去；尊重 prefers-reduced-motion，
+   設定要減少動態效果的使用者改回瞬間跳轉 */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .prose-wonder {
   color: var(--ink);
 }
@@ -66,11 +77,9 @@ body {
   display: none;
 }
 
-/* 桌機／平板正文（page.tsx 的 lg+ 版型）用得到這層 h2；手機/平板摺疊清單
-   （ArticleAccordion）本身不會渲染 markdown 的 h2 節點——標題文字是切好後直接當
-   <summary> 純文字顯示，不會走 ReactMarkdown，所以這裡改樣式不影響手機版。
-   靠左對齊＋金色短豎條，跟 h3、InfoSection 標題同一套視覺語言；scroll-margin-top
-   留出章節導覽列的高度，用錨點跳轉時標題不會被導覽列蓋住。 */
+/* 奇觀歷史正文（history/page.tsx）手機／桌機都用得到這層 h2 樣式，正文現在全展開
+   不再摺疊（P4）。靠左對齊＋金色短豎條，跟 h3、InfoSection 標題同一套視覺語言；
+   scroll-margin-top 留出章節導覽列的高度，用錨點跳轉時標題不會被導覽列蓋住。 */
 .prose-wonder h2 {
   display: flex;
   align-items: center;
