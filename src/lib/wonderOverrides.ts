@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { WorldWonder } from "@/lib/wonders";
+import { getWonderByCivNameZh, type WorldWonder } from "@/lib/wonders";
 import {
   WONDER_OVERRIDE_KEYS,
   type WonderOverrideKey,
@@ -59,8 +59,8 @@ export function writeWonderOverrides(
   writeAll(overrides);
 }
 
-// 只有文明詳細頁這一個讀取點（見 civs/[slug]/page.tsx），所以覆寫在呼叫端疊上去即可，
-// 不用像 civs 陣列那樣在模組載入時整批套用。
+// 文明詳細頁三視角＋首頁卡片都是讀取點，覆寫在呼叫端疊上去即可，不用像 civs 陣列那樣
+// 在模組載入時整批套用。
 export function applyWonderOverride(
   nameEn: string,
   wonder: WorldWonder | undefined,
@@ -68,6 +68,15 @@ export function applyWonderOverride(
   if (!wonder) return wonder;
   const override = readWonderOverrides()[nameEn];
   return override ? { ...wonder, ...override } : wonder;
+}
+
+// getWonderByCivNameZh＋applyWonderOverride 這組查詢固定一起出現（文明詳細頁三視角、
+// 首頁卡片皆如此），包成一個函式避免呼叫端各自重複這兩行
+export function getCivWonder(civ: {
+  nameEn: string;
+  nameZh: string;
+}): WorldWonder | undefined {
+  return applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
 }
 
 export function overriddenWonderKeysFor(nameEn: string): WonderOverrideKey[] {

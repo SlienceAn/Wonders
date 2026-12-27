@@ -293,7 +293,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
 
         {/* 搜尋列常駐（原則三）：不用再點放大鏡才知道能搜尋，捲到第 N 張卡片仍能改篩選 */}
         <div className="mt-2 flex w-full flex-wrap items-center gap-2">
-          <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-white/0 bg-white px-3 py-2 shadow-sm sm:max-w-[320px] lg:max-w-[420px]">
+          <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg bg-white px-3 py-2 shadow-sm sm:max-w-[320px] lg:max-w-[420px]">
             <SearchIcon className="h-4 w-4 shrink-0 text-gold-dark" />
             <input
               type="text"
@@ -432,8 +432,9 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             </div>
           </div>
         ) : (
-          /* 網格改為：手機 2 欄 -> sm 3 欄 -> lg 3 欄（解筆電斷裂）-> xl 4 欄，容器封頂 1200px */
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+          /* 網格改為：手機 2 欄 -> sm 3 欄（640px 起維持到筆電，解筆電斷裂）-> xl 4 欄，
+             容器封頂 1200px */
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
             {filteredCivs.map((civ, index) => (
               <CivCard
                 key={civ.nameEn}

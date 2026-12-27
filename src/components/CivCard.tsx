@@ -82,7 +82,7 @@ export default function CivCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:p-3.5">
-        <p className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap">
+        <p className="flex min-w-0 items-baseline gap-1.5">
           <span className="truncate font-serif-tc text-[17px] font-bold text-brown">
             {nameZh}
           </span>

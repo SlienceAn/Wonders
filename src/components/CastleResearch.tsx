@@ -63,12 +63,10 @@ function PrototypeSidebar({
   buildingWordEn: string;
 }) {
   return (
-    <aside className="hidden shrink-0 lg:block lg:w-[280px] 2xl:max-h-full">
-      {/* lg~xl：頁面本身會捲動，用 sticky 固定在視窗上緣。2xl+：外層鎖固定高度、
-          由文章欄自己內部捲動，側欄改用 max-h-full 讓高度跟著自己的內容走（不再跟
-          右邊正文卡片強制同高），只有內容長到超過可用高度時才加 overflow-y-auto
-          自己捲，純粹防止極端情況被裁掉 */}
-      <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm 2xl:static 2xl:max-h-full 2xl:overflow-y-auto">
+    <aside className="hidden shrink-0 lg:block lg:w-[280px]">
+      {/* 頁面本身自然捲動（見 civs/[slug]/layout.tsx 的說明），側欄用 sticky 固定在
+          視窗上緣，lg 以上不分斷點一律適用，不用再為了舊的鎖高內捲版型切一套 2xl 樣式 */}
+      <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm">
         <p className="mb-4 text-center font-sans-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
           {buildingWord}參考 · {buildingWordEn.toUpperCase()}
         </p>
@@ -201,7 +199,7 @@ export default function CastleResearch({
   /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
   hasWonderHistory?: boolean;
   /** 「奇觀歷史」分頁連去的子路由，hasWonderHistory 為 true 時才會用到 */
-  historyHref?: string;
+  historyHref: string;
   /** 原型建築本身的現實科普，可能不只一座（如蒙古）；非空陣列時正文卡片才會換成正式內容，
    * 每座建築各自一個標題＋照片＋段落區塊，中間用分隔線隔開，空陣列時維持施工中提示 */
   realBuildings?: CastleRealBuilding[];
@@ -211,19 +209,17 @@ export default function CastleResearch({
 
   return (
     // lg+ 鋪一層跟卡片本身不同色的羊皮紙底，底下三張獨立卡片（分頁／清單／正文）才襯得出來，
-    // 不然大家都是白底、卡片邊界會糊在一起分不出層次
-    // 2xl+：外層頁面自己不會捲動（page.tsx 在這個斷點鎖死高度），文章比視窗高時要靠
-    // 卡片內部自己捲，不然內容會被裁掉又捲不到——ScrollFadeBox 是既有做法（InfoSheet 同一套），
-    // 沒有捲動祖先時會自動退回原本 auto-height 排版，2xl 以下不受影響
-    <div className="lg:bg-parchment-panel lg:p-6 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col">
+    // 不然大家都是白底、卡片邊界會糊在一起分不出層次。頁面本身一律自然捲動（layout.tsx
+    // 不再鎖高），lg 以上不分斷點都是同一套版型，不用再切 2xl 專屬的內部捲動樣式
+    <div className="lg:bg-parchment-panel lg:p-6">
       {/* 分頁列＋側欄收進同一個左欄直向堆疊，這個左欄再跟正文卡片並排（items-start）——
           正文卡片的頂端因此直接對齊分頁列的頂端，不是對齊側欄的頂端（側欄比分頁列矮一截） */}
-      <div className="lg:flex lg:items-start lg:gap-4 2xl:h-full 2xl:min-h-0">
+      <div className="lg:flex lg:items-start lg:gap-4">
         <div className="lg:flex lg:w-[280px] lg:shrink-0 lg:flex-col lg:gap-4">
           <ViewTabs
             buildingWord={buildingWord}
             hasWonderHistory={hasWonderHistory}
-            historyHref={historyHref ?? "#"}
+            historyHref={historyHref}
           />
           <PrototypeSidebar
             prototypes={prototypes}
@@ -235,11 +231,10 @@ export default function CastleResearch({
             buildingWordEn={buildingWordEn}
           />
         </div>
-        <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:pl-10 lg:pr-10 lg:py-10 lg:shadow-sm 2xl:flex 2xl:h-full 2xl:min-h-0 2xl:flex-col 2xl:pr-0">
-          {/* 2xl+ 內容改用內部捲動軸，卡片右側 padding 挪到 ScrollFadeBox 自己的 pr-10，
-              讓捲軸貼齊卡片右邊框，不再跟框線之間空出一大段（卡片右側 padding 歸零，
-              捲軸右邊沒有東西可以再空） */}
-          <ScrollFadeBox className="2xl:h-full 2xl:pr-10">
+        <article className="mx-auto w-full max-w-[760px] px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:mx-0 lg:min-w-0 lg:flex-1 lg:max-w-none lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:pl-10 lg:pr-10 lg:py-10 lg:shadow-sm">
+          {/* ScrollFadeBox 沒有捲動祖先（頁面本身自然捲動）時會自動退回原本的 auto-height
+              排版，這裡留著純粹是跟 InfoSheet／舊版共用同一套元件，不是真的在做內部捲動 */}
+          <ScrollFadeBox>
             {/* 不設 max-width：這張卡片本身寬度就是版面（外層容器 80% 寬扣掉側欄）決定好的，
                 內容直接吃滿卡片可用寬度，不用再疊一層更窄的欄寬，避免兩側留白過多 */}
             <div>

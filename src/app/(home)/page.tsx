@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { civs, resolveCivCastle, resolveCivIcon } from "@/lib/civs";
-import { getWonderByCivNameZh } from "@/lib/wonders";
-import { applyWonderOverride } from "@/lib/wonderOverrides";
+import { getCivWonder } from "@/lib/wonderOverrides";
 import HomeContent from "@/components/HomeContent";
 
 export default async function Home() {
@@ -12,7 +11,7 @@ export default async function Home() {
         resolveCivCastle(civ.nameEn),
       ]);
       // 卡片上的「奇觀：◯◯◯」是差異化資訊，首頁只送卡片需要的欄位，不送整包 civs 資料
-      const wonder = applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
+      const wonder = getCivWonder(civ);
       return {
         nameZh: civ.nameZh,
         nameEn: civ.nameEn,

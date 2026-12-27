@@ -8,8 +8,7 @@ import {
   resolveCivWatermark,
   type UniqueEntry,
 } from "@/lib/civs";
-import { getWonderByCivNameZh } from "@/lib/wonders";
-import { applyWonderOverride } from "@/lib/wonderOverrides";
+import { getCivWonder } from "@/lib/wonderOverrides";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
 import InfoPopover from "@/components/InfoPopover";
 import Lightbox from "@/components/Lightbox";
@@ -392,10 +391,7 @@ export default async function CivInfoPage({
     resolveCivWatermark(civ.nameEn),
   ]);
 
-  const wonder = applyWonderOverride(
-    civ.nameEn,
-    getWonderByCivNameZh(civ.nameZh),
-  );
+  const wonder = getCivWonder(civ);
 
   // 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle）
   const castleWord = civ.isChronicles ? "堡壘" : "城堡";

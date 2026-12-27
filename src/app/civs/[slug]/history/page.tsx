@@ -7,11 +7,8 @@ import {
   resolveCivImage,
   resolveCivRealWonderPhoto,
 } from "@/lib/civs";
-import {
-  getWonderByCivNameZh,
-  type PreservationStatus,
-} from "@/lib/wonders";
-import { applyWonderOverride } from "@/lib/wonderOverrides";
+import type { PreservationStatus } from "@/lib/wonders";
+import { getCivWonder } from "@/lib/wonderOverrides";
 import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
@@ -38,7 +35,7 @@ export async function generateMetadata({
   if (!civ) {
     return { title: "找不到文明" };
   }
-  const wonder = applyWonderOverride(civ.nameEn, getWonderByCivNameZh(civ.nameZh));
+  const wonder = getCivWonder(civ);
   return {
     title: `${wonder?.worldWonder ?? civ.nameZh}的奇觀歷史`,
     description: wonder
@@ -309,10 +306,7 @@ export default async function CivHistoryPage({
     resolveCivRealWonderPhoto(civ.nameEn),
   ]);
 
-  const wonder = applyWonderOverride(
-    civ.nameEn,
-    getWonderByCivNameZh(civ.nameZh),
-  );
+  const wonder = getCivWonder(civ);
   const wonderLocation = wonder ? getWonderLocation(wonder.nameZh) : null;
   const wonderArticle = getWonderArticle(civ.nameEn);
   const articleSections = wonderArticle
