@@ -217,61 +217,70 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
     router.replace(pathname, { scroll: false });
   };
 
+  const articleCount = civs.filter((c) => c.wonderName).length;
+
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
-      {/* 頂欄：只放品牌、導覽切換、已到訪進度——不再塞搜尋／篩選／隨機探索，
-          回到「一列薄條」的份量，下面內容才不會被壓著 */}
-      <div className="shrink-0 bg-gradient-to-r from-gold via-gold-dark to-gold-dark px-4 py-2.5 shadow-md sm:px-7">
-        <div className="mx-auto flex w-full max-w-[1200px] items-center gap-3 sm:gap-7">
-          <div className="flex shrink-0 items-center gap-2.5">
+      {/* 頂欄＋標題區合併成同一塊淺棕底（parchment-header），不用深色漸層——
+          頂欄維持一列薄條：品牌／導覽在左，精簡搜尋框＋已到訪進度在右 */}
+      <div className="shrink-0 bg-parchment-header">
+        <div className="mx-auto flex w-full max-w-[1200px] items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+          <div className="flex shrink-0 items-center gap-2">
             <Link href="/" className="flex items-center" aria-label="回首頁">
               <Image
                 src="/icons/icon_192.png"
                 alt=""
-                width={30}
-                height={30}
-                className="h-[30px] w-[30px] shrink-0 rounded-full"
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 rounded-full"
               />
             </Link>
-            <span className="hidden font-sans-tc text-base font-black text-white sm:inline">
+            <span className="hidden font-sans-tc text-sm font-black text-brown sm:inline">
               世界奇觀
-              <span className="ml-1 text-xs font-medium text-white/85">Wonders</span>
+              <span className="ml-1 text-[11px] font-medium text-brown-soft">WONDERS</span>
             </span>
           </div>
 
-          <div className="hidden h-6 w-px shrink-0 bg-white/30 md:block" aria-hidden />
-
-          <nav aria-label="總覽切換" className="flex min-w-0 flex-1 items-center gap-1.5 sm:flex-none">
+          <nav aria-label="總覽切換" className="flex min-w-0 items-center gap-1">
             <span
               aria-current="page"
-              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full bg-white px-3 font-sans-tc text-xs font-bold text-gold-dark sm:flex-none sm:px-4 sm:text-[13px]"
+              className="flex min-h-8 items-center whitespace-nowrap rounded-lg bg-gold-dark px-3 font-sans-tc text-xs font-bold text-white sm:text-[13px]"
             >
-              <span className="truncate sm:hidden">文明</span>
-              <span className="hidden truncate sm:inline">文明總覽</span>
+              文明總覽
             </span>
             <Link
               href="/monasteries/random"
               prefetch={false}
-              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full px-3 font-sans-tc text-xs font-bold text-white/85 transition-colors duration-100 hover:text-white active:scale-95 sm:flex-none sm:px-4 sm:text-[13px]"
+              className="flex min-h-8 items-center whitespace-nowrap rounded-lg px-3 font-sans-tc text-xs font-bold text-brown-soft transition-colors duration-100 hover:text-brown active:scale-95 sm:text-[13px]"
             >
-              <span className="truncate sm:hidden">修道院</span>
-              <span className="hidden truncate sm:inline">修道院</span>
+              修道院
             </Link>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+            <div className="hidden h-9 items-center gap-1.5 rounded-lg border border-border-gold bg-white px-3 shadow-sm sm:flex sm:w-[190px]">
+              <SearchIcon className="h-3.5 w-3.5 shrink-0 text-brown-soft" />
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="搜尋文明、奇觀…"
+                className="w-full bg-transparent text-xs text-brown-soft outline-none placeholder:text-brown-soft/60"
+              />
+            </div>
+
             <button
               type="button"
               onClick={() => updateParams({ visited: onlyUnvisited ? null : "1" })}
               aria-pressed={onlyUnvisited}
               aria-label="只看未到訪的文明"
-              className={`flex items-center gap-2 rounded-full px-1.5 py-1 transition-colors hover:bg-white/10 active:scale-95 ${
-                onlyUnvisited ? "bg-white/15" : ""
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-1.5 py-1 transition-colors hover:bg-black/5 active:scale-95 ${
+                onlyUnvisited ? "bg-black/5" : ""
               }`}
             >
-              <VisitedProgress visited={visited.size} total={civs.length} />
-              <span className="hidden font-sans-tc text-xs font-bold text-white sm:inline">
-                已到訪 {visited.size}/{civs.length}
+              <VisitedProgress visited={visited.size} total={civs.length} tone="light" />
+              <span className="hidden font-sans-tc text-xs font-bold text-brown sm:inline">
+                已到訪 {visited.size} / {civs.length}
               </span>
             </button>
 
@@ -280,7 +289,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
                 <Link
                   href="/admin"
                   aria-label="後台管理"
-                  className="hidden h-8 w-8 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white md:flex"
+                  className="hidden h-8 w-8 items-center justify-center rounded-full text-brown-soft/70 transition-colors hover:text-brown md:flex"
                 >
                   <AdminIcon className="h-4 w-4" />
                 </Link>
@@ -288,14 +297,33 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             )}
           </div>
         </div>
-      </div>
 
-      {/* 標題區：淺色羊皮紙底，靠左對齊，不做大 hero——查詢頁不浪費首屏 */}
-      <div className="mx-auto w-full max-w-[1200px] px-4 py-5 sm:px-6">
-        <h1 className="font-sans-tc text-2xl font-black text-brown sm:text-[28px]">文明總覽</h1>
-        <p className="mt-1.5 text-sm text-brown-soft">
-          59 個文明的奇觀、城堡與遊戲資訊 · AoE II World Wonders
-        </p>
+        {/* 標題區：跟頂欄同一塊底色，靠左對齊；右側放三個統計數字，是這座圖鑑收錄
+            規模的第一印象（原則一：查詢頁首屏就看得到重點，不用往下捲） */}
+        <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-end justify-between gap-4 px-4 pb-5 pt-1 sm:px-6">
+          <div>
+            <h1 className="font-sans-tc text-2xl font-black text-brown sm:text-[28px]">
+              文明總覽
+            </h1>
+            <p className="mt-1.5 text-sm text-brown-soft">
+              59 個文明的奇觀、城堡與遊戲資訊——查加成，也讀建築史。
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-5 sm:gap-7">
+            {[
+              { value: civs.length, label: "文明" },
+              { value: articleCount, label: "奇觀文章" },
+              { value: visited.size, label: "已到訪" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="font-sans-tc text-2xl font-black leading-none text-brown">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-[11px] font-bold text-brown-soft">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* 搜尋／篩選／排序工具列：獨立白底面板，貼齊內容欄寬，sticky 在標題底下——
@@ -354,7 +382,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             <button
               type="button"
               onClick={handleRandomExplore}
-              className="ml-auto flex h-12 shrink-0 items-center gap-1.5 rounded-[10px] border border-gold-dark bg-white px-4 font-sans-tc text-[13.5px] font-bold text-gold-dark shadow-sm transition-colors hover:bg-parchment-panel active:scale-95"
+              className="ml-auto flex h-12 shrink-0 items-center gap-1.5 rounded-[10px] bg-gold-dark px-4 font-sans-tc text-[13.5px] font-bold text-white shadow-sm transition-colors hover:bg-brown active:scale-95"
             >
               <DiceIcon className="h-4 w-4 shrink-0" />
               隨機探索
@@ -415,7 +443,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             )}
 
             <span className="ml-auto shrink-0 font-sans-tc text-xs font-bold text-brown-soft">
-              結果：<strong className="text-brown">{filteredCivs.length}</strong> 個文明
+              共 <strong className="text-brown">{filteredCivs.length}</strong> 個文明
             </span>
           </div>
         </div>
