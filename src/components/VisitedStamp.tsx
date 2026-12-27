@@ -7,8 +7,6 @@ import IconTooltip from "@/components/IconTooltip";
 type Props = {
   nameEn: string;
   variant?: "card" | "toolbar";
-  /** 疊加在 card 變體上的額外樣式（例如卡片版型想要的旋轉角度） */
-  className?: string;
 };
 
 function FlagIcon({ className }: { className?: string }) {
@@ -29,7 +27,7 @@ function FlagIcon({ className }: { className?: string }) {
   );
 }
 
-export default function VisitedStamp({ nameEn, variant = "card", className = "" }: Props) {
+export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
   const visited = useIsVisited(nameEn);
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
@@ -62,15 +60,18 @@ export default function VisitedStamp({ nameEn, variant = "card", className = "" 
 
   if (!visited) return null;
 
+  // 懸出圖片下緣的印章絲帶：旋轉 -8° 保留遊戲感，位置故意讓底邊超出圖片區塊，
+  // 疊在下方卡片body的留白上，像真的蓋了一個章，不是貼在圖片裡面的一顆按鈕
   return (
     <button
       type="button"
       onClick={handleClick}
       aria-pressed={visited}
       aria-label={label}
-      className={`absolute bottom-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out active:scale-90 active:opacity-80 active:duration-75 ${className}`}
+      className="absolute bottom-[-10px] right-2 z-20 flex -rotate-[8deg] items-center gap-1 rounded-md bg-gold-dark px-2.5 py-1 font-sans-tc text-[11px] font-bold text-white shadow-md transition-transform duration-300 ease-out active:scale-90 active:duration-75"
     >
-      <FlagIcon className="h-3.5 w-3.5" />
+      <FlagIcon className="h-[11px] w-[11px]" />
+      已到訪
     </button>
   );
 }

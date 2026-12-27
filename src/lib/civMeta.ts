@@ -36,6 +36,18 @@ export function getCivContinent(region: string): Continent | undefined {
   return REGION_TO_CONTINENT[region];
 }
 
+// 首頁篩選／卡片標籤用的地區分組：中東在 REGION_TO_CONTINENT 裡併入亞洲，但使用者在
+// 卡片上看到的地區標籤跟篩選 pill 列必須是同一套分類，不然「亞洲」篩選到底包不包含
+// 中東會讓人猜不透。這裡把中東獨立成跟四大洲平行的第五個分組，只用於首頁的篩選與
+// 卡片顯示，不影響 REGIONS／getCivContinent 原本給後台下拉選單用的細分類。
+export const FILTER_REGIONS = ["歐洲", "亞洲", "非洲", "美洲", "中東"] as const;
+export type FilterRegion = (typeof FILTER_REGIONS)[number];
+
+export function getFilterRegion(region: string): FilterRegion | undefined {
+  if (region === "中東") return "中東";
+  return getCivContinent(region);
+}
+
 // 後台的地區欄位要用下拉選單而不是自由輸入：這個字串同時是「地區分類」的顯示文字，
 // 也是洲別篩選（getCivContinent）的查表 key，打錯字不會報錯，只會讓那個文明從所有
 // 洲別篩選裡靜靜消失。選單直接列出這份查表本身收錄的地區，永遠不會選到查不到的值。

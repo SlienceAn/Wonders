@@ -49,36 +49,41 @@ export default function CivCard({
         isChronicles ? "border-[#9aab9a]" : "border-border-gold hover:border-gold-dark"
       }`}
     >
-      {/* 圖片區：城堡圖 16:10 裁切，左上角文明圖示徽章，右下角已到訪印章（僅已到訪顯示） */}
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-parchment-panel">
-        {castleSrc ? (
-          <FadeImage
-            src={castleSrc}
-            alt={`${nameZh} ${nameEn} 城堡`}
-            fill
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 33vw, 50vw"
-            priority={priority}
-          />
-        ) : (
-          <span className="flex h-full w-full items-center justify-center text-5xl">{icon}</span>
-        )}
-
-        <span className="absolute left-2 top-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white shadow-sm">
-          {iconSrc ? (
+      {/* 圖片區外層不裁切（overflow visible）：已到訪印章要懸出圖片下緣疊在卡片 body 上，
+          真正的裁切（圖片本身的縮放效果、圓角）收在內層的 aspect box 裡 */}
+      <div className="relative shrink-0">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-parchment-panel">
+          {castleSrc ? (
             <FadeImage
-              src={iconSrc}
-              alt=""
+              src={castleSrc}
+              alt={`${nameZh} ${nameEn} 城堡`}
               fill
-              className="rounded-full object-contain p-1"
-              sizes="40px"
+              className="object-contain p-3 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              sizes="(min-width: 1280px) 25vw, (min-width: 640px) 33vw, 50vw"
+              priority={priority}
             />
           ) : (
-            <span className="text-lg">{icon}</span>
+            <span className="flex h-full w-full items-center justify-center text-5xl">{icon}</span>
           )}
-        </span>
 
-        <VisitedStamp nameEn={nameEn} className="rotate-[-8deg]" />
+          <span className="absolute left-2 top-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white shadow-sm">
+            {iconSrc ? (
+              <FadeImage
+                src={iconSrc}
+                alt=""
+                fill
+                className="rounded-full object-contain p-1"
+                sizes="40px"
+              />
+            ) : (
+              <span className="text-lg">{icon}</span>
+            )}
+          </span>
+        </div>
+
+        {/* 懸出圖片下緣，疊在下方卡片 body 的留白上——父層不裁切，這張才不會被圖片
+            自己的 overflow-hidden 切掉 */}
+        <VisitedStamp nameEn={nameEn} variant="card" />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:p-3.5">
@@ -90,13 +95,13 @@ export default function CivCard({
         </p>
 
         <div className="flex flex-wrap items-center gap-1">
-          <span className="flex h-6 shrink-0 items-center rounded-full border border-border-gold bg-parchment-panel px-2 text-xs font-bold text-brown-soft">
+          <span className="flex h-6 shrink-0 items-center rounded-full bg-parchment-header px-2.5 text-xs font-bold text-brown">
             {region}
           </span>
           {typeTags.map((tag) => (
             <span
               key={tag}
-              className="flex h-6 shrink-0 items-center rounded-full border border-border-gold bg-parchment-panel px-2 text-xs font-bold text-brown-soft"
+              className="flex h-6 shrink-0 items-center rounded-full bg-gold-light px-2.5 text-xs font-bold text-brown"
             >
               {tag}
             </span>
