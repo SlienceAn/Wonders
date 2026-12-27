@@ -103,14 +103,14 @@ export default async function MonasteryArticlePage({
                 return (
                   <div key={item.id}>
                     {showKindHeader && (
-                      <p className="mb-1.5 mt-0 px-2 font-serif-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark">
+                      <p className="mb-1.5 mt-0 px-2 font-sans-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark">
                         文明專屬 · {uniqueCount}
                       </p>
                     )}
                     {showContinentHeader && (
-                      <p className="mb-1.5 mt-3.5 px-2 font-serif-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark">
+                      <p className="mb-1.5 mt-3.5 px-2 font-sans-tc text-[10.5px] font-black uppercase tracking-[0.1em] text-gold-dark">
                         {item.continent}
-                        <span className="font-sans-tc text-[10.5px] font-bold normal-case tracking-normal text-brown-soft">
+                        <span className="font-serif-tc text-[10.5px] font-bold normal-case tracking-normal text-brown-soft">
                           {" "}
                           · {continentCounts[item.continent ?? ""] ?? 0}
                         </span>
@@ -128,7 +128,7 @@ export default async function MonasteryArticlePage({
                       }`}
                     >
                       <span
-                        className={`min-w-0 truncate font-serif-tc text-[13px] ${
+                        className={`min-w-0 truncate font-sans-tc text-[13px] ${
                           current
                             ? "font-black text-brown"
                             : "font-bold text-brown-soft"
@@ -137,7 +137,7 @@ export default async function MonasteryArticlePage({
                         {item.styleName}
                       </span>
                       {item.kind === "unique" && (
-                        <span className="ml-auto shrink-0 rounded-full bg-brown px-1.5 py-0.5 font-serif-tc text-[10px] font-black tracking-wide text-white">
+                        <span className="ml-auto shrink-0 rounded-full bg-brown px-1.5 py-0.5 font-sans-tc text-[10px] font-black tracking-wide text-white">
                           專屬
                         </span>
                       )}
@@ -159,11 +159,11 @@ export default async function MonasteryArticlePage({
                   成同一件事，而且下面「現實原型建築」小節已經完整寫出真正的建築英文名，這裡
                   不用重複，直接不顯示 */}
               <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                <h1 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[34px]">
+                <h1 className="font-sans-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[34px]">
                   {group.styleName}
                 </h1>
                 {group.kind === "unique" && (
-                  <p className="font-serif-tc text-lg font-black tracking-wide text-gold-dark">
+                  <p className="font-sans-tc text-lg font-black tracking-wide text-gold-dark">
                     {group.nameEn}
                   </p>
                 )}
@@ -180,7 +180,7 @@ export default async function MonasteryArticlePage({
                 點下去直接跳轉，等同一般連結行為） */}
             {group.civs.length > 0 && (
               <div className="shrink-0 sm:text-right">
-                <p className="mb-1.5 font-serif-tc text-[10.5px] font-bold tracking-wide text-brown-soft">
+                <p className="mb-1.5 font-sans-tc text-[10.5px] font-bold tracking-wide text-brown-soft">
                   共用文明
                 </p>
                 <div className="flex flex-nowrap gap-1.5 overflow-x-auto sm:justify-end sm:overflow-visible">
@@ -198,13 +198,13 @@ export default async function MonasteryArticlePage({
                           className="object-contain"
                         />
                       ) : (
-                        <span className="flex h-full w-full items-center justify-center font-serif-tc text-xs font-bold text-brown-soft">
+                        <span className="flex h-full w-full items-center justify-center font-sans-tc text-xs font-bold text-brown-soft">
                           {civ.nameZh.slice(0, 1)}
                         </span>
                       )}
                       <span
                         role="tooltip"
-                        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-brown px-2 py-1 font-serif-tc text-[11px] font-bold text-white opacity-0 shadow-lg transition-opacity duration-100 group-hover/civicon:opacity-100"
+                        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-brown px-2 py-1 font-sans-tc text-[11px] font-bold text-white opacity-0 shadow-lg transition-opacity duration-100 group-hover/civicon:opacity-100"
                       >
                         {civ.nameZh} {civ.nameEn}
                         <span
@@ -240,13 +240,13 @@ export default async function MonasteryArticlePage({
                           />
                         )}
                       </div>
-                      <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                      <p className="mt-2 text-center font-sans-tc text-[11px] font-bold text-brown-soft">
                         遊戲內模型
                       </p>
                     </div>
                     <span
                       aria-hidden
-                      className="shrink-0 font-serif-tc text-lg font-black text-gold-dark"
+                      className="shrink-0 font-sans-tc text-lg font-black text-gold-dark"
                     >
                       →
                     </span>
@@ -259,20 +259,20 @@ export default async function MonasteryArticlePage({
                           className="h-full w-full object-cover"
                         />
                       </div>
-                      <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                      <p className="mt-2 text-center font-sans-tc text-[11px] font-bold text-brown-soft">
                         現實建築
                       </p>
                     </div>
                   </div>
                   <div className="mt-6">
-                    <h2 className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                    <h2 className="mb-2 flex items-center gap-1.5 font-sans-tc text-sm font-black text-brown">
                       <span
                         aria-hidden
                         className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
                       />
                       設計考據
                     </h2>
-                    <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                    <p className="font-serif-tc text-[14.5px] leading-relaxed text-brown">
                       {group.description}
                     </p>
                   </div>
@@ -292,19 +292,19 @@ export default async function MonasteryArticlePage({
                         />
                       )}
                     </div>
-                    <p className="mt-2 text-center font-serif-tc text-[11px] font-bold text-brown-soft">
+                    <p className="mt-2 text-center font-sans-tc text-[11px] font-bold text-brown-soft">
                       遊戲內模型
                     </p>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h2 className="mb-2 flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                    <h2 className="mb-2 flex items-center gap-1.5 font-sans-tc text-sm font-black text-brown">
                       <span
                         aria-hidden
                         className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
                       />
                       設計考據
                     </h2>
-                    <p className="font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                    <p className="font-serif-tc text-[14.5px] leading-relaxed text-brown">
                       {group.description}
                     </p>
                   </div>
@@ -317,7 +317,7 @@ export default async function MonasteryArticlePage({
                 <>
                   <div className="my-6 h-px bg-border-gold/60" />
                   <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <h2 className="flex items-center gap-1.5 font-serif-tc text-sm font-black text-brown">
+                    <h2 className="flex items-center gap-1.5 font-sans-tc text-sm font-black text-brown">
                       <span
                         aria-hidden
                         className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
@@ -341,14 +341,14 @@ export default async function MonasteryArticlePage({
                         />
                       </div>
                     )}
-                    <p className="min-w-0 flex-1 font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                    <p className="min-w-0 flex-1 font-serif-tc text-[14.5px] leading-relaxed text-brown">
                       {realBuilding.note[0]}
                     </p>
                   </div>
                   {realBuilding.note.slice(1).map((paragraph, i) => (
                     <p
                       key={i}
-                      className="mt-4 font-sans-tc text-[14.5px] leading-relaxed text-brown"
+                      className="mt-4 font-serif-tc text-[14.5px] leading-relaxed text-brown"
                     >
                       {paragraph}
                     </p>
@@ -363,10 +363,10 @@ export default async function MonasteryArticlePage({
                 <WipIcon className="h-[26px] w-[26px] text-gold-dark" />
               </div>
               <div>
-                <p className="mb-2 font-serif-tc text-base font-black text-brown">
+                <p className="mb-2 font-sans-tc text-base font-black text-brown">
                   修道院文章頁面仍在施工中
                 </p>
-                <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
+                <p className="mx-auto max-w-[400px] font-serif-tc text-sm leading-relaxed text-brown-soft">
                   這個建築風格的設計考據與現實原型建築說明還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
                 </p>
               </div>
@@ -375,7 +375,7 @@ export default async function MonasteryArticlePage({
 
           {/* 手機／平板專用導覽：桌機已經有側欄清單，這裡只在 lg 以下顯示 */}
           <nav className="mt-8 border-t border-border-gold pt-5 lg:hidden">
-            <p className="mb-2.5 font-serif-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
+            <p className="mb-2.5 font-sans-tc text-xs font-bold tracking-[0.14em] text-gold-dark">
               全部 {total} 種建築風格
             </p>
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">

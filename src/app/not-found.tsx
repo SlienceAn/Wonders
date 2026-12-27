@@ -38,8 +38,8 @@ export default function NotFound() {
         </svg>
       </div>
 
-      <p className="font-serif-tc text-6xl font-black text-gold-dark/85">404</p>
-      <h1 className="mt-2 font-serif-tc text-xl font-bold text-brown">
+      <p className="font-sans-tc text-6xl font-black text-gold-dark/85">404</p>
+      <h1 className="mt-2 font-sans-tc text-xl font-bold text-brown">
         這個地方不在地圖上
       </h1>
       <p className="mb-6 max-w-xs text-sm leading-relaxed text-brown-soft">

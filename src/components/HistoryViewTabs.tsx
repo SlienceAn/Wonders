@@ -20,11 +20,11 @@ export default function HistoryViewTabs({
       <button
         type="button"
         onClick={() => setView("castle")}
-        className="flex-1 rounded-lg px-5 py-2 text-center font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
+        className="flex-1 rounded-lg px-5 py-2 text-center font-sans-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
       >
         {buildingWord}考究
       </button>
-      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-serif-tc text-sm font-black text-white">
+      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-sans-tc text-sm font-black text-white">
         奇觀歷史
       </span>
     </div>

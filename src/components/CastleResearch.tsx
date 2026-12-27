@@ -71,12 +71,12 @@ function PrototypeSidebar({
           右邊正文卡片強制同高），只有內容長到超過可用高度時才加 overflow-y-auto
           自己捲，純粹防止極端情況被裁掉 */}
       <div className="lg:sticky lg:top-6 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-5 lg:shadow-sm 2xl:static 2xl:max-h-full 2xl:overflow-y-auto">
-        <p className="mb-4 text-center font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
+        <p className="mb-4 text-center font-sans-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
           {buildingWord}參考 · {buildingWordEn.toUpperCase()}
         </p>
 
         {/* 城堡／堡壘模型圖：跟奇觴歷史側欄的圖片同一套語彙（置中標題直接寫名稱＋邊框） */}
-        <h3 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown">
+        <h3 className="mb-2 text-center font-sans-tc text-sm font-bold text-brown">
           {title}
         </h3>
         <div className="relative mb-5 h-[150px] overflow-hidden rounded border border-border-gold bg-white p-3">
@@ -90,10 +90,10 @@ function PrototypeSidebar({
 
         {prototypes.length > 0 && (
           <>
-            <p className="mb-3 flex items-center justify-center gap-2 font-serif-tc text-[15px] font-black text-brown">
+            <p className="mb-3 flex items-center justify-center gap-2 font-sans-tc text-[15px] font-black text-brown">
               原型建築
               {prototypes.length > 1 && (
-                <span className="rounded-full bg-parchment-header px-2 py-0.5 font-sans-tc text-[11px] font-bold text-brown-soft">
+                <span className="rounded-full bg-parchment-header px-2 py-0.5 font-serif-tc text-[11px] font-bold text-brown-soft">
                   共 {prototypes.length} 處
                 </span>
               )}
@@ -123,7 +123,7 @@ function PrototypeSidebar({
                       </span>
                     )}
                     <div className="min-w-0">
-                      <p className="truncate font-serif-tc text-[13.5px] font-black text-brown">
+                      <p className="truncate font-sans-tc text-[13.5px] font-black text-brown">
                         {zh}
                       </p>
                       {en && (
@@ -158,14 +158,14 @@ function ViewTabs({
     // 寬度跟左邊側欄同寬（280px）；分頁平分寬度。上下間距交給外層 leftCol 的 gap-4，
     // 這裡不再自己留 mb-4（否則跟 gap 疊加變兩倍）
     <div className="hidden lg:flex lg:w-[280px] lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
-      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-serif-tc text-sm font-black text-white">
+      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-sans-tc text-sm font-black text-white">
         {buildingWord}考究
       </span>
       {hasWonderHistory && (
         <button
           type="button"
           onClick={() => setView("history")}
-          className="flex-1 rounded-lg px-5 py-2 text-center font-serif-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
+          className="flex-1 rounded-lg px-5 py-2 text-center font-sans-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
         >
           奇觀歷史
         </button>
@@ -243,17 +243,17 @@ export default function CastleResearch({
             <div>
               {/* lg+ 分頁列本身就寫著「OO考究」了，這行是重複資訊，只在手機／平板
                   （沒有分頁列可看）顯示，當標題上方的小標 */}
-              <p className="mb-2 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark lg:hidden">
+              <p className="mb-2 font-sans-tc text-xs font-bold tracking-[0.16em] text-gold-dark lg:hidden">
                 {buildingWord}考究 · {buildingWordEn}
               </p>
               {/* lg+ 側欄（PrototypeSidebar）已經有同一個標題了，這裡只在手機／平板
                   （沒有側欄可看）顯示，避免兩邊重複 */}
-              <h2 className="font-serif-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px] lg:hidden">
+              <h2 className="font-sans-tc text-3xl font-black leading-tight tracking-tight text-brown sm:text-[36px] lg:hidden">
                 {title}
               </h2>
               {/* lg+ 已經有左側固定清單顯示原型數量與名稱，這裡不用再重複一次 */}
               <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-2 text-[14.5px] text-brown-soft lg:hidden">
-                <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-serif-tc text-xs font-bold text-white">
+                <span className="rounded-full bg-gold-dark px-2.5 py-0.5 font-sans-tc text-xs font-bold text-white">
                   {count === 0 ? "無特定原型建築" : `原型 ${count} 處`}
                 </span>
                 {count > 0 && (
@@ -272,14 +272,14 @@ export default function CastleResearch({
                   {reference && (
                     <>
                       {/* 標題樣式對齊遊戲資訊頁 InfoSection 的標準寫法：金色短豎條＋文字 */}
-                      <h3 className="mb-2 flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                      <h3 className="mb-2 flex items-center gap-1.5 font-sans-tc text-base font-black text-brown">
                         <span
                           aria-hidden
                           className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
                         />
                         設計考據
                       </h3>
-                      <p className="mb-6 text-justify font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                      <p className="mb-6 text-justify font-serif-tc text-[14.5px] leading-relaxed text-brown">
                         {reference}
                       </p>
                       <div className="mb-6 h-px bg-border-gold/60" />
@@ -292,7 +292,7 @@ export default function CastleResearch({
                       )}
                       {/* 「現實原型建築」這個分類字樣不重複講，直接用建築本身的名稱當標題 */}
                       <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <h3 className="flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+                        <h3 className="flex items-center gap-1.5 font-sans-tc text-base font-black text-brown">
                           <span
                             aria-hidden
                             className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
@@ -316,14 +316,14 @@ export default function CastleResearch({
                             />
                           </div>
                         )}
-                        <p className="min-w-0 flex-1 text-justify font-sans-tc text-[14.5px] leading-relaxed text-brown">
+                        <p className="min-w-0 flex-1 text-justify font-serif-tc text-[14.5px] leading-relaxed text-brown">
                           {building.note[0]}
                         </p>
                       </div>
                       {building.note.slice(1).map((paragraph, i) => (
                         <p
                           key={i}
-                          className="mt-4 text-justify font-sans-tc text-[14.5px] leading-relaxed text-brown"
+                          className="mt-4 text-justify font-serif-tc text-[14.5px] leading-relaxed text-brown"
                         >
                           {paragraph}
                         </p>
@@ -339,10 +339,10 @@ export default function CastleResearch({
                     <CastleResearchWipIcon className="h-[26px] w-[26px] text-gold-dark" />
                   </div>
                   <div>
-                    <p className="mb-2 font-serif-tc text-base font-black text-brown">
+                    <p className="mb-2 font-sans-tc text-base font-black text-brown">
                       {buildingWord}考究頁面仍在施工中
                     </p>
-                    <p className="mx-auto max-w-[400px] font-sans-tc text-sm leading-relaxed text-brown-soft">
+                    <p className="mx-auto max-w-[400px] font-serif-tc text-sm leading-relaxed text-brown-soft">
                       這座{buildingWord}的考據內容還在查證與撰寫中，補齊之後會換成完整的圖文說明，敬請見諒。
                     </p>
                   </div>

@@ -17,7 +17,7 @@ export default function MonasteryIndexRow({
       className="group flex min-h-16 items-center gap-4 border-b border-border-gold px-1 py-4 transition-colors hover:bg-parchment-panel"
       style={{ breakInside: "avoid" }}
     >
-      <span className="hidden w-6 shrink-0 font-serif-tc text-sm font-bold tabular-nums text-gold-dark sm:inline-block">
+      <span className="hidden w-6 shrink-0 font-sans-tc text-sm font-bold tabular-nums text-gold-dark sm:inline-block">
         {String(index + 1).padStart(2, "0")}
       </span>
 
@@ -34,13 +34,13 @@ export default function MonasteryIndexRow({
       </span>
 
       <span className="min-w-0 flex-1 truncate">
-        <span className="block font-sans-tc text-base font-black text-brown transition-colors group-hover:text-gold-dark">
+        <span className="block font-serif-tc text-base font-black text-brown transition-colors group-hover:text-gold-dark">
           {group.styleName}
         </span>
         <span className="block truncate font-mono text-[11px] text-brown-soft">{group.nameEn}</span>
       </span>
 
-      <span className="hidden shrink-0 font-serif-tc text-sm font-bold text-gold-dark sm:inline-block">
+      <span className="hidden shrink-0 font-sans-tc text-sm font-bold text-gold-dark sm:inline-block">
         閱讀 →
       </span>
       <span aria-hidden className="shrink-0 text-xl font-bold text-gold-dark sm:hidden">

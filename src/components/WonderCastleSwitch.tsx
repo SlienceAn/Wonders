@@ -53,7 +53,7 @@ export default function WonderCastleSwitch({
               role="tab"
               aria-selected={mode === key}
               onClick={() => setMode(key)}
-              className={`flex h-8 w-11 items-center justify-center rounded-[10px] font-serif-tc text-xs font-bold transition-colors duration-100 active:scale-95 ${
+              className={`flex h-8 w-11 items-center justify-center rounded-[10px] font-sans-tc text-xs font-bold transition-colors duration-100 active:scale-95 ${
                 mode === key ? "bg-gold-dark text-white active:opacity-80" : "text-brown-soft active:bg-white/60"
               }`}
             >
@@ -62,7 +62,7 @@ export default function WonderCastleSwitch({
           ))}
         </div>
 
-        <h2 className="text-center font-serif-tc text-[26px] font-bold text-brown">
+        <h2 className="text-center font-sans-tc text-[26px] font-bold text-brown">
           {mode === "wonder" ? "奇觀" : castleWord}
           {label && <span className="ml-1.5 text-base font-bold text-gold-dark">（{label}）</span>}
         </h2>

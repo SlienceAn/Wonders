@@ -36,7 +36,7 @@ export default function ArticleAccordion({
   return (
     <div className="overflow-hidden rounded-lg border border-border-gold bg-white">
       {visibleIntro && (
-        <div className="prose-wonder max-w-none border-b border-border-gold px-4 py-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+        <div className="prose-wonder max-w-none border-b border-border-gold px-4 py-4 font-serif-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={articleMarkdownComponents}>
             {intro}
           </ReactMarkdown>
@@ -52,7 +52,7 @@ export default function ArticleAccordion({
               aria-expanded={openKey === "info"}
               className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
             >
-              <span className="font-serif-tc text-base font-bold text-brown">
+              <span className="font-sans-tc text-base font-bold text-brown">
                 {infoTitle}
               </span>
               <svg
@@ -86,7 +86,7 @@ export default function ArticleAccordion({
                 aria-expanded={isOpen}
                 className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
               >
-                <span className="font-serif-tc text-base font-bold text-brown">
+                <span className="font-sans-tc text-base font-bold text-brown">
                   {section.heading}
                 </span>
                 <svg
@@ -105,7 +105,7 @@ export default function ArticleAccordion({
                 </svg>
               </button>
               {isOpen && (
-                <div className="prose-wonder max-w-none px-4 pb-4 font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+                <div className="prose-wonder max-w-none px-4 pb-4 font-serif-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   <ReactMarkdown remarkPlugins={[remarkGfm]} components={articleMarkdownComponents}>
                     {section.body}
                   </ReactMarkdown>

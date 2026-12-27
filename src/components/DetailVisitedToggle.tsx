@@ -58,7 +58,7 @@ export default function DetailVisitedToggle({ nameEn }: { nameEn: string }) {
       onClick={() => toggleVisited(nameEn)}
       aria-pressed={visited}
       title={visited ? "已標記到訪，點擊取消" : "標記已到訪"}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 font-serif-tc text-sm font-bold transition-colors duration-100 active:scale-95 ${
+      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 font-sans-tc text-sm font-bold transition-colors duration-100 active:scale-95 ${
         visited
           ? "border-gold-dark bg-parchment-header text-brown"
           : "border-border-gold bg-white text-brown-soft hover:border-gold-dark hover:text-gold-dark"

@@ -29,8 +29,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif-tc: var(--font-noto-sans-tc);
-  --font-sans-tc: var(--font-noto-serif-tc);
+  --font-serif-tc: var(--font-noto-serif-tc);
+  --font-sans-tc: var(--font-noto-sans-tc);
 
   --color-parchment: var(--parchment);
   --color-parchment-panel: var(--parchment-panel);
@@ -45,9 +45,9 @@
 
 /* 預設字體改成 Noto Sans TC，不再是 Arial：Arial 根本沒有中文字符，所有沒指定字體的中文
    都會 fallback 到系統字（Windows 是微軟正黑、macOS 是蘋方），於是同一個畫面上有加
-   font-serif-tc 的標題是 Noto Sans TC、旁邊沒加的內文卻是系統字，看起來就是字體很亂——
+   font-sans-tc 的標題是 Noto Sans TC、旁邊沒加的內文卻是系統字，看起來就是字體很亂——
    而且各台電腦長得還不一樣。Latin 部分 Noto Sans TC 同樣是無襯線，換過去幾乎沒有視覺差。
-   需要襯線閱讀體的長文段落自己加 font-sans-tc（＝Noto Serif TC，命名在 @theme 裡是反的）。 */
+   需要襯線閱讀體的長文段落用 font-serif-tc（＝Noto Serif TC）。 */
 body {
   background: var(--background);
   color: var(--foreground);

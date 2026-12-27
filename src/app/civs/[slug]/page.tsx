@@ -62,7 +62,13 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const civ = getCivBySlug(slug);
-  return { title: civ ? `${civ.nameZh} ${civ.nameEn}` : "找不到文明" };
+  if (!civ) {
+    return { title: "找不到文明" };
+  }
+  return {
+    title: `${civ.nameZh} ${civ.nameEn}`,
+    description: civ.desc,
+  };
 }
 
 // 遊戲資訊頁右欄整合成一張卡片，內部用虛線分隔小節（而不是每段各自一張獨立卡片），
@@ -72,7 +78,7 @@ function InfoSheet({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-0 flex-col 2xl:h-full">
       <ScrollFadeBox className="2xl:h-full">
         <div
-          className="flex flex-col font-sans-tc
+          className="flex flex-col font-serif-tc
             [&>section]:mb-3.5 [&>section]:border-b [&>section]:border-dashed [&>section]:border-border-gold [&>section]:pb-3.5
             [&>section:last-child]:mb-0 [&>section:last-child]:border-b-0 [&>section:last-child]:pb-0"
         >
@@ -93,7 +99,7 @@ function InfoSection({
   return (
     <section>
       {heading && (
-        <p className="mb-2 flex items-center gap-1.5 font-serif-tc text-base font-black text-brown">
+        <p className="mb-2 flex items-center gap-1.5 font-sans-tc text-base font-black text-brown">
           <span
             aria-hidden
             className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
@@ -192,7 +198,7 @@ function HistoricalBasisSection({
               <span aria-hidden className="text-[6px] text-gold-dark">
                 ●
               </span>
-              <span className="font-serif-tc font-black text-brown">
+              <span className="font-sans-tc font-black text-brown">
                 {entry.nameZh}
               </span>
               <span className="font-mono text-xs text-gold-dark">
@@ -216,14 +222,14 @@ function DescQuoteSection({ text }: { text: string }) {
       <div className="relative mb-1 px-8 py-7">
         <span
           aria-hidden
-          className="absolute left-1 top-1 font-serif-tc text-4xl font-black leading-none text-gold-light"
+          className="absolute left-1 top-1 font-sans-tc text-4xl font-black leading-none text-gold-light"
         >
           “
         </span>
         <p className="text-base italic leading-relaxed text-brown">{text}</p>
         <span
           aria-hidden
-          className="absolute bottom-1 right-1 font-serif-tc text-4xl font-black leading-none text-gold-light"
+          className="absolute bottom-1 right-1 font-sans-tc text-4xl font-black leading-none text-gold-light"
         >
           ”
         </span>
@@ -434,7 +440,7 @@ function WonderModelCard({
 }) {
   return (
     <div>
-      <p className="mb-2 text-center font-serif-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
+      <p className="mb-2 text-center font-sans-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
         遊戲內奇觀模型
       </p>
       <div className="relative h-[150px] overflow-hidden rounded border border-border-gold bg-white">
@@ -457,7 +463,7 @@ function WonderLocationCard({
 }) {
   return (
     <div>
-      <p className="mb-2 text-center font-serif-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
+      <p className="mb-2 text-center font-sans-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
         所在位置
       </p>
       <Lightbox
@@ -489,7 +495,7 @@ function WonderPreservationCard({
   if (!status) return null;
   return (
     <div>
-      <p className="mb-2 text-center font-serif-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
+      <p className="mb-2 text-center font-sans-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
         保存狀況
       </p>
       <div className="flex flex-col items-center gap-1.5 rounded border border-border-gold bg-parchment-panel px-3 py-3">
@@ -513,7 +519,7 @@ function WonderPhotoCard({
 }) {
   return (
     <div>
-      <p className="mb-2 text-center font-serif-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
+      <p className="mb-2 text-center font-sans-tc text-xs font-bold tracking-[0.1em] text-gold-dark">
         現場照片
       </p>
       {photoSrc ? (
@@ -587,14 +593,14 @@ function WonderArticleHeader({
   ];
   return (
     <div className="mb-5 shrink-0">
-      <p className="mb-1.5 font-serif-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
+      <p className="mb-1.5 font-sans-tc text-xs font-bold tracking-[0.16em] text-gold-dark">
         奇觀歷史 · WONDER HISTORY
       </p>
-      <h1 className="font-serif-tc text-[26px] font-black leading-tight text-brown xl:text-[28px]">
+      <h1 className="font-sans-tc text-[26px] font-black leading-tight text-brown xl:text-[28px]">
         {wonderName}
       </h1>
       {leadParagraph && (
-        <div className="prose-wonder mt-2.5 max-w-[680px] font-sans-tc text-[14.5px] leading-relaxed text-brown-soft [&>p]:mb-0 [&>p]:text-[14.5px]">
+        <div className="prose-wonder mt-2.5 max-w-[680px] font-serif-tc text-[14.5px] leading-relaxed text-brown-soft [&>p]:mb-0 [&>p]:text-[14.5px]">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {leadParagraph}
           </ReactMarkdown>
@@ -650,7 +656,7 @@ function WonderSectionNav({
         <a
           key={heading}
           href={`#${slugifyHeading(heading, idPrefix)}`}
-          className="shrink-0 rounded-full px-3.5 py-1.5 font-sans-tc text-[12.5px] font-bold text-brown-soft transition-colors duration-100 hover:bg-parchment-panel hover:text-brown active:scale-95"
+          className="shrink-0 rounded-full px-3.5 py-1.5 font-serif-tc text-[12.5px] font-bold text-brown-soft transition-colors duration-100 hover:bg-parchment-panel hover:text-brown active:scale-95"
         >
           {heading}
         </a>
@@ -773,7 +779,7 @@ export default async function CivDetailPage({
         <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
           {wonder?.worldWonder && (
             <div className="shrink-0">
-              <h2 className="truncate text-center font-serif-tc text-[26px] font-bold text-brown">
+              <h2 className="truncate text-center font-sans-tc text-[26px] font-bold text-brown">
                 {wonder.worldWonder}
               </h2>
             </div>
@@ -789,7 +795,7 @@ export default async function CivDetailPage({
 
           <div className="mx-auto grid w-full max-w-sm shrink-0 grid-cols-2 gap-3 sm:max-w-md">
             <div>
-              <h2 className="mb-2 truncate text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+              <h2 className="mb-2 truncate text-center font-sans-tc text-sm font-bold text-brown sm:text-base">
                 {location}
               </h2>
               <Lightbox
@@ -806,7 +812,7 @@ export default async function CivDetailPage({
               </Lightbox>
             </div>
             <div>
-              <h2 className="mb-2 text-center font-serif-tc text-sm font-bold text-brown sm:text-base">
+              <h2 className="mb-2 text-center font-sans-tc text-sm font-bold text-brown sm:text-base">
                 現存奇觀樣貌
               </h2>
               {realWonderPhoto ? (
@@ -873,7 +879,7 @@ export default async function CivDetailPage({
           <div className="flex flex-col">
             {!wonderArticle && (
               <div className="mb-2 shrink-0">
-                <h2 className="font-serif-tc text-lg font-bold text-brown">
+                <h2 className="font-sans-tc text-lg font-bold text-brown">
                   文明特色
                 </h2>
               </div>
@@ -884,7 +890,7 @@ export default async function CivDetailPage({
                 sections={articleSections.sections}
               />
             ) : (
-              <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft">
+              <p className="font-serif-tc text-[15px] leading-relaxed text-brown-soft">
                 {civ.desc}
               </p>
             )}
@@ -930,7 +936,7 @@ export default async function CivDetailPage({
                 topClassName="top-16"
                 idPrefix="tablet-"
               />
-              <div className="prose-wonder max-w-[680px] font-sans-tc text-[15px] leading-relaxed text-brown-soft">
+              <div className="prose-wonder max-w-[680px] font-serif-tc text-[15px] leading-relaxed text-brown-soft">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={createArticleMarkdownComponents("tablet-")}
@@ -940,7 +946,7 @@ export default async function CivDetailPage({
               </div>
             </>
           ) : (
-            <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft">
+            <p className="font-serif-tc text-[15px] leading-relaxed text-brown-soft">
               {civ.desc}
             </p>
           )}
@@ -983,7 +989,7 @@ export default async function CivDetailPage({
               {articleSections ? (
                 <>
                   <WonderSectionNav headings={wonderSectionHeadings} />
-                  <div className="prose-wonder max-w-[680px] font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+                  <div className="prose-wonder max-w-[680px] font-serif-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={articleMarkdownComponents}
@@ -993,7 +999,7 @@ export default async function CivDetailPage({
                   </div>
                 </>
               ) : (
-                <p className="font-sans-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
+                <p className="font-serif-tc text-[15px] leading-relaxed text-brown-soft xl:text-[17px]">
                   {civ.desc}
                 </p>
               )}
@@ -1154,7 +1160,7 @@ export default async function CivDetailPage({
                   // 圖徽圖片已經移到右欄「文明圖徽」小節顯示，標題列不再重複放一次
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <h1 className="truncate font-serif-tc text-lg font-black text-brown sm:text-[26px]">
+                      <h1 className="truncate font-sans-tc text-lg font-black text-brown sm:text-[26px]">
                         {civ.nameZh}
                         <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
                           {civ.nameEn}

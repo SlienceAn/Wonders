@@ -17,8 +17,8 @@ export default function TourInfoPlaceholder() {
     <section>
       <div className="flex items-center gap-2.5 rounded-lg border border-dashed border-border-gold bg-parchment-panel px-3.5 py-3">
         <TourIcon className="h-[18px] w-[18px] shrink-0 text-brown-soft/50" />
-        <span className="font-serif-tc text-sm font-bold text-brown-soft">跟團行程</span>
-        <span className="ml-auto shrink-0 rounded-full bg-parchment-header px-2.5 py-0.5 font-serif-tc text-[11px] font-bold text-brown">
+        <span className="font-sans-tc text-sm font-bold text-brown-soft">跟團行程</span>
+        <span className="ml-auto shrink-0 rounded-full bg-parchment-header px-2.5 py-0.5 font-sans-tc text-[11px] font-bold text-brown">
           即將推出
         </span>
       </div>

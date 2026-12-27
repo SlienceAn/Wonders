@@ -69,7 +69,7 @@ export default function Error({
         </svg>
       </div>
 
-      <h1 className="font-serif-tc text-xl font-bold text-brown">
+      <h1 className="font-sans-tc text-xl font-bold text-brown">
         暫時出了一點問題
       </h1>
       <p className="mb-6 max-w-xs text-sm leading-relaxed text-brown-soft">

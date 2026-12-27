@@ -128,7 +128,7 @@ export default function DetailViewSwitch({
             <button
               type="button"
               onClick={backToInfo}
-              className="flex min-h-11 items-center gap-1.5 rounded-full border border-border-gold px-4 font-serif-tc text-sm font-bold text-brown-soft transition-colors hover:border-gold-dark hover:text-brown active:scale-95"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-border-gold px-4 font-sans-tc text-sm font-bold text-brown-soft transition-colors hover:border-gold-dark hover:text-brown active:scale-95"
             >
               <BackArrowIcon className="h-[15px] w-[15px]" />
               返回遊戲資訊

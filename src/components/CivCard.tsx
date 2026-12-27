@@ -66,7 +66,7 @@ export default function CivCard({
           )}
         </div>
         <div className="flex max-w-full items-baseline gap-x-1">
-          <span className="shrink-0 font-serif-tc text-sm font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
+          <span className="shrink-0 font-sans-tc text-sm font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
             {nameZh}
           </span>
           <span className="min-w-0 truncate text-[11px] text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
@@ -101,7 +101,7 @@ export default function CivCard({
         </div>
 
         <div className="mb-4 mt-4 flex flex-wrap items-baseline font-bold gap-x-1.5 pr-11">
-          <span className="font-serif-tc text-lg font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
+          <span className="font-sans-tc text-lg font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
             {nameZh}
           </span>
           <span className="text-sm text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">

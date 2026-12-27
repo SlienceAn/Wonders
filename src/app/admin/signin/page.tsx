@@ -79,7 +79,7 @@ export default async function AdminSignInPage({
         />
         <div className="relative z-10">
           <p className="mb-5 text-[11px] font-extrabold tracking-[0.16em] text-[#d9bd86]">AESTHETICS · ADMIN</p>
-          <h1 className="mb-4 font-sans-tc text-4xl font-black leading-tight">美學遠征隊</h1>
+          <h1 className="mb-4 font-serif-tc text-4xl font-black leading-tight">美學遠征隊</h1>
           <p className="max-w-[34ch] text-[13.5px] leading-relaxed text-[#a89a7d]">
             管理每個文明的資料、城堡與奇觀圖片——這裡是編輯內容的地方，不是給訪客看的頁面。
           </p>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,8 +26,11 @@ const notoSansTC = Noto_Sans_TC({
 });
 
 export const metadata: Metadata = {
-  title: "Aesthetic Expedition",
-  description: "AoE II World Wonders",
+  title: {
+    default: "世界奇觀 Wonders",
+    template: "%s｜世界奇觀 Wonders",
+  },
+  description: "世紀帝國 II 文明圖鑑——59 個文明的奇觀歷史、城堡考究與遊戲資訊。",
   appleWebApp: {
     title: "世界奇觀",
     statusBarStyle: "black-translucent",
@@ -43,7 +47,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="zh-Hant"
       className={`${geistSans.variable} ${geistMono.variable} ${notoSerifTC.variable} ${notoSansTC.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

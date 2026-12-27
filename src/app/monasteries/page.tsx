@@ -16,7 +16,7 @@ export default async function MonasteryIndexPage() {
       <MonasteryTopBar showIndexLink={false} />
 
       <div className="shrink-0 px-4 pb-2 pt-6 text-center sm:px-8">
-        <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+        <h1 className="font-sans-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
           修道院總覽
         </h1>
         <p className="mt-1 text-xs italic tracking-wide text-brown-soft md:text-sm">

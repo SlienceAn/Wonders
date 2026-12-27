@@ -63,7 +63,7 @@ export default function MonasteryTopBar({
             height={30}
             className="h-[30px] w-[30px] shrink-0 rounded-lg"
           />
-          <span className="hidden font-serif-tc text-sm font-black sm:inline">世界奇觀</span>
+          <span className="hidden font-sans-tc text-sm font-black sm:inline">世界奇觀</span>
         </Link>
 
         <div className="hidden h-6 w-px shrink-0 bg-border-gold sm:block" aria-hidden />
@@ -71,13 +71,13 @@ export default function MonasteryTopBar({
         {showIndexLink ? (
           <Link
             href="/monasteries"
-            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border-gold px-3 font-serif-tc text-[13px] font-bold text-brown transition-colors hover:border-gold-dark hover:text-gold-dark sm:px-4"
+            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border-gold px-3 font-sans-tc text-[13px] font-bold text-brown transition-colors hover:border-gold-dark hover:text-gold-dark sm:px-4"
           >
             <ListIcon className="h-4 w-4 shrink-0" />
             <span className="hidden sm:inline">修道院索引</span>
           </Link>
         ) : (
-          <span className="flex min-h-11 shrink-0 items-center font-serif-tc text-[13px] font-bold text-brown">
+          <span className="flex min-h-11 shrink-0 items-center font-sans-tc text-[13px] font-bold text-brown">
             修道院索引
           </span>
         )}
@@ -91,7 +91,7 @@ export default function MonasteryTopBar({
         <Link
           href="/monasteries/random"
           prefetch={false}
-          className="ml-auto flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold-dark px-3.5 font-serif-tc text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-brown active:scale-95 sm:px-4"
+          className="ml-auto flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold-dark px-3.5 font-sans-tc text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-brown active:scale-95 sm:px-4"
         >
           <DiceIcon className="h-[15px] w-[15px] shrink-0" />
           {counter ? "換一個" : "隨機一篇"}

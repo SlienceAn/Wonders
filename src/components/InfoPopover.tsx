@@ -68,7 +68,7 @@ export default function InfoPopover({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-2.5 flex items-start justify-between gap-3">
-              <p className="font-serif-tc text-base font-black text-brown">{title}</p>
+              <p className="font-sans-tc text-base font-black text-brown">{title}</p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}

@@ -160,7 +160,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
               height={34}
               className="h-8 w-8 shrink-0 rounded-lg sm:h-9 sm:w-9"
             />
-            <span className="hidden font-serif-tc text-lg font-black text-white sm:inline">
+            <span className="hidden font-sans-tc text-lg font-black text-white sm:inline">
               世界奇觀
             </span>
           </Link>
@@ -174,7 +174,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
           >
             <span
               aria-current="page"
-              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full bg-white px-3 font-serif-tc text-xs font-bold text-gold-dark sm:min-h-11 sm:flex-none sm:px-6 sm:text-sm"
+              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full bg-white px-3 font-sans-tc text-xs font-bold text-gold-dark sm:min-h-11 sm:flex-none sm:px-6 sm:text-sm"
             >
               <span className="truncate sm:hidden">文明</span>
               <span className="hidden truncate sm:inline">文明總覽</span>
@@ -182,7 +182,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             <Link
               href="/monasteries/random"
               prefetch={false}
-              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full px-3 font-serif-tc text-xs font-bold text-white/80 transition-colors duration-100 hover:text-white active:scale-95 sm:min-h-11 sm:flex-none sm:px-6 sm:text-sm"
+              className="flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-full px-3 font-sans-tc text-xs font-bold text-white/80 transition-colors duration-100 hover:text-white active:scale-95 sm:min-h-11 sm:flex-none sm:px-6 sm:text-sm"
             >
               <span className="truncate sm:hidden">修道院</span>
               <span className="hidden truncate sm:inline">修道院總覽</span>
@@ -294,7 +294,7 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
       </div>
 
       <div className="shrink-0 px-4 pb-2 pt-6 text-center sm:px-8">
-        <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+        <h1 className="font-sans-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
           文明總覽
         </h1>
         <p className="mt-1 text-xs italic tracking-wide text-brown-soft md:text-sm">

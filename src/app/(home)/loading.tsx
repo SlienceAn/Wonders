@@ -39,7 +39,7 @@ export default function Loading() {
             >
               ⛩
             </span>
-            <span className="font-serif-tc text-base font-black text-brown">世界奇觀</span>
+            <span className="font-sans-tc text-base font-black text-brown">世界奇觀</span>
           </div>
 
           <div className="hidden items-center gap-5 md:flex">
@@ -65,7 +65,7 @@ export default function Loading() {
       </div>
 
       <div className="shrink-0 px-4 pb-2 pt-6 text-center sm:px-8">
-        <h1 className="font-serif-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
+        <h1 className="font-sans-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
           文明總覽
         </h1>
         <p className="mt-1 text-xs italic tracking-wide text-brown-soft md:text-sm">

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "美學遠征隊",
-    short_name: "美學遠征隊",
+    name: "世界奇觀 Wonders",
+    short_name: "世界奇觀",
     description: "AoE II World Wonders — 世紀帝國 II 文明與世界奇觀導覽",
     start_url: "/",
     display: "standalone",

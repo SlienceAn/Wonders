@@ -8,19 +8,21 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "images", "civs");
 
 // 資料夾別的最大寬度上限：依實際顯示尺寸抓一個保守值（含 retina 2x 空間），
-// 新增圖片資料夾類型時可以在這裡補一筆，沒列到的用預設值
+// 新增圖片資料夾類型時可以在這裡補一筆，沒列到的用預設值。
+// 現況每個文明是 public/images/civs/<slug>/<type>/ 兩層結構，所以比對的是
+// 資料夾路徑「最後一段」（type），不是整個相對路徑，不然 <slug>/<type> 永遠對不上。
 const MAX_WIDTH_BY_DIR = {
-  real_wonders: 900,
-  icons: 400,
-  ui_icon: 500,
-  castle: 1400,
+  wonders: 900, // 奇觀 3D 模型主圖（卡片縮圖＋詳細頁 hero 共用）
+  icon: 400,
+  castle: 1000,
+  emblem: 500,
   monastery: 1000,
-  ".": 1400, // 根目錄：奇觀 3D 模型主圖
 };
 const DEFAULT_MAX_WIDTH = 1400;
 
 function maxWidthFor(relDir) {
-  return MAX_WIDTH_BY_DIR[relDir] ?? DEFAULT_MAX_WIDTH;
+  const type = relDir.split(path.sep).pop();
+  return MAX_WIDTH_BY_DIR[type] ?? DEFAULT_MAX_WIDTH;
 }
 
 async function walk(dir) {
