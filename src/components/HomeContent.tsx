@@ -1,10 +1,9 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import CivCard from "@/components/CivCard";
+import SiteHeader from "@/components/SiteHeader";
 import {
   FILTER_REGIONS,
   getFilterRegion,
@@ -13,8 +12,6 @@ import {
   type FilterRegion,
 } from "@/lib/civMeta";
 import { useVisitedSet } from "@/lib/visited";
-import IconTooltip from "@/components/IconTooltip";
-import VisitedProgress from "@/components/VisitedProgress";
 
 export type CivWithAssets = {
   nameZh: string;
@@ -86,27 +83,6 @@ function DiceIcon({ className }: { className?: string }) {
       <circle cx="7.2" cy="7.2" r="1.05" fill="currentColor" stroke="none" />
       <circle cx="12.8" cy="7.2" r="1.05" fill="currentColor" stroke="none" />
       <circle cx="12.8" cy="12.8" r="1.05" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function AdminIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      className={className}
-      aria-hidden
-    >
-      <line x1="3" y1="6" x2="17" y2="6" />
-      <circle cx="8" cy="6" r="1.7" fill="currentColor" stroke="none" />
-      <line x1="3" y1="10" x2="17" y2="10" />
-      <circle cx="13" cy="10" r="1.7" fill="currentColor" stroke="none" />
-      <line x1="3" y1="14" x2="17" y2="14" />
-      <circle cx="6" cy="14" r="1.7" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -221,83 +197,11 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
-      {/* 頂欄：薄棕底（parchment-header）只包這一列，不跟標題區共用——品牌／導覽在左，
-          精簡搜尋框＋已到訪進度在右 */}
-      <div className="shrink-0 bg-parchment-header">
-        <div className="mx-auto flex w-full max-w-[1200px] items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
-          <div className="flex shrink-0 items-center gap-2">
-            <Link href="/" className="flex items-center" aria-label="回首頁">
-              <Image
-                src="/icons/icon_192.png"
-                alt=""
-                width={28}
-                height={28}
-                className="h-7 w-7 shrink-0 rounded-full"
-              />
-            </Link>
-            <span className="hidden font-sans-tc text-sm font-black text-brown sm:inline">
-              世界奇觀
-              <span className="ml-1 text-[11px] font-medium text-brown-soft">WONDERS</span>
-            </span>
-          </div>
-
-          <nav aria-label="總覽切換" className="flex min-w-0 items-center gap-1">
-            <span
-              aria-current="page"
-              className="flex min-h-8 items-center whitespace-nowrap rounded-lg bg-gold-dark px-3 font-sans-tc text-xs font-bold text-white sm:text-[13px]"
-            >
-              文明總覽
-            </span>
-            <Link
-              href="/monasteries/random"
-              prefetch={false}
-              className="flex min-h-8 items-center whitespace-nowrap rounded-lg px-3 font-sans-tc text-xs font-bold text-brown-soft transition-colors duration-100 hover:text-brown active:scale-95 sm:text-[13px]"
-            >
-              修道院
-            </Link>
-          </nav>
-
-          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
-            <div className="hidden h-9 items-center gap-1.5 rounded-lg border border-border-gold bg-white px-3 shadow-sm sm:flex sm:w-[190px]">
-              <SearchIcon className="h-3.5 w-3.5 shrink-0 text-brown-soft" />
-              <input
-                type="text"
-                value={searchInput}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="搜尋文明、奇觀…"
-                className="w-full bg-transparent text-xs text-brown-soft outline-none placeholder:text-brown-soft/60"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => updateParams({ visited: onlyUnvisited ? null : "1" })}
-              aria-pressed={onlyUnvisited}
-              aria-label="只看未到訪的文明"
-              className={`flex shrink-0 items-center gap-1.5 rounded-full px-1.5 py-1 transition-colors hover:bg-black/5 active:scale-95 ${
-                onlyUnvisited ? "bg-black/5" : ""
-              }`}
-            >
-              <VisitedProgress visited={visited.size} total={civs.length} tone="light" />
-              <span className="hidden font-sans-tc text-xs font-bold text-brown sm:inline">
-                已到訪 {visited.size} / {civs.length}
-              </span>
-            </button>
-
-            {process.env.NODE_ENV === "development" && (
-              <IconTooltip label="後台管理">
-                <Link
-                  href="/admin"
-                  aria-label="後台管理"
-                  className="hidden h-8 w-8 items-center justify-center rounded-full text-brown-soft/70 transition-colors hover:text-brown md:flex"
-                >
-                  <AdminIcon className="h-4 w-4" />
-                </Link>
-              </IconTooltip>
-            )}
-          </div>
-        </div>
-      </div>
+      <SiteHeader
+        totalCount={civs.length}
+        search={{ value: searchInput, onChange: handleSearchChange }}
+        onToggleUnvisited={() => updateParams({ visited: onlyUnvisited ? null : "1" })}
+      />
 
       {/* 標題區：回到一般頁面底色（bg-parchment，跟下面工具列、卡片區同一塊），不是
           頂欄那塊棕底的延伸——靠左對齊；右側放三個統計數字，是這座圖鑑收錄規模的

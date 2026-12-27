@@ -1,4 +1,3 @@
-import Link from "next/link";
 import DetailImageBox from "@/components/DetailImageBox";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
 
@@ -139,37 +138,6 @@ function PrototypeSidebar({
   );
 }
 
-// 「城堡考究／奇觀歷史」分頁：獨立一張卡片，不跟標題列或下面的清單／正文共邊——這是部落格
-// 版面的分類切換，點擊即導航到對應子路由（原則二），不是 client state。沒有奇觀資料的
-// 文明只顯示「OO考究」一個分頁。
-function ViewTabs({
-  buildingWord,
-  hasWonderHistory,
-  historyHref,
-}: {
-  buildingWord: string;
-  hasWonderHistory: boolean;
-  historyHref: string;
-}) {
-  return (
-    // 寬度跟左邊側欄同寬（280px）；分頁平分寬度。上下間距交給外層 leftCol 的 gap-4，
-    // 這裡不再自己留 mb-4（否則跟 gap 疊加變兩倍）
-    <div className="hidden lg:flex lg:w-[280px] lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-border-gold lg:bg-white lg:p-1 lg:shadow-sm">
-      <span className="flex-1 rounded-lg bg-gold-dark px-5 py-2 text-center font-sans-tc text-sm font-black text-white">
-        {buildingWord}考究
-      </span>
-      {hasWonderHistory && (
-        <Link
-          href={historyHref}
-          className="flex-1 rounded-lg px-5 py-2 text-center font-sans-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
-        >
-          奇觀歷史
-        </Link>
-      )}
-    </div>
-  );
-}
-
 // 城堡考究分頁：側欄（模型圖＋原型清單）維持既有版面。正文卡片預設仍顯示「施工中」提示——
 // 大多數文明的考據文字（reference）雖然已經有了，但「現實原型建築」科普（realBuildings）還沒有，
 // 只有補齊 realBuildings 的文明才會換成「設計考據／現實原型建築」正文，其餘維持施工中，
@@ -182,8 +150,6 @@ export default function CastleResearch({
   reference,
   buildingWord = "城堡",
   buildingWordEn = "Castle",
-  hasWonderHistory = false,
-  historyHref,
   realBuildings = [],
 }: {
   civZh: string;
@@ -196,10 +162,6 @@ export default function CastleResearch({
   /** 編年史文明的這座建築在遊戲中叫「堡壘」（Fort）而非「城堡」（Castle） */
   buildingWord?: string;
   buildingWordEn?: string;
-  /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
-  hasWonderHistory?: boolean;
-  /** 「奇觀歷史」分頁連去的子路由，hasWonderHistory 為 true 時才會用到 */
-  historyHref: string;
   /** 原型建築本身的現實科普，可能不只一座（如蒙古）；非空陣列時正文卡片才會換成正式內容，
    * 每座建築各自一個標題＋照片＋段落區塊，中間用分隔線隔開，空陣列時維持施工中提示 */
   realBuildings?: CastleRealBuilding[];
@@ -208,19 +170,12 @@ export default function CastleResearch({
   const title = `${civZh.replace(/人$/, "")}${buildingWord}`;
 
   return (
-    // lg+ 鋪一層跟卡片本身不同色的羊皮紙底，底下三張獨立卡片（分頁／清單／正文）才襯得出來，
+    // lg+ 鋪一層跟卡片本身不同色的羊皮紙底，底下兩張獨立卡片（清單／正文）才襯得出來，
     // 不然大家都是白底、卡片邊界會糊在一起分不出層次。頁面本身一律自然捲動（layout.tsx
     // 不再鎖高），lg 以上不分斷點都是同一套版型，不用再切 2xl 專屬的內部捲動樣式
     <div className="lg:bg-parchment-panel lg:p-6">
-      {/* 分頁列＋側欄收進同一個左欄直向堆疊，這個左欄再跟正文卡片並排（items-start）——
-          正文卡片的頂端因此直接對齊分頁列的頂端，不是對齊側欄的頂端（側欄比分頁列矮一截） */}
       <div className="lg:flex lg:items-start lg:gap-4">
         <div className="lg:flex lg:w-[280px] lg:shrink-0 lg:flex-col lg:gap-4">
-          <ViewTabs
-            buildingWord={buildingWord}
-            hasWonderHistory={hasWonderHistory}
-            historyHref={historyHref}
-          />
           <PrototypeSidebar
             prototypes={prototypes}
             modelSrc={modelSrc}

@@ -4,7 +4,6 @@ import {
   resolveCivCastle,
   resolveCivCastlePrototypes,
 } from "@/lib/civs";
-import { getCivWonder } from "@/lib/wonderOverrides";
 import { fetchWikiArticle } from "@/lib/wikipedia";
 import CastleResearch from "@/components/CastleResearch";
 
@@ -74,8 +73,6 @@ export default async function CivCastlePage({
     src: castlePrototypePhotos[i] ?? null,
   }));
 
-  const wonder = getCivWonder(civ);
-
   const castleWord = civ.isChronicles ? "堡壘" : "城堡";
   const castleWordEn = civ.isChronicles ? "Fort" : "Castle";
 
@@ -90,8 +87,6 @@ export default async function CivCastlePage({
       realBuildings={realBuildings}
       buildingWord={castleWord}
       buildingWordEn={castleWordEn}
-      hasWonderHistory={!!wonder?.worldWonder}
-      historyHref={`/civs/${slug}/history`}
     />
   );
 }

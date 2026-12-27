@@ -1,8 +1,11 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { civs, getCivBySlug, resolveCivCastle, slugify } from "@/lib/civs";
+import { getFilterRegion } from "@/lib/civMeta";
+import { getCivWonder } from "@/lib/wonderOverrides";
+import SiteHeader from "@/components/SiteHeader";
 import PreloadAdjacentCastle from "@/components/PreloadAdjacentCastle";
-import DetailHeader from "@/components/DetailHeader";
-import DetailHomeLink from "@/components/DetailHomeLink";
+import DetailTabs from "@/components/DetailTabs";
 import DetailVisitedToggle from "@/components/DetailVisitedToggle";
 import DetailBottomBar from "@/components/DetailBottomBar";
 import KeyboardCivNav from "@/components/KeyboardCivNav";
@@ -15,9 +18,18 @@ export function generateStaticParams() {
   return civs.map((civ) => ({ slug: slugify(civ.nameEn) }));
 }
 
-// 三視角（遊戲資訊／奇觀歷史／城堡考究）改成三個獨立子路由（page.tsx、history/page.tsx、
-// castle/page.tsx）共用的殼層：標題列、換文明導覽（鍵盤／滑動／箭頭／預載鄰近城堡圖）、
-// 手機版底部固定列，全部只需要掛載一次，不會因為切換視角重新渲染。
+function TagPill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="flex h-6 shrink-0 items-center rounded-full bg-parchment-header px-2.5 text-xs font-bold text-brown">
+      {children}
+    </span>
+  );
+}
+
+// 三視角（遊戲資訊／奇觀歷史／城堡考究）共用的殼層：全站頂欄（跟首頁同一條，維持
+// 「同一個網站」的視覺連續性）、麵包屑、標題列（名稱＋分類標籤＋已到訪開關）、常駐
+// 三分頁列、換文明導覽（鍵盤／滑動／箭頭／預載鄰近城堡圖）、手機版底部固定列，全部
+// 只需要掛載一次，不會因為切換視角重新渲染。
 //
 // 原本外層容器鎖 2xl:h-screen + overflow-hidden，讓遊戲資訊／城堡考究頁在桌機用內部
 // 捲動（ScrollFadeBox）撐版面——但奇觀歷史這種長文閱讀頁被迫套用同一種鎖高內捲，使用者
@@ -51,8 +63,18 @@ export default async function CivDetailLayout({
     resolveCivCastle(nextCiv.nameEn),
   ]);
 
+  const wonder = getCivWonder(civ);
+  const castleWord = civ.isChronicles ? "堡壘" : "城堡";
+  const continent = getFilterRegion(civ.region);
+  const castlePrototypeLabel =
+    civ.castlePrototypeNames && civ.castlePrototypeNames.length > 1
+      ? `${civ.castlePrototypeNames.length} 處${castleWord}原型`
+      : civ.castlePrototypeNames?.[0];
+
   return (
     <div className="min-h-screen bg-parchment bg-[url(/images/paper.jpg)] bg-cover bg-center bg-no-repeat">
+      <SiteHeader totalCount={civs.length} />
+
       <div className="relative mx-auto w-full md:w-[80%] 2xl:max-w-[1200px]">
         <PreloadAdjacentCastle prevSrc={prevCastleImage} nextSrc={nextCastleImage} />
         {/* 桌機：鍵盤左右方向鍵切換上一個／下一個文明 */}
@@ -104,28 +126,49 @@ export default async function CivDetailLayout({
           </svg>
         </NavLink>
 
-        <div className="relative flex flex-col border border-border-gold bg-white shadow-sm">
-          <DetailHeader
-            backHref={`/civs/${slug}`}
-            headerBack={<DetailHomeLink />}
-            headerLeft={
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <h1 className="truncate font-sans-tc text-lg font-black text-brown sm:text-[26px]">
-                    {civ.nameZh}
-                    <span className="ml-1.5 text-sm font-medium text-brown-soft sm:text-base">
-                      {civ.nameEn}
-                    </span>
-                  </h1>
-                  {civ.isChronicles && <ChroniclesBadge />}
-                </div>
-                <span className="truncate text-[10px] font-bold uppercase tracking-wide text-gold-dark sm:text-xs">
-                  {civ.civType}
-                </span>
+        <div className="relative flex flex-col gap-4 px-4 py-5 sm:px-6">
+          {/* 麵包屑：回首頁的動線跟「目前在哪個分類」合併成一行，不再用單獨一顆圖示按鈕 */}
+          <nav aria-label="麵包屑" className="flex items-center gap-1.5 text-xs text-brown-soft">
+            <Link href="/" className="hover:text-brown hover:underline">
+              首頁
+            </Link>
+            <span aria-hidden>／</span>
+            {continent ? (
+              <Link href={`/?region=${continent}`} className="hover:text-brown hover:underline">
+                {continent}
+              </Link>
+            ) : (
+              <span>{civ.region}</span>
+            )}
+            <span aria-hidden>／</span>
+            <span className="font-bold text-brown">{civ.nameZh}</span>
+          </nav>
+
+          {/* 標題列：名稱＋英文名＋分類標籤，右側已到訪開關 */}
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-2">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-2">
+                <h1 className="font-sans-tc text-2xl font-black text-brown sm:text-[28px]">
+                  {civ.nameZh}
+                </h1>
+                <span className="text-base font-medium text-brown-soft">{civ.nameEn}</span>
+                {civ.isChronicles && <ChroniclesBadge />}
               </div>
-            }
-            headerToolbar={<DetailVisitedToggle nameEn={civ.nameEn} />}
-          />
+              <div className="flex flex-wrap items-center gap-1.5">
+                {continent && <TagPill>{continent}</TagPill>}
+                <TagPill>{civ.region}</TagPill>
+                <TagPill>{civ.civType}</TagPill>
+                {castlePrototypeLabel && <TagPill>{castlePrototypeLabel}</TagPill>}
+                <TagPill>{civ.expansion}</TagPill>
+              </div>
+            </div>
+            <DetailVisitedToggle nameEn={civ.nameEn} />
+          </div>
+
+          <DetailTabs slug={slug} hasWonderHistory={!!wonder?.worldWonder} castleWord={castleWord} />
+        </div>
+
+        <div className="relative flex flex-col border-t border-border-gold bg-white shadow-sm">
           <PageTransition>{children}</PageTransition>
         </div>
 

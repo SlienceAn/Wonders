@@ -15,7 +15,6 @@ import { getWonderLocation } from "@/lib/wonderLocations";
 import { getWonderArticle } from "@/lib/wonderArticle";
 import { splitArticleSections } from "@/lib/articleSections";
 import DetailImageBox from "@/components/DetailImageBox";
-import HistoryViewTabs from "@/components/HistoryViewTabs";
 import Lightbox from "@/components/Lightbox";
 import WonderMap from "@/components/WonderMap";
 import FadeImage from "@/components/FadeImage";
@@ -262,8 +261,6 @@ export default async function CivHistoryPage({
     ? [wonder.modernCountry, wonder.modernCity].filter(Boolean).join("，")
     : civ.region;
 
-  const castleWord = civ.isChronicles ? "堡壘" : "城堡";
-
   const wonderName = wonder?.worldWonder ?? civ.nameZh;
   const wonderLeadParagraph = articleSections?.sections[0]
     ? getLeadParagraph(articleSections.sections[0].body)
@@ -410,10 +407,6 @@ export default async function CivHistoryPage({
       {/* ============ 平板／桌機（lg+）：統一一套版型，不再分斷點各自排一次——
           正文＋右側 sticky 章節導覽／地圖，取代原本桌機專屬的鎖高內捲側欄 ============ */}
       <div className="hidden lg:block lg:bg-parchment-panel lg:p-6">
-        <div className="mb-5 flex items-start gap-4">
-          <HistoryViewTabs buildingWord={castleWord} castleHref={`/civs/${slug}/castle`} />
-        </div>
-
         <div className="mb-5 grid grid-cols-2 gap-4 rounded-xl border border-border-gold bg-white p-5 shadow-sm">
           <WonderModelCard
             src={heroImage}
