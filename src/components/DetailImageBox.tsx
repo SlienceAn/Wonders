@@ -19,11 +19,12 @@ type Props = {
 // 不再需要 WonderCastleViewer 原本的奇觀／城堡切換分頁邏輯。
 // 圖片可點擊放大成全螢幕燈箱檢視細節（共用 Lightbox 元件）。
 //
-// stretch 模式下 2xl 的高度上限訂在 1000px：遊戲資訊頁（WonderCastleSwitch 用這個框）的
-// 欄高現在由 CSS Grid 預設的 stretch 對齊跟著右欄文字內容走（civs/[slug]/page.tsx 的
-// 5fr/5fr 網格），不同文明的文字長短不一，欄高也跟著變。1000px 正好是原圖的寬度（53 張
-// 城堡圖的中位數 984），放大到這個尺寸不會有明顯失真；再高的欄位則交給 object-contain
-// 置中，圖片下方留白屬預期行為，不用再為了吃滿整欄去放寬上限。
+// stretch 模式（遊戲資訊頁的主視覺）曾經讓圖框跟著 CSS Grid 的 stretch 對齊吃滿整欄
+// 高度（2xl:h-full），但欄高是由右欄文字內容決定的——遇到文明原型、紋章、獨特單位／
+// 科技資料都齊全的文明（例如土耳其），右欄被撐到將近 2000px，圖框也跟著吃滿這個高度，
+// object-contain 置中的結果是圖片上下留下大片空白，版面看起來像壞掉一樣。改回固定
+// 上限（不隨欄高變動）：2xl 封頂 560px，比 lg/xl 略寬裕一點，但不會再被不相干的右欄
+// 內容長度牽著走。右欄跟著變長、變短是右欄自己的事，不該影響左邊圖框的高度。
 export default function DetailImageBox({ src, alt, icon, stretch = false, priority = false }: Props) {
   // 換文明／換奇觀城堡模式時 src 會變，但這個元件本身不會重新掛載（同一個位置只是換圖），
   // 要靠 src 變化手動重置「這張圖是否已經載入完成」，不然舊圖的 loaded 狀態會被誤套用到新圖上。
@@ -39,7 +40,7 @@ export default function DetailImageBox({ src, alt, icon, stretch = false, priori
   return (
     <div
       className={`relative flex aspect-[4/3] max-h-[320px] min-h-0 w-full items-center justify-center bg-transparent sm:max-h-[380px] md:max-h-[460px] ${
-        stretch ? "2xl:aspect-auto 2xl:h-full 2xl:max-h-[1000px]" : "2xl:max-h-[460px]"
+        stretch ? "2xl:max-h-[560px]" : "2xl:max-h-[460px]"
       }`}
     >
       {src ? (

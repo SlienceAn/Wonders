@@ -34,8 +34,8 @@ export async function generateMetadata({
 // 讀起來像一份完整的文明介紹
 function InfoSheet({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-0 flex-col 2xl:h-full">
-      <ScrollFadeBox className="2xl:h-full">
+    <div className="flex flex-col">
+      <ScrollFadeBox>
         <div
           className="flex flex-col font-serif-tc
             [&>section]:mb-3.5 [&>section]:border-b [&>section]:border-dashed [&>section]:border-border-gold [&>section]:pb-3.5
@@ -401,8 +401,8 @@ export default async function CivInfoPage({
       : (castlePrototypeNames[0] ?? null);
 
   return (
-    <div className="grid grid-cols-1 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
-      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5 2xl:h-full">
+    <div className="grid grid-cols-1 2xl:items-start 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
+      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
         <WonderCastleSwitch
           wonderSrc={heroImage}
           wonderAlt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
@@ -419,7 +419,7 @@ export default async function CivInfoPage({
         />
       </div>
 
-      <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:h-full 2xl:min-h-0 2xl:border-l 2xl:border-t-0">
+      <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:border-l 2xl:border-t-0">
         <InfoSheet>
           <DescQuoteSection text={civ.desc} />
 
