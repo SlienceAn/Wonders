@@ -221,8 +221,8 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
-      {/* 頂欄＋標題區合併成同一塊淺棕底（parchment-header），不用深色漸層——
-          頂欄維持一列薄條：品牌／導覽在左，精簡搜尋框＋已到訪進度在右 */}
+      {/* 頂欄：薄棕底（parchment-header）只包這一列，不跟標題區共用——品牌／導覽在左，
+          精簡搜尋框＋已到訪進度在右 */}
       <div className="shrink-0 bg-parchment-header">
         <div className="mx-auto flex w-full max-w-[1200px] items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
           <div className="flex shrink-0 items-center gap-2">
@@ -297,36 +297,37 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             )}
           </div>
         </div>
+      </div>
 
-        {/* 標題區：跟頂欄同一塊底色，靠左對齊；右側放三個統計數字，是這座圖鑑收錄
-            規模的第一印象（原則一：查詢頁首屏就看得到重點，不用往下捲） */}
-        <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-end justify-between gap-4 px-4 pb-5 pt-1 sm:px-6">
-          <div>
-            <h1 className="font-sans-tc text-2xl font-black text-brown sm:text-[28px]">
-              文明總覽
-            </h1>
-            <p className="mt-1.5 text-sm text-brown-soft">
-              59 個文明的奇觀、城堡與遊戲資訊——查加成，也讀建築史。
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-5 sm:gap-7">
-            {[
-              { value: civs.length, label: "文明" },
-              { value: articleCount, label: "奇觀文章" },
-              { value: visited.size, label: "已到訪" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p className="font-sans-tc text-2xl font-black leading-none text-brown">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-[11px] font-bold text-brown-soft">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+      {/* 標題區：回到一般頁面底色（bg-parchment，跟下面工具列、卡片區同一塊），不是
+          頂欄那塊棕底的延伸——靠左對齊；右側放三個統計數字，是這座圖鑑收錄規模的
+          第一印象（原則一：查詢頁首屏就看得到重點，不用往下捲） */}
+      <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-end justify-between gap-4 px-4 pb-5 pt-5 sm:px-6">
+        <div>
+          <h1 className="font-sans-tc text-2xl font-black text-brown sm:text-[28px]">
+            文明總覽
+          </h1>
+          <p className="mt-1.5 text-sm text-brown-soft">
+            59 個文明的奇觀、城堡與遊戲資訊——查加成，也讀建築史。
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-5 sm:gap-7">
+          {[
+            { value: civs.length, label: "文明" },
+            { value: articleCount, label: "奇觀文章" },
+            { value: visited.size, label: "已到訪" },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="font-sans-tc text-2xl font-black leading-none text-brown">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[11px] font-bold text-brown-soft">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* 搜尋／篩選／排序工具列：獨立白底面板，貼齊內容欄寬，sticky 在標題底下——
+      {/* 搜尋／篩選／排序工具列：同一塊 bg-parchment 底色，貼齊內容欄寬，sticky 在標題底下——
           捲到第 N 張卡片仍能改篩選（原則三），不再跟頂欄共用同一塊深色底色 */}
       <div className="sticky top-0 z-10 border-b border-border-gold bg-parchment px-4 py-3 sm:px-6">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3">
