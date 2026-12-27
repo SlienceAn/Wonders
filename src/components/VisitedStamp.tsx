@@ -7,6 +7,8 @@ import IconTooltip from "@/components/IconTooltip";
 type Props = {
   nameEn: string;
   variant?: "card" | "toolbar";
+  /** 疊加在 card 變體上的額外樣式（例如卡片版型想要的旋轉角度） */
+  className?: string;
 };
 
 function FlagIcon({ className }: { className?: string }) {
@@ -27,7 +29,7 @@ function FlagIcon({ className }: { className?: string }) {
   );
 }
 
-export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
+export default function VisitedStamp({ nameEn, variant = "card", className = "" }: Props) {
   const visited = useIsVisited(nameEn);
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
@@ -66,7 +68,7 @@ export default function VisitedStamp({ nameEn, variant = "card" }: Props) {
       onClick={handleClick}
       aria-pressed={visited}
       aria-label={label}
-      className="absolute bottom-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out active:scale-90 active:opacity-80 active:duration-75"
+      className={`absolute bottom-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-gold-dark bg-gold-dark text-white shadow-md transition-all duration-300 ease-out active:scale-90 active:opacity-80 active:duration-75 ${className}`}
     >
       <FlagIcon className="h-3.5 w-3.5" />
     </button>

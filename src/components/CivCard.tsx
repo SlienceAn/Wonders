@@ -4,113 +4,112 @@ import Link from "next/link";
 import FadeImage from "@/components/FadeImage";
 import VisitedStamp from "@/components/VisitedStamp";
 import ChroniclesBadge from "@/components/ChroniclesBadge";
+import { getCivTypeTags } from "@/lib/civMeta";
 
 type Props = {
   href: string;
   iconSrc: string | null;
   icon: string;
+  castleSrc: string | null;
   nameZh: string;
   nameEn: string;
   civType: string;
-  watermarkSrc: string | null;
+  /** 地區分類（civMeta 的 region 原始字串，例如「東非」），顯示在圖片下方的第一個 pill */
+  region: string;
+  /** 卡片差異化資訊：這個文明對應的奇觀名稱，沒有資料時不顯示這一行 */
+  wonderName: string | null;
   isChronicles?: boolean;
   /** 第一張卡片通常是首頁的 LCP 元素，設 true 讓瀏覽器優先載入 */
   priority?: boolean;
 };
 
+// 卡片全尺寸統一為直式（以手機版為基準放大），不再分桌機／手機兩套排版。圖片區改放
+// 城堡圖（16:10 裁切），文明圖示退到左上角小徽章；下方標題／地區分類／奇觀名稱依序
+// 排列——奇觀名稱是本站的差異化資訊，原本的卡片沒露出，這裡補上後讀者掃過卡片就能
+// 知道「這個文明對應哪座奇觀」，不用點進去才知道。
 export default function CivCard({
   href,
   iconSrc,
   icon,
+  castleSrc,
   nameZh,
   nameEn,
   civType,
-  watermarkSrc,
+  region,
+  wonderName,
   isChronicles = false,
   priority = false,
 }: Props) {
+  const typeTags = getCivTypeTags(civType).slice(0, 2);
+
   return (
     <Link
       href={href}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white p-3 shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 ease-out hover:bg-brown hover:shadow-lg active:scale-[0.97] active:duration-75 sm:p-5 ${
-        isChronicles ? "border-[#9aab9a] hover:border-[#5c6f5c]" : "border-border-gold hover:border-gold-dark"
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold-dark active:scale-[0.97] active:duration-75 ${
+        isChronicles ? "border-[#9aab9a]" : "border-border-gold hover:border-gold-dark"
       }`}
     >
-      {isChronicles && <ChroniclesBadge variant="corner" />}
+      {/* 圖片區：城堡圖 16:10 裁切，左上角文明圖示徽章，右下角已到訪印章（僅已到訪顯示） */}
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-parchment-panel">
+        {castleSrc ? (
+          <FadeImage
+            src={castleSrc}
+            alt={`${nameZh} ${nameEn} 城堡`}
+            fill
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 33vw, 50vw"
+            priority={priority}
+          />
+        ) : (
+          <span className="flex h-full w-full items-center justify-center text-5xl">{icon}</span>
+        )}
 
-      {watermarkSrc && (
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.28] transition-opacity duration-300 ease-out group-hover:opacity-[0.16] sm:inset-y-auto sm:left-auto sm:right-[-35px] sm:top-3 sm:flex sm:h-[150px] sm:w-[150px] sm:items-center sm:justify-center sm:opacity-30 md:h-[200px] md:w-[200px]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- 浮水印依原始比例縮放，寬度隨圖片自然延伸，用 plain img 才能撐開寬度，不像 next/image fill 需要固定容器比例 */}
-          <img src={watermarkSrc} alt="" className="h-24 w-auto object-contain sm:h-full sm:w-full" />
-        </div>
-      )}
-
-      {/* 手機兩欄版：置中堆疊排版，跟桌機的「圖徽在左、文明類型在右」列狀排版不同——
-          窄卡片下改用置中的圖徽＋名稱＋類型徽章，是專門為窄卡片設計的排版，不是桌機版
-          縮小塞進去的結果。中英文名稱同排顯示（跟桌機版一致），中文優先完整顯示，
-          放不下時只截斷後面的英文。浮水印退到最底層當整張卡片的背景紋理，不再跟置底的
-          類型徽章搶位置 */}
-      <div className="relative z-10 flex flex-col items-center gap-1.5 text-center sm:hidden">
-        <div className="relative h-12 w-12 shrink-0">
+        <span className="absolute left-2 top-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white shadow-sm">
           {iconSrc ? (
             <FadeImage
               src={iconSrc}
-              alt={`${nameZh} ${nameEn}`}
+              alt=""
               fill
-              className="object-contain"
-              sizes="48px"
-              priority={priority}
+              className="rounded-full object-contain p-1"
+              sizes="40px"
             />
           ) : (
-            <span className="text-3xl">{icon}</span>
+            <span className="text-lg">{icon}</span>
           )}
-        </div>
-        <div className="flex max-w-full items-baseline gap-x-1">
-          <span className="shrink-0 font-sans-tc text-sm font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
-            {nameZh}
-          </span>
-          <span className="min-w-0 truncate text-[11px] text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
-            {nameEn}
-          </span>
-        </div>
-        <span className="text-balance rounded-full border border-border-gold bg-parchment-panel px-2 py-0.5 text-[9.5px] font-bold leading-tight text-brown-soft transition-colors duration-300 ease-out group-hover:border-white/40 group-hover:bg-transparent group-hover:text-white/80">
-          {civType}
         </span>
+
+        <VisitedStamp nameEn={nameEn} className="rotate-[-8deg]" />
       </div>
 
-      {/* 桌機／平板：維持原本的列狀排版 */}
-      <div className="relative z-10 hidden sm:block">
-        <div className="flex items-start justify-between gap-2">
-          <div className="relative h-20 w-20 shrink-0">
-            {iconSrc ? (
-              <FadeImage
-                src={iconSrc}
-                alt={`${nameZh} ${nameEn}`}
-                fill
-                className="object-contain"
-                sizes="80px"
-                priority={priority}
-              />
-            ) : (
-              <span className="text-6xl">{icon}</span>
-            )}
-          </div>
-          <span className="mt-1 text-right text-sm text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
-            {civType}
-          </span>
-        </div>
-
-        <div className="mb-4 mt-4 flex flex-wrap items-baseline font-bold gap-x-1.5 pr-11">
-          <span className="font-sans-tc text-lg font-bold text-brown transition-colors duration-300 ease-out group-hover:text-white">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:p-3.5">
+        <p className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap">
+          <span className="truncate font-serif-tc text-[17px] font-bold text-brown">
             {nameZh}
           </span>
-          <span className="text-sm text-brown-soft transition-colors duration-300 ease-out group-hover:text-white/70">
-            {nameEn}
-          </span>
-        </div>
-      </div>
+          <span className="min-w-0 shrink truncate text-xs text-brown-soft">{nameEn}</span>
+        </p>
 
-      <VisitedStamp nameEn={nameEn} />
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="flex h-6 shrink-0 items-center rounded-full border border-border-gold bg-parchment-panel px-2 text-xs font-bold text-brown-soft">
+            {region}
+          </span>
+          {typeTags.map((tag) => (
+            <span
+              key={tag}
+              className="flex h-6 shrink-0 items-center rounded-full border border-border-gold bg-parchment-panel px-2 text-xs font-bold text-brown-soft"
+            >
+              {tag}
+            </span>
+          ))}
+          {isChronicles && <ChroniclesBadge />}
+        </div>
+
+        {wonderName && (
+          <p className="mt-auto truncate text-sm text-brown-soft">
+            奇觀：<span className="font-bold text-brown">{wonderName}</span>
+          </p>
+        )}
+      </div>
     </Link>
   );
 }

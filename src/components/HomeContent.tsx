@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import CivCard from "@/components/CivCard";
 import {
   CONTINENTS,
@@ -23,14 +23,17 @@ export type CivWithAssets = {
   region: string;
   icon: string;
   iconSrc: string | null;
-  watermarkSrc: string | null;
+  castleSrc: string | null;
+  wonderName: string | null;
   isChronicles?: boolean;
 };
 
-export type FilterState = {
-  continent: Continent | "";
-  civType: string;
-};
+type SortOption = "name" | "region" | "visited";
+const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: "name", label: "名稱" },
+  { value: "region", label: "地區" },
+  { value: "visited", label: "已到訪優先" },
+];
 
 function SearchIcon({ className }: { className?: string }) {
   return (
@@ -46,6 +49,23 @@ function SearchIcon({ className }: { className?: string }) {
     >
       <circle cx="11" cy="11" r="7" />
       <path d="M21 21l-4.3-4.3" />
+    </svg>
+  );
+}
+
+function CloseIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M5 5l10 10M15 5L5 15" />
     </svg>
   );
 }
@@ -91,14 +111,53 @@ function AdminIcon({ className }: { className?: string }) {
   );
 }
 
+// 搜尋／篩選／排序狀態全部進 URL（?q=&region=&type=&sort=&visited=），用 router.replace
+// 更新（不推 history，打字不污染返回鍵）——分享連結能帶著篩選狀態，重新整理也不會
+// 把篩選條件清空（原則二）。search 輸入框本身維持純 client state 即時反應畫面，
+// 但 150ms 後才把值同步進 URL，避免每敲一個字就 replace 一次網址。
 export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
   const router = useRouter();
-  const [filters, setFilters] = useState<FilterState>({
-    continent: "",
-    civType: "",
-  });
-  const [search, setSearch] = useState("");
-  const [panelOpen, setPanelOpen] = useState(false);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const urlQ = searchParams.get("q") ?? "";
+  const urlRegion = (searchParams.get("region") as Continent | null) ?? "";
+  const urlType = searchParams.get("type") ?? "";
+  const urlSort = (searchParams.get("sort") as SortOption | null) ?? "name";
+  const onlyUnvisited = searchParams.get("visited") === "1";
+
+  // 搜尋框本身用獨立 state：輸入當下要立刻反應在畫面上（不能等 URL 同步那 150ms），
+  // 但網址列的更新要 debounce，避免每個字都 replace 一次。瀏覽器返回/前進讓 urlQ
+  // 外部改變時，用「render 期間比對＋setState」模式同步輸入框（不用 useEffect，
+  // 下一輪 render 就已經是新值，不會多閃一次舊字）
+  const [searchInput, setSearchInput] = useState(urlQ);
+  const [trackedUrlQ, setTrackedUrlQ] = useState(urlQ);
+  if (urlQ !== trackedUrlQ) {
+    setTrackedUrlQ(urlQ);
+    setSearchInput(urlQ);
+  }
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function updateParams(patch: Record<string, string | null>) {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(patch)) {
+      if (!value) {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
+  function handleSearchChange(value: string) {
+    setSearchInput(value);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      updateParams({ q: value.trim() || null });
+    }, 150);
+  }
 
   const civTypeOptions = useMemo(
     () =>
@@ -111,27 +170,41 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
   const visited = useVisitedSet();
 
   const filteredCivs = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = urlQ.trim().toLowerCase();
     const result = civs.filter((civ) => {
-      if (filters.continent && getCivContinent(civ.region) !== filters.continent) {
+      if (urlRegion && getCivContinent(civ.region) !== urlRegion) {
         return false;
       }
-      if (filters.civType && !getCivTypeTags(civ.civType).includes(filters.civType)) {
+      if (urlType && !getCivTypeTags(civ.civType).includes(urlType)) {
         return false;
       }
-      if (q && !civ.nameZh.includes(search.trim()) && !civ.nameEn.toLowerCase().includes(q)) {
+      if (onlyUnvisited && visited.has(civ.nameEn)) {
+        return false;
+      }
+      if (
+        q &&
+        !civ.nameZh.includes(urlQ.trim()) &&
+        !civ.nameEn.toLowerCase().includes(q) &&
+        !civ.region.includes(urlQ.trim()) &&
+        !(civ.wonderName && civ.wonderName.includes(urlQ.trim()))
+      ) {
         return false;
       }
       return true;
     });
-    // 已到訪的文明優先排到前面，同一組內維持原本順序
-    return [...result].sort(
-      (a, b) => Number(!visited.has(a.nameEn)) - Number(!visited.has(b.nameEn)),
-    );
-  }, [civs, filters, visited, search]);
+    const sorted = [...result];
+    if (urlSort === "visited") {
+      sorted.sort((a, b) => Number(!visited.has(a.nameEn)) - Number(!visited.has(b.nameEn)));
+    } else if (urlSort === "region") {
+      sorted.sort((a, b) => a.region.localeCompare(b.region, "zh-Hant"));
+    } else {
+      sorted.sort((a, b) => a.nameZh.localeCompare(b.nameZh, "zh-Hant"));
+    }
+    return sorted;
+  }, [civs, urlRegion, urlType, urlSort, onlyUnvisited, visited, urlQ]);
 
   const activeFilterCount =
-    (filters.continent ? 1 : 0) + (filters.civType ? 1 : 0) + (search.trim() ? 1 : 0);
+    (urlRegion ? 1 : 0) + (urlType ? 1 : 0) + (urlQ.trim() ? 1 : 0) + (onlyUnvisited ? 1 : 0);
 
   const handleRandomExplore = () => {
     const pool = filteredCivs.length > 0 ? filteredCivs : civs;
@@ -140,16 +213,13 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
   };
 
   const clearFilters = () => {
-    setFilters({ continent: "", civType: "" });
-    setSearch("");
+    setSearchInput("");
+    router.replace(pathname, { scroll: false });
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-parchment">
-      {/* 單一平面的標題列：拿掉「背景色帶裡面再浮一張白卡」的兩層結構，品牌／導覽／工具
-          直接畫在漸層橫條上（改用白／淺色系配色），跟下面內容只靠一道淡陰影分隔。
-          工具區只留兩種實色造型：導覽膠囊＋隨機探索（唯一的實心白色按鈕）；已到訪、
-          搜尋、後台改成純圖示、無外框，靠間距分組不靠外框，減少同時競爭視覺的形狀數量。 */}
+      {/* 單一平面的標題列：品牌／導覽／工具直接畫在漸層橫條上，跟下面內容只靠一道淡陰影分隔 */}
       <div className="shrink-0 bg-gradient-to-r from-gold via-gold-dark to-gold-dark px-4 py-2.5 shadow-md sm:px-6 sm:py-3">
         <div className="flex w-full items-center gap-2 sm:gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="回首頁">
@@ -165,9 +235,6 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
             </span>
           </Link>
 
-          {/* 修道院從「同一頁的另一個分頁」變成獨立的一組頁面（隨機一篇文章），所以這裡
-              不再是 tablist——tab 的語意是同一頁內互斥的面板，這兩顆現在一個是目前位置、
-              一個是連到別處的導覽。手機用 flex-1 撐滿剩餘寬度，桌機收回自然寬度讓右側靠右 */}
           <nav
             aria-label="總覽切換"
             className="flex min-w-[110px] flex-1 items-center rounded-full bg-white/20 p-[3px] sm:flex-none"
@@ -190,28 +257,15 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-            <VisitedProgress visited={visited.size} total={civs.length} />
-
-            <IconTooltip label="搜尋與篩選">
-              <button
-                type="button"
-                onClick={() => setPanelOpen((v) => !v)}
-                aria-expanded={panelOpen}
-                aria-label="搜尋與篩選"
-                className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-100 active:scale-95 sm:h-10 sm:w-10 ${
-                  panelOpen
-                    ? "bg-white text-gold-dark"
-                    : "text-white/85 hover:text-white active:bg-white/15"
-                }`}
-              >
-                <SearchIcon className="h-4 w-4" />
-                {activeFilterCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold text-gold-dark">
-                    {activeFilterCount}
-                  </span>
-                )}
-              </button>
-            </IconTooltip>
+            <button
+              type="button"
+              onClick={() => updateParams({ visited: onlyUnvisited ? null : "1" })}
+              aria-pressed={onlyUnvisited}
+              aria-label="只看未到訪的文明"
+              className="rounded-full transition-opacity hover:opacity-80 active:scale-95"
+            >
+              <VisitedProgress visited={visited.size} total={civs.length} />
+            </button>
           </div>
 
           <button
@@ -237,87 +291,161 @@ export default function HomeContent({ civs }: { civs: CivWithAssets[] }) {
           )}
         </div>
 
-        {/* 搜尋與篩選展開面板：點標題列的搜尋圖示才出現，收合時不佔版面 */}
-        {panelOpen && (
-          <div className="mt-2 flex w-full flex-wrap items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-md">
-            <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-border-gold bg-parchment-panel px-3 py-2">
-              <SearchIcon className="h-4 w-4 shrink-0 text-gold-dark" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋文明名稱、英文名……"
-                className="w-full bg-transparent text-sm text-brown-soft outline-none placeholder:text-brown-soft/60"
-              />
-            </div>
-
-            <select
-              value={filters.continent}
-              onChange={(e) =>
-                setFilters((f) => ({ ...f, continent: e.target.value as Continent | "" }))
-              }
-              className="rounded-lg border border-border-gold bg-parchment-panel px-2.5 py-2 text-xs text-brown-soft sm:text-sm"
-            >
-              <option value="">地區</option>
-              {CONTINENTS.map((continent) => (
-                <option key={continent} value={continent}>
-                  {continent}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={filters.civType}
-              onChange={(e) => setFilters((f) => ({ ...f, civType: e.target.value }))}
-              className="rounded-lg border border-border-gold bg-parchment-panel px-2.5 py-2 text-xs text-brown-soft sm:text-sm"
-            >
-              <option value="">文明分類</option>
-              {civTypeOptions.map((civType) => (
-                <option key={civType} value={civType}>
-                  {civType}
-                </option>
-              ))}
-            </select>
-
-            {activeFilterCount > 0 && (
+        {/* 搜尋列常駐（原則三）：不用再點放大鏡才知道能搜尋，捲到第 N 張卡片仍能改篩選 */}
+        <div className="mt-2 flex w-full flex-wrap items-center gap-2">
+          <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-white/0 bg-white px-3 py-2 shadow-sm sm:max-w-[320px] lg:max-w-[420px]">
+            <SearchIcon className="h-4 w-4 shrink-0 text-gold-dark" />
+            <input
+              type="text"
+              value={searchInput}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="搜尋文明、奇觀、獨特單位……"
+              className="w-full bg-transparent text-sm text-brown-soft outline-none placeholder:text-brown-soft/60"
+            />
+            {searchInput && (
               <button
                 type="button"
-                onClick={clearFilters}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-gold bg-gold-dark text-white transition-colors duration-100 hover:bg-brown active:scale-95 active:opacity-80"
-                aria-label="清除篩選"
+                onClick={() => handleSearchChange("")}
+                aria-label="清除搜尋文字"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-brown-soft/60 hover:bg-parchment-panel hover:text-brown-soft"
               >
-                ↺
+                <CloseIcon className="h-3 w-3" />
               </button>
             )}
           </div>
-        )}
+
+          <select
+            value={urlType}
+            onChange={(e) => updateParams({ type: e.target.value || null })}
+            className="rounded-lg border border-border-gold bg-white px-2.5 py-2 text-xs text-brown-soft shadow-sm sm:text-sm"
+            aria-label="文明分類篩選"
+          >
+            <option value="">分類：全部</option>
+            {civTypeOptions.map((civType) => (
+              <option key={civType} value={civType}>
+                {civType}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={urlSort}
+            onChange={(e) => updateParams({ sort: e.target.value === "name" ? null : e.target.value })}
+            className="rounded-lg border border-border-gold bg-white px-2.5 py-2 text-xs text-brown-soft shadow-sm sm:text-sm"
+            aria-label="排序方式"
+          >
+            {SORT_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                排序：{opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* 地區 pill 列＋只看未到訪＋結果計數：單選地區，active 金底；與分類下拉分工
+            （原則三：選項少用 pill 攤開，選項多用下拉） */}
+        <div className="mt-2 flex w-full flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => updateParams({ region: null })}
+            className={`flex h-8 shrink-0 items-center rounded-full px-3 font-sans-tc text-xs font-bold transition-colors duration-100 active:scale-95 ${
+              !urlRegion ? "bg-white text-gold-dark" : "bg-white/20 text-white/90 hover:bg-white/30"
+            }`}
+          >
+            全部
+          </button>
+          {CONTINENTS.map((continent) => (
+            <button
+              key={continent}
+              type="button"
+              onClick={() => updateParams({ region: urlRegion === continent ? null : continent })}
+              className={`flex h-8 shrink-0 items-center rounded-full px-3 font-sans-tc text-xs font-bold transition-colors duration-100 active:scale-95 ${
+                urlRegion === continent
+                  ? "bg-white text-gold-dark"
+                  : "bg-white/20 text-white/90 hover:bg-white/30"
+              }`}
+            >
+              {continent}
+            </button>
+          ))}
+
+          <label className="ml-1 flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white/20 px-3 font-sans-tc text-xs font-bold text-white/90 transition-colors duration-100 hover:bg-white/30">
+            <input
+              type="checkbox"
+              checked={onlyUnvisited}
+              onChange={(e) => updateParams({ visited: e.target.checked ? "1" : null })}
+              className="h-3.5 w-3.5 shrink-0 accent-white"
+            />
+            只看未到訪
+          </label>
+
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="flex h-8 shrink-0 items-center gap-1 rounded-full bg-white px-3 font-sans-tc text-xs font-bold text-gold-dark shadow-sm transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
+            >
+              <CloseIcon className="h-3 w-3" />
+              清除篩選
+            </button>
+          )}
+
+          <span className="ml-auto shrink-0 font-sans-tc text-xs font-bold text-white/85">
+            結果：{filteredCivs.length} 個文明
+          </span>
+        </div>
       </div>
 
-      <div className="shrink-0 px-4 pb-2 pt-6 text-center sm:px-8">
+      <div className="mx-auto w-full shrink-0 px-4 pb-2 pt-6 text-center sm:px-8 2xl:max-w-[1200px]">
         <h1 className="font-sans-tc text-xl font-bold tracking-widest text-brown md:text-2xl lg:text-3xl">
           文明總覽
         </h1>
         <p className="mt-1 text-xs italic tracking-wide text-brown-soft md:text-sm">
-          AoE II World Wonders · 共 {filteredCivs.length}/{civs.length} 個文明
+          AoE II World Wonders · 59 個文明的奇觀、城堡與遊戲資訊
         </p>
       </div>
 
-      <main className="flex-1 px-4 pb-12 pt-4 sm:px-6">
+      <main className="mx-auto w-full flex-1 px-4 pb-12 pt-4 sm:px-6 2xl:max-w-[1200px]">
         {filteredCivs.length === 0 ? (
-          <p className="py-16 text-center text-sm text-brown-soft">沒有符合條件的文明</p>
+          <div className="flex flex-col items-center gap-3 py-16 text-center">
+            <p className="text-sm text-brown-soft">
+              找不到符合「{urlQ.trim()}」的文明
+            </p>
+            <p className="max-w-xs text-xs text-brown-soft/80">
+              試試文明名、奇觀名或獨特單位名，例如「衣索」「東大寺」「Shotel」
+            </p>
+            <div className="mt-1 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="rounded-full border border-border-gold bg-white px-4 py-2 text-xs font-bold text-brown-soft transition-colors hover:border-gold-dark hover:text-brown"
+              >
+                清除搜尋與篩選
+              </button>
+              <button
+                type="button"
+                onClick={handleRandomExplore}
+                className="rounded-full bg-gold-dark px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brown"
+              >
+                隨機看一個
+              </button>
+            </div>
+          </div>
         ) : (
-          /* 網格改為：手機 2 欄 -> lg 3 欄 -> xl 4 欄 -> 2xl 5 欄 */
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+          /* 網格改為：手機 2 欄 -> sm 3 欄 -> lg 3 欄（解筆電斷裂）-> xl 4 欄，容器封頂 1200px */
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
             {filteredCivs.map((civ, index) => (
               <CivCard
                 key={civ.nameEn}
                 href={`/civs/${slugify(civ.nameEn)}`}
                 iconSrc={civ.iconSrc}
                 icon={civ.icon}
+                castleSrc={civ.castleSrc}
                 nameZh={civ.nameZh}
                 nameEn={civ.nameEn}
                 civType={civ.civType}
-                watermarkSrc={civ.watermarkSrc}
+                region={civ.region}
+                wonderName={civ.wonderName}
                 isChronicles={civ.isChronicles}
                 priority={index === 0}
               />

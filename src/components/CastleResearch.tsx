@@ -1,8 +1,6 @@
-"use client";
-
+import Link from "next/link";
 import DetailImageBox from "@/components/DetailImageBox";
 import ScrollFadeBox from "@/components/ScrollFadeBox";
-import { useDetailView } from "@/components/DetailViewSwitch";
 
 export type CastlePrototype = { name: string; src: string | null };
 export type CastleRealBuilding = {
@@ -144,16 +142,17 @@ function PrototypeSidebar({
 }
 
 // 「城堡考究／奇觀歷史」分頁：獨立一張卡片，不跟標題列或下面的清單／正文共邊——這是部落格
-// 版面的分類切換，不是資料狀態，直接沿用 DetailViewSwitch 既有的 view 狀態切換，資料早就在
-// 同一個頁面準備好，不用整頁重新載入。沒有奇觀資料的文明只顯示「OO考究」一個分頁。
+// 版面的分類切換，點擊即導航到對應子路由（原則二），不是 client state。沒有奇觀資料的
+// 文明只顯示「OO考究」一個分頁。
 function ViewTabs({
   buildingWord,
   hasWonderHistory,
+  historyHref,
 }: {
   buildingWord: string;
   hasWonderHistory: boolean;
+  historyHref: string;
 }) {
-  const { setView } = useDetailView();
   return (
     // 寬度跟左邊側欄同寬（280px）；分頁平分寬度。上下間距交給外層 leftCol 的 gap-4，
     // 這裡不再自己留 mb-4（否則跟 gap 疊加變兩倍）
@@ -162,13 +161,12 @@ function ViewTabs({
         {buildingWord}考究
       </span>
       {hasWonderHistory && (
-        <button
-          type="button"
-          onClick={() => setView("history")}
+        <Link
+          href={historyHref}
           className="flex-1 rounded-lg px-5 py-2 text-center font-sans-tc text-sm font-black text-brown-soft transition-colors duration-100 hover:bg-parchment-panel active:scale-95"
         >
           奇觀歷史
-        </button>
+        </Link>
       )}
     </div>
   );
@@ -187,6 +185,7 @@ export default function CastleResearch({
   buildingWord = "城堡",
   buildingWordEn = "Castle",
   hasWonderHistory = false,
+  historyHref,
   realBuildings = [],
 }: {
   civZh: string;
@@ -201,6 +200,8 @@ export default function CastleResearch({
   buildingWordEn?: string;
   /** 這個文明是否有奇觀資料——沒有的話分頁只顯示「OO考究」一個，不出現空的奇觀歷史分頁 */
   hasWonderHistory?: boolean;
+  /** 「奇觀歷史」分頁連去的子路由，hasWonderHistory 為 true 時才會用到 */
+  historyHref?: string;
   /** 原型建築本身的現實科普，可能不只一座（如蒙古）；非空陣列時正文卡片才會換成正式內容，
    * 每座建築各自一個標題＋照片＋段落區塊，中間用分隔線隔開，空陣列時維持施工中提示 */
   realBuildings?: CastleRealBuilding[];
@@ -222,6 +223,7 @@ export default function CastleResearch({
           <ViewTabs
             buildingWord={buildingWord}
             hasWonderHistory={hasWonderHistory}
+            historyHref={historyHref ?? "#"}
           />
           <PrototypeSidebar
             prototypes={prototypes}

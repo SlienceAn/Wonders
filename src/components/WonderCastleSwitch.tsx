@@ -20,6 +20,8 @@ export default function WonderCastleSwitch({
   castleNames,
   castleWord = "城堡",
   icon,
+  castleHref,
+  historyHref,
 }: {
   wonderSrc: string | null;
   wonderAlt: string;
@@ -36,6 +38,10 @@ export default function WonderCastleSwitch({
   /** 編年史文明的這座建築在遊戲中叫「堡壘」而非「城堡」，切換鈕跟標題都要跟著換 */
   castleWord?: string;
   icon: string;
+  /** 「閱讀考究」入口卡連去的子路由 */
+  castleHref: string;
+  /** 「閱讀歷史」入口卡連去的子路由 */
+  historyHref: string;
 }) {
   const [mode, setMode] = useState<"wonder" | "castle">("castle");
   const label = mode === "wonder" ? wonderLabel : castleLabel;
@@ -86,11 +92,11 @@ export default function WonderCastleSwitch({
           heading={castleNames.length > 0 ? "近似原型" : "原型尚無定論"}
           items={castleNames}
           buttonLabel="閱讀考究 →"
-          targetView="castle"
+          href={castleHref}
         />
       ) : (
         wonderNames.length > 0 && (
-          <DetailEntryRow heading="奇觀歷史" items={wonderNames} buttonLabel="閱讀歷史 →" targetView="history" />
+          <DetailEntryRow heading="奇觀歷史" items={wonderNames} buttonLabel="閱讀歷史 →" href={historyHref} />
         )
       )}
     </>
