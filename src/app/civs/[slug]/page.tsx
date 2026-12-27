@@ -1,18 +1,21 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import {
+  civs,
   getCivBySlug,
   resolveCivCastle,
   resolveCivIcon,
   resolveCivImage,
   resolveCivWatermark,
+  slugify,
+  type Civ,
   type UniqueEntry,
 } from "@/lib/civs";
 import { getCivWonder } from "@/lib/wonderOverrides";
+import { getFilterRegion } from "@/lib/civMeta";
+import type { WorldWonder } from "@/lib/wonders";
 import WonderCastleSwitch from "@/components/WonderCastleSwitch";
-import InfoPopover from "@/components/InfoPopover";
 import Lightbox from "@/components/Lightbox";
-import ScrollFadeBox from "@/components/ScrollFadeBox";
 
 export async function generateMetadata({
   params,
@@ -30,179 +33,105 @@ export async function generateMetadata({
   };
 }
 
-// 遊戲資訊頁右欄整合成一張卡片，內部用虛線分隔小節（而不是每段各自一張獨立卡片），
-// 讀起來像一份完整的文明介紹
-function InfoSheet({ children }: { children: React.ReactNode }) {
+// 小節標題：編號＋標題＋向右延伸的分隔線，呼應設計圖的「01／02／03」編號章節
+function SectionHeading({ index, title }: { index: string; title: string }) {
   return (
-    <div className="flex flex-col">
-      <ScrollFadeBox>
-        <div
-          className="flex flex-col font-serif-tc
-            [&>section]:mb-3.5 [&>section]:border-b [&>section]:border-dashed [&>section]:border-border-gold [&>section]:pb-3.5
-            [&>section:last-child]:mb-0 [&>section:last-child]:border-b-0 [&>section:last-child]:pb-0"
-        >
-          {children}
-        </div>
-      </ScrollFadeBox>
+    <div className="mb-3 flex items-center gap-3">
+      <span className="font-mono text-sm font-black text-gold-dark">{index}</span>
+      <h2 className="font-sans-tc text-lg font-black text-brown">{title}</h2>
+      <span aria-hidden className="h-px flex-1 bg-border-gold" />
     </div>
   );
 }
 
-function InfoSection({
-  heading,
+function QuickFactRow({
+  label,
   children,
 }: {
-  heading?: string;
+  label: string;
   children: React.ReactNode;
 }) {
   return (
-    <section>
-      {heading && (
-        <p className="mb-2 flex items-center gap-1.5 font-sans-tc text-base font-black text-brown">
-          <span
-            aria-hidden
-            className="inline-block h-3 w-[3px] rounded-sm bg-gold-dark"
-          />
-          {heading}
-        </p>
-      )}
+    <div className="border-b border-dashed border-border-gold pb-3 last:border-b-0 last:pb-0">
+      <p className="mb-1 font-sans-tc text-xs font-black text-gold-dark">{label}</p>
       {children}
-    </section>
+    </div>
   );
 }
 
-// 標題維持 InfoSection 的標準樣式，圖片跟文字併成下面兩欄，兩個展示框統一 140×140。
-// 兩張圖都可以點擊放大成燈箱檢視。手機欄位窄，圖片跟文字改堆疊置中。
-function WatermarkSection({
-  label,
-  text,
-  thumbSrc,
-  thumbAlt,
-  thumbFramed = true,
+// 遊戲資訊頁右欄「文明速覽」：濃縮版摘要卡，完整內文已經搬到下面 01/02/03 的滿版小節，
+// 這裡只負責讓讀者掃一眼就抓到文明的歷史原型、奇觀與城堡對應、一句話定位。
+function QuickFactsCard({
+  civ,
+  wonder,
+  castlePrototypeLabel,
 }: {
-  label: string;
-  text: string;
-  thumbSrc: string | null;
-  thumbAlt: string;
-  /** 圖徽本身已經是完整、去背的圖案，不需要再加一層底色／邊框的展示框；
-   * 紋章原圖常帶大片留白，才需要框線把它跟旁邊的說明文字劃開 */
-  thumbFramed?: boolean;
+  civ: Civ;
+  wonder: WorldWonder | undefined;
+  castlePrototypeLabel: string | null;
 }) {
+  const wonderLocation = wonder
+    ? [wonder.modernCity, wonder.modernCountry].filter(Boolean).join("，")
+    : null;
+
   return (
-    <InfoSection heading={label}>
-      <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:gap-5">
-        {thumbSrc && (
-          <Lightbox
-            alt={thumbAlt}
-            triggerClassName={`relative block h-[140px] w-[140px] shrink-0 overflow-hidden rounded-xl ${
-              thumbFramed ? "border border-border-gold bg-parchment-panel" : ""
-            }`}
-            full={
-              <div className="flex h-full w-full items-center justify-center">
-                <div
-                  className={`relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl p-10 ${
-                    thumbFramed
-                      ? "border border-border-gold bg-parchment-panel"
-                      : ""
-                  }`}
-                >
-                  <Image
-                    src={thumbSrc}
-                    alt={thumbAlt}
-                    fill
-                    className="object-contain"
-                    sizes="90vw"
-                  />
-                </div>
+    <div className="flex h-full flex-col gap-3 rounded-xl border border-border-gold bg-parchment-panel p-5">
+      <p className="font-sans-tc text-lg font-black text-brown">文明速覽</p>
+
+      {civ.historicalBasis && civ.historicalBasis.length > 0 && (
+        <QuickFactRow label="文明原型">
+          <div className="flex flex-col gap-2">
+            {civ.historicalBasis.map((entry) => (
+              <div key={entry.nameZh}>
+                <p className="flex flex-wrap items-baseline gap-1.5 text-sm">
+                  <span className="font-bold text-brown">{entry.nameZh}</span>
+                  <span className="font-mono text-xs text-gold-dark">{entry.nameEn}</span>
+                  <span className="text-xs text-brown-soft">· {entry.period}</span>
+                </p>
+                <p className="text-sm leading-relaxed text-brown-soft">{entry.note}</p>
               </div>
-            }
-          >
-            <Image
-              src={thumbSrc}
-              alt={thumbAlt}
-              fill
-              className="object-contain p-4"
-              sizes="420px"
-            />
-          </Lightbox>
-        )}
-        <p className="text-justify text-base leading-relaxed text-brown-soft">
-          {text}
-        </p>
-      </div>
-    </InfoSection>
-  );
-}
-
-// 文明對應的真實歷史帝國／王朝：每個政權自己一組「黑點＋名稱＋年代」，下面直接接
-// 這個政權專屬的說明，文字對齊名稱起點（不是對齊黑點）。
-function HistoricalBasisSection({
-  entries,
-}: {
-  entries: { nameZh: string; nameEn: string; period: string; note: string }[];
-}) {
-  return (
-    <InfoSection heading="文明原型">
-      <div className="flex flex-col gap-3">
-        {entries.map((entry) => (
-          <div key={entry.nameZh}>
-            <p className="flex flex-wrap items-baseline gap-2 text-sm">
-              <span aria-hidden className="text-[6px] text-gold-dark">
-                ●
-              </span>
-              <span className="font-sans-tc font-black text-brown">
-                {entry.nameZh}
-              </span>
-              <span className="font-mono text-xs text-gold-dark">
-                {entry.nameEn}
-              </span>
-              <span className="text-xs text-brown-soft">· {entry.period}</span>
-            </p>
-            <p className="pl-[14px] text-base leading-relaxed text-brown-soft">
-              {entry.note}
-            </p>
+            ))}
           </div>
-        ))}
-      </div>
-    </InfoSection>
+        </QuickFactRow>
+      )}
+
+      {civ.teamBonus && (
+        <QuickFactRow label="團隊加成">
+          <p className="text-sm leading-relaxed text-brown-soft">{civ.teamBonus}</p>
+        </QuickFactRow>
+      )}
+
+      {wonder && (
+        <QuickFactRow label="奇觀">
+          <p className="text-sm font-bold text-brown">{wonder.worldWonder}</p>
+          {(wonderLocation || wonder.constructionPeriod) && (
+            <p className="text-xs text-brown-soft">
+              {[wonderLocation, wonder.constructionPeriod].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </QuickFactRow>
+      )}
+
+      {castlePrototypeLabel && (
+        <QuickFactRow label="城堡原型">
+          <p className="text-sm font-bold text-brown">{castlePrototypeLabel}</p>
+        </QuickFactRow>
+      )}
+
+      <QuickFactRow label="一句話">
+        <p className="text-sm leading-relaxed text-brown-soft">{civ.desc}</p>
+      </QuickFactRow>
+    </div>
   );
 }
 
-function DescQuoteSection({ text }: { text: string }) {
-  return (
-    <section>
-      <div className="relative mb-1 px-8 py-7">
-        <span
-          aria-hidden
-          className="absolute left-1 top-1 font-sans-tc text-4xl font-black leading-none text-gold-light"
-        >
-          “
-        </span>
-        <p className="text-base italic leading-relaxed text-brown">{text}</p>
-        <span
-          aria-hidden
-          className="absolute bottom-1 right-1 font-sans-tc text-4xl font-black leading-none text-gold-light"
-        >
-          ”
-        </span>
-      </div>
-      <p className="text-right text-xs font-bold text-brown-soft">— 文明簡介</p>
-    </section>
-  );
-}
-
-// 「中文名 English Name」格式的名稱拆成中英兩段，DetailEntryRow 的項目清單用
-function splitName(name: string): { zh: string; en: string } {
-  const [zh, ...rest] = name.split(" ");
-  return { zh, en: rest.join(" ") };
-}
-
-// civBonuses／teamBonus 文字中用 **關鍵字** 標記重點，這裡轉成標色的 <strong>
-function renderHighlighted(text: string) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((chunk, i) =>
-    chunk.startsWith("**") && chunk.endsWith("**") ? (
-      <strong key={i} className="font-bold text-gold-dark">
-        {chunk.slice(2, -2)}
+// civBonuses／teamBonus 文字裡的數值（+18%、+100 黃金這類）自動反白成金色粗體，
+// 不用額外的 **粗體** 標記語法——資料裡從來沒人這樣標過，這段邏輯才是真正會生效的
+function highlightNumbers(text: string) {
+  return text.split(/([+\-]?\d+(?:\.\d+)?%?)/g).map((chunk, i) =>
+    /^[+-]?\d+(?:\.\d+)?%?$/.test(chunk) ? (
+      <strong key={i} className="font-black text-gold-dark">
+        {chunk}
       </strong>
     ) : (
       <span key={i}>{chunk}</span>
@@ -210,163 +139,183 @@ function renderHighlighted(text: string) {
   );
 }
 
-function UniqueEntryRow({
-  icon,
-  entry,
-}: {
-  icon?: React.ReactNode;
-  entry: UniqueEntry;
-}) {
+function CivBonusCard({ text }: { text: string }) {
   return (
-    <li className="flex items-center gap-2">
-      {icon ? (
-        <span
-          aria-hidden
-          className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
-        >
-          {icon}
-        </span>
-      ) : (
-        <span
-          aria-hidden
-          className="flex h-6 w-6 shrink-0 items-center justify-center text-[6px] text-gold-dark"
-        >
-          ●
-        </span>
-      )}
-      <p className="min-w-0 flex-1 text-base leading-relaxed text-brown-soft">
-        {entry.note ? (
-          <InfoPopover
-            label={`${entry.name}的歷史考據`}
-            title={entry.name}
-            triggerClassName="font-bold text-brown underline decoration-dotted decoration-gold-dark underline-offset-[3px] active:opacity-70"
-            trigger={
-              <>
-                {entry.name}
-                {entry.nameEn && (
-                  <span className="text-brown-soft">（{entry.nameEn}）</span>
-                )}
-              </>
-            }
-          >
-            {entry.note}
-          </InfoPopover>
-        ) : (
-          <span className="font-bold text-brown">
-            {entry.name}
-            {entry.nameEn && (
-              <span className="text-brown-soft">（{entry.nameEn}）</span>
-            )}
-          </span>
-        )}
-        ：{entry.effect}
-      </p>
-    </li>
+    <div className="rounded-xl border border-border-gold bg-parchment-panel p-4">
+      <p className="text-sm leading-relaxed text-brown-soft">{highlightNumbers(text)}</p>
+    </div>
   );
 }
 
-function UniqueUnitSection({
+function UniqueUnitCards({
   uniqueUnit,
   uniqueUnitDetails,
 }: {
   uniqueUnit: string;
   uniqueUnitDetails?: UniqueEntry[];
 }) {
+  if (!uniqueUnitDetails || uniqueUnitDetails.length === 0) {
+    return (
+      <div className="rounded-xl border border-border-gold bg-parchment-panel p-5">
+        <p className="mb-2 inline-block rounded-full bg-gold-light px-2.5 py-0.5 text-xs font-bold text-brown">
+          獨特單位
+        </p>
+        <p className="text-sm text-brown-soft">{uniqueUnit}</p>
+      </div>
+    );
+  }
   return (
-    <InfoSection heading="獨特單位">
-      {uniqueUnitDetails ? (
-        <ul className="flex flex-col gap-2">
-          {uniqueUnitDetails.map((unit, i) => (
-            <UniqueEntryRow key={i} entry={unit} />
-          ))}
-        </ul>
-      ) : (
-        <p className="text-base text-brown-soft">{uniqueUnit}</p>
-      )}
-    </InfoSection>
+    <div className="flex flex-col gap-4">
+      {uniqueUnitDetails.map((unit, i) => (
+        <div key={i} className="rounded-xl border border-border-gold bg-parchment-panel p-5">
+          <div
+            aria-hidden
+            className="mb-3 flex h-16 w-16 items-center justify-center rounded-lg border border-dashed border-border-gold bg-white/50 text-center text-[11px] leading-tight text-brown-soft/70"
+          >
+            單位圖示
+            <br />
+            待補
+          </div>
+          <p className="mb-2 inline-block rounded-full bg-gold-light px-2.5 py-0.5 text-xs font-bold text-brown">
+            獨特單位・{unit.effect}
+          </p>
+          <p className="mb-1 font-sans-tc text-base font-black text-brown">
+            {unit.name}
+            {unit.nameEn && (
+              <span className="ml-1.5 font-normal text-brown-soft">{unit.nameEn}</span>
+            )}
+          </p>
+          {unit.note && (
+            <p className="text-sm leading-relaxed text-brown-soft">{unit.note}</p>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 
-function UniqueTechsSection({
+function UniqueTechsCard({
   uniqueTechs,
   uniqueTechDetails,
 }: {
   uniqueTechs?: string;
   uniqueTechDetails?: UniqueEntry[];
 }) {
-  if (!uniqueTechs && !uniqueTechDetails) return null;
+  if (!uniqueTechDetails || uniqueTechDetails.length === 0) {
+    if (!uniqueTechs) return null;
+    return (
+      <div className="rounded-xl border border-border-gold bg-parchment-panel p-5">
+        <p className="mb-2 inline-block rounded-full bg-gold-light px-2.5 py-0.5 text-xs font-bold text-brown">
+          獨特科技
+        </p>
+        <p className="text-sm text-brown-soft">{uniqueTechs}</p>
+      </div>
+    );
+  }
   return (
-    <InfoSection heading="獨特科技">
-      {uniqueTechDetails ? (
-        <ul className="flex flex-col gap-2">
-          {uniqueTechDetails.map((tech, i) => (
-            <UniqueEntryRow
-              key={i}
-              icon={
-                <Image
-                  src={
-                    i % 2 === 0
-                      ? "/images/UniqueTechCastle-DE.webp"
-                      : "/images/UniqueTechImperialDE.webp"
-                  }
-                  alt={i % 2 === 0 ? "城堡時代科技" : "帝王時代科技"}
-                  width={48}
-                  height={48}
-                  className="h-full w-full object-contain"
-                />
-              }
-              entry={tech}
-            />
-          ))}
-        </ul>
-      ) : (
-        <p className="text-base text-brown-soft">{uniqueTechs}</p>
-      )}
-    </InfoSection>
-  );
-}
-
-function CivBonusesSection({ civBonuses }: { civBonuses?: string[] }) {
-  if (!civBonuses) return null;
-  return (
-    <InfoSection heading="文明加成">
-      <ul className="flex flex-col gap-1.5">
-        {civBonuses.map((bonus, i) => (
-          <li
-            key={i}
-            className="flex items-baseline gap-2 text-base leading-relaxed text-brown-soft"
-          >
-            <span aria-hidden className="text-[6px] text-gold-dark">
-              ●
+    <div
+      className="flex flex-col gap-4 rounded-xl border border-border-gold bg-parchment-panel p-5
+        [&>div]:border-b [&>div]:border-dashed [&>div]:border-border-gold [&>div]:pb-4
+        [&>div:last-child]:border-b-0 [&>div:last-child]:pb-0"
+    >
+      {uniqueTechDetails.map((tech, i) => (
+        <div key={i}>
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <p className="font-sans-tc text-base font-black text-brown">
+              {tech.name}
+              {tech.nameEn && (
+                <span className="ml-1.5 font-normal text-brown-soft">{tech.nameEn}</span>
+              )}
+            </p>
+            <span className="shrink-0 rounded-full border border-border-gold px-2 py-0.5 text-xs font-bold text-brown-soft">
+              {i % 2 === 0 ? "城堡時代" : "帝王時代"}
             </span>
-            <span>{renderHighlighted(bonus)}</span>
-          </li>
-        ))}
-      </ul>
-    </InfoSection>
-  );
-}
-
-function TeamBonusSection({ teamBonus }: { teamBonus?: string }) {
-  if (!teamBonus) return null;
-  return (
-    <InfoSection heading="團隊加成">
-      <p className="text-base leading-relaxed text-brown-soft">
-        {renderHighlighted(teamBonus)}
-      </p>
-    </InfoSection>
-  );
-}
-
-// 資訊卡收尾花飾：純裝飾，不是 <section>，放在 InfoSheet 最後一個 <section> 後面，
-// 讓團隊加成（原本因為 last-child 選到器被拿掉下邊框）重新變回有分隔線的一般小節
-function InfoEndCap() {
-  return (
-    <div aria-hidden className="flex items-center justify-center gap-3 pt-1">
-      <span className="h-px w-full max-w-[100px] bg-gradient-to-l from-border-gold to-transparent" />
-      <span className="h-2 w-2 shrink-0 rotate-45 border-[1.5px] border-gold" />
-      <span className="h-px w-full max-w-[100px] bg-gradient-to-r from-border-gold to-transparent" />
+          </div>
+          <p className="mb-1 text-sm font-bold text-gold-dark">{tech.effect}</p>
+          {tech.note && (
+            <p className="text-sm leading-relaxed text-brown-soft">{tech.note}</p>
+          )}
+        </div>
+      ))}
     </div>
+  );
+}
+
+function EmblemCard({
+  title,
+  text,
+  thumbSrc,
+  thumbAlt,
+  thumbFramed = true,
+}: {
+  title: string;
+  text: string;
+  thumbSrc: string | null;
+  thumbAlt: string;
+  thumbFramed?: boolean;
+}) {
+  return (
+    <div className="flex items-start gap-4 rounded-xl border border-border-gold bg-parchment-panel p-5">
+      {thumbSrc && (
+        <Lightbox
+          alt={thumbAlt}
+          triggerClassName={`relative block h-20 w-20 shrink-0 overflow-hidden rounded-lg ${
+            thumbFramed ? "border border-border-gold bg-white" : ""
+          }`}
+          full={
+            <div className="flex h-full w-full items-center justify-center">
+              <div
+                className={`relative aspect-square w-full max-w-[22rem] overflow-hidden rounded-2xl p-10 ${
+                  thumbFramed ? "border border-border-gold bg-white" : ""
+                }`}
+              >
+                <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain" sizes="90vw" />
+              </div>
+            </div>
+          }
+        >
+          <Image src={thumbSrc} alt={thumbAlt} fill className="object-contain p-2" sizes="160px" />
+        </Lightbox>
+      )}
+      <div className="min-w-0 flex-1">
+        <p className="mb-1 font-sans-tc text-base font-black text-brown">{title}</p>
+        <p className="text-sm leading-relaxed text-brown-soft">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+// 「中文名 English Name」格式的名稱拆成中英兩段，WonderCastleSwitch 的入口卡項目清單用
+function splitName(name: string): { zh: string; en: string } {
+  const [zh, ...rest] = name.split(" ");
+  return { zh, en: rest.join(" ") };
+}
+
+function CivNavCard({ direction, civ }: { direction: "prev" | "next"; civ: Civ }) {
+  const region = getFilterRegion(civ.region) ?? civ.region;
+  const isNext = direction === "next";
+  return (
+    <a
+      href={`/civs/${slugify(civ.nameEn)}`}
+      className={`flex items-center gap-3 rounded-xl border border-border-gold bg-parchment-panel p-4 transition-colors hover:border-gold-dark ${
+        isNext ? "flex-row-reverse text-right" : ""
+      }`}
+    >
+      <span
+        aria-hidden
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-light text-xl"
+      >
+        {civ.icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-brown-soft">
+          {isNext ? `下一個文明 →・${region}` : `← 上一個文明・${region}`}
+        </span>
+        <span className="block truncate font-sans-tc text-base font-black text-brown">
+          {civ.nameZh}
+        </span>
+      </span>
+    </a>
   );
 }
 
@@ -400,65 +349,82 @@ export default async function CivInfoPage({
       ? `${castlePrototypeNames.length} 處建築`
       : (castlePrototypeNames[0] ?? null);
 
+  const currentIndex = civs.findIndex((c) => c.nameEn === civ.nameEn);
+  const prevCiv = civs[(currentIndex - 1 + civs.length) % civs.length];
+  const nextCiv = civs[(currentIndex + 1) % civs.length];
+
   return (
-    <div className="grid grid-cols-1 2xl:items-start 2xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
-      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5 md:p-5">
-        <WonderCastleSwitch
-          wonderSrc={heroImage}
-          wonderAlt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
-          wonderLabel={wonder?.worldWonder ?? null}
-          wonderNames={wonder ? [{ zh: wonder.worldWonder }] : []}
-          castleSrc={castleImage}
-          castleAlt={`${civ.nameZh} ${civ.nameEn} ${castleWord}`}
-          castleLabel={castlePrototypeLabel}
-          castleNames={castlePrototypeNames.map(splitName)}
-          castleWord={castleWord}
-          icon="🏰"
-          castleHref={`/civs/${slug}/castle`}
-          historyHref={`/civs/${slug}/history`}
-        />
+    <div className="flex flex-col gap-6 p-4 sm:p-5 md:p-5">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)]">
+        <div className="flex min-w-0 flex-col gap-3">
+          <WonderCastleSwitch
+            wonderSrc={heroImage}
+            wonderAlt={`${civ.nameZh} ${civ.nameEn} 奇觀`}
+            wonderLabel={wonder?.worldWonder ?? null}
+            wonderNames={wonder ? [{ zh: wonder.worldWonder }] : []}
+            castleSrc={castleImage}
+            castleAlt={`${civ.nameZh} ${civ.nameEn} ${castleWord}`}
+            castleLabel={castlePrototypeLabel}
+            castleNames={castlePrototypeNames.map(splitName)}
+            castleWord={castleWord}
+            icon="🏰"
+            castleHref={`/civs/${slug}/castle`}
+            historyHref={`/civs/${slug}/history`}
+          />
+        </div>
+
+        <div className="min-w-0">
+          <QuickFactsCard civ={civ} wonder={wonder} castlePrototypeLabel={castlePrototypeLabel} />
+        </div>
       </div>
 
-      <div className="relative flex min-w-0 flex-col border-t border-border-gold p-4 sm:p-5 md:p-5 2xl:border-l 2xl:border-t-0">
-        <InfoSheet>
-          <DescQuoteSection text={civ.desc} />
+      {civ.civBonuses && civ.civBonuses.length > 0 && (
+        <section>
+          <SectionHeading index="01" title="文明加成" />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {civ.civBonuses.map((bonus, i) => (
+              <CivBonusCard key={i} text={bonus} />
+            ))}
+          </div>
+        </section>
+      )}
 
-          {civ.historicalBasis && civ.historicalBasis.length > 0 && (
-            <HistoricalBasisSection entries={civ.historicalBasis} />
-          )}
+      <section>
+        <SectionHeading index="02" title="獨特單位與科技" />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <UniqueUnitCards uniqueUnit={civ.uniqueUnit} uniqueUnitDetails={civ.uniqueUnitDetails} />
+          <UniqueTechsCard uniqueTechs={civ.uniqueTechs} uniqueTechDetails={civ.uniqueTechDetails} />
+        </div>
+      </section>
 
-          {civ.watermarkTrivia && (
-            <WatermarkSection
-              label="文明紋章"
-              text={civ.watermarkTrivia}
-              thumbSrc={watermarkSrc}
-              thumbAlt={`${civ.nameZh} 文明紋章`}
-            />
-          )}
-          {civ.iconTrivia && (
-            <WatermarkSection
-              label="文明圖徽"
-              text={civ.iconTrivia}
-              thumbSrc={iconSrc}
-              thumbAlt={`${civ.nameZh} 文明圖徽`}
-              thumbFramed={false}
-            />
-          )}
+      {(civ.iconTrivia || civ.watermarkTrivia) && (
+        <section>
+          <SectionHeading index="03" title="圖徵與紋章考據" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {civ.iconTrivia && (
+              <EmblemCard
+                title="文明圖徽"
+                text={civ.iconTrivia}
+                thumbSrc={iconSrc}
+                thumbAlt={`${civ.nameZh} 文明圖徽`}
+                thumbFramed={false}
+              />
+            )}
+            {civ.watermarkTrivia && (
+              <EmblemCard
+                title="文明紋章"
+                text={civ.watermarkTrivia}
+                thumbSrc={watermarkSrc}
+                thumbAlt={`${civ.nameZh} 文明紋章`}
+              />
+            )}
+          </div>
+        </section>
+      )}
 
-          <UniqueUnitSection
-            uniqueUnit={civ.uniqueUnit}
-            uniqueUnitDetails={civ.uniqueUnitDetails}
-          />
-          <UniqueTechsSection
-            uniqueTechs={civ.uniqueTechs}
-            uniqueTechDetails={civ.uniqueTechDetails}
-          />
-          <CivBonusesSection civBonuses={civ.civBonuses} />
-          <TeamBonusSection teamBonus={civ.teamBonus} />
-          {/* 跟團行程（TourInfoPlaceholder）暫時隱藏：功能還沒上線，先不在頁面上露出。
-              要恢復時把 <TourInfoPlaceholder /> 放回這裡即可，元件本身保留未刪。 */}
-          <InfoEndCap />
-        </InfoSheet>
+      <div className="grid grid-cols-1 gap-3 border-t border-dashed border-border-gold pt-5 sm:grid-cols-2">
+        <CivNavCard direction="prev" civ={prevCiv} />
+        <CivNavCard direction="next" civ={nextCiv} />
       </div>
     </div>
   );
